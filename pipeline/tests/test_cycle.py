@@ -232,6 +232,14 @@ def test_a_site_that_is_not_the_verified_release_is_repaired_until_it_is(outside
             cycle.run("test")
 
 
+def test_a_host_that_shows_a_release_late_is_waited_for(outside):
+    answers = iter([dict(status=200, mismatch="stale or incomplete sbo.json")] * 4)
+    shown = outside.site
+    outside.patch.setattr(watch, "site_facts", lambda *a, **k: next(answers, None) or shown(*a, **k))
+    cycle.run("test")
+    assert state()["stage"] == "idle" and outside.calls.count("deploying") == 1
+
+
 def test_a_site_that_does_not_answer_proves_nothing(outside):
     outside.finds = False
     outside.patch.setattr(watch, "site_facts", lambda *a, **k: dict(status=None))

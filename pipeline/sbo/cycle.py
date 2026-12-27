@@ -184,7 +184,7 @@ def release(state: dict, force: bool = False) -> None:
     stage(state, "deploying", candidate=commit)
     cloud("pnpm", "exec", "wrangler", "deploy", folder="site")
     stage(state, "verifying")
-    for pause in (0, 5, 15):
+    for pause in (0, 5, 15, 30, 60):  # the host can serve an old file beside new pages for a minute
         time.sleep(pause)
         if watch.site_facts(watch.launch()["address"], tries=1).get("proof") == proof:
             stage(state, "verified", verified=proof, verified_at=fetcher.now())
