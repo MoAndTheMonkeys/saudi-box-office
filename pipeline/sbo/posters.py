@@ -118,9 +118,25 @@ def measured(path: Path) -> tuple[int, str, Posters] | None:
         return None
 
 
-def printed(appearances: list[dict], man: dict) -> tuple[Image.Image, float] | None:
-    """The film's poster cut from the widest report image it appears in whose layout has its posters measured, and
-    the share of its height that the report's rating plate covers at the bottom."""
+def cut_name(sha: str, layout: str, lang: str, rank: int) -> str:
+    """What a printed poster was cut from, and with which boxes: a layout measured again gives another name."""
+    boxes = store.sha256(repr(LAYOUTS[layout].posters).encode())[:6]
+    return f"{sha[:12]}-{layout}-{boxes}-{lang}-{rank}"
+
+
+def badly_cut(poster: dict, man: dict) -> bool:
+    """Was a poster on the site cut from a report with other boxes than its image is cut with today?"""
+    if poster["source"] != "printed":
+        return False
+    sid, _, _, lang, rank = poster["cut"].split("-")
+    sha = next((s for s in man if s.startswith(sid)), None)
+    known = sha and measured(store.image_path(sha, man[sha]))
+    return bool(known) and cut_name(sha, known[1], lang, int(rank)) != poster["cut"]
+
+
+def printed(appearances: list[dict], man: dict) -> tuple[Image.Image, float, str] | None:
+    """The film's poster cut from the widest report image it appears in whose layout has its posters measured, the
+    share of its height that the report's rating plate covers at the bottom, and the cut's name."""
     best: tuple[int, str, Posters, Path, dict] | None = None
     for a in appearances:
         path = store.image_path(a["sha"], man[a["sha"]])
@@ -129,9 +145,9 @@ def printed(appearances: list[dict], man: dict) -> tuple[Image.Image, float] | N
     if best is None:
         return None
     _, name, spot, path, a = best
-    # named by the card it was cut from: a film's id can still change before launch. And by the layout it was cut
-    # with, so a cut made before a design was measured is never taken for the poster
-    f = CACHE / "printed" / f"{a['sha'][:12]}-{name}-{a['lang']}-{a['rank']}.jpg"
+    # named by the card it was cut from: a film's id can still change before launch
+    cut = cut_name(a["sha"], name, a["lang"], a["rank"])
+    f = CACHE / "printed" / f"{cut}.jpg"
     if not f.exists():
         with Image.open(path) as whole:
             im = whole.convert("RGB")
@@ -143,7 +159,7 @@ def printed(appearances: list[dict], man: dict) -> tuple[Image.Image, float] | N
         box = (round(centre - half), round(top), round(centre + half), round(bottom))
         saved(im.crop(box), f, 90)
     ref = picture(f)
-    return (ref, spot.plate) if ref else None
+    return (ref, spot.plate, cut) if ref else None
 
 
 # elCinema (non-commercial reuse with credit). It is asked slowly.
@@ -261,6 +277,7 @@ def find(
     appearances: list[dict],
     charts: dict[str, dict[str, str]],
     plate: float = 0.0,
+    cut: str = "",
 ) -> dict:
     """The poster to show for a film whose printed one is `ref`. `charts` holds each week's works on elCinema.
     The printed one is shown without the `plate` share at its foot, where the report's rating plate covers it."""
@@ -289,7 +306,7 @@ def find(
             url = f"https://image.tmdb.org/t/p/w342{file}"
             return dict(source="tmdb", url=url, width=342, height=513, credit="TMDB", fit=round(score, 3))
     bare = ref.crop((0, 0, ref.width, round(ref.height * (1 - plate))))
-    return shown(film, bare, 90, "printed", "Saudi Film Commission weekly report")
+    return shown(film, bare, 90, "printed", "Saudi Film Commission weekly report", cut=cut)
 
 
 def chart_of(end: str, wanted: list[np.ndarray]) -> dict[str, str]:
@@ -330,11 +347,13 @@ def run(only: list[str] | None = None, refresh: bool = False) -> int:
                 seen.setdefault(e["film_id"], []).append(card)
 
     def lacks(fid: str) -> bool:
-        return fid not in have or (have[fid]["source"] != "tmdb" and not (OUT / f"{fid}.jpg").exists())
+        if fid not in have or badly_cut(have[fid], man):
+            return True
+        return have[fid]["source"] != "tmdb" and not (OUT / f"{fid}.jpg").exists()
 
     todo = [fid for fid in films if fid in seen and lacks(fid) and (not only or fid in only)]
     refs = {fid: cut for fid in todo if (cut := printed(seen[fid], man)) is not None}
-    sigs = {fid: sig(im) for fid, (im, _) in refs.items()}
+    sigs = {fid: sig(im) for fid, (im, _, _) in refs.items()}
     charts = {
         end: chart_of(end, [sigs[k] for k in in_week[end] if k in sigs])
         for end in sorted({a["end"] for fid in todo for a in seen[fid]})
@@ -354,8 +373,8 @@ def run(only: list[str] | None = None, refresh: bool = False) -> int:
         if (
             fid in refs
         ):  # else every image it is in has a layout with no posters measured: it gets a title card
-            ref, plate = refs[fid]
-            have[fid] = dict(find(films[fid], ref, seen[fid], charts, plate), found=today)
+            ref, plate, cut = refs[fid]
+            have[fid] = dict(find(films[fid], ref, seen[fid], charts, plate, cut), found=today)
         if n % 10 == 0 or n == len(todo):
             store.put("posters", have)
             print(f"{n}/{len(todo)} films", flush=True)

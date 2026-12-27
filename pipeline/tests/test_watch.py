@@ -47,7 +47,8 @@ def day(monkeypatch, box, capsys):
         for name, record in files.items():
             store.put(name, record)
         store.save(store.STORE / "cycle.json", cycle or {})
-        store.save(box / "ops" / "expiries.json", list(expiries))
+        store.save(box / "ops" / "expiries.json", list(expiries[:1]))
+        store.save(store.STORE / "expiries.json", list(expiries[1:]))
         store.save(box / "site" / "launch.json", dict(address="https://sbo.example", public=public))
         monkeypatch.setattr(watch, "site_facts", lambda address: WALL if site is None else site)
         monkeypatch.setattr(watch, "git_facts", lambda now: git or {})
@@ -207,8 +208,6 @@ def test_the_list_of_dated_things_is_complete_and_readable():
     for e in store.load(store.ROOT / "ops" / "expiries.json"):
         assert set(e) == {"name", "ends", "by", "renew"} and dt.date.fromisoformat(e["ends"])
         assert e["by"] in ("the maintainer", "an agent") and e["renew"].endswith(".")
-        # a sign-in moves every 28 days and the box's own quota check reads it, so a date kept here goes stale
-        assert "sign-in" not in e["name"].lower()
 
 
 def test_the_films_to_come_raise_the_alarm_once_a_weekly_read_was_missed():

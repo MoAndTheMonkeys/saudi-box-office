@@ -12,7 +12,8 @@ import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 
-from . import delivery, fetcher, reconciler, settings, store, watch
+from . import delivery, extractor, fetcher, reconciler, settings, store, watch
+from .layout import LAYOUTS
 from .report import not_ready
 from .store import git
 
@@ -72,6 +73,7 @@ def waiting() -> bool:
         unknown()
         or store.data("review").get("held")
         or store.manifest().keys() - covered
+        or any(map(extractor.old_cut, reconciler.reads_on_disk().values()))
         or any(r["state"] != "published" or not_ready(r) for r in reports)
     )
 
@@ -108,10 +110,11 @@ def extra(step: str, key: str) -> bool:
 
 
 def posterless() -> str:
-    """The films with no poster, and the newest report: when either changes, the finder looks again."""
+    """The films with no poster, the newest report, and where each design prints its posters: when any of them
+    changes, the finder looks again."""
     seen = store.reports()
     films = {e["film_id"] for r in seen.values() for e in r["entries"]} - store.data("posters").keys()
-    return store.sha256(store.dumps([sorted(films), max(seen, default="")]).encode())
+    return store.sha256(store.dumps([sorted(films), max(seen, default=""), repr(LAYOUTS)]).encode())
 
 
 def coming_week() -> str:
@@ -204,8 +207,10 @@ def broken_site(state: dict) -> bool:
 
 def reviewed(state: dict, thread: str, month: str) -> bool:
     """Have the evidence reviewed, unless this same set already had its TRIES reviews this month."""
-    # every set of the month is remembered, including old links that disappear and return
-    key = store.sha256(store.dumps([sorted(store.manifest()), unknown()]).encode())
+    # every set of the month is remembered, including old links that disappear and return. A new cutter is new
+    # evidence: an image it was made for may have had its reviews while its design was unknown
+    evidence = [sorted(store.manifest()), unknown(), extractor.CROP_VERSION]
+    key = store.sha256(store.dumps(evidence).encode())
     if state.get("month") != month:
         state.update(month=month, reviews={})
     attempts = state["reviews"]

@@ -139,6 +139,19 @@ def test_a_source_waits_for_its_second_read_and_holds_every_new_week_back():
     assert "one of its two reads" in review["held"][0]["reason"]
 
 
+def test_a_new_week_waits_for_reads_of_todays_crops_and_a_published_one_stands():
+    """`extract` could not cut an image with the new cutter and said so, yet its old read published the week."""
+    w = World(read(WEEK))
+    w.go(WEEK)
+    w.source(read(NEXT))
+    for rec in w.reads.values():
+        rec["crop_version"] = 0
+    reports, _, review = w.go(WEEK, NEXT)
+    assert list(reports) == [WEEK] and reports[WEEK]["state"] == "published"
+    (held,) = review["held"]
+    assert held["candidates"] == [NEXT] and "older cutter" in held["reason"]
+
+
 def test_the_printed_label_sets_the_month_and_is_checked_against_the_days():
     labels = {
         "2026-01-03": "الخامس من ديسمبر",
@@ -453,6 +466,17 @@ def test_a_published_figure_moves_only_through_a_correction_and_each_move_needs_
     # up again: only the latest entry for a figure explains its change
     assert "no correction" in reasons(reports, base, review, up + down)[0]
     assert reasons(reports, base, review, up + down + up) == []
+
+
+def test_a_films_page_keeps_the_published_title_when_a_new_reading_gives_another():
+    w = World(read(WEEK, card(1, "King")))
+    w.go(WEEK)
+    for rec in w.reads.values():
+        rec["read"] = read(WEEK, card(1, "Kong"))
+    reports, films, review = w.go()
+    entry = reports[WEEK]["entries"][0]
+    assert films[entry["film_id"]]["title_latin"] == "King" and "Kong" not in str(films)
+    assert ("correction", "entries/1/title") in [(o["kind"], o["path"][:15]) for o in review["open"]]
 
 
 def test_a_correction_can_move_a_published_entry_to_another_film():

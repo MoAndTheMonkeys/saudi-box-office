@@ -26,7 +26,7 @@ Every transcription, decision and correction is in `data/`, so anyone can replay
 
 ## Run it
 
-You need Python 3.11 or newer, [uv](https://docs.astral.sh/uv/), Node 24, pnpm 12 and Google Chrome, on Linux or macOS.
+You need Python 3.12 or newer, [uv](https://docs.astral.sh/uv/), Node 24, pnpm 12 and Google Chrome, on Linux or macOS.
 
 ```sh
 cd pipeline && uv sync

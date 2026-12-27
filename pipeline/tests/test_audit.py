@@ -59,7 +59,7 @@ RANKS_ONLY = dict(header={}, entries=[dict(rank=i) for i in range(1, 11)])
         (WHOLE, "---", "no model given for the auditor grok"),
         (WHOLE, FABLE, f"{FABLE} made read b of this image"),
         (WHOLE, "Claude Opus 5.5", "Claude Opus 5.5 made read a of this image"),  # as a person writes it
-        # the auditor runs on Pi, whose executedModel carries its route
+        # an auditor's model can be named with its provider's route
         (WHOLE, f"my-provider/{FABLE}", "made read b of this image"),
     ],
 )
@@ -113,3 +113,34 @@ def test_an_audit_with_no_model_and_a_second_read_by_the_first_ones_model_are_no
     reads_by(sid, b="Claude Opus 5.5")
     reads = reconciler.reads_on_disk()
     assert (reads[full, "a"]["complete"], reads[full, "b"]["complete"]) == (True, False)
+
+
+def test_an_audit_of_other_crops_than_the_readers_saw_does_not_count_and_is_asked_again(sid):
+    """The cutter learned a new design and the reads were made again, but not the audit of the cards cut through."""
+    full = next(iter(store.manifest()))
+    store.put(f"reads/{sid}.a", store.data(f"reads/{sid}.a") | dict(crop_sha256="whole"))
+    made = dict(source=full, auditor="claude", model=FABLE, read=WHOLE)
+    store.put(f"audits/{sid}.claude", made | dict(crop_sha256="cut through"))
+    counted, why = reconciler.audits_on_disk(reconciler.reads_on_disk())
+    assert counted == {} and "other crops" in why[0] and audit.todo()[0] == [f"{audit.AUDIT / WEEK / sid}/"]
+    store.put(f"audits/{sid}.claude", made | dict(crop_sha256="whole"))
+    assert audit.todo()[0] == []
+
+
+def test_new_crops_replace_the_old_ones_with_what_was_transcribed_from_them(box, monkeypatch):
+    w = World()
+    sid = w.source(WHOLE, audit=None)
+    w.write(store.DATA)
+    reconciler.run()
+    store.write(store.IMAGES / f"{w.sha(sid)}.png", b"")
+    transcribed = audit.AUDIT / WEEK / sid / "audit-read.claude.json"
+
+    def cut(card: bytes) -> bool:
+        """Pack with a cutter that gives this card: is the transcription still there?"""
+        monkeypatch.setattr(audit, "make_crops", lambda _: dict(header=b"h", cards=[card] * 10))
+        audit.pack()
+        return transcribed.exists()
+
+    cut(b"old")
+    wrote(sid, "claude")
+    assert cut(b"old") and not cut(b"new")

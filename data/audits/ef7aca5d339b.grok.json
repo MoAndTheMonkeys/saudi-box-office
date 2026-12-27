@@ -1,5 +1,6 @@
 {
   "auditor": "grok",
+  "crop_sha256": "134210879407ce5e56c03967734714e21db3a93902bbf4a77c97d9541ecfc00c",
   "model": "grok-4.7",
   "read": {
     "entries": [

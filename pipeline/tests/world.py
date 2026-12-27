@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from sbo import spend, store
+from sbo.extractor import CROP_VERSION
 from sbo.reconciler import reconcile
 from sbo.transcription import complete
 
@@ -110,7 +111,8 @@ class World:
         self.man[sha] = dict(ext=".png", bytes=1, name=f"s{len(self.man)}.png", urls=[], pages=[])
         self.man[sha] |= dict(fetched_at=fetched, available=True, last_checked=None)
         for role, rd in (("a", a), ("b", b or a)):
-            self.reads[sha, role] = dict(source=sha, role=role, complete=complete(rd), read=rd)
+            made = dict(source=sha, role=role, crop_version=CROP_VERSION, complete=complete(rd), read=rd)
+            self.reads[sha, role] = made
         if audit:
             self.audits[sha] = {"x": a if audit is True else audit}
         return sha[:12]

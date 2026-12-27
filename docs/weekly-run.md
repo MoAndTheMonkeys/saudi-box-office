@@ -50,7 +50,7 @@ mkdir -p ../store/audit && uv run python -m sbo audit-todo --model claude-opus-5
 
 The list holds the images no auditor has transcribed, less those Claude Opus 5.6, the auditor's model, made a read of: for each of those it prints a line `left out:` on the screen instead, and its week takes the path below. If the list is not empty, start one delegate with `delegate_task` and the brief below, with two words filled in: NAME, the auditor's name, and AUDIT_FOLDER, the absolute path of `store/audit/` (`realpath ../store/audit` prints it). The auditor is:
 
-- `claude`: the first provider instance and model under `auditors` in `~/.config/sbo/config.toml` (Claude Opus 5.6), effort high. When it cannot start or its allowance has run out, use the next one there and give `audit-todo` that model.
+- `claude`: the first provider instance and model under `auditors` in `~/.config/sbo/config.toml` (Claude Opus 5.6), effort high. When it cannot start or its allowance has run out, use the next one there (GPT 6.3 Astra, reasoning effort high) and run `audit-todo` again with that model. NAME stays `claude` whichever model runs: it is the name of the seat, and `audit-take` records the model.
 
 Never audit with a model that made one of the two reads (Claude Opus 5.5 and GPT 6.2 Astra): the auditor has to be a third pair of eyes. One auditor is enough to publish. If the auditor is unavailable, return the reason. The service goes through step 6 as written and leaves unaudited weeks in draft.
 
@@ -67,6 +67,8 @@ When the delegate ends, pass the model it ran on, which `task_status` on the del
 uv run python -m sbo audit-take --model claude=<its executedModel>
 uv run python -m sbo reconcile
 ```
+
+An audit counts only for the crops it was made of. When the cutter changes and an image's crops come out different, `not counted: … made of other crops than read a` says so, `audit-todo` lists the image again, and its week, published or not, needs the new audit before the next release.
 
 `audit-take` refuses a transcription by a model that made either read of that image (`data/reads/` records the model asked and the model that served it), and neither `reconcile` (`not counted:`) nor `audit-todo` counts an audit by one. That can happen only when `auditors` names a model that also reads: on a day the OpenAI call fails, read B falls to Claude Fable 5.2 on an Anthropic key, so Fable is never the auditor. `audit-todo --model` leaves such an image out and says so (`left out:`), so no allowance goes on a transcription that would be refused; a refusal all the same means the model that served the delegate made one of that image's reads. Either way the image's week waits until read B is made again by GPT 6.2 Astra, which `extract` asks first on every eligible attempt. The week stays a draft, so later cycles call the reviewer for it again, up to the limit under "The alarm". Return the reason and let the service continue through step 6 as written.
 

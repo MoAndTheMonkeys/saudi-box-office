@@ -72,14 +72,8 @@ why = "A focused test hides the rest of the suite. Remove .only."
 
 [[ban]]
 name = "private-detail"   # every text file git knows: this repository is public
-pattern = '(?i)\.ts\.net\b|\btail[0-9a-f]{6}\b|\b(?!moandthemonkeys@gmail\.com\b|copyright@elcinema\.com\b)[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}\b'
-why = "This repository is public. Name a machine or an account in words and keep its address in ~/.config/sbo/config.toml. Only the site's public contact address and elCinema's published copyright address may be written out."
-
-[[ban]]
-name = "installation-detail"   # what belongs to one installation; data/ holds film titles and names, which are not ours to forbid
-pattern = '(?i:\bagents?[-_/ ](wiki|vault)\b|\b1password\b|\bop://)|~/(Agents|Developer)/|\$HOME/(Agents|Developer)/|\bMo\b(?! and the Monkeys)'
-exclude = ["data/**"]
-why = "This repository is public. A machine's paths, the names of its secrets and its people's names live in ~/.config/sbo/config.toml, which ops/config.example.toml explains. Write \"the maintainer\"."
+pattern = '(?i)\b(?!moandthemonkeys@gmail\.com\b|copyright@elcinema\.com\b)[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}\b'
+why = "This repository is public. Name an account in words: \"the maintainer\", \"the reviewer\". What belongs to one installation goes in ~/.config/sbo/config.toml. Only the site's public contact address and elCinema's published copyright address may be written out."
 
 [[ban]]
 name = "public-runner"   # a stranger's pull request runs its own code

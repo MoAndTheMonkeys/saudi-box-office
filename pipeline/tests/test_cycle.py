@@ -5,7 +5,7 @@ import json
 import subprocess
 
 import pytest
-from sbo import cycle, delivery, fetcher, reconciler, settings, store, watch
+from sbo import cycle, delivery, extractor, fetcher, reconciler, settings, store, watch
 from world import NEXT, WEEK, World, read
 
 NOW = "2026-09-14T12:37:00Z"
@@ -178,6 +178,20 @@ def test_an_image_nobody_recognises_is_reviewed_three_times_a_month_whatever_els
     outside.patch.setattr(fetcher, "now", lambda: "2026-10-02T12:37:00Z")
     cycle.run("test")
     assert outside.calls.count("review") == 7
+
+
+def test_a_new_cutter_calls_the_reviewer_though_the_old_ones_reviews_are_used_up(outside):
+    """A design nobody knew used up its reviews within the hour; the change that measures it has to end the wait."""
+    outside.patch.setattr(cycle, "release", lambda *a: None)
+    outside.finds = False
+    for _ in range(5):
+        store.put("fetch", dict(unrecognised={"url": {}}))
+        cycle.run("test")
+    assert outside.calls.count("review") == 3
+    store.put("fetch", {})
+    outside.patch.setattr(extractor, "CROP_VERSION", extractor.CROP_VERSION + 1)
+    cycle.run("test")
+    assert outside.calls.count("review") == 4
 
 
 @pytest.mark.parametrize("site", [dict(status=200, mismatch="bad CSV"), dict(status=404)])

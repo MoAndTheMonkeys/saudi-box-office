@@ -4,7 +4,7 @@ minimumReleaseAgeExclude:
 allowBuilds:
   esbuild: false
   workerd: false
-# svgo, which comes with Astro, still asks for the css-select and css-what that have open security warnings.
+# svgo, which comes with Astro, still asks for a css-what and, through css-select, a domutils with security warnings.
 # Drop the overrides when svgo itself asks for css-what 8.
 overrides:
   'svgo>css-select': ^7.0.0

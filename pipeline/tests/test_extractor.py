@@ -141,7 +141,7 @@ def test_with_no_way_left_the_read_fails_and_nothing_is_kept(readers):
     assert readers.calls == [] and not (store.DATA / "reads").exists()
 
 
-def test_a_stand_ins_read_is_paid_for_once_and_replaced_when_the_hub_answers(readers):
+def test_a_stand_ins_read_is_paid_for_once_and_replaced_when_the_gateway_answers(readers):
     readers.given("one")
     first, _ = readers.ask("b")
     assert readers.ask("b") == (first, gateway("b"))  # the gateway is asked again, the key is not
@@ -229,6 +229,14 @@ def test_when_the_cutter_changes_only_a_read_whose_crops_came_out_different_is_a
         readers.calls.clear()
         assert sbo("extract")[1] == "sources 1, needing work 1, failed 0\n" and readers.calls == asked
         assert sbo("extract")[1] == "sources 1, needing work 0, failed 0\n"  # and no source is cut again
+
+
+def test_a_stand_ins_read_of_the_same_crops_is_not_bought_again_when_the_cutter_changes(readers):
+    readers.given("one", gateway=False)
+    first, _ = readers.ask("b")
+    readers.env.setattr(extractor, "CROP_VERSION", extractor.CROP_VERSION + 1)
+    again, _ = readers.ask("b")
+    assert again == first | dict(crop_version=extractor.CROP_VERSION) and "runs" not in again
 
 
 @pytest.fixture

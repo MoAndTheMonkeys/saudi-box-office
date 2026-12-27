@@ -280,9 +280,14 @@ def ways_on_keys(role: str) -> list[Way]:
     return ways + [(read_claude, FALLBACK[role], key, "anthropic-api") for key in keys]
 
 
+def old_cut(have: dict) -> bool:
+    """Was this read made before the cutter last changed, and not compared with the new crops since?"""
+    return bool(have) and have.get("crop_version", 1) != CROP_VERSION
+
+
 def still_cut_so(sha: str, role: str, have: dict) -> dict:
     """A read on record, made of the crops this cutter gives: it says so, and the next run does not cut its source."""
-    if have.get("crop_version", 1) != CROP_VERSION:
+    if old_cut(have):
         have["crop_version"] = CROP_VERSION
         store.save(read_path(sha, role), have)
     return have
@@ -326,12 +331,10 @@ def get_read(sha: str, role: str, crops: dict) -> dict:
     ways = ways_on_keys(role)
     if not gateway and not ways:
         raise RuntimeError(f"{sha[:12]} read {role}: {READS}=keys and no key is given")
-    paid_for = [
-        whole(have) and on_record(crop_version=CROP_VERSION, model=m, via=via) for _, m, _, via in ways
-    ]
+    paid_for = [whole(have) and on_record(model=m, via=via) for _, m, _, via in ways]
     better = paid_for.index(True) if any(paid_for) else len(ways)
     if any(paid_for) and gateway:
-        return have  # no second paid call while the gateway stays down
+        return still_cut_so(sha, role, have)  # no second paid call while the gateway stays down
     for call, model, key, via in ways[:better]:
         try:
             worst = spend.worst_case(model, input_bound(model, imgs), MAX_TOKENS)
@@ -343,7 +346,7 @@ def get_read(sha: str, role: str, crops: dict) -> dict:
             continue
         return keep(data, served, model, via)
     if any(paid_for):
-        return have  # the better ways failed again: the read already paid for stands
+        return still_cut_so(sha, role, have)  # the better ways failed again: the read already paid for stands
     raise RuntimeError(f"{sha[:12]} read {role}: {type(last).__name__}: {str(last)[:300]}")
 
 
@@ -354,11 +357,7 @@ def settled(sha: str) -> bool:
         if not have or not (whole(have) or given_up(have)):
             return False
         left_for_a_person = given_up(have) and not have.get("complete")
-        if (have["source"], have["prompt_version"], have.get("crop_version", 1)) != (
-            sha,
-            PROMPT_VERSION,
-            CROP_VERSION,
-        ):
+        if (have["source"], have["prompt_version"]) != (sha, PROMPT_VERSION) or old_cut(have):
             return False
         if have["model"] != own["model"] and not left_for_a_person:
             return False

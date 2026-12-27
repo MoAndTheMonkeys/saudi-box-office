@@ -12,6 +12,7 @@ from __future__ import annotations
 import datetime as dt
 import sys
 import time
+from pathlib import Path
 
 from . import store
 from .extractor import INSTRUCTIONS, ROLES, make_crops, read_path
@@ -33,8 +34,17 @@ Write your transcription as JSON, in this exact shape, with every figure as the 
 NEITHER = "an auditor must have made neither"
 
 
+def seen(folder: Path) -> str | None:
+    """One hash of the crops in a source's folder, the `crop_sha256` of a read made of the same ones."""
+    names = ["header.png", *(f"card-{i:02d}.png" for i in range(1, 11))]
+    if not all((folder / n).exists() for n in names):
+        return None
+    return store.sha256(b"".join((folder / n).read_bytes() for n in names))
+
+
 def pack(only: list[str] | None = None) -> list[str]:
-    """Cut the crops of every source, or of the week-ending dates in `only`, where they are missing."""
+    """Cut the crops of every source, or of the week-ending dates in `only`. Where today's cutter gives others than
+    the folder holds, a transcription of the old ones is deleted with them."""
     man = store.manifest()
     done = []
     for end, rep in store.reports().items():
@@ -42,12 +52,15 @@ def pack(only: list[str] | None = None) -> list[str]:
             continue
         for s in rep["sources"]:
             out = AUDIT / end / s["id"]
-            if not (out / "card-10.png").exists():
-                crops = make_crops(store.image_path(s["sha256"], man[s["sha256"]]).read_bytes())
-                out.mkdir(parents=True, exist_ok=True)
-                (out / "header.png").write_bytes(crops["header"])
-                for i, c in enumerate(crops["cards"], 1):
-                    (out / f"card-{i:02d}.png").write_bytes(c)
+            crops = make_crops(store.image_path(s["sha256"], man[s["sha256"]]).read_bytes())
+            before = seen(out)
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "header.png").write_bytes(crops["header"])
+            for i, c in enumerate(crops["cards"], 1):
+                (out / f"card-{i:02d}.png").write_bytes(c)
+            if seen(out) != before:
+                for old in out.glob("audit-read.*.json"):
+                    old.unlink()
             done.append(str(out))
     (AUDIT / "HOW.txt").write_text(HOW, encoding="utf-8")
     return done
@@ -89,10 +102,11 @@ def take(today: str, models: dict[str, str]) -> tuple[int, list[str]]:
         if rd is None or sid not in full:
             refused.append(f"{got}: incomplete transcription or unknown source")
             continue
-        old = store.data(f"audits/{sid}.{who}")
+        old, crops = store.data(f"audits/{sid}.{who}"), seen(got.parent)
         if (
             old
             and old["read"] == rd
+            and old.get("crop_sha256") == crops
             and model_key(old.get("model"))
             and not _read_by(old["model"], full[sid])
         ):
@@ -102,7 +116,7 @@ def take(today: str, models: dict[str, str]) -> tuple[int, list[str]]:
         elif role := _read_by(model, full[sid]):
             refused.append(f"{got}: {model} made read {role} of this image; {NEITHER}")
         else:
-            rec = dict(source=full[sid], auditor=who, model=model, taken=today, read=rd)
+            rec = dict(source=full[sid], crop_sha256=crops, auditor=who, model=model, taken=today, read=rd)
             wrote += store.put(f"audits/{sid}.{who}", rec)
     return wrote, refused
 

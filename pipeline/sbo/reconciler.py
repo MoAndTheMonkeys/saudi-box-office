@@ -19,6 +19,7 @@ from collections.abc import Collection
 from typing import Any
 
 from . import prices, store
+from .extractor import ROLES, old_cut
 from .figures import FIRST_WEEK_END, label_month
 from .films import assign
 from .report import build_report, fields_of, not_ready, source_week
@@ -129,6 +130,9 @@ def reconcile(
         if "held" in w:
             candidates = w.get("candidates", [])
             held.append(dict(source=sha[:12], name=man[sha]["name"], reason=w["held"], candidates=candidates))
+        elif w["end"] not in published and any(old_cut(reads.get((sha, r), {})) for r in ROLES):
+            said = "a read was made of crops an older cutter gave; `extract` has not renewed it"
+            held.append(dict(source=sha[:12], name=man[sha]["name"], reason=said, candidates=[w["end"]]))
         else:
             weeks.setdefault(w["end"], {}).setdefault(w["lang"], []).append(sha)
     reports = {
@@ -143,13 +147,16 @@ def reconcile(
         for e in old.get("entries", [])
         if corrected.get(f"{end}/entries/{e['rank']}/film", {}).get("old") != e["run_id"]
     }
+    # before the films are named, so that a film's public title comes from what is published too
+    rebuilt = [end for end in published if end in reports and len(reports[end]["entries"]) == 10]
+    kept = {end: protect(end, published[end], reports[end], corrected) for end in rebuilt}
     films = assign(reports, decisions, registry, pinned)
     unsettled_identities(published, reports, pinned, decisions.get("identity", {}))
     corrections = film_corrections(published, reports, corrected)
     flags: list[dict] = []
     for end, old in published.items():
-        if end in reports and len(reports[end]["entries"]) == 10:
-            more, moves = protect(end, old, reports[end], corrected)
+        if end in kept:
+            more, moves = kept[end]
             flags += more
             corrections += moves
         else:  # the published report stands, and a person is told
@@ -260,6 +267,8 @@ def audits_on_disk(reads: dict) -> tuple[dict[str, dict], list[str]]:
             not_counted.append(f"{f.name}, incomplete audit or missing model")
         elif role := made_a_read(model, [r for (s, _), r in reads.items() if s == sha]):
             not_counted.append(f"{f.name}, by {model}, which made read {role} of that image")
+        elif rec.get("crop_sha256") != reads.get((sha, "a"), {}).get("crop_sha256"):
+            not_counted.append(f"{f.name}, made of other crops than read a")
         else:
             audits.setdefault(sha, {})[rec["auditor"]] = rec["read"]
     return audits, not_counted

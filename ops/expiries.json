@@ -1,17 +1,5 @@
 [
   {
-    "name": "The two Anthropic keys the unattended run uses",
-    "ends": "2027-12-22",
-    "by": "the maintainer",
-    "renew": "Make two new keys, put them where the secrets program finds the old ones, and give the new ones to the reviewer's provider. Then set their end date in ops/expiries.json."
-  },
-  {
-    "name": "The OpenAI key of the second read",
-    "ends": "2027-12-24",
-    "by": "an agent",
-    "renew": "With the maintainer's yes, make a new key with a monthly hard limit and put it where the secrets program finds the old one. Then set its end date in ops/expiries.json."
-  },
-  {
     "name": "The Commission's TLS certificate (film.moc.gov.sa)",
     "ends": "2027-03-24",
     "by": "an agent",

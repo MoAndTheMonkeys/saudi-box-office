@@ -3,6 +3,7 @@ caching. Nothing reaches elCinema or TMDB: every poster is a blank picture, with
 
 import os
 import time
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -90,11 +91,29 @@ def test_a_poster_is_cut_where_its_reports_design_prints_it(cache, columns, plat
     beside half a card's frame, and that was the picture the site showed."""
     store.write(store.IMAGES / f"{'cd' * 32}.png", report(columns, lang))
     card = dict(end=END, rank=rank, sha="cd" * 32, lang=lang)
-    ref, covered = posters.printed([card], {"cd" * 32: dict(ext=".png")}) or pytest.fail("no poster was cut")
+    ref, covered, _ = posters.printed([card], {"cd" * 32: dict(ext=".png")}) or pytest.fail(
+        "no poster was cut"
+    )
     middle = ref.crop(
         (round(ref.width * 0.1), round(ref.height * 0.1), round(ref.width * 0.9), round(ref.height * 0.9))
     )
     assert np.abs(np.asarray(middle, dtype=int) - colour(rank)).max() <= 4 and covered == plate
+
+
+def test_a_printed_poster_is_cut_again_when_its_design_is_measured_again(cache, monkeypatch):
+    """Teaching the cutter the new design left the half posters it had cut before on the site."""
+    man = {"cd" * 32: dict(ext=".png")}
+    store.write(store.IMAGES / f"{'cd' * 32}.png", report(WIDE, "ar"))
+    _, _, cut = posters.printed([dict(end=END, rank=1, sha="cd" * 32, lang="ar")], man) or pytest.fail(
+        "no cut"
+    )
+    assert not posters.badly_cut(dict(source="printed", cut=cut), man)
+    assert posters.badly_cut(dict(source="printed", cut=cut.replace("wide2026", "std")), man)
+    wide = posters.LAYOUTS["wide2026"]
+    moved = replace(wide, posters=replace(wide.posters, shape=1.4))
+    monkeypatch.setitem(posters.LAYOUTS, "wide2026", moved)
+    posters.measured.cache_clear()
+    assert posters.badly_cut(dict(source="printed", cut=cut), man)
 
 
 def test_a_printed_poster_is_shown_without_the_foot_that_the_rating_plate_covers(cache, monkeypatch):

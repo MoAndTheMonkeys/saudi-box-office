@@ -13,7 +13,7 @@ https://github.com/user-attachments/assets/fd0d5fc8-614a-4ca7-a5ae-a3458825e864
 - **Films side by side.** Compare them at the same week of their runs, so an old film and a new one are fair.
 - **Back to May 2024.** More than 350 films from over 120 weekly reports, and each year against the last.
 - **Read three times.** Three AI models read every report separately, and code compares them.
-- **Doubt is shown.** A number that doesn't add up gets a red mark, with the reason.
+- **Doubt is shown.** A figure still in doubt gets a red mark, with the reason.
 
 | On a computer | On a phone |
 |---|---|
