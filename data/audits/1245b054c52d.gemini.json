@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "5.5M",
+        "cum_tickets": "96.2K",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Resident Evil",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "5.5M",
+        "week_tickets": "96.2K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "4.9M",
+        "cum_tickets": "89.1K",
+        "rank": 2,
+        "rating": "R15",
+        "title": "Red Flag",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.8M",
+        "week_tickets": "50.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "77.7M",
+        "cum_tickets": "1.3M",
+        "rank": 3,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 10,
+        "week_revenue": "1.1M",
+        "week_tickets": "20.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "12.9M",
+        "cum_tickets": "243K",
+        "rank": 4,
+        "rating": "R15",
+        "title": "Mutiny",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "920.5K",
+        "week_tickets": "18.5K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "17.1M",
+        "cum_tickets": "357.7K",
+        "rank": 5,
+        "rating": "R15",
+        "title": "Aks Sir",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "714.9K",
+        "week_tickets": "17.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "61.9M",
+        "cum_tickets": "1.2M",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "Spider-Man: Brand New Day",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "705.6K",
+        "week_tickets": "16K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.4M",
+        "cum_tickets": "66.2K",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "Fall 2: Deadpoint",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "676.3K",
+        "week_tickets": "13.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.2M",
+        "cum_tickets": "17.4K",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Practical Magic 2",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "502.7K",
+        "week_tickets": "7.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "827.5K",
+        "cum_tickets": "14.8K",
+        "rank": 9,
+        "rating": "R18",
+        "title": "The Uprising",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "344K",
+        "week_tickets": "6.1K"
+      },
+      {
+        "country": "GB",
+        "cum_revenue": "322K",
+        "cum_tickets": "5.2K",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Pressure",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "322K",
+        "week_tickets": "5.2K"
+      }
+    ],
+    "header": {
+      "date_range": "( 13 – 19 ) 2026",
+      "films_screened": "59",
+      "revenue": "16M",
+      "tickets": "329.2K",
+      "unsure": [],
+      "week_label": "Third Week of September"
+    }
+  },
+  "source": "1245b054c52dcb1666bb9426eaa6f3f2bcd5e866d39c267d4a0df68a7d0854f4",
+  "taken": "2026-12-07"
+}

@@ -1,0 +1,20 @@
+# scripts/headers.mjs adds the hashes of the inline scripts in the finished HTML.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org; font-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: no-cache
+/en/*
+  Cache-Control: no-cache
+/ar/*
+  Cache-Control: no-cache
+/404.html
+  Cache-Control: no-cache
+/data/*
+  Cache-Control: no-cache

@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "4.4 مليون",
+        "cum_tickets": "77.6 ألف",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Venom: The Last Dance",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "4.4 مليون",
+        "week_tickets": "77.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "11.5 مليون",
+        "cum_tickets": "255.4 ألف",
+        "rank": 2,
+        "rating": "PG",
+        "title": "The Wild Robot",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "2.6 مليون",
+        "week_tickets": "59.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.4 مليون",
+        "cum_tickets": "64.1 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Smile 2",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "28.6 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.7 مليون",
+        "cum_tickets": "51.3 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "بنسيون دلال",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "501.4 ألف",
+        "week_tickets": "10.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "715.3 ألف",
+        "cum_tickets": "15.4 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "Cash Out",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "348.0 ألف",
+        "week_tickets": "7.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "337.4 ألف",
+        "cum_tickets": "6.6 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "المخفي",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "337.4 ألف",
+        "week_tickets": "6.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "10.6 مليون",
+        "cum_tickets": "180.2 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Joker: Folie A Deux",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "302.1 ألف",
+        "week_tickets": "5.8 ألف"
+      },
+      {
+        "country": "CA",
+        "cum_revenue": "412.1 ألف",
+        "cum_tickets": "5.7 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "The Apprentice: The Trump Story",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "193.0 ألف",
+        "week_tickets": "2.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "20.4 مليون",
+        "cum_tickets": "442.2 ألف",
+        "rank": 9,
+        "rating": "R15",
+        "title": "X مراتي",
+        "unsure": [],
+        "week_in_release": 13,
+        "week_revenue": "167.1 ألف",
+        "week_tickets": "3.4 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "158.6 ألف",
+        "cum_tickets": "3.8 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Pani",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "158.6 ألف",
+        "week_tickets": "3.8 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(20-26) 2024",
+      "films_screened": "55",
+      "revenue": "11.2 مليون",
+      "tickets": "224.1 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من أكتوبر"
+    }
+  },
+  "source": "cd22a7d4dd6cb04bd17c424400842ea925eed2a4bfae97777ab226814caacfe4",
+  "taken": "2026-12-07"
+}

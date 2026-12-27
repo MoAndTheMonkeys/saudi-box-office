@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "b424639c39d5d13bbe169096c92f2ecb72ae3d61e319a063f402f5fdfa97002c",
+  "crop_version": 1,
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "2.2M",
+        "cum_tickets": "38.2K",
+        "rank": 1,
+        "rating": "R15",
+        "title": "ريد فلاج",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.2M",
+        "week_tickets": "38.2K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "76.6M",
+        "cum_tickets": "1.3M",
+        "rank": 2,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 9,
+        "week_revenue": "2.1M",
+        "week_tickets": "34.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "12.0M",
+        "cum_tickets": "224.5K",
+        "rank": 3,
+        "rating": "R15",
+        "title": "Mutiny",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.8M",
+        "week_tickets": "34.7K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "16.4M",
+        "cum_tickets": "340.5K",
+        "rank": 4,
+        "rating": "R15",
+        "title": "عكس سير",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.5M",
+        "week_tickets": "32.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.7M",
+        "cum_tickets": "52.5K",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "Fall 2: Deadpoint",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.4M",
+        "week_tickets": "28.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "61.2M",
+        "cum_tickets": "1.2M",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "Spider-Man: Brand New Day",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "1.3M",
+        "week_tickets": "26.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "661.1K",
+        "cum_tickets": "9.5K",
+        "rank": 7,
+        "rating": "R15",
+        "title": "Practical Magic 2",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "661.1K",
+        "week_tickets": "9.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.5M",
+        "cum_tickets": "25.4K",
+        "rank": 8,
+        "rating": "R18",
+        "title": "By Any Means",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "650.6K",
+        "week_tickets": "11.3K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "47.4M",
+        "cum_tickets": "965.4K",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "7 Dogs",
+        "unsure": [],
+        "week_in_release": 16,
+        "week_revenue": "507.7K",
+        "week_tickets": "47.6K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "12.6M",
+        "cum_tickets": "254.9K",
+        "rank": 10,
+        "rating": "R15",
+        "title": "الجواهرجي",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "499.4K",
+        "week_tickets": "10.9K"
+      }
+    ],
+    "header": {
+      "date_range": "( 6 - 12 ) 2026",
+      "films_screened": "56",
+      "revenue": "16.4 مليون",
+      "tickets": "360.8 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من سبتمبر"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "beecdfef019460caae94310993d0992691cc5938f4829610d799788f11b5ca68"
+}

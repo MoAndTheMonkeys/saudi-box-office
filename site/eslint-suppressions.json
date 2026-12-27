@@ -1,0 +1,10 @@
+{
+  "tests/site.spec.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 106
+    },
+    "max-lines": {
+      "count": 1
+    }
+  }
+}

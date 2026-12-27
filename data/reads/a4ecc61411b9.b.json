@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "c220bc244982fcbced9c9e1a9d70729344acbf6ae7d4de554b5854493f8e5538",
+  "crop_version": 1,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "7.7 مليون",
+        "cum_tickets": "145.5 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "أحمد وأحمد",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "4.2 مليون",
+        "week_tickets": "81.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "30.4 مليون",
+        "cum_tickets": "501.7 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "F1 The Movie",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "4.0 مليون",
+        "week_tickets": "67.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.3 مليون",
+        "cum_tickets": "51.7 ألف",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "The Fantastic Four: First Steps",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.3 مليون",
+        "week_tickets": "51.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.3 مليون",
+        "cum_tickets": "87.2 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "I Know What You Did Last Summer",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.7 مليون",
+        "week_tickets": "54.9 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "24.8 مليون",
+        "cum_tickets": "533.1 ألف",
+        "rank": 5,
+        "rating": "PG12",
+        "title": "الزرفة",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "2.2 مليون",
+        "week_tickets": "52.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.6 مليون",
+        "cum_tickets": "165.2 ألف",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Superman",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.9 مليون",
+        "week_tickets": "34.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.5 مليون",
+        "cum_tickets": "57.1 ألف",
+        "rank": 7,
+        "rating": "PG",
+        "title": "Smurfs",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "33.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.8 مليون",
+        "cum_tickets": "173.4 ألف",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "Jurassic World Rebirth",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "929.1 ألف",
+        "week_tickets": "20.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "19.2 مليون",
+        "cum_tickets": "412.3 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Dangerous Animals",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "809.4 ألف",
+        "week_tickets": "18.7 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "850.3 ألف",
+        "cum_tickets": "21.2 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Saiyaara",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "711.4 ألف",
+        "week_tickets": "17.9 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(20-26) 2025",
+      "films_screened": "40",
+      "revenue": "23.3 مليون",
+      "tickets": "461.6 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من يوليو"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "a4ecc61411b9627589d1c9d2184e5f36a19bdc66d708a268c331835a5ea6e18e"
+}

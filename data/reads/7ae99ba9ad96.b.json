@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "6fa31fb8a8039b8b3b17790d1635a3a91c4bc3587633833a8359d7ea79f11772",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "9.3 مليون",
+        "cum_tickets": "173.1 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "الشاطر",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "5.3 مليون",
+        "week_tickets": "101.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.7 مليون",
+        "cum_tickets": "66.7 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Weapons",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.7 مليون",
+        "week_tickets": "66.7 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "4.2 مليون",
+        "cum_tickets": "92.7 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "سوار",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3.6 مليون",
+        "week_tickets": "79.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "35.9 مليون",
+        "cum_tickets": "595.5 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "F1 The Movie",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "2.2 مليون",
+        "week_tickets": "38.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.2 مليون",
+        "cum_tickets": "59.7 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "The Naked Gun",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "32.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.3 مليون",
+        "cum_tickets": "144.0 ألف",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "The Fantastic Four: First Steps",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.5 مليون",
+        "week_tickets": "29.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.2 مليون",
+        "cum_tickets": "20.9 ألف",
+        "rank": 7,
+        "rating": "PG12",
+        "title": "Freakier Friday",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "20.9 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "28.0 مليون",
+        "cum_tickets": "639.4 ألف",
+        "rank": 8,
+        "rating": "PG12",
+        "title": "الزرفة",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "44.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.6 مليون",
+        "cum_tickets": "158.1 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "I Know What You Did Last Summer",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "24.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.8 مليون",
+        "cum_tickets": "40.1 ألف",
+        "rank": 10,
+        "rating": "PG",
+        "title": "The Bad Guys 2",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "999.6 ألف",
+        "week_tickets": "23.9 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(3-9) 2025",
+      "films_screened": "48",
+      "revenue": "26.4 مليون",
+      "tickets": "552.3 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من أغسطس"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "7ae99ba9ad96132430226ce38fbb3b2b9ce059499fc67961bea137f9e2b06940"
+}

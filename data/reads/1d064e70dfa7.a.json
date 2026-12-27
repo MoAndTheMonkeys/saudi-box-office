@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "9265013d735c585eda555080b2c4005dfdd1ee40bf068a240c40aa1e78911d2c",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "4.9M",
+        "cum_tickets": "88.2K",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Clayface",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3M",
+        "week_tickets": "55.9K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "10.8M",
+        "cum_tickets": "201.2K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "مطلوب عائليا",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.4M",
+        "week_tickets": "27.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1M",
+        "cum_tickets": "20.7K",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "The Mongoose",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.1M",
+        "week_tickets": "20.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.7M",
+        "cum_tickets": "157.0K",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Verity",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.1M",
+        "week_tickets": "17.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.4M",
+        "cum_tickets": "86.0K",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "Whalefall",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1M",
+        "week_tickets": "21.0K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "775.0K",
+        "cum_tickets": "13.9K",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "ولا كان على البال",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "775.0K",
+        "week_tickets": "13.9K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "761.3K",
+        "cum_tickets": "14.1K",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "نصيب",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "761.3K",
+        "week_tickets": "14.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "19.7M",
+        "cum_tickets": "393.1K",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Resident Evil",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "605.1K",
+        "week_tickets": "12.2K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "319.8K",
+        "cum_tickets": "6.8K",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "Wildwood",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "319.8K",
+        "week_tickets": "6.8K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.7M",
+        "cum_tickets": "189.2K",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Heart Of The Beast",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "295.2K",
+        "week_tickets": "5.9K"
+      }
+    ],
+    "header": {
+      "date_range": "( 25 - 31 ) 2026",
+      "films_screened": "69",
+      "revenue": "13.4 مليون",
+      "tickets": "263.4 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من أكتوبر"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "1d064e70dfa781b555fb3c3513bbad59b92e19ad68d7a7c75fa221d0b38682f1"
+}

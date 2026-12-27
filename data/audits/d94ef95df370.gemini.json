@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "16.8 مليون",
+        "cum_tickets": "300.9 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "برشامة",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "10.8 مليون",
+        "week_tickets": "195.2 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "28.1 مليون",
+        "cum_tickets": "625.0 ألف",
+        "rank": 2,
+        "rating": "PG12",
+        "title": "شباب البومب 3",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "4.3 مليون",
+        "week_tickets": "97.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.2 مليون",
+        "cum_tickets": "158.1 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "The Super Mario Galaxy Movie",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3.7 مليون",
+        "week_tickets": "74.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "12.9 مليون",
+        "cum_tickets": "210.4 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "Project Hail Mary",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "28.8 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "1.7 مليون",
+        "cum_tickets": "48.9 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "Vaazha II: Biopic Of A Billion Bros",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "34.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.6 مليون",
+        "cum_tickets": "150.8 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Scream 7",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "811.1 ألف",
+        "week_tickets": "16.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.7 مليون",
+        "cum_tickets": "30.1 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Ready Or Not 2: Here I Come",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "776.7 ألف",
+        "week_tickets": "14.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "587.2 ألف",
+        "cum_tickets": "10.8 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "They Will Kill You",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "587.2 ألف",
+        "week_tickets": "10.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "8.5 مليون",
+        "cum_tickets": "155.4 ألف",
+        "rank": 9,
+        "rating": "R15",
+        "title": "فاميلي بيزنس",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "536.0 ألف",
+        "week_tickets": "10.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "527.9 ألف",
+        "cum_tickets": "9.3 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Goodfellas (1990)",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "527.9 ألف",
+        "week_tickets": "9.3 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "( 5 - 11 ) 2026",
+      "films_screened": "39",
+      "revenue": "26.8 مليون",
+      "tickets": "530.6 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من أبريل"
+    }
+  },
+  "source": "d94ef95df370e0132e451f2dc21109f71119d0109ba345865126b620cbdd2d25",
+  "taken": "2026-12-07"
+}

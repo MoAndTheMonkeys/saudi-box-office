@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "5a55a1ae3fb2a9fa47739323e75eb8f7bb133b7e31af29b407502bd396dc8812",
+  "crop_version": 1,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "4.2 مليون",
+        "cum_tickets": "66.8 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "One Battle After Another",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "4.2 مليون",
+        "week_tickets": "66.8 ألف"
+      },
+      {
+        "country": "JP",
+        "cum_revenue": "17.0 مليون",
+        "cum_tickets": "323.8 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "Demon Slayer: Kimetsu No Yaiba",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.5 مليون",
+        "week_tickets": "52.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "10.7 مليون",
+        "cum_tickets": "202.9 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "The Conjuring: Last Rites",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.1 مليون",
+        "week_tickets": "42.2 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "3.4 مليون",
+        "cum_tickets": "70.3 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "ماما وبابا",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "22.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.8 مليون",
+        "cum_tickets": "29.1 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "A Big Bold Beautiful Journey",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "986.5 ألف",
+        "week_tickets": "16.0 ألف"
+      },
+      {
+        "country": "CN",
+        "cum_revenue": "1.0 مليون",
+        "cum_tickets": "23.7 ألف",
+        "rank": 6,
+        "rating": "R15",
+        "title": "The Shadow's Edge",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "615.8 ألف",
+        "week_tickets": "14.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.2 مليون",
+        "cum_tickets": "22.5 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "The Long Walk",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "593.4 ألف",
+        "week_tickets": "11.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "455.4 ألف",
+        "cum_tickets": "9.6 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "The Strangers: Chapter 2",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "455.4 ألف",
+        "week_tickets": "9.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "322.1 ألف",
+        "cum_tickets": "7.2 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "Gabby's Dollhouse: The Movie",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "322.1 ألف",
+        "week_tickets": "7.2 ألف"
+      },
+      {
+        "country": "AU",
+        "cum_revenue": "554.1 ألف",
+        "cum_tickets": "11.6 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Beast Of War",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "247.9 ألف",
+        "week_tickets": "5.4 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(21 - 27) 2025",
+      "films_screened": "60",
+      "revenue": "15.5 مليون",
+      "tickets": "321.0 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من سبتمبر"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "add8d3facddd6bea643dfc90ff171b65f255287ff954a7fc95aeab249da05737"
+}

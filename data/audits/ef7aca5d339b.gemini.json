@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "2.8 مليون",
+        "cum_tickets": "45.6 ألف",
+        "rank": 1,
+        "rating": "",
+        "title": "Kingdom Of The Planet Of The Apes",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.8 مليون",
+        "week_tickets": "45.6 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "17 مليون",
+        "cum_tickets": "336.7 ألف",
+        "rank": 2,
+        "rating": "",
+        "title": "اللحظات اللذيذة",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "2.64 مليون",
+        "week_tickets": "56 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "20.2 مليون",
+        "cum_tickets": "464 ألف",
+        "rank": 3,
+        "rating": "",
+        "title": "شباب البومب",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "2.61 مليون",
+        "week_tickets": "66 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.2 مليون",
+        "cum_tickets": "70 ألف",
+        "rank": 4,
+        "rating": "",
+        "title": "The Fall Guy",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2 مليون",
+        "week_tickets": "36 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "5.4 مليون",
+        "cum_tickets": "100 ألف",
+        "rank": 5,
+        "rating": "",
+        "title": "شقو",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "27 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "2.1 مليون",
+        "cum_tickets": "47 ألف",
+        "rank": 6,
+        "rating": "",
+        "title": "أحلام العصر",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.22 مليون",
+        "week_tickets": "28.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.1 مليون",
+        "cum_tickets": "103 ألف",
+        "rank": 7,
+        "rating": "",
+        "title": "Civil War",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.15 مليون",
+        "week_tickets": "22 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "775 ألف",
+        "cum_tickets": "14.7 ألف",
+        "rank": 8,
+        "rating": "",
+        "title": "السرب",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "775 ألف",
+        "week_tickets": "14.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.1 مليون",
+        "cum_tickets": "123 ألف",
+        "rank": 9,
+        "rating": "",
+        "title": "Godzilla x Kong: The New Empire",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "718 ألف",
+        "week_tickets": "15 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "706 ألف",
+        "cum_tickets": "15.4 ألف",
+        "rank": 10,
+        "rating": "",
+        "title": "Land Of Bad",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "706 ألف",
+        "week_tickets": "15.4 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(5-11) 2024",
+      "films_screened": "44",
+      "revenue": "19 مليون",
+      "tickets": "390 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من مايو"
+    }
+  },
+  "source": "ef7aca5d339b572cdf041c0e4ad2a805e346225af789f816597f4939399e23e1",
+  "taken": "2026-12-07"
+}

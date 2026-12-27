@@ -1,0 +1,139 @@
+---
+// A week's top 10, as two tables of the same films: by revenue, as the report ranks them, and by tickets. The switch above
+// them is a radio group that the styles follow, so it works with scripts off. A phone shows one figure a row, and the
+// row's own button (a details element) opens the rest under it.
+import Country from "./Country.astro";
+import Delta from "./Delta.astro";
+import Figure from "./Figure.astro";
+import Marks from "./Marks.astro";
+import Poster from "./Poster.astro";
+import Source from "./Source.astro";
+import { spark } from "../lib/charts";
+import { at, film, filmTitle, neighbour, runOf, type Entry, type Report } from "../lib/data";
+import { fig, t, type Lang } from "../lib/fmt";
+import { arrow } from "../lib/markup";
+import { marksOf } from "../lib/marks";
+import { movement, runSeries } from "../lib/market";
+import { href } from "../lib/ui";
+interface Props { lang: Lang; report: Report }
+const { lang, report } = Astro.props;
+const end = report.end_date;
+const before = new Map(neighbour(end, -7).report?.entries.map((e) => [e.run_id, e]));
+const tables = [
+  { by: "week_revenue", other: "week_tickets", total: "cum_revenue", name: t(lang, "Revenue", "الإيراد"),
+    heads: [t(lang, "Week, SAR", "الأسبوع، ريال"), t(lang, "Tickets", "التذاكر"), t(lang, "Total, SAR", "الإجمالي، ريال")] },
+  { by: "week_tickets", other: "week_revenue", total: "cum_tickets", name: t(lang, "Tickets", "التذاكر"),
+    heads: [t(lang, "Week, tickets", "الأسبوع، تذاكر"), t(lang, "SAR", "ريال"), t(lang, "Total tickets", "إجمالي التذاكر")] },
+] as const;
+/** The run so far. A first week has no shape to show. */
+const line = (e: Entry, by: "week_revenue" | "week_tickets") => {
+  const weeks = runSeries(runOf(e.run_id), by, end);
+  return weeks.length > 1 ? spark(weeks, lang, 150, 28, e.country.value === "SA" ? "sa" : "") : "";
+};
+const MOVED = { new: t(lang, "New", "جديد"), back: t(lang, "Back", "عاد"), up: t(lang, "up", "صعد"), down: t(lang, "down", "هبط") };
+---
+<section class="top" aria-label={t(lang, "Top 10", "أعلى 10")}>
+  <h2>{t(lang, "Top 10", "أعلى 10")}</h2>
+  <div class="seg" role="radiogroup" aria-label={t(lang, "Measure", "المقياس")}>
+    {tables.map(({ by, name }, i) => <label><input type="radio" name="by" value={by} checked={i === 0} />{name}</label>)}
+  </div>
+  {tables.map(({ by, other, total, name, heads }) => (
+    <table data-by={by} aria-label={`${t(lang, "Top 10", "أعلى 10")}: ${name}`}>
+      <thead><tr>
+        <th><span class="vh">{t(lang, "Rank", "المركز")}</span></th><th><span class="vh">{t(lang, "Film", "الفيلم")}</span></th><th class="run wide">{t(lang, "Run", "العرض")}</th>
+        <th class="n">{heads[0]}</th><th class="n">{t(lang, "Change", "التغيّر")}</th><th class="n">{heads[1]}</th><th class="n">{heads[2]}</th><th class="wide"><span class="vh">{t(lang, "Source", "المصدر")}</span></th><th class="phone"></th>
+      </tr></thead>
+      <tbody>
+        {[...report.entries].sort((a, b) => b[by].value! - a[by].value! || a.rank - b.rank).map((e, i) => {
+          const f = film(e.film_id), title = filmTitle(f, lang), was = before.get(e.run_id), moved = by === "week_revenue" ? movement(e, report) : null;
+          const row = `entries/${e.rank}`, unprinted = !e.rating.value && !marksOf(lang, end, [at(e, "rating")]).length;
+          const doubted = marksOf(lang, end, [at(e, other), at(e, total)]).some((m) => m.tone === "red") ? t(lang, " (a figure is not verified)", " (رقم غير مؤكد)") : "";
+          return (
+            <tr class="row" data-rank={e.rank}>
+              <td class="rank"><b>{by === "week_revenue" ? e.rank : i + 1}</b>{moved && ("places" in moved
+                ? <span class={`dlt ${moved.kind}`}><Fragment set:html={arrow(MOVED[moved.kind])} />{moved.places}</span>
+                : <small>{MOVED[moved.kind]}</small>)}</td>
+              <th scope="row"><div class="film">
+                <Poster film={f} lang={lang} eager={i < 3} />
+                <div>
+                  <span class="name"><a class="open" href={href(lang, `film/${e.film_id}/`)}><bdi>{title}</bdi></a><Marks lang={lang} end={end} path={[row, at(e, "title")]} /></span>
+                  <small class="about"><Figure lang={lang} end={end} path={at(e, "country")}><Country code={e.country.value} lang={lang} /></Figure>{" · "}
+                    <Figure lang={lang} end={end} path={at(e, "weeks_in_release")}>{t(lang, `Week ${e.weeks_in_release.value}`, `الأسبوع ${e.weeks_in_release.value}`)}</Figure>
+                    {!unprinted && <>{" · "}<Figure lang={lang} end={end} path={at(e, "rating")}>{e.rating.value ?? "–"}</Figure></>}</small>
+                </div>
+              </div></th>
+              <td class="run wide" set:html={line(e, by)} />
+              <td class="n main"><Figure lang={lang} end={end} path={at(e, by)} /></td>
+              <td class="n change">{was && <Delta lang={lang} now={fig(e[by])} before={fig(was[by])} />}</td>
+              <td class="n more" data-label={heads[1]}><Figure lang={lang} end={end} path={at(e, other)} /></td>
+              <td class="n more" data-label={heads[2]}><Figure lang={lang} end={end} path={at(e, total)} /></td>
+              <td class="n more source"><Source lang={lang} report={report} id={e.week_revenue.chosen} /></td>
+              <td class="phone toggle"><details><summary aria-label={t(lang, `More about ${title}`, `المزيد عن ${title}`) + doubted}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" /></svg></summary></details></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  ))}
+</section>
+<style>
+  .top { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 16px; margin-block-start: 14px }
+  .seg { justify-self: start }
+  table { grid-column: 1/-1; min-inline-size: 0 }
+  .top:has([value=week_tickets]:checked) [data-by=week_revenue], .top:has([value=week_revenue]:checked) [data-by=week_tickets] { display: none }
+  .rank { line-height: 1.15 }
+  .rank :is(small, :global(.dlt)) { display: flex; font-size: 11px }
+  .rank b { display: block; font-size: 17px }
+  .film { display: flex; align-items: center; gap: 12px; min-inline-size: 0 }
+  .film > div { min-inline-size: 0 }
+  table { --poster: 30px }
+  .name { display: flex; align-items: baseline; font-weight: 600; line-height: 1.25 }
+  .about { display: block; line-height: 1.35 }
+  .main { font-weight: 600 }
+
+  @media (max-width: 767px) {
+    .top { gap: 8px 16px }
+    thead, .wide { display: none }
+    table, tbody { display: block; --poster: 33px }
+    tr { display: grid; grid-template-columns: 27px minmax(0, 1fr) auto 24px; column-gap: 7px; align-items: center; min-block-size: 60px; padding-block: 4px }
+    :is(th, td) { padding: 0 }
+    .rank, th { grid-row: 1/3 }
+    .film { gap: 9px }
+    .about { font-size: var(--tiny) }
+    .name bdi { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden }
+    .main { grid-column: 3; align-self: end; font-size: 16px }
+    .change { grid-area: 2/3; align-self: start; font-size: var(--label) }
+    tr:not(:has(.change *)) .main { grid-row: 1/3; align-self: center }
+    .toggle { grid-area: 1/4/3/5 }
+    summary { position: relative; z-index: 1; display: grid; place-items: center end; block-size: 48px; list-style: none; cursor: pointer }
+    summary::-webkit-details-marker { display: none }
+    summary svg { inline-size: 12px; fill: none; stroke: var(--mut); stroke-width: 1.75; stroke-linecap: round; transition: transform .15s }
+    [open] summary svg { transform: rotate(180deg) }
+    /* a figure in doubt that the closed row leaves out shows on the button that opens it, and is in its name */
+    tr:has(.more .mark.red) summary::before { content: ""; position: absolute; inset-block-start: 10px; inset-inline-end: 2px; inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--red) }
+    .more { display: none }
+    tr:has([open]) .more { display: flex; justify-content: space-between; grid-column: 2/4; padding-block: 5px }
+    .more::before { content: attr(data-label); color: var(--mut); font-size: var(--label) }
+    tr:has([open]) .name bdi { -webkit-line-clamp: none; line-clamp: none }
+  }
+  @media (min-width: 768px) {
+    .phone { display: none }
+    /* the title and the switch stand in the empty corner of the table's own heading */
+    h2 { grid-area: 1/1; z-index: 1 }
+    .seg { grid-area: 1/2; z-index: 1 }
+    table { grid-row: 1/3; margin-block-start: 8px }
+    tbody :is(th, td) { padding-block: 2px }
+    tr { block-size: 50px }
+    thead tr { block-size: 26px }
+    .rank { inline-size: 40px }
+    .run { inline-size: 200px }
+    .run :global(svg) { inline-size: 150px }
+    .n { inline-size: 104px }
+    .source { inline-size: 72px }
+    .source :global(*) { color: var(--mut); font-size: var(--label) }
+  }
+  @media (min-width: 768px) and (max-width: 999px) {
+    .run { display: none }
+    .n { inline-size: 92px }
+  }
+</style>

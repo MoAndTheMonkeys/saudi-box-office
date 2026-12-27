@@ -1,0 +1,241 @@
+---
+// Every film as one table: its ten benchmark figures, sorted, searched and filtered in place, five at most ticked to be
+// compared. The rows are whole without a script; client/films.ts only orders and hides them. A narrow screen shows
+// the columns that fit, and always the one the list is sorted by.
+import Country from "./Country.astro";
+import Poster from "./Poster.astro";
+import { MEASURES } from "../lib/bench";
+import { filmRuns, filmTitle, latest, type Film, type RunRow } from "../lib/data";
+import { count, countryName, day, num, pct, rough, t, type Lang } from "../lib/fmt";
+import { markHtml } from "../lib/markup";
+import { marksFrom, type Basis } from "../lib/marks";
+import type { Measure } from "../lib/measures";
+import { fold } from "../lib/search";
+import { boxId, href } from "../lib/ui";
+/** `saudi`: the films are of one country, so there is none to choose. */
+interface Props { lang: Lang; films: Film[]; title: string; saudi?: boolean }
+const { lang, films, title, saudi = false } = Astro.props;
+
+const COLUMNS = {
+  total: [t(lang, "Total, SAR", "الإجمالي، ريال"), t(lang, "Reported so far", "المنشور حتى الآن")],
+  tickets: [t(lang, "Tickets", "التذاكر"), t(lang, "Reported so far", "المنشور حتى الآن")],
+  opening: [t(lang, "Opening week", "أسبوع الافتتاح"), t(lang, "Week 1, SAR", "الأسبوع 1، ريال")],
+  w2: [t(lang, "First full week", "أول أسبوع كامل"), t(lang, "Week 2, SAR", "الأسبوع 2، ريال")],
+  hold: [t(lang, "Hold", "الصمود"), t(lang, "Week 3 ÷ week 2", "الأسبوع 3 ÷ الأسبوع 2")],
+  best: [t(lang, "Best week", "أفضل أسبوع"), t(lang, "SAR", "ريال")],
+  weeks: [t(lang, "Weeks in top 10", "أسابيع في أعلى 10")],
+  rank: [t(lang, "Best rank", "أفضل مركز")],
+  share: [t(lang, "Peak share", "أعلى حصة"), t(lang, "Of the market, in the film's best week", "من السوق، في أفضل أسبوع للفيلم")],
+  atp: [t(lang, "SAR per ticket", "ريال للتذكرة")],
+  first: [t(lang, "First report", "أول تقرير"), t(lang, "Week ending", "الأسبوع المنتهي في")],
+  last: [t(lang, "Last report", "آخر تقرير"), t(lang, "Week ending", "الأسبوع المنتهي في")],
+  release: [t(lang, "Opening week ends", "نهاية أسبوع الافتتاح")],
+};
+type Column = keyof typeof COLUMNS;
+const columns = Object.entries(COLUMNS) as [Column, string[]][];
+
+type Cell = Measure | { value: number; text: string; from: Basis };
+const date = (end: string, from: Basis = []): Cell => ({ value: Number(end.replaceAll("-", "")), text: day(end, lang, true), from });
+const print = (key: Column, cell: Cell) => {
+  if ("text" in cell) return cell.text;
+  if ("precision" in cell) return num(cell.value, lang, cell.precision);
+  if (key === "atp") return String(Math.round(cell.value));
+  const unsure = key === "share" && rough(cell) ? "≈" : "", whole = Math.round(cell.value * 100);
+  return unsure + (whole ? pct(whole, lang) : `<${pct(1, lang)}`);
+};
+const collator = new Intl.Collator(lang, { numeric: true, sensitivity: "base" });
+const rows = films.map((film) => {
+  const run = filmRuns(film).at(-1)!, last = run.rows.at(-1)!, rated = run.rows.findLast(({ entry }) => entry.rating.value);
+  const m = MEASURES.get(run.id)!, opened = m.opening?.from[0][0];
+  const cells: Record<Column, Cell | null> = { ...m, first: date(run.rows[0].end), last: date(last.end), release: opened ? date(opened.end, [[opened, ["weeks_in_release"]]]) : null };
+  const place = (row: RunRow) => ({ end: row.end, at: `entries/${row.entry.rank}` });
+  return {
+    film, cells, run: run.id, name: filmTitle(film, lang), year: run.rows[0].end.slice(0, 4), now: last.end === latest.end_date,
+    country: countryName(film.country, lang), rating: rated?.entry.rating.value ?? "",
+    marks: {
+      name: run.rows.map((row): Basis[number] => [place(row), ["", "/title"]]),
+      country: [[place(last), ["/country"]]] as Basis,
+      rating: (rated ? [[place(rated), ["/rating"]]] : []) as Basis,
+    },
+  };
+}).sort((a, b) => b.cells.total!.value - a.cells.total!.value);
+/** Every value of one kind once, in the language's order, without the unknown one. */
+const kinds = (of: "name" | "country" | "rating" | "year") => [...new Set(rows.map((r) => r[of]))].filter(Boolean).sort(collator.compare);
+const ORDER = { name: kinds("name"), country: kinds("country"), rating: kinds("rating") };
+const code = new Map(rows.map((r) => [r.country, r.film.country!]));
+/** What a row sorts by, in the order of the select's options: numbers only, "-" for an unknown. */
+const keys = (r: (typeof rows)[number]) => [...columns.map(([key]) => r.cells[key]?.value), ...(["name", "country", "rating"] as const).map((of) => (r[of] ? ORDER[of].indexOf(r[of]) : undefined))]
+  .map((v) => (v === undefined ? "-" : +v.toPrecision(9))).join(" ");
+const marks = (basis: Basis) => marksFrom(lang, basis).map((m) => markHtml(m, boxId(Astro.locals))).join("");
+/** A figure with a mark needs a box to hold the two. The others go without: ten figures a film are most of the page. */
+const figure = (key: Column, cell: Cell) => {
+  const text = print(key, cell) + ("floor" in cell && cell.floor ? "<sup>+</sup>" : ""), own = marks(cell.from);
+  return own ? `<span class="fig"><bdi>${text}</bdi>${own}</span>` : text;
+};
+const filters = [
+  { name: "year", all: t(lang, "Year", "السنة"), label: t(lang, "Year of first report", "سنة أول تقرير"), options: kinds("year").reverse().map((y) => [y, y]) },
+  ...(saudi ? [] : [{ name: "country", all: t(lang, "Country", "الدولة"), label: t(lang, "Country", "الدولة"), options: ORDER.country.map((name) => [code.get(name)!, name]) }]),
+  { name: "rating", all: t(lang, "Rating", "التصنيف"), label: t(lang, "Age rating", "التصنيف العمري"), options: ORDER.rating.map((r) => [r, r]) },
+];
+---
+<div class="films" data-films>
+  <div class="title"><h1>{title}</h1><p class="note" role="status" data-count>{count(rows.length, "film", lang)}</p>
+    <button type="reset" form="films" class="link note" hidden>{t(lang, "Clear", "مسح")}</button>
+    <p class="note key"><a href={`${href(lang, "faq/")}#plus`}>{t(lang, "+ at least", "\u200f+ على الأقل")}</a><span> · {t(lang, "– not reported", "– غير منشور")}</span></p></div>
+  <slot />
+  <form id="films" class:list={["tools", { saudi }]} autocomplete="off">
+    <input type="search" name="find" placeholder={t(lang, "Search in English or Arabic", "ابحث بالعربية أو الإنجليزية")} aria-label={t(lang, "Search a film", "ابحث عن فيلم")} />
+    {filters.map(({ name, all, label, options }) => (
+      <select name={name} aria-label={label}><option value="">{all}</option>{options.map(([value, text]) => <option value={value}>{text}</option>)}</select>
+    ))}
+    <label class="now"><input type="checkbox" name="now" value="1" />{t(lang, "Latest top 10", "أعلى 10 الأخيرة")}</label>
+    <span class="sort">
+      <select name="sort" aria-label={t(lang, "Sort by", "ترتيب حسب")}>
+        {columns.map(([key, [name]]) => <option value={key}>{name}</option>)}
+        <option value="title">{t(lang, "Film", "الفيلم")}</option><option value="country">{t(lang, "Country", "الدولة")}</option><option value="rating">{t(lang, "Age rating", "التصنيف العمري")}</option>
+      </select>
+      <button type="button" data-turn aria-label={t(lang, "Descending order, reverse it", "ترتيب تنازلي، اعكسه")}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7" /></svg></button>
+    </span>
+  </form>
+  <table data-by="total">
+    <thead><tr>
+      <td class="pick"></td>
+      <th><button type="button" data-key="title">{t(lang, "Film", "الفيلم")}</button></th>
+      {columns.map(([key, [name, hint]]) => <th class={`n ${key}`} aria-sort={key === "total" ? "descending" : undefined}><button type="button" data-key={key} title={hint}>{name}</button></th>)}
+    </tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class="row" data-v={keys(r)} data-find={fold(`${r.film.title_latin ?? ""} ${r.film.title_ar ?? ""}`)} data-year={r.year} data-country={r.film.country} data-rating={r.rating || undefined} data-now={r.now ? "1" : undefined}>
+          <td class="pick"><label><input type="checkbox" value={r.run} aria-label={t(lang, `Compare ${r.name}`, `قارن ${r.name}`)} /></label></td>
+          <th scope="row"><div class="film">
+            <Poster film={r.film} lang={lang} />
+            <div>
+              <span class="name"><a class="open" href={href(lang, `film/${r.film.id}/`)}><bdi>{r.name}</bdi></a><Fragment set:html={marks(r.marks.name)} /></span>
+              <small><Country code={r.film.country} lang={lang} /><Fragment set:html={marks(r.marks.country)} />{r.rating && <>{r.country && " · "}{r.rating}<Fragment set:html={marks(r.marks.rating)} /></>}<span class="year">{(r.country || r.rating) && " ·\u00a0"}{r.year}</span></small>
+            </div>
+          </div></th>
+          {columns.map(([key]) => { const cell = r.cells[key]; return (
+            <td class={`n ${key}`} set:html={cell ? figure(key, cell) : "–"} />
+          ); })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="none" hidden>{t(lang, "No film matches.", "لا يوجد فيلم مطابق.")}</p>
+  <button type="button" class="all" data-all hidden={rows.length <= 50}>{t(lang, "Show all", "عرض الكل")} (<span>{rows.length}</span>)</button>
+  <div class="tray" role="region" aria-label={t(lang, "Films to compare", "أفلام المقارنة")} hidden>
+    <ul></ul><small>{t(lang, "Up to 5", "حتى 5 أفلام")}</small><a class="btn" href={href(lang, "compare/")}></a>
+  </div>
+</div>
+<script>import "../client/films";</script>
+{/* Not scoped: the scope's attribute on every element would double the page. */}
+<style is:global>
+html:has(.films .tray:not([hidden])) { scroll-padding-block-end: 80px }
+.films {
+  .title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin-block: 4px 12px }
+  .key { margin-inline-start: auto }
+  [type=reset] { min-block-size: 24px }
+
+  /* ---- the tools */
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 8px; font-size: 14px }
+  .tools :is(select, [type=search], .now, button) { block-size: 36px; border: 1px solid var(--line); border-radius: 8px; padding-inline: 10px; background: none; color: var(--mut) }
+  .tools :is(select, [type=search], .now, button):hover { border-color: var(--grey) }
+  .tools [type=search] { flex: 1 1 220px; min-inline-size: 0; color: var(--fg) }
+  .tools ::placeholder { color: var(--mut); opacity: 1 }
+  .tools select { min-inline-size: 0; background: var(--bg) }
+  .tools :is(select:has(option:not([value=""]):checked):not([name=sort]), .now:has(:checked)) { background: var(--lift); color: var(--fg) }
+  .now { display: flex; align-items: center; gap: 8px; white-space: nowrap; cursor: pointer }
+  .now:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 1px }
+  .now input:focus-visible { outline: none }
+  .sort { display: flex; gap: 4px }
+  .sort svg { inline-size: 12px; fill: none; stroke: var(--fg); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+  .sort .up svg { transform: scaleY(-1) }
+  input[type=checkbox] { appearance: none; display: grid; place-items: center; inline-size: 17px; block-size: 17px; margin: 0; border: 1.5px solid var(--grey); border-radius: 4px; cursor: pointer }
+  input:checked { border-color: var(--fg); background: var(--fg) }
+  input:checked::before { content: ""; inline-size: 5px; block-size: 9px; margin-block-end: 2px; border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg) }
+  label:hover input:enabled { border-color: var(--fg) }
+  input:disabled { opacity: .4; cursor: default }
+
+  /* ---- the table */
+  table { --poster: 30px; font-size: 14px }
+  .film { display: flex; align-items: center; gap: 12px; min-inline-size: 0 }
+  .film > div { min-inline-size: 0 }
+  .name { display: flex; align-items: baseline; font-size: var(--fig); font-weight: 600; line-height: 1.25 }
+  .name .mark { flex: none }
+  .film small { display: block; line-height: 1.35 }
+  .pick label { position: relative; z-index: 1; display: grid; align-items: center; cursor: pointer }
+  sup { display: inline-block; inline-size: 0; color: var(--mut); font-size: 10px; line-height: 0 } /* the plus hangs past the figure, so the digits of a column stay in line */
+  td.n { color: var(--mut) }
+  .none { padding-block: 40px; text-align: center; color: var(--mut); border-block-start: 1px solid var(--line) }
+  .all { display: block; margin: 16px auto 0; padding: 8px 20px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; font-weight: 600 }
+  .all:hover { background: var(--lift) }
+
+  /* columns give way as the screen narrows; the one the list is sorted by never does */
+  .last, .release, [data-by=last] .first, [data-by=release] .first { display: none }
+  [data-by=total] .total, [data-by=title] .total, [data-by=country] .total, [data-by=rating] .total, [data-by=tickets] .tickets, [data-by=opening] .opening, [data-by=w2] .w2, [data-by=hold] .hold, [data-by=best] .best,
+  [data-by=weeks] .weeks, [data-by=rank] .rank, [data-by=share] .share, [data-by=atp] .atp, [data-by=first] .first, [data-by=last] .last, [data-by=release] .release { display: table-cell; color: var(--fg); font-weight: 600 }
+
+  /* ---- the films ticked: a bar that rests under the list, so it covers neither the last row nor the footer */
+  .tray { position: sticky; inset-block-end: 0; z-index: 3; display: flex; align-items: center; gap: 12px; margin-block-start: 16px; padding-block: 10px; background: var(--lift); box-shadow: 0 0 0 100vmax var(--lift); clip-path: inset(0 -100vmax) }
+  .tray ul { flex: 1; min-inline-size: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none }
+  .tray small { white-space: nowrap }
+  .tray li button { display: flex; align-items: center; gap: 6px; block-size: 32px; padding-inline: 10px; border: 1px solid var(--grey); border-radius: 8px; font-size: var(--label); white-space: nowrap }
+  .tray li button:hover { border-color: var(--fg) }
+  .tray li svg { inline-size: 9px; stroke: var(--mut); stroke-width: 1.75; stroke-linecap: round }
+  .tray .btn { white-space: nowrap }
+
+  /* a script orders and hides rows: without one the whole list stands, with no tool that does nothing */
+  @media (scripting: none) { .tools, .pick, .all { display: none !important } }
+  @media (scripting: enabled) { table:not([data-open]) tr:nth-child(n + 51 of :not([hidden])) { display: none } }
+
+  @media (max-width: 767px) {
+    .tools { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) }
+    .tools [type=search] { grid-column: 1/-1; block-size: 40px; font-size: 16px } /* under 16px a phone zooms in */
+    .tools > select { grid-column: span 2; padding-inline: 6px }
+    .tools.saudi > select { grid-column: span 3 }
+    .now { grid-column: span 3 }
+    .sort { grid-column: span 3 }
+    .sort select { flex: 1 }
+    thead, .key span { display: none }
+    table, tbody { display: block; --poster: 33px }
+    tr { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 8px; align-items: center; min-block-size: 60px }
+    tr > * { padding: 0 }
+    td.n { display: none; font-size: 16px }
+    .film { gap: 9px }
+    .ctry { white-space: normal }
+    .pick { align-self: stretch }
+    .pick label { block-size: 100% }
+    .name bdi { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden }
+    .tray small { display: none }
+  }
+  /* no column is kept for a box that is not there */
+  @media (max-width: 767px) and (scripting: none), print and (max-width: 767px) { tr { grid-template-columns: minmax(0, 1fr) auto } }
+  @media (min-width: 768px) {
+    .year { display: none }
+    .pick { inline-size: 32px }
+    .pick label { block-size: 48px }
+    tbody :is(th, td) { padding-block: 2px }
+    thead { position: sticky; inset-block-start: 0; z-index: 2; background: var(--bg) }
+    thead :is(th, td) { padding-block: 10px 6px; line-height: 1.25 }
+    table { table-layout: fixed }
+    .n { inline-size: 80px; padding-inline-start: 12px }
+    :is(.total, .tickets) { inline-size: 88px }
+    :is(.hold, .rank) { inline-size: 58px }
+    :is(.weeks, .share, .atp) { inline-size: 66px }
+    :is(.first, .last, .release) { inline-size: 120px }
+    thead .n { white-space: normal }
+    thead button { color: inherit; font-weight: inherit; text-align: inherit; min-block-size: 24px }
+    thead button:hover, [aria-sort] { color: var(--fg) }
+    [aria-sort] { font-weight: 600 }
+    [aria-sort=descending] button::before { content: "↓ "; content: "↓ " / "" }
+    [aria-sort=ascending] button::before { content: "↑ "; content: "↑ " / "" }
+  }
+  @media (min-width: 768px) and (max-width: 1099px) {
+    .tools [type=search] { flex-basis: 100% }
+    .sort { margin-inline-start: auto }
+  }
+  @media (max-width: 1199px) { .opening, .best, .atp { display: none } }
+  @media (max-width: 999px) { .tickets, .share, .first { display: none } }
+  @media print { .tools, .pick, .tray, .all { display: none !important } }
+}
+</style>

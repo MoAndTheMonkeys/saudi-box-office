@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "38b5c2059a686b1df570e70f29cfaa0b8885ef2ea1240f756dda4ea010c71ab1",
+  "crop_version": 1,
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "3.4 مليون",
+        "cum_tickets": "55.4 ألف",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Thunderbolts*",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.4 مليون",
+        "week_tickets": "55.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "5.0 مليون",
+        "cum_tickets": "90.7 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "سيكو سيكو",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3.1 مليون",
+        "week_tickets": "58.0 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "7.9 مليون",
+        "cum_tickets": "152.3 ألف",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "إسعاف",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.9 مليون",
+        "week_tickets": "59.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.7 مليون",
+        "cum_tickets": "61.0 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "The Accountant 2",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.0 مليون",
+        "week_tickets": "34.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.3 مليون",
+        "cum_tickets": "74.1 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Sinners",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "31.3 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "24.9 مليون",
+        "cum_tickets": "537.3 ألف",
+        "rank": 6,
+        "rating": "PG12",
+        "title": "شباب البومب 2",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "37.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.3 مليون",
+        "cum_tickets": "49.8 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Until Dawn",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "34.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "17.3 مليون",
+        "cum_tickets": "361.8 ألف",
+        "rank": 8,
+        "rating": "PG12",
+        "title": "A Minecraft Movie",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "30.4 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "1.4 مليون",
+        "cum_tickets": "34.2 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Thudarum",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "948.7 ألف",
+        "week_tickets": "23.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "17.4 مليون",
+        "cum_tickets": "318.2 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "A Working Man",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "804.1 ألف",
+        "week_tickets": "16.9 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "27 أبريل -3 مايو 2025",
+      "films_screened": "46",
+      "revenue": "21.4 مليون",
+      "tickets": "426.1 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الخامس من أبريل"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "f57483c35e8d2fe7093291f5141ab7aa1ab945402a70c661c1e81e7447639b4f"
+}

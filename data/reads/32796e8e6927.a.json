@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "1f3d6bb35f192b52a451c9c40a3f18c2a011bc104dae7226e12156bc5c7faf08",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "2.0 مليون",
+        "cum_tickets": "31.7 ألف",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Captain America: Brave New World",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.0 مليون",
+        "week_tickets": "31.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.9 مليون",
+        "cum_tickets": "71.8 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Se7en (Re-Release)",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "945.6 ألف",
+        "week_tickets": "18.4 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "23.0 مليون",
+        "cum_tickets": "547.3 ألف",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "هوبال",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "875.4 ألف",
+        "week_tickets": "21.1 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "28.2 مليون",
+        "cum_tickets": "535.7 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "الهنا اللي أنا فيه",
+        "unsure": [],
+        "week_in_release": 9,
+        "week_revenue": "834.5 ألف",
+        "week_tickets": "18.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.1 مليون",
+        "cum_tickets": "88.0 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Flight Risk",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "515.7 ألف",
+        "week_tickets": "9.6 ألف"
+      },
+      {
+        "country": "GB",
+        "cum_revenue": "854.0 ألف",
+        "cum_tickets": "17.9 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "The Bayou",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "419.4 ألف",
+        "week_tickets": "9.3 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "5.5 مليون",
+        "cum_tickets": "112.0 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "الدشاش",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "347.5 ألف",
+        "week_tickets": "8.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "338.4 ألف",
+        "cum_tickets": "4.6 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Bridget Jones: Mad About The Boy",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "338.4 ألف",
+        "week_tickets": "4.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "17.0 مليون",
+        "cum_tickets": "336.8 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "Mufasa: The Lion King",
+        "unsure": [],
+        "week_in_release": 9,
+        "week_revenue": "313.3 ألف",
+        "week_tickets": "7.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "798.3 ألف",
+        "cum_tickets": "12.6 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Love Hurts",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "298.0 ألف",
+        "week_tickets": "5.1 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(9-15) 2025",
+      "films_screened": "52",
+      "revenue": "8.4 مليون",
+      "tickets": "169.5 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من فبراير"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "32796e8e69272ebbf51823683fe3bf2c5f8db500f6963a3b577fa615b374adce"
+}

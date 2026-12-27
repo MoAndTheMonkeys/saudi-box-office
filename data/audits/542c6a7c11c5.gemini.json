@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "6.5 مليون",
+        "cum_tickets": "105.2 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "Mission: Impossible - The Final Reckoning",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "6.5 مليون",
+        "week_tickets": "105.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.2 مليون",
+        "cum_tickets": "85.5 ألف",
+        "rank": 2,
+        "rating": "PG",
+        "title": "Lilo & Stitch",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "4.2 مليون",
+        "week_tickets": "85.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.9 مليون",
+        "cum_tickets": "88.3 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Final Destination: Bloodlines",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.2 مليون",
+        "week_tickets": "43.2 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "13.5 مليون",
+        "cum_tickets": "250.1 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "سيكو سيكو",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "33.6 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "14.3 مليون",
+        "cum_tickets": "288.7 ألف",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "إسعاف",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "26.3 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "3.5 مليون",
+        "cum_tickets": "72.8 ألف",
+        "rank": 6,
+        "rating": "R15",
+        "title": "فخر السويدي",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "795.0 ألف",
+        "week_tickets": "17.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.0 مليون",
+        "cum_tickets": "157.3 ألف",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "Thunderbolts*",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "473.3 ألف",
+        "week_tickets": "9.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.0 مليون",
+        "cum_tickets": "124.9 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Sinners",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "363.3 ألف",
+        "week_tickets": "7.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.2 مليون",
+        "cum_tickets": "104.6 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "The Accountant 2",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "348.8 ألف",
+        "week_tickets": "6.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.8 مليون",
+        "cum_tickets": "103.5 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Until Dawn",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "343.0 ألف",
+        "week_tickets": "7.7 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(18-24) 2025",
+      "films_screened": "37",
+      "revenue": "19.3 مليون",
+      "tickets": "367.1 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من مايو"
+    }
+  },
+  "source": "542c6a7c11c50e993cdea91be893b85af3f199da2413a44f0fe81aefeb32c3d9",
+  "taken": "2026-12-07"
+}

@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "cf1717bf01907d64a2c3aa6f3a36fed9b41690159d830f2024c93e95d3cd2f48",
+  "crop_version": 1,
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "15.4 مليون",
+        "cum_tickets": "322.6 ألف",
+        "rank": 1,
+        "rating": "PG",
+        "title": "Moana 2",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "4.8 مليون",
+        "week_tickets": "109.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "18.4 مليون",
+        "cum_tickets": "301.3 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Gladiator II",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "27.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "20.9 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Kraven The Hunter",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "20.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "11.6 مليون",
+        "cum_tickets": "226.6 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "الهوى سلطان",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "21.3 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.5 مليون",
+        "cum_tickets": "33.3 ألف",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "الحريفة 2",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "827.0 ألف",
+        "week_tickets": "18.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.9 مليون",
+        "cum_tickets": "90.5 ألف",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "Wicked",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "791.4 ألف",
+        "week_tickets": "16.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.4 مليون",
+        "cum_tickets": "27.4 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Armor",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "777.5 ألف",
+        "week_tickets": "15.1 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "2.2 مليون",
+        "cum_tickets": "53.1 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Pushpa 2: The Rule",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "590.5 ألف",
+        "week_tickets": "14.6 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "311.0 ألف",
+        "cum_tickets": "6.4 ألف",
+        "rank": 9,
+        "rating": "R15",
+        "title": "ليل نهار",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "311.0 ألف",
+        "week_tickets": "6.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "18.3 مليون",
+        "cum_tickets": "364.9 ألف",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Venom: The Last Dance",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "271.0 ألف",
+        "week_tickets": "6.5 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(8-14) 2024",
+      "films_screened": "36",
+      "revenue": "13.6 مليون",
+      "tickets": "287.7 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من ديسمبر"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "ceb74bf600b97374aaa955ec41e44bfca945de5ae8d834bdc39f161d5c67f06f"
+}

@@ -1,0 +1,103 @@
+---
+// One film: what it made, how it held, and every week of each run. A film shown again has a run of its own (GLOSSARY.md).
+import Country from "../../../components/Country.astro";
+import Figure from "../../../components/Figure.astro";
+import Marks from "../../../components/Marks.astro";
+import Poster from "../../../components/Poster.astro";
+import Run from "../../../components/Run.astro";
+import Top from "../../../components/Top.astro";
+import Base from "../../../layouts/Base.astro";
+import { MEASURES } from "../../../lib/bench";
+import { at, filmRuns, films, filmTitle, latest } from "../../../lib/data";
+import { count, day, LANGS, pct, sar, t, weekRange, type Lang } from "../../../lib/fmt";
+import { href, publications } from "../../../lib/ui";
+export const getStaticPaths = () => LANGS.flatMap((lang) => films.map((f) => ({ params: { lang, slug: f.id }, props: { f } })));
+const lang = Astro.params.lang as Lang;
+const { f } = Astro.props;
+const name = filmTitle(f, lang), otherName = lang === "ar" ? f.title_latin : f.title_ar;
+const term = (id: string) => `${href(lang, "faq/")}#${id}`;
+const runs = filmRuns(f).map(({ id, rows }, i) => {
+  const m = MEASURES.get(id)!;
+  // week 2 is the first full week; a run with no week 2 in the reports shows its opening or its best week instead
+  const [{ from: [[lead]] }, leadName] = m.w2 ? [m.w2, t(lang, "First full week", "أول أسبوع كامل")]
+    : m.opening ? [m.opening, t(lang, "Opening week", "أسبوع الافتتاح")] : [m.best, t(lang, "Best week", "أفضل أسبوع")];
+  return { id, rows, m, last: rows.at(-1)!, lead, leadName, again: i };
+}).reverse();
+const [{ id, rows, last }] = runs, total = last.entry.cum_revenue, rating = rows.findLast((r) => r.entry.rating.value)?.entry.rating.value;
+const made = sar(total.value!, lang, total.precision);
+---
+<Base lang={lang} path={`film/${f.id}/`} active="films" title={name}
+  description={t(lang, `${name} at the Saudi box office: ${made} so far, through week ending ${day(last.end, lang, true)}.`, `«${name}» في شباك التذاكر السعودي: ${made} حتى الأسبوع المنتهي في ${day(last.end, lang, true)}.`)}>
+  {runs.map(({ rows, m, last, lead, leadName, again }, i) => (
+    <article>
+      <div class="about"><div class:list={["sum", { again: i > 0 }]}>
+        {i === 0 && <Poster film={f} lang={lang} big eager />}
+        <header>
+          {i === 0 && <>
+            <h1><bdi>{name}</bdi></h1>
+            <p>{otherName && otherName !== name && <><bdi lang={lang === "ar" ? "en" : "ar"}>{otherName}</bdi> · </>}{f.countries.map((code) => <><Country code={code} lang={lang} /> </>)}{rating && <>· {rating}</>}</p>
+            <p>{last.end === latest.end_date ? <b>{t(lang, `#${last.entry.rank} this week`, `المركز ${last.entry.rank} هذا الأسبوع`)}</b> : <>{t(lang, "Last in the top 10:", "آخر ظهور في أعلى 10:")} <bdi>{weekRange(last.end, lang)}</bdi></>}</p>
+            <a class="btn" href={`${href(lang, "compare/")}?f=${encodeURIComponent(id)}`}>{t(lang, "Compare", "قارن")}</a>
+          </>}
+          {runs.length > 1 && <h2>{again ? t(lang, `Re-release (run ${again + 1})`, `إعادة عرض (العرض ${again + 1})`) : t(lang, "First run", "العرض الأول")}</h2>}
+          {again > 0 && <p>{t(lang, "A separate run. Its totals may include the earlier run.", "فترة عرض مستقلة. قد يتضمن إجماليها فترة العرض السابقة.")}</p>}
+        </header>
+        <div class="hero">
+          <h2>{t(lang, "Total so far", "الإجمالي حتى الآن")}</h2>
+          <Figure lang={lang} end={last.end} path={at(last.entry, "cum_revenue")} money class="big" />
+          <p><Top lang={lang} kind="total" value={m.total.value} /> <span>{t(lang, "through", "حتى")} <a href={href(lang, `week/${last.end}/`)} aria-label={weekRange(last.end, lang)}><bdi>{day(last.end, lang, true)}</bdi></a></span>
+            {f.country === "SA" && <a href={publications(lang)}>{t(lang, "The Commission's yearly reports", "تقارير الهيئة السنوية")}</a>}</p>
+        </div>
+        <dl>
+          <div><dt><a href={term("first-full-week")}>{leadName}</a></dt>
+            <dd><Figure lang={lang} end={lead.end} path={`${lead.at}week_revenue`} /></dd>
+            <dd><Top lang={lang} kind="w2" value={m.w2?.value} /> {t(lang, `week ${lead.week}`, `الأسبوع ${lead.week}`)}</dd></div>
+          {m.hold && <div><dt><a href={term("hold")}>{t(lang, "Hold", "الصمود")}</a></dt>
+            <dd><span class="fig">{pct(Math.round(m.hold.value * 100), lang)}{m.hold.from.map(([row, fields]) => <Marks lang={lang} end={row.end} path={fields.map((field) => row.at + field)} />)}</span></dd>
+            <dd><Top lang={lang} kind="hold" value={m.hold.value} /> {t(lang, "week 3 ÷ week 2", "الأسبوع 3 ÷ 2")}</dd></div>}
+          <div><dt>{t(lang, "Best rank", "أفضل مركز")}</dt><dd><span class="fig">#{m.rank.value}</span></dd><dd>{count(m.rank.from.length, "week", lang)}</dd></div>
+          <div><dt>{t(lang, "Weeks in top 10", "أسابيع في أعلى 10")}</dt>
+            <dd><span class="fig">{m.weeks.value}{m.weeks.floor && "+"}</span></dd>
+            <dd><Top lang={lang} kind="weeks" value={m.weeks.value} /> {m.weeks.floor && <a href={term("plus")}>{t(lang, "at least", "على الأقل")}</a>}</dd></div>
+          <div><dt>{t(lang, "Tickets so far", "التذاكر حتى الآن")}</dt><dd><Figure lang={lang} end={last.end} path={at(last.entry, "cum_tickets")} /></dd></div>
+        </dl>
+      </div></div>
+      <Run lang={lang} rows={rows} name={name} saudi={f.country === "SA"} run={runs.length > 1 ? again + 1 : undefined} />
+    </article>
+  ))}
+</Base>
+<style>
+  article { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: end; margin-block-start: 8px }
+  article + article { margin-block-start: 40px; padding-block-start: 24px; border-block-start: 1px solid var(--line) }
+  .about { flex: 1 1 min(540px, 100%); container: about/inline-size }
+
+  .sum { display: grid; grid-template: "poster head" "hero hero" "facts facts" / auto minmax(0, 1fr); gap: 16px 14px; --poster: 92px }
+  .sum > :global(.pbox) { grid-area: poster; align-self: start }
+  header { grid-area: head; align-self: center; display: grid; gap: 3px; justify-items: start }
+  h1 { font-size: 28px; overflow-wrap: anywhere }
+  p, dd + dd { color: var(--mut); font-size: 14px }
+  .btn, header h2 { margin-block-start: 8px }
+  .hero { grid-area: hero }
+  .hero h2, dt { font-size: var(--label); font-weight: 400; color: var(--mut); line-height: 1.3 }
+  .hero p { display: flex; flex-wrap: wrap; gap: 4px 16px }
+  .hero :global(.big) { font-size: var(--hero); font-weight: 600; line-height: 1.1; letter-spacing: -.02em }
+  .hero:dir(rtl) :global(.big) { letter-spacing: 0; line-height: 1.3 }
+  dl { grid-area: facts; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px }
+  dl:not(:has(> :nth-child(5))) { grid-template-columns: repeat(2, minmax(0, 1fr)) } /* a run with no hold has four */
+  .sum.again { grid-template: "head" auto "hero" auto "facts" auto / minmax(0, 1fr) }
+  @container about (max-width: 339px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+  dt a, dd :global(a) { text-decoration: underline; text-decoration-color: var(--grey); text-underline-offset: 3px }
+  dd + dd { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: var(--label) }
+  dd > :global(.fig) { font-size: var(--lead); font-weight: 600; line-height: 1.3 }
+  @container about (min-width: 480px) {
+    .sum { grid-template: "poster head" auto "poster hero" auto "poster facts" auto / auto minmax(0, 1fr); column-gap: 24px; --poster: 150px }
+    header { align-self: start }
+    .hero:dir(rtl) :global(.big) { font-size: min(var(--hero), 8.8cqi) } /* the unit is a word there, and the poster takes its room */
+    dl:not(:has(> :nth-child(5))) { grid-template-columns: repeat(4, auto) }
+  }
+  @container about (min-width: 900px) {
+    .sum { grid-template: "poster head hero" auto "poster facts facts" auto / auto minmax(0, 1fr) auto; gap: 20px 32px }
+    dl { align-self: end; grid-template-columns: repeat(5, minmax(0, 1fr)) }
+    .sum.again { grid-template: "head head" auto "hero facts" auto / auto minmax(0, 1fr); column-gap: 64px }
+  }
+</style>

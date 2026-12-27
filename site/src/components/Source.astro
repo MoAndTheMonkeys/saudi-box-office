@@ -1,0 +1,12 @@
+---
+// Where a row's figures came from: the report image they were read from or, when that is gone, the words for it.
+import { sourceLink, type Report } from "../lib/data";
+import { t, weekRange, type Lang } from "../lib/fmt";
+/** `id`: the source a figure was read from (`field.chosen`). */
+interface Props { lang: Lang; report: Report; id: string }
+const { lang, report, id } = Astro.props;
+const { available, url } = sourceLink(report, id);
+---
+{available
+  ? <a class="src" href={url} rel="noopener" aria-label={t(lang, `Source: Saudi Film Commission, ${weekRange(report.end_date, lang)}`, `المصدر: هيئة الأفلام، ${weekRange(report.end_date, lang)}`)}>{t(lang, "Source", "المصدر")}</a>
+  : <small>{t(lang, "Original currently unavailable", "الأصل غير متاح حاليًا")}</small>}

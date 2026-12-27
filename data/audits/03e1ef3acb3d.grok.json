@@ -1,0 +1,138 @@
+{
+  "auditor": "grok",
+  "model": "grok-4.7",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "2 مليون",
+        "cum_tickets": "29 ألف",
+        "rank": 1,
+        "rating": "",
+        "title": "Furiosa: A Mad Max Saga",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2 مليون",
+        "week_tickets": "29 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7 مليون",
+        "cum_tickets": "118 ألف",
+        "rank": 2,
+        "rating": "",
+        "title": "Kingdom Of The Planet Of The Apes",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "25 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "20 مليون",
+        "cum_tickets": "409 ألف",
+        "rank": 3,
+        "rating": "",
+        "title": "اللحظات اللذيذة",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "28 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "806 ألف",
+        "cum_tickets": "17.4 ألف",
+        "rank": 4,
+        "rating": "",
+        "title": "The Garfield",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "806 ألف",
+        "week_tickets": "17 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "799 ألف",
+        "cum_tickets": "19 ألف",
+        "rank": 5,
+        "rating": "",
+        "title": "Turbo",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "799 ألف",
+        "week_tickets": "19 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "22 مليون",
+        "cum_tickets": "524 ألف",
+        "rank": 6,
+        "rating": "",
+        "title": "شباب البومب",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "797 ألف",
+        "week_tickets": "21 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6 مليون",
+        "cum_tickets": "110 ألف",
+        "rank": 7,
+        "rating": "",
+        "title": "The Fall Guy",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "779 ألف",
+        "week_tickets": "14 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.7 مليون",
+        "cum_tickets": "38 ألف",
+        "rank": 8,
+        "rating": "",
+        "title": "IF",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "727 ألف",
+        "week_tickets": "17 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "26 ألف",
+        "rank": 9,
+        "rating": "",
+        "title": "Abigail",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "565 ألف",
+        "week_tickets": "12 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "6.8 مليون",
+        "cum_tickets": "130 ألف",
+        "rank": 10,
+        "rating": "",
+        "title": "شقو",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "559 ألف",
+        "week_tickets": "11 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(19-25) 2024",
+      "films_screened": "44",
+      "revenue": "13 مليون",
+      "tickets": "260 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من مايو"
+    }
+  },
+  "source": "03e1ef3acb3d8b5d5c5436066d11cab097e550d8d5b9eb4992b259e1b5547892",
+  "taken": "2026-12-07"
+}

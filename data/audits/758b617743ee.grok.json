@@ -1,0 +1,138 @@
+{
+  "auditor": "grok",
+  "model": "grok-4.7",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "8.8 مليون",
+        "cum_tickets": "194.5 ألف",
+        "rank": 1,
+        "rating": "PG",
+        "title": "The Wild Robot",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "4.7 مليون",
+        "week_tickets": "104.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.9 مليون",
+        "cum_tickets": "35.1 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Smile 2",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.9 مليون",
+        "week_tickets": "35.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "10.3 مليون",
+        "cum_tickets": "174.3 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Joker: Folie A Deux",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "19.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.1 مليون",
+        "cum_tickets": "40.9 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "بنسيون دلال",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "21.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "20.2 مليون",
+        "cum_tickets": "438.5 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "مراتي X",
+        "unsure": [],
+        "week_in_release": 12,
+        "week_revenue": "379.0 ألف",
+        "week_tickets": "8.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "361.6 ألف",
+        "cum_tickets": "7.7 ألف",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Cash Out",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "361.6 ألف",
+        "week_tickets": "7.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.2 مليون",
+        "cum_tickets": "121.1 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Speak No Evil",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "295.3 ألف",
+        "week_tickets": "6.3 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "270.9 ألف",
+        "cum_tickets": "6.7 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Bougainvillea",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "270.9 ألف",
+        "week_tickets": "6.7 ألف"
+      },
+      {
+        "country": "CA",
+        "cum_revenue": "217.6 ألف",
+        "cum_tickets": "3.2 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "The Apprentice: The Trump Story",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "195.6 ألف",
+        "week_tickets": "2.7 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "968.2 ألف",
+        "cum_tickets": "23.7 ألف",
+        "rank": 10,
+        "rating": "R15",
+        "title": "Vettaiyan",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "182.5 ألف",
+        "week_tickets": "4.6 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "2024 (19-13)",
+      "films_screened": "56",
+      "revenue": "12.0 مليون",
+      "tickets": "253.2 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من أكتوبر"
+    }
+  },
+  "source": "758b617743eeb7f3f26425140080b6c20126ce00ba029066c33e5e11135435d4",
+  "taken": "2026-12-07"
+}

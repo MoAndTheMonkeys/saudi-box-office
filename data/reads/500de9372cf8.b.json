@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "df3bd4cb741c7b3f7195f36866f97707c3f1ecd5679592f7d0ebbb08ac61fb86",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "JP",
+        "cum_revenue": "9.3 مليون",
+        "cum_tickets": "167.8 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "Demon Slayer: Kimetsu No Yaiba",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "9.3 مليون",
+        "week_tickets": "167.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.5 مليون",
+        "cum_tickets": "82.9 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "The Conjuring: Last Rites",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "4.5 مليون",
+        "week_tickets": "82.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "4.6 مليون",
+        "cum_tickets": "103.7 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "درويش",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "974.8 ألف",
+        "week_tickets": "17.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "921.5 ألف",
+        "cum_tickets": "19.7 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "ماما وبابا",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "921.5 ألف",
+        "week_tickets": "19.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "19.1 مليون",
+        "cum_tickets": "384.8 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Weapons",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "703.8 ألف",
+        "week_tickets": "15.2 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "1.7 مليون",
+        "cum_tickets": "49.1 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "القيد",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "614.1 ألف",
+        "week_tickets": "11.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "7.4 مليون",
+        "cum_tickets": "165.7 ألف",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "روكي الغلابة",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "498.6 ألف",
+        "week_tickets": "11.0 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "2.4 مليون",
+        "cum_tickets": "71.6 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Lokah Chapter One: Chandra",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "458.0 ألف",
+        "week_tickets": "12.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "17.4 مليون",
+        "cum_tickets": "353.2 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "الشاطر",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "430.8 ألف",
+        "week_tickets": "9.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.0 مليون",
+        "cum_tickets": "175.1 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Nobody 2",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "418.7 ألف",
+        "week_tickets": "9.2 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(7 - 13) 2025",
+      "films_screened": "54",
+      "revenue": "21.8 مليون",
+      "tickets": "423.9 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من سبتمبر"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "500de9372cf86c82e607d921def8989dfb8cd2ee0c9cc8c61defbd0c8a332be2"
+}

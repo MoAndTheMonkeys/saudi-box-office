@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "20.2 مليون",
+        "cum_tickets": "483.7 ألف",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "هوبال",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "3.1 مليون",
+        "week_tickets": "68.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.4 مليون",
+        "cum_tickets": "58.2 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Flight Risk",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "33.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "25.9 مليون",
+        "cum_tickets": "489.4 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "الهنا اللي أنا فيه",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "35.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "22.4 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Se7en (Re-Release)",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "22.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "4.5 مليون",
+        "cum_tickets": "90.8 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "الدشاش",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "808.4 ألف",
+        "week_tickets": "17.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "16.1 مليون",
+        "cum_tickets": "316.1 ألف",
+        "rank": 6,
+        "rating": "PG",
+        "title": "Mufasa: The Lion King",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "753.4 ألف",
+        "week_tickets": "17.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.3 مليون",
+        "cum_tickets": "90.9 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Den Of Thieves 2: Pantera",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "534.1 ألف",
+        "week_tickets": "9.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "422.5 ألف",
+        "cum_tickets": "9.0 ألف",
+        "rank": 8,
+        "rating": "PG",
+        "title": "Dog Man",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "422.5 ألف",
+        "week_tickets": "9.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.5 مليون",
+        "cum_tickets": "203.9 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "Sonic The Hedgehog 3",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "349.9 ألف",
+        "week_tickets": "8.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "632.4 ألف",
+        "cum_tickets": "14.9 ألف",
+        "rank": 10,
+        "rating": "PG",
+        "title": "سكر: سبعبع وحبوب الخرزيز",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "304.4 ألف",
+        "week_tickets": "7.6 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(26 يناير - 1 فبراير) 2025",
+      "films_screened": "49",
+      "revenue": "13.2 مليون",
+      "tickets": "272.1 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الخامس من يناير"
+    }
+  },
+  "source": "dce6da107b75541abfc0dd91ae41d4f672a975db8d97bcc1cb03af97b9a80f68",
+  "taken": "2026-12-07"
+}

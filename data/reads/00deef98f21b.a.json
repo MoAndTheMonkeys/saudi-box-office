@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "6b1f14b9c07ac9d128ec26095b94083688d148191a1ddb3cf05d89c23ddb4370",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "3.0 مليون",
+        "cum_tickets": "50.1 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "Shelter",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.0 مليون",
+        "week_tickets": "50.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.5 مليون",
+        "cum_tickets": "25.8 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "Hamnet",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "21.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "972.0 ألف",
+        "cum_tickets": "16.9 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Send Help",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "972.0 ألف",
+        "week_tickets": "16.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "5.8 مليون",
+        "cum_tickets": "104.0 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "إن غاب القط",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "862.7 ألف",
+        "week_tickets": "16.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.0 مليون",
+        "cum_tickets": "37.1 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Return To Silent Hill",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "766.6 ألف",
+        "week_tickets": "15.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "19.7 ألف",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Mercy",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "599.5 ألف",
+        "week_tickets": "10.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "10.8 مليون",
+        "cum_tickets": "191.6 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "طلقني",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "473.1 ألف",
+        "week_tickets": "9.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "830.8 ألف",
+        "cum_tickets": "16.0 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Primate",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "425.8 ألف",
+        "week_tickets": "8.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.3 مليون",
+        "cum_tickets": "95.7 ألف",
+        "rank": 9,
+        "rating": "R15",
+        "title": "Greenland 2: Migration",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "381.7 ألف",
+        "week_tickets": "7.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.9 مليون",
+        "cum_tickets": "114.4 ألف",
+        "rank": 10,
+        "rating": "PG",
+        "title": "The Spongebob Movie: Search For Squarepants",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "370.6 ألف",
+        "week_tickets": "8.9 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "( 25 - 31 ) 2026",
+      "films_screened": "48",
+      "revenue": "10.5 مليون",
+      "tickets": "197.3 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من يناير"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "00deef98f21b108c4f426778295362b73c3d350ccf63552e70872b297fb4f91e"
+}

@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "18.4 مليون",
+        "cum_tickets": "386.2 ألف",
+        "rank": 1,
+        "rating": "PG12",
+        "title": "الزرفة",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "9.3 مليون",
+        "week_tickets": "200.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "20.7 مليون",
+        "cum_tickets": "340.0 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "F1 The Movie",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "7.2 مليون",
+        "week_tickets": "120.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.7 مليون",
+        "cum_tickets": "60.1 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "Superman",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.7 مليون",
+        "week_tickets": "60.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.9 مليون",
+        "cum_tickets": "113.4 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "Jurassic World Rebirth",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3.3 مليون",
+        "week_tickets": "65.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "16.9 مليون",
+        "cum_tickets": "359.6 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Dangerous Animals",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "2.1 مليون",
+        "week_tickets": "47.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "34.2 مليون",
+        "cum_tickets": "768.7 ألف",
+        "rank": 6,
+        "rating": "PG",
+        "title": "Lilo & Stitch",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "31.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.9 مليون",
+        "cum_tickets": "180.2 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "28 Years Later",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "923.6 ألف",
+        "week_tickets": "21.2 ألف"
+      },
+      {
+        "country": "JP",
+        "cum_revenue": "1.4 مليون",
+        "cum_tickets": "31.5 ألف",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "Detective Conan: One-Eyed",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "880.5 ألف",
+        "week_tickets": "20.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "15.2 مليون",
+        "cum_tickets": "316.0 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Ballerina",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "549.7 ألف",
+        "week_tickets": "12.6 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "20.7 مليون",
+        "cum_tickets": "409.1 ألف",
+        "rank": 10,
+        "rating": "PG12",
+        "title": "ريستارت",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "261.0 ألف",
+        "week_tickets": "5.6 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(07-06) 2025",
+      "films_screened": "42",
+      "revenue": "31.2 مليون",
+      "tickets": "627.2 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من يوليو"
+    }
+  },
+  "source": "3a32971c1e539d65c8de8bfcbdfaaf9637555c3bfc0eab22b90283cc3760e212",
+  "taken": "2026-12-07"
+}

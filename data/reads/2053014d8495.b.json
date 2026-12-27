@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "58599d90340cb8d31adc85dbfdfdc81791dbd224f92e74b6a2ef296e1113625b",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "7.4 مليون",
+        "cum_tickets": "140.8 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "It Ends With Us",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "5.5 مليون",
+        "week_tickets": "104.6 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "9.8 مليون",
+        "cum_tickets": "199.5 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "X مراتي",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.9 مليون",
+        "week_tickets": "61.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "22.3 مليون",
+        "cum_tickets": "408.6 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Deadpool & Wolverine",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "2.4 مليون",
+        "week_tickets": "47.2 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "26.5 مليون",
+        "cum_tickets": "555.5 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "جوازة توكسيك",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "31.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.0 مليون",
+        "cum_tickets": "17.0 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "Alien: Romulus",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.0 مليون",
+        "week_tickets": "17.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.4 مليون",
+        "cum_tickets": "71.1 ألف",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Trap",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "787.5 ألف",
+        "week_tickets": "17.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "14.6 مليون",
+        "cum_tickets": "337.6 ألف",
+        "rank": 7,
+        "rating": "PG",
+        "title": "Despicable Me 4",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "670.7 ألف",
+        "week_tickets": "17.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "27.2 مليون",
+        "cum_tickets": "640.3 ألف",
+        "rank": 8,
+        "rating": "PG",
+        "title": "Inside Out 2",
+        "unsure": [],
+        "week_in_release": 10,
+        "week_revenue": "570.9 ألف",
+        "week_tickets": "14.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.8 مليون",
+        "cum_tickets": "174.2 ألف",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "Twisters",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "501.3 ألف",
+        "week_tickets": "10.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "87.5 مليون",
+        "cum_tickets": "1.7 مليون",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Bad Boys: Ride Or Die",
+        "unsure": [],
+        "week_in_release": 11,
+        "week_revenue": "437.5 ألف",
+        "week_tickets": "9.8 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(11-17) 2024",
+      "films_screened": "60",
+      "revenue": "19.3 مليون",
+      "tickets": "410.2 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من أغسطس"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "2053014d8495cfb36ebbca8b49a6e32462014de33fb916c39a7e5f43e5226df9"
+}

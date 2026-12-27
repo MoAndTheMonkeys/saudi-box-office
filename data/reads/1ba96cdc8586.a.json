@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "347eac82cd191c25351329dfd2fddb4d7bbbe1bf5bd17f0525af72a7a51bcb67",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "37.7M",
+        "cum_tickets": "727.8K",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Spider-Man: Brand New Day",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "20.8M",
+        "week_tickets": "413.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "52.6M",
+        "cum_tickets": "895.6K",
+        "rank": 2,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "11.4M",
+        "week_tickets": "202.4K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "15.7M",
+        "cum_tickets": "323.4K",
+        "rank": 3,
+        "rating": "R15",
+        "title": "خلي بالك من نفسك",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "5.1M",
+        "week_tickets": "107.3K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.7M",
+        "cum_tickets": "54.6K",
+        "rank": 4,
+        "rating": "R15",
+        "title": "الجواهرجي",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.7M",
+        "week_tickets": "54.6K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "35.5M",
+        "cum_tickets": "762.1K",
+        "rank": 5,
+        "rating": "PG",
+        "title": "Toy Story 5",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "1.1M",
+        "week_tickets": "27.1K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "45.9M",
+        "cum_tickets": "911.8K",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "7 Dogs",
+        "unsure": [],
+        "week_in_release": 11,
+        "week_revenue": "784.2K",
+        "week_tickets": "30.6K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "15.2M",
+        "cum_tickets": "295.1K",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "صقر وكناريا",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "347.6K",
+        "week_tickets": "8.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.6M",
+        "cum_tickets": "162.5K",
+        "rank": 8,
+        "rating": "PG",
+        "title": "Minions & Monsters",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "335.7K",
+        "week_tickets": "9.0K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "298.5K",
+        "cum_tickets": "6.3K",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Ice Cream Man",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "298.5K",
+        "week_tickets": "6.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.7M",
+        "cum_tickets": "118.9K",
+        "rank": 10,
+        "rating": "PG12",
+        "title": "Moana",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "295.6K",
+        "week_tickets": "7.6K"
+      }
+    ],
+    "header": {
+      "date_range": "( 2 - 8 ) 2026",
+      "films_screened": "40",
+      "revenue": "44.0 مليون",
+      "tickets": "893.3 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من أغسطس"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "1ba96cdc8586074f37035fa9715907f5670046f3b86ad9fa8cf3d11d2dbfe605"
+}

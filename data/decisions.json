@@ -1,0 +1,672 @@
+{
+  "checks": {
+    "2024-05-04/audit/entries/10/title": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "d0564e1c648e",
+      "reason": "The card prints عالماشي. Grok's audit misread it as علّاشي; Gemini's audit reads عالماشي as both readers did. The agent checked the card."
+    },
+    "2024-07-06/dates_unsure/label": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "666377481dd3",
+      "reason": "The report prints '(30-6) 2024' under 'the first week of July': 30 June to 6 July 2024, a Sunday-to-Saturday week. Reader b and the blind audits (Gemini, Grok) read the same text."
+    },
+    "2024-09-21/price_week/entries/10/week_revenue": {
+      "by": "agent",
+      "date": "2026-12-15",
+      "evidence": "18a1ae825a7b",
+      "public": [
+        "Both figures match the report. This film averaged SAR 22.60 per ticket that week, compared with SAR 27.55 across the market.",
+        "الرقمان يطابقان التقرير. بلغ متوسط التذكرة لهذا الفيلم 22.60 ريال مقابل 27.55 ريال للسوق في ذلك الأسبوع."
+      ],
+      "reason": "Checked rank 10 on the Arabic report. The card shows SAR 296,000 and 13,100 tickets. The weekly market averaged SAR 27.55 per ticket and multiple films showed similar low averages."
+    },
+    "2024-09-21/price_week/entries/8/week_revenue": {
+      "by": "agent",
+      "date": "2026-12-15",
+      "evidence": "5c650166bb1e",
+      "public": [
+        "Both figures match the report. This film averaged SAR 23.23 per ticket that week, compared with SAR 27.55 across the market.",
+        "الرقمان يطابقان التقرير. بلغ متوسط التذكرة لهذا الفيلم 23.23 ريال مقابل 27.55 ريال للسوق في ذلك الأسبوع."
+      ],
+      "reason": "Checked rank 8 on the Arabic report. The card shows SAR 313,600 and 13,500 tickets. The weekly market averaged SAR 27.55 per ticket and multiple films showed similar low averages."
+    },
+    "2024-09-21/price_week/entries/9/week_revenue": {
+      "by": "agent",
+      "date": "2026-12-15",
+      "evidence": "572c7c887dde",
+      "public": [
+        "Both figures match the report. This film averaged SAR 23.98 per ticket that week, compared with SAR 27.55 across the market.",
+        "الرقمان يطابقان التقرير. بلغ متوسط التذكرة لهذا الفيلم 23.98 ريال مقابل 27.55 ريال للسوق في ذلك الأسبوع."
+      ],
+      "reason": "Checked rank 9 on the Arabic report. The card shows SAR 297,400 and 12,400 tickets. The weekly market averaged SAR 27.55 per ticket and multiple films showed similar low averages."
+    },
+    "2025-07-12/audit/label": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "522252a56524",
+      "reason": "Gemini's blind audit reads the same printed text as both readers, '(07-06) 2025': the misprint is the Commission's. The week is placed by its label and its neighbours (see the decision on this source)."
+    },
+    "2025-07-12/dates_unsure/label": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "7e266312847d",
+      "reason": "The Commission printed '(07-06) 2025', which is no Sunday-to-Saturday week; both readers and Gemini's blind audit read it so. The label is the second week of July 2025, 6 to 12 July, and the films' week counters continue from the report before and into the report after."
+    },
+    "2026-01-03/dates_unsure/label": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "4d9c2969db93",
+      "reason": "The report prints '28 December - 3 January 2026-2025': 28 December 2025 to 3 January 2026, a Sunday-to-Saturday week. Reader b and Gemini's blind audit read the same dates."
+    },
+    "2026-02-07/price_week/entries/10/week_revenue": {
+      "by": "agent",
+      "date": "2026-12-15",
+      "evidence": "085d57db4d7d",
+      "public": [
+        "Both figures match the report. This film averaged SAR 23.27 per ticket that week, compared with SAR 29.59 across the market.",
+        "الرقمان يطابقان التقرير. بلغ متوسط التذكرة لهذا الفيلم 23.27 ريال مقابل 29.59 ريال للسوق في ذلك الأسبوع."
+      ],
+      "reason": "Checked rank 10 on the Arabic report. The card shows SAR 253,600 and 10,900 tickets. The weekly market averaged SAR 29.59 per ticket and multiple films showed similar low averages."
+    },
+    "2026-02-07/price_week/entries/7/week_revenue": {
+      "by": "agent",
+      "date": "2026-12-15",
+      "evidence": "b6df25d1b3ca",
+      "public": [
+        "Both figures match the report. This film averaged SAR 22.16 per ticket that week, compared with SAR 29.59 across the market.",
+        "الرقمان يطابقان التقرير. بلغ متوسط التذكرة لهذا الفيلم 22.16 ريال مقابل 29.59 ريال للسوق في ذلك الأسبوع."
+      ],
+      "reason": "Checked rank 7 on the Arabic report. The card shows SAR 365,700 and 16,500 tickets. The weekly market averaged SAR 29.59 per ticket and multiple films showed similar low averages."
+    }
+  },
+  "fields": {
+    "2024-06-01/entries/2/weeks_in_release": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "9094552f0774",
+      "printed": "8",
+      "reason": "The Commission printed week 5 where the film is in week 8: it printed weeks 5, 6 and 7 in the three reports before and week 9 in the report after, and the film's total continues from last week. Both readers read the printed 5 the same way. Printed: 5"
+    },
+    "2024-07-20/entries/5/weeks_in_release": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "f80ffaae18a2",
+      "printed": "6",
+      "reason": "The Commission printed week 5 twice: the report before prints week 5 and the report after prints week 7, and the film's total continues from last week. Both readers read the printed 5 the same way. Printed: 5"
+    },
+    "2024-08-24/entries/2/title": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "26f8b76a1945",
+      "printed": "X مراتي",
+      "reason": "The card prints X to the right of مراتي, so in reading order the title is 'X مراتي': reader b and both blind auditors (Gemini, Grok) read it so, and the later weeks of the film print it so. The agent checked the card."
+    },
+    "2024-11-16/entries/9/weeks_in_release": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "5449b52ff9de",
+      "printed": "3",
+      "reason": "The Commission printed week 2 twice: the two reports before print weeks 1 and 2, and the film's total (1.7 million plus 508.6 thousand this week) continues to the 2.2 million printed here. Both readers read the printed 2 the same way. Printed: 2"
+    },
+    "2025-01-25/entries/9/title": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "93981a0aab27",
+      "printed": "سكر: سبعبع وحبوب الخرزيز",
+      "reason": "The card prints الخرزيز as one word; reader b put a space inside it. Gemini's blind audit reads it as reader a did. The agent checked the card."
+    },
+    "2025-02-01/entries/10/title": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "6984d848f358",
+      "printed": "سكر: سبعبع وحبوب الخرزيز",
+      "reason": "The card prints الخرزيز, ending in ز; reader b read the last letter as ر. Gemini's blind audit reads it as reader a did. The agent checked the card."
+    },
+    "2025-07-05/entries/9/cum_revenue": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "5e62faf4e8ad",
+      "printed": "20.5 مليون",
+      "reason": "The Commission printed the wrong unit: in week 6 the film has 403.5 thousand tickets in total and earned 548.5 thousand this week alone, and the next report prints its total as 20.7 million. Both readers and Gemini's blind audit read the printed text the same way. Printed: 20.5 ألف"
+    },
+    "2025-09-06/entries/8/rating": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "7443ac90720b",
+      "printed": "R18",
+      "reason": "The rating badge is blurred on this narrow image and can be read as R15 or R18. Reader b and Gemini's blind audit read R18, and the Commission prints R18 for this film in the six other weeks of its run (2 August to 13 September 2025)."
+    },
+    "2025-09-06/entries/9/rating": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "6cfbca05b513",
+      "printed": "R18",
+      "reason": "Both readers and Gemini's blind audit read R18; reader a marked it unsure because the badge is blurred on this narrow image. The agent enlarged the badge: R18."
+    },
+    "2025-10-11/entries/10/cum_revenue": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "29f321c01414",
+      "printed": "300.1 ألف",
+      "reason": "The Commission printed the wrong unit: the film is in week 1 and its weekly figure, in thousands, is the same number. Both readers read the printed text the same way; the agent checked the card. Printed: 300.1 مليون"
+    },
+    "2025-10-18/entries/4/cum_revenue": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "16d111f1f325",
+      "printed": "641.5 ألف",
+      "reason": "The Commission printed the wrong unit: the film is in week 1 and its weekly figure, in thousands, is the same number. Both readers read the printed text the same way; the agent checked the card. Printed: 641.5 مليون"
+    },
+    "2025-12-20/entries/8/cum_revenue": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "7a0c7b3a46af",
+      "printed": "427.7 ألف",
+      "reason": "The Commission printed the wrong unit: the film is in week 1 and its weekly figure, in thousands, is the same number. Both readers read the printed text the same way; the agent checked the card. Printed: 427.7 مليون"
+    },
+    "2026-01-03/entries/7/title": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "80e3a33ffc5e",
+      "printed": "السلم والثعبان",
+      "reason": "The card prints الثعبان with ث (three dots); reader b read ت. The agent checked the card."
+    },
+    "2026-06-06/entries/9/cum_revenue": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "7fc37d5793fc",
+      "printed": "618.0 ألف",
+      "reason": "The Commission printed the wrong unit: the film is in week 1 and its weekly figure, in thousands, is the same number. Both readers read the printed text the same way; the agent checked the card. Printed: 618.0 مليون"
+    },
+    "2026-08-15/entries/6/week_revenue": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "a16c30196272",
+      "printed": "1.3M",
+      "reason": "The Commission printed the wrong unit: 24.3K tickets and a total of 1.3M in week 1 show the weekly figure is 1.3M, not 1.3K. Both readers read the printed text the same way; the agent checked the card. Printed: 1.3K"
+    },
+    "2026-09-05/entries/6/title": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "evidence": "234651b70140",
+      "printed": "Insidious: Out Of The Further",
+      "reason": "All four reads of the two editions agree. One reader was unsure because the English card's title is wider than its box and the crop cuts the first letter; the poster on the same card prints the full title."
+    }
+  },
+  "identity": {
+    "2024-06-01/3": {
+      "by": "agent",
+      "choice": "existing",
+      "date": "2026-12-07",
+      "film": "the-garfield-movie",
+      "reason": "The same film under its full title: 'The Garfield' in week 1 with 806 thousand, then 'The Garfield Movie' in week 2 whose total of 1.8 million is last week's total plus this week's 951.7 thousand."
+    },
+    "2025-07-19/10": {
+      "by": "agent",
+      "choice": "existing",
+      "date": "2026-12-07",
+      "film": "detective-conan-one-eyed-flashback",
+      "reason": "The same film under its full title: 'Detective Conan: One-Eyed' in week 2 with a total of 1.4 million, then 'Detective Conan: One-Eyed Flashback' in week 3 whose total of 1.8 million continues it."
+    },
+    "2025-07-26/4": {
+      "by": "agent",
+      "choice": "existing",
+      "date": "2026-12-07",
+      "film": "i-know-what-you-did-last-summer",
+      "reason": "The same film under its full title: 'I Know What You Did Last' in week 1 with 1.6 million, then 'I Know What You Did Last Summer' in week 2 whose total of 4.3 million continues it."
+    },
+    "2026-06-27/6": {
+      "by": "agent",
+      "choice": "new_film",
+      "date": "2026-12-07",
+      "reason": "A different film from 'The Death Of Robin Hood', whose total happens to fit: the titles share nothing, and the World Cup screenings' first week (about 0.2 million) was below the top 10."
+    }
+  },
+  "sources": {
+    "3a32971c1e53": {
+      "by": "agent",
+      "date": "2026-12-07",
+      "end": "2025-07-12",
+      "lang": "ar",
+      "reason": "The report prints '(06-07) 2025', which is no Sunday-to-Saturday week. Its label is the second week of July 2025, which is 6 to 12 July; the weeks before and after are held, and the films' week counters continue across it."
+    }
+  },
+  "title_sources": {
+    "detectiveconanoneeyed": {
+      "date": "2026-12-07",
+      "found_by": "named by the agent: The Commission printed 'Detective Conan: One-Eyed' in one week and 'Detective Conan: One-Eyed Flashback' in the next: the fuller title names the film.",
+      "source": "the Commission's own reports"
+    },
+    "iknowwhatyoudidlast": {
+      "date": "2026-12-07",
+      "found_by": "named by the agent: The Commission printed 'I Know What You Did Last' in the film's first week and 'I Know What You Did Last Summer' in the weeks after: the fuller title names the film.",
+      "source": "the Commission's own reports"
+    },
+    "thegarfield": {
+      "date": "2026-12-07",
+      "found_by": "named by the agent: The Commission printed 'The Garfield' in the film's first week and 'The Garfield Movie' in the four weeks after: the fuller title names the film.",
+      "source": "the Commission's own reports"
+    },
+    "xمراتي": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2083986/"
+    },
+    "ابنمينفيهم": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2097608/"
+    },
+    "احلامالعصر": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2084528/"
+    },
+    "احمدواحمد": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2091458/"
+    },
+    "اخرراجلفيالعالم": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2094215/"
+    },
+    "اسد": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2083144/"
+    },
+    "اسعاف": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2090784/"
+    },
+    "الحريفه2": {
+      "date": "2026-12-07",
+      "found_by": "the work whose poster matches the printed one",
+      "source": "https://elcinema.com/en/work/2089517/"
+    },
+    "الدشاش": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2089507/"
+    },
+    "الزرفه": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2094797/"
+    },
+    "السادهالافاضل": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2095663/"
+    },
+    "الست": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2084409/"
+    },
+    "السرب": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2067013/"
+    },
+    "السلموالثعبان": {
+      "date": "2026-12-07",
+      "found_by": "the work whose poster matches the printed one",
+      "source": "https://elcinema.com/en/work/2094268/"
+    },
+    "السينيورعقدهالخواجه": {
+      "date": "2026-12-07",
+      "found_by": "named by the agent: elCinema's Saudi chart for the film's weeks prints this film as 'السنيور'",
+      "source": "https://elcinema.com/en/work/2087306/"
+    },
+    "الشاطر": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2089656/"
+    },
+    "الشنب": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2082353/"
+    },
+    "الصفاثانويهالبنات": {
+      "date": "2026-12-07",
+      "found_by": "the work whose poster matches the printed one",
+      "source": "https://elcinema.com/en/work/2091460/"
+    },
+    "القيد": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2096128/"
+    },
+    "الكراش": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2096547/"
+    },
+    "الكلامعليايه": {
+      "date": "2026-12-07",
+      "found_by": "the work whose poster matches the printed one",
+      "source": "https://elcinema.com/en/work/2099774/"
+    },
+    "اللحظاتاللذيذه": {
+      "date": "2026-12-07",
+      "found_by": "the one title on elCinema's Saudi chart in the film's weeks that holds the printed title, or is held by it",
+      "source": "https://elcinema.com/en/work/2083657/"
+    },
+    "اللعبمعالعيال": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2083701/"
+    },
+    "المخفي": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2089658/"
+    },
+    "المستريحه": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2084074/"
+    },
+    "المشروعx": {
+      "date": "2026-12-07",
+      "found_by": "named by the agent: elCinema's Saudi chart for the film's weeks prints this film as 'المشروع إكس'",
+      "source": "https://elcinema.com/en/work/2091456/"
+    },
+    "الهناالليانافيه": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2089034/"
+    },
+    "الهويسلطان": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2083198/"
+    },
+    "انغابالقط": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2090132/"
+    },
+    "برشامه": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2093383/"
+    },
+    "بنسيوندلال": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2087775/"
+    },
+    "تانيتاني": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2085669/"
+    },
+    "جوازهتوكسيك": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2084035/"
+    },
+    "جوازهولاجنازه": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2094988/"
+    },
+    "خليبالكمننفسك": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2098609/"
+    },
+    "درويش": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2090210/"
+    },
+    "روكيالغلابه": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2085671/"
+    },
+    "ريستارت": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2084476/"
+    },
+    "سفاحالتجمع": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2095566/"
+    },
+    "سكرسبعبعوحبوبالخرزيز": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2085409/"
+    },
+    "سوار": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2095611/"
+    },
+    "سيكوسيكو": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2091459/"
+    },
+    "شبابالبومب": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2085194/"
+    },
+    "شبابالبومب2": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2092714/"
+    },
+    "شبابالبومب3": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2099138/"
+    },
+    "شقو": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2075408/"
+    },
+    "شمشونودليله": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2096884/"
+    },
+    "صقروكناريا": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2093181/"
+    },
+    "طلقني": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2095624/"
+    },
+    "عاشق": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2066454/"
+    },
+    "عالماشي": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2084051/"
+    },
+    "عصابهالماكس": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2084052/"
+    },
+    "فارب7ترواح": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2092926/"
+    },
+    "فاميليبيزنس": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2097884/"
+    },
+    "فخرالسويدي": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2093092/"
+    },
+    "فيهاايهيعني": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2084491/"
+    },
+    "قصرالباشا": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2087068/"
+    },
+    "ليلنهار": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2090935/"
+    },
+    "ماروكوالصغيرهوعدالاصدقاء": {
+      "date": "2026-12-07",
+      "found_by": "the work whose poster matches the printed one",
+      "source": "https://elcinema.com/en/work/2096918/"
+    },
+    "ماماوبابا": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2094815/"
+    },
+    "محاربهالصحراء": {
+      "date": "2026-12-07",
+      "found_by": "the work whose poster matches the printed one",
+      "source": "https://elcinema.com/en/work/2073497/"
+    },
+    "مسالهحياهاوموت": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2097744/"
+    },
+    "نجومالساحل": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2090763/"
+    },
+    "نوره": {
+      "date": "2026-12-07",
+      "found_by": "named by the agent: elCinema's Saudi chart for the film's weeks prints this film as 'Norah'",
+      "source": "https://elcinema.com/en/work/2086857/"
+    },
+    "هوبال": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2081951/"
+    },
+    "هيبتاالمناظرهالاخيره": {
+      "date": "2026-12-07",
+      "found_by": "the work whose poster matches the printed one",
+      "source": "https://elcinema.com/en/work/2088561/"
+    },
+    "وداعاحمدي": {
+      "date": "2026-12-07",
+      "found_by": "the same Arabic title on elCinema's Saudi chart in one of the film's weeks",
+      "source": "https://elcinema.com/en/work/2089519/"
+    },
+    "ولادرزق3": {
+      "date": "2026-12-07",
+      "found_by": "the work whose poster matches the printed one",
+      "source": "https://elcinema.com/en/work/2059194/"
+    },
+    "ولنافيالخيالحب؟": {
+      "date": "2026-12-07",
+      "found_by": "the work whose poster matches the printed one",
+      "source": "https://elcinema.com/en/work/2083478/"
+    }
+  },
+  "titles": {
+    "detectiveconanoneeyed": "Detective Conan: One-Eyed Flashback",
+    "iknowwhatyoudidlast": "I Know What You Did Last Summer",
+    "thegarfield": "The Garfield Movie",
+    "xمراتي": "Ex Meraty",
+    "ابنمينفيهم": "Ibn Meen Feehom",
+    "احلامالعصر": "Ahlam Alasr",
+    "احمدواحمد": "Ahmed w Ahmed",
+    "اخرراجلفيالعالم": "Akher Ragel Fel Aalam",
+    "اسد": "Asad",
+    "اسعاف": "Esaaf",
+    "الحريفه2": "El Harifa 2: El Remontada",
+    "الدشاش": "El Dashash",
+    "الزرفه": "Al Zarfa",
+    "السادهالافاضل": "Al Sada Al Afadel",
+    "الست": "El Sett",
+    "السرب": "Al Serb",
+    "السلموالثعبان": "Al Selm w Al Thoban: Leab Eyal",
+    "السينيورعقدهالخواجه": "El Seniour",
+    "الشاطر": "El Shater",
+    "الشنب": "Al Shanab",
+    "الصفاثانويهالبنات": "Al Safa Thaanawia Banat",
+    "القيد": "The Shackle",
+    "الكراش": "El Krash",
+    "الكلامعليايه": "El Kalam Ala Eh? (Awel Leila)",
+    "اللحظاتاللذيذه": "Fasel Men El Lahazat El Lazeeza",
+    "اللعبمعالعيال": "Al Leib Maa Al Eyal",
+    "المخفي": "El Makhfy",
+    "المستريحه": "El Mestrayaha",
+    "المشروعx": "Al Mashroa X",
+    "الهناالليانافيه": "El Hana Elly Ana Feeh",
+    "الهويسلطان": "El Hawaa Sultan",
+    "انغابالقط": "En Ghab El Qot",
+    "برشامه": "Bershama",
+    "بنسيوندلال": "Pension Dalal",
+    "تانيتاني": "Tani Tani",
+    "جوازهتوكسيك": "Gawaza Toxic",
+    "جوازهولاجنازه": "Gawaza Wala Gnaza",
+    "خليبالكمننفسك": "Khally Balak Min Nafsak",
+    "درويش": "Darwish",
+    "روكيالغلابه": "Rocky El Ghalaba",
+    "ريستارت": "Restart",
+    "سفاحالتجمع": "Saffah El Tagammou",
+    "سكرسبعبعوحبوبالخرزيز": "Sukkar: Sabaabaa wa Hoboub Al Kharziz",
+    "سوار": "Siwar",
+    "سيكوسيكو": "Siko Siko",
+    "شبابالبومب": "Shabab El Bomb",
+    "شبابالبومب2": "Shabab El Bomb 2",
+    "شبابالبومب3": "Shabab El Bomb 3",
+    "شقو": "Shekko",
+    "شمشونودليله": "Shamshon w Dalilah",
+    "صقروكناريا": "Saqr w Kanarya",
+    "طلقني": "Tallaqni",
+    "عاشق": "Ashiq",
+    "عالماشي": "3al Mashi",
+    "عصابهالماكس": "Esabet El Max",
+    "فارب7ترواح": "Far bi 7 Tarwah",
+    "فاميليبيزنس": "Family Business",
+    "فخرالسويدي": "Fakhr Al Suwaidi",
+    "فيهاايهيعني": "Feeha Eh Yaani",
+    "قصرالباشا": "Qasr El Basha",
+    "ليلنهار": "Lail Nahar",
+    "ماروكوالصغيرهوعدالاصدقاء": "Maruko: Friend's Promise",
+    "ماماوبابا": "Mama w Baba",
+    "محاربهالصحراء": "Desert Warrior",
+    "مسالهحياهاوموت": "A Matter of Life and Death",
+    "نجومالساحل": "Nogoum Al Sahel",
+    "نوره": "Norah",
+    "هوبال": "Hobal",
+    "هيبتاالمناظرهالاخيره": "Hepta 2: Al Monathara Al Akheera",
+    "وداعاحمدي": "Wdaean Hamdi",
+    "ولادرزق3": "Welad Rizk 3: El Qadia",
+    "ولنافيالخيالحب؟": "Wa Lana Fel Khayal Hob"
+  }
+}

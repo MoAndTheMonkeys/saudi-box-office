@@ -1,0 +1,65 @@
+{
+  "held": [],
+  "open": [
+    {
+      "kind": "cum_band",
+      "message": "5500000 on 2024-05-18 plus 779000 this week, printed total 6000000 (off by -279000)",
+      "path": "entries/7/cum_revenue",
+      "report": "2024-05-25"
+    },
+    {
+      "kind": "price_week",
+      "message": "945000 SAR for 63000 tickets is 15.0 SAR a ticket, outside 25 to 90",
+      "path": "entries/6/week_revenue",
+      "report": "2025-01-04"
+    },
+    {
+      "kind": "week_counter",
+      "message": "week 8 on 2024-08-03, then week 19 after 22 report week(s)",
+      "path": "entries/6/weeks_in_release",
+      "report": "2025-01-04"
+    },
+    {
+      "kind": "price_week",
+      "message": "419500 SAR for 1100 tickets is 381.4 SAR a ticket, outside 25 to 90",
+      "path": "entries/9/week_revenue",
+      "report": "2026-06-13"
+    },
+    {
+      "kind": "cum_band",
+      "message": "491600 on 2026-07-04 plus 28500 this week, printed total 504600 (off by -15500)",
+      "path": "entries/7/cum_tickets",
+      "report": "2026-07-11"
+    },
+    {
+      "kind": "cum_band",
+      "message": "13400 on 2026-08-29 plus 12200 this week, printed total 24700 (off by -900)",
+      "path": "entries/10/cum_tickets",
+      "report": "2026-09-05"
+    },
+    {
+      "kind": "price_week",
+      "message": "507700 SAR for 47600 tickets is 10.7 SAR a ticket, outside 25 to 90",
+      "path": "entries/9/week_revenue",
+      "report": "2026-09-12"
+    },
+    {
+      "kind": "cum_fell",
+      "message": "930000 on 2026-08-15 plus 47600 this week, printed total 965400 (off by -12200)",
+      "path": "entries/9/cum_tickets",
+      "report": "2026-09-12"
+    },
+    {
+      "kind": "cum_band",
+      "message": "377700 on 2026-12-05 plus 279200 this week, printed total 622200 (off by -34700)",
+      "path": "entries/7/cum_revenue",
+      "report": "2026-12-12"
+    },
+    {
+      "kind": "cum_band",
+      "message": "12000 on 2026-12-05 plus 8400 this week, printed total 19000 (off by -1400)",
+      "path": "entries/7/cum_tickets",
+      "report": "2026-12-12"
+    }
+  ]
+}

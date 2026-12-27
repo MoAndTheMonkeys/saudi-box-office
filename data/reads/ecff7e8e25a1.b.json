@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "5f64655ad7d15f22636049aa06a777964b8ae7c8d56c65ad30c74b886141c7e2",
+  "crop_version": 1,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "3.9 مليون",
+        "cum_tickets": "101.3 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "The Housemaid",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.8 مليون",
+        "week_tickets": "66.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.3 مليون",
+        "cum_tickets": "46.3 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Crime 101",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.3 مليون",
+        "week_tickets": "46.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.8 مليون",
+        "cum_tickets": "231.2 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "Shelter",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.3 مليون",
+        "week_tickets": "65.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.5 مليون",
+        "cum_tickets": "98.1 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Send Help",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "979.7 ألف",
+        "week_tickets": "30.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.6 مليون",
+        "cum_tickets": "84.7 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "Hamnet",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "952.6 ألف",
+        "week_tickets": "25.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "15.2 مليون",
+        "cum_tickets": "347.7 ألف",
+        "rank": 6,
+        "rating": "PG",
+        "title": "Zootropolis 2",
+        "unsure": [],
+        "week_in_release": 12,
+        "week_revenue": "354.6 ألف",
+        "week_tickets": "10.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "6.7 مليون",
+        "cum_tickets": "133.5 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "إن غاب القط",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "309.0 ألف",
+        "week_tickets": "10.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "607.8 ألف",
+        "cum_tickets": "22.9 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "The Shining",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "253.4 ألف",
+        "week_tickets": "8.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.3 مليون",
+        "cum_tickets": "131.7 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "The Spongebob Movie: Search For Squarepants",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "191.9 ألف",
+        "week_tickets": "6.1 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "11.3 مليون",
+        "cum_tickets": "208.6 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "طلقني",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "189.5 ألف",
+        "week_tickets": "6.3 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "( 8 - 14 ) 2026",
+      "films_screened": "65",
+      "revenue": "11.9 مليون",
+      "tickets": "317.9 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من فبراير"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "ecff7e8e25a1faaea7f777d8b403eedddefa8c15d6b278878e1035b17619935d"
+}

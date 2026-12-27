@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "3f0a72a09cbdd70773c339c1c29788e1384a6ab51caa3599f53d6f6c4be09588",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "10.5 مليون",
+        "cum_tickets": "195.4 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Weapons",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "6.6 مليون",
+        "week_tickets": "126.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "12.8 مليون",
+        "cum_tickets": "244.4 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "الشاطر",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "3.4 مليون",
+        "week_tickets": "70.8 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "7.3 مليون",
+        "cum_tickets": "164.9 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "سوار",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "3.0 مليون",
+        "week_tickets": "70.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.1 مليون",
+        "cum_tickets": "40.6 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Nobody 2",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.1 مليون",
+        "week_tickets": "40.6 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "1.8 مليون",
+        "cum_tickets": "44.6 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Coolie",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "44.6 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.7 مليون",
+        "cum_tickets": "33.9 ألف",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "روكي الغلابة",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "33.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.8 مليون",
+        "cum_tickets": "49.4 ألف",
+        "rank": 7,
+        "rating": "PG12",
+        "title": "Freakier Friday",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.5 مليون",
+        "week_tickets": "28.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "37.2 مليون",
+        "cum_tickets": "619.1 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "F1 The Movie",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "23.2 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "28.9 مليون",
+        "cum_tickets": "672.6 ألف",
+        "rank": 9,
+        "rating": "PG12",
+        "title": "الزرفة",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "907.6 ألف",
+        "week_tickets": "33.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "876.9 ألف",
+        "cum_tickets": "14.6 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Materialists",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "876.9 ألف",
+        "week_tickets": "14.6 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(10-16) 2025",
+      "films_screened": "45",
+      "revenue": "28.1 مليون",
+      "tickets": "606.5 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من أغسطس"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "377c41ab96aa61d7c5c0b4d1d8f259260f84eca1794c1c63826a582565879b52"
+}

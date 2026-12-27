@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "282b99c1094aece6b45bce70fed53078a29f6ce10c94b23131d9cec52f0a841a",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "8.2 مليون",
+        "cum_tickets": "174.3 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Dangerous Animals",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "4.3 مليون",
+        "week_tickets": "88.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "11.6 مليون",
+        "cum_tickets": "235.8 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "Ballerina",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "3.1 مليون",
+        "week_tickets": "64.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.0 مليون",
+        "cum_tickets": "56.4 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "28 Years Later",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.0 مليون",
+        "week_tickets": "56.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "28.9 مليون",
+        "cum_tickets": "637.5 ألف",
+        "rank": 4,
+        "rating": "PG",
+        "title": "Lilo & Stitch",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "2.1 مليون",
+        "week_tickets": "50.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "18.9 مليون",
+        "cum_tickets": "368.8 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "ريستارت",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "36.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.9 مليون",
+        "cum_tickets": "95.4 ألف",
+        "rank": 6,
+        "rating": "PG12",
+        "title": "How To Train Your Dragon",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "26.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "9.1 مليون",
+        "cum_tickets": "180.2 ألف",
+        "rank": 7,
+        "rating": "R15",
+        "title": "المشروع X",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "25.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "21.2 مليون",
+        "cum_tickets": "361.5 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Mission: Impossible - The Final Reckoning",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "21.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "686.2 ألف",
+        "cum_tickets": "14.4 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "Elio",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "686.2 ألف",
+        "week_tickets": "14.4 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "18.1 مليون",
+        "cum_tickets": "374.5 ألف",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "إسعاف",
+        "unsure": [],
+        "week_in_release": 10,
+        "week_revenue": "406.3 ألف",
+        "week_tickets": "9.6 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(15-21) 2025",
+      "films_screened": "37",
+      "revenue": "20.9 مليون",
+      "tickets": "436.0 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من يونيو"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "20a0eeadc243768c2612256c329534f4038d47934e3ba15c4efe02944ecf0684"
+}

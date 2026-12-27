@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "ad551e7748e85b881d74d7fcbb420907079aef4c80fe8681a5c9f6f10d648dca",
+  "crop_version": 1,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "12.8 مليون",
+        "cum_tickets": "268.4 ألف",
+        "rank": 1,
+        "rating": "PG",
+        "title": "Lilo & Stitch",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "8.4 مليون",
+        "week_tickets": "180.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "5.9 مليون",
+        "cum_tickets": "104.6 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "ريستارت",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "5.9 مليون",
+        "week_tickets": "104.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "12.4 مليون",
+        "cum_tickets": "201.6 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "Mission: Impossible - The Final Reckoning",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "5.7 مليون",
+        "week_tickets": "94.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.5 مليون",
+        "cum_tickets": "120.8 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Final Destination: Bloodlines",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.5 مليون",
+        "week_tickets": "32.2 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "15.6 مليون",
+        "cum_tickets": "317.7 ألف",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "إسعاف",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "28.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.0 مليون",
+        "cum_tickets": "19.5 ألف",
+        "rank": 6,
+        "rating": "PG12",
+        "title": "Karate Kid: Legends",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.0 مليون",
+        "week_tickets": "19.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "14.5 مليون",
+        "cum_tickets": "269.4 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "سيكو سيكو",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "940.4 ألف",
+        "week_tickets": "19.1 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "4.2 مليون",
+        "cum_tickets": "90.3 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "فخر السويدي",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "729.4 ألف",
+        "week_tickets": "16.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.0 مليون",
+        "cum_tickets": "109.3 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Until Dawn",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "250.4 ألف",
+        "week_tickets": "5.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.3 مليون",
+        "cum_tickets": "162.6 ألف",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Thunderbolts*",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "230.7 ألف",
+        "week_tickets": "5.2 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(25-31) 2025",
+      "films_screened": "38",
+      "revenue": "27.0 مليون",
+      "tickets": "529.2 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من مايو"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "c63b420bf53626491f5a6f4e2faf4236a4c58be45ad000e7460f5d3713f05c5f"
+}

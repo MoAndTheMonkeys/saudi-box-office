@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "3.9 مليون",
+        "cum_tickets": "70.6 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "Greenland 2: Migration",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.3 مليون",
+        "week_tickets": "43.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "3.7 مليون",
+        "cum_tickets": "65.1 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "إن غاب القط",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.1 مليون",
+        "week_tickets": "37.3 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "9.6 مليون",
+        "cum_tickets": "167.7 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "طلقني",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "26.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.1 مليون",
+        "cum_tickets": "96.1 ألف",
+        "rank": 4,
+        "rating": "PG",
+        "title": "The Spongebob Movie: Search For Squarepants",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "28.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1 مليون",
+        "cum_tickets": "19.3 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "28 Years Later: The Bone Temple",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "19.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.2 مليون",
+        "cum_tickets": "150.8 ألف",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "Avatar: Fire And Ash",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "18.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "13.8 مليون",
+        "cum_tickets": "304.0 ألف",
+        "rank": 7,
+        "rating": "PG",
+        "title": "Zootropolis 2",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "938.4 ألف",
+        "week_tickets": "23.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.6 مليون",
+        "cum_tickets": "85.1 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Anaconda",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "798.3 ألف",
+        "week_tickets": "16.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.1 مليون",
+        "cum_tickets": "21.8 ألف",
+        "rank": 9,
+        "rating": "R15",
+        "title": "جوازة ولا جنازة",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "646.9 ألف",
+        "week_tickets": "13.4 ألف"
+      },
+      {
+        "country": "RU",
+        "cum_revenue": "754.0 ألف",
+        "cum_tickets": "18.7 ألف",
+        "rank": 10,
+        "rating": "PG",
+        "title": "Dolphin Boy 2",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "471.7 ألف",
+        "week_tickets": "12.1 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(11 - 17) 2026",
+      "films_screened": "55",
+      "revenue": "14.2 مليون",
+      "tickets": "294.4 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من يناير"
+    }
+  },
+  "source": "781012655378ed8a1785d76d426d6c569604443910a7d73d12d6615a5209d54d",
+  "taken": "2026-12-07"
+}

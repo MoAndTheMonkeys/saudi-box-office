@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "67.4M",
+        "cum_tickets": "1.2M",
+        "rank": 1,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "5.9M",
+        "week_tickets": "99.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "54.4M",
+        "cum_tickets": "1.1M",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "Spider-Man: Brand New Day",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "5.6M",
+        "week_tickets": "115.4K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "8.8M",
+        "cum_tickets": "185.4K",
+        "rank": 3,
+        "rating": "R15",
+        "title": "عكس سير",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "5.3M",
+        "week_tickets": "113.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.7M",
+        "cum_tickets": "68.2K",
+        "rank": 4,
+        "rating": "R15",
+        "title": "Mutiny",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.7M",
+        "week_tickets": "68.2K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "9.7M",
+        "cum_tickets": "194.6K",
+        "rank": 5,
+        "rating": "R15",
+        "title": "الجواهرجي",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.6M",
+        "week_tickets": "50.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.4M",
+        "cum_tickets": "28.4K",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Insidious: Out Of The Further",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.4M",
+        "week_tickets": "28.4K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "19.8M",
+        "cum_tickets": "410.1K",
+        "rank": 7,
+        "rating": "R15",
+        "title": "خلي بالك من نفسك",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.3M",
+        "week_tickets": "26.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.4M",
+        "cum_tickets": "47.1K",
+        "rank": 8,
+        "rating": "R15",
+        "title": "The End Of Oak Street",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.1M",
+        "week_tickets": "22.8K"
+      },
+      {
+        "country": "JP",
+        "cum_revenue": "581.2K",
+        "cum_tickets": "12.9K",
+        "rank": 9,
+        "rating": "PG12",
+        "title": "Detective Conan: Fallen Rider Of The Highway",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "581.2K",
+        "week_tickets": "12.9K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "510.8K",
+        "cum_tickets": "14.3K",
+        "rank": 10,
+        "rating": "R15",
+        "title": "Khalifa",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "510.8K",
+        "week_tickets": "14.3K"
+      }
+    ],
+    "header": {
+      "date_range": "( 16 - 22 ) 2026",
+      "films_screened": "43",
+      "revenue": "31 مليون",
+      "tickets": "629.4 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من أغسطس"
+    }
+  },
+  "source": "66e4482b2f9a15d3f693ee546922d8d50373b624d7015b9200a5a4df2e202e65",
+  "taken": "2026-12-07"
+}

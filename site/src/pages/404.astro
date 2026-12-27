@@ -1,0 +1,16 @@
+---
+import Bare from "../layouts/Bare.astro";
+---
+<Bare title="الصفحة غير موجودة · Page not found · SBO">
+  <meta slot="head" name="robots" content="noindex" />
+  <Fragment slot="ar">
+    <h1>الصفحة غير موجودة</h1>
+    <p>قد يكون الرابط قديمًا أو التقرير لم يُنشر بعد.</p>
+    <p class="links"><a class="btn" href="/ar/">هذا الأسبوع</a><a class="btn" href="/ar/films/">الأفلام</a></p>
+  </Fragment>
+  <Fragment slot="en">
+    <h2>Page not found</h2>
+    <p>The link may be old, or the report is not published yet.</p>
+    <p class="links"><a class="btn" href="/en/">This week</a><a class="btn" href="/en/films/">Films</a></p>
+  </Fragment>
+</Bare>

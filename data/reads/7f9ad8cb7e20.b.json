@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "638b6997e6a6e24005a747cc8a4230119c9bd7158a53c138476e14285e899d2f",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "15M",
+        "cum_tickets": "295.1K",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Resident Evil",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "3.6M",
+        "week_tickets": "75K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.8M",
+        "cum_tickets": "113.4K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "Heart Of The Beast",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3.2M",
+        "week_tickets": "59.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.8M",
+        "cum_tickets": "26.1K",
+        "rank": 3,
+        "rating": "R15",
+        "title": "Digger",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.8M",
+        "week_tickets": "26.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.7M",
+        "cum_tickets": "26.6K",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Verity",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.7M",
+        "week_tickets": "26.6K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "7.9M",
+        "cum_tickets": "147.1K",
+        "rank": 5,
+        "rating": "R15",
+        "title": "Red Flag",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.2M",
+        "week_tickets": "23.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3M",
+        "cum_tickets": "51.9K",
+        "rank": 6,
+        "rating": "PG12",
+        "title": "Avengers Endgame: Encore",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.1M",
+        "week_tickets": "20.5K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.5M",
+        "cum_tickets": "28.4K",
+        "rank": 7,
+        "rating": "R15",
+        "title": "Shish Dou",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "713.8K",
+        "week_tickets": "13.7K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "418.5K",
+        "cum_tickets": "10.9K",
+        "rank": 8,
+        "rating": "PG12",
+        "title": "Drishyam: The Conclusion",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "418.5K",
+        "week_tickets": "10.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "79.1M",
+        "cum_tickets": "1.4M",
+        "rank": 9,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 12,
+        "week_revenue": "405.4K",
+        "week_tickets": "8.4K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "18.3M",
+        "cum_tickets": "399.4K",
+        "rank": 10,
+        "rating": "R15",
+        "title": "Aks Sir",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "323.1K",
+        "week_tickets": "9.9K"
+      }
+    ],
+    "header": {
+      "date_range": "( 27 Sep – 3 Oct ) 2026",
+      "films_screened": "63",
+      "revenue": "15.9M",
+      "tickets": "312.5K",
+      "unsure": [],
+      "week_label": "Fifth Week of September"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "7f9ad8cb7e2017fad191b3168ce6b09b1a5a4b920dcdca625c6b3c9754c71b0e"
+}

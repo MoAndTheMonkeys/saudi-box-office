@@ -1,0 +1,145 @@
+{
+  "complete": true,
+  "crop_sha256": "059d11eafc9ed54bcbd10d12dec73ece697ce05e177dae8b172dd688fdfbafba",
+  "crop_version": 1,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "17.1 مليون",
+        "cum_tickets": "414.4 ألف",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "هوبال",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "3.1 مليون",
+        "week_tickets": "109.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "24.1 مليون",
+        "cum_tickets": "454.0 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "الهنا اللي أنا فيه",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "2.0 مليون",
+        "week_tickets": "39.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.6 مليون",
+        "cum_tickets": "25.2 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Flight Risk",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "25.2 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "3.7 مليون",
+        "cum_tickets": "73.4 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "الدشاش",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "953.2 ألف",
+        "week_tickets": "19.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.7 مليون",
+        "cum_tickets": "81.8 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Den Of Thieves 2: Pantera",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "906.0 ألف",
+        "week_tickets": "16.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "15.3 مليون",
+        "cum_tickets": "298.7 ألف",
+        "rank": 6,
+        "rating": "PG",
+        "title": "Mufasa: The Lion King",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "849.4 ألف",
+        "week_tickets": "18.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.1 مليون",
+        "cum_tickets": "195.4 ألف",
+        "rank": 7,
+        "rating": "PG",
+        "title": "Sonic The Hedgehog 3",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "452.8 ألف",
+        "week_tickets": "10.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1 مليون",
+        "cum_tickets": "19.8 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Wolf Man",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "411.6 ألف",
+        "week_tickets": "8.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "327.8 ألف",
+        "cum_tickets": "7.3 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "سكر: سبعبع وحبوب الخرز يز",
+        "unsure": [
+          "title"
+        ],
+        "week_in_release": 1,
+        "week_revenue": "327.8 ألف",
+        "week_tickets": "7.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "238.3 ألف",
+        "cum_tickets": "4.3 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Into The Deep",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "238.3 ألف",
+        "week_tickets": "4.3 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(19-25) 2025",
+      "films_screened": "54",
+      "revenue": "12.8 مليون",
+      "tickets": "307.6 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من يناير"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "e770e4a0d10d59944851c5d79bc350177371062b13a64bfa19133fae59c95182"
+}

@@ -1,0 +1,53 @@
+---
+// The picture a shared link shows, 1200 x 630: the week, its market revenue cut into its films, and the film that took
+// it. Never a poster. scripts/cards.mjs photographs these pages after the build and removes them.
+import "../../../styles/fonts";
+import "../../../styles/base.css";
+import Logo from "../../../components/Logo.astro";
+import Split from "../../../components/Split.astro";
+import { film, filmTitle, latest, reports } from "../../../lib/data";
+import { fig, LANGS, sar, t, weekLabel, weekRange, type Lang } from "../../../lib/fmt";
+import { filmParts } from "../../../lib/market";
+// "home" is the bare address's card, in both languages; "site" stands for every page that is not a week
+export const getStaticPaths = () => [
+  { params: { lang: "home", id: "site" }, props: { r: latest } },
+  ...LANGS.flatMap((lang) => [
+    { params: { lang, id: "site" }, props: { r: latest } },
+    ...reports.map((r) => ({ params: { lang, id: `week-${r.end_date}` }, props: { r } })),
+  ]),
+];
+const { r } = Astro.props, home = Astro.params.lang === "home", site = !home && Astro.params.id === "site";
+const lang: Lang = Astro.params.lang === "en" ? "en" : "ar", langs: Lang[] = home ? ["ar", "en"] : [lang];
+const revenue = (l: Lang) => sar(r.revenue.value!, l, r.revenue.precision), first = film(r.entries[0].film_id);
+/** The same words in each language of the card, once where they are the same. */
+const each = (words: (l: Lang) => string) => [...new Set(langs.map(words))];
+---
+<!doctype html>
+<html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>card</title></head>
+  <body>
+    <p class="top"><Logo />{each((l) => t(l, "Saudi Box Office", "شباك التذاكر السعودي")).map((words) => <bdi>{words}</bdi>)}</p>
+    {site
+      ? <h1 class="words">{t(lang, "The Saudi box office, week by week", "شباك التذاكر السعودي، أسبوعًا بأسبوع")}</h1>
+      : <h1><small>{!home && <bdi>{weekLabel(r, lang)}</bdi>}{each((l) => weekRange(r.end_date, l)).map((words) => <bdi>{words}</bdi>)}</small><bdi>{revenue(lang)}</bdi><small>{home && <bdi>{revenue("en")}</bdi>}{each((l) => t(l, "Market revenue", "إيرادات السوق")).map((words) => <bdi>{words}</bdi>)}</small></h1>}
+    <div class="bar"><Split lang={lang} label="" parts={filmParts(r, lang)} whole={fig(r.revenue)} /></div>
+    <p class="first">{site
+      ? t(lang, "Every figure traced to the Film Commission's own reports", "كل رقم موثّق من تقارير هيئة الأفلام")
+      : <>{each((l) => t(l, "No. 1", "المركز الأول")).map((words) => <small><bdi>{words}</bdi></small>)}<span>{each((l) => filmTitle(first, l)).map((title) => <bdi>{title}</bdi>)}</span></>}</p>
+  </body>
+</html>
+<style>
+  body { inline-size: 1200px; block-size: 630px; min-block-size: 0; padding: 52px 60px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; font-size: 30px }
+  p, small { display: flex; align-items: center; gap: 20px; color: var(--mut); font-size: 30px }
+  bdi { white-space: nowrap }
+  .top :global(.logo) { inline-size: 124px; color: var(--fg) }
+  h1 { font-size: 132px; line-height: 1.15 }
+  h1:dir(rtl) { font-size: 112px; line-height: 1.3 }
+  .words:is(:dir(ltr), :dir(rtl)) { font-size: 84px }
+  /* the page's own bar, drawn at twice its size */
+  .bar { zoom: 2 }
+  .first { color: var(--fg); font-size: 44px; font-weight: 600 }
+  .words ~ .first { font-size: 36px }
+  .first span { display: flex; gap: 28px; min-inline-size: 0 }
+  .first bdi { overflow: hidden; text-overflow: ellipsis }
+</style>

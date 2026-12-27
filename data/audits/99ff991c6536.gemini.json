@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "53.8 مليون",
+        "cum_tickets": "998.0 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Bad Boys: Ride Or Die",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "19.6 مليون",
+        "week_tickets": "368.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "13.1 مليون",
+        "cum_tickets": "271.1 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "ولاد رزق 3",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "10.9 مليون",
+        "week_tickets": "227.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.8 مليون",
+        "cum_tickets": "217.0 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "Inside Out 2",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "7.3 مليون",
+        "week_tickets": "162.7 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.3 مليون",
+        "cum_tickets": "48.7 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "اللعب مع العيال",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "38.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.2 مليون",
+        "cum_tickets": "28.4 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "The Strangers: Chapter 1",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "885.6 ألف",
+        "week_tickets": "20.6 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "25.1 مليون",
+        "cum_tickets": "591.3 ألف",
+        "rank": 6,
+        "rating": "PG12",
+        "title": "شباب البومب",
+        "unsure": [],
+        "week_in_release": 11,
+        "week_revenue": "801.8 ألف",
+        "week_tickets": "20.9 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "578.3 ألف",
+        "cum_tickets": "11.8 ألف",
+        "rank": 7,
+        "rating": "PG",
+        "title": "نورة",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "578.3 ألف",
+        "week_tickets": "11.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.4 مليون",
+        "cum_tickets": "76.5 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Tarot: The Death Card",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "460.2 ألف",
+        "week_tickets": "11.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.8 مليون",
+        "cum_tickets": "91.5 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "The Garfield Movie",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "413.9 ألف",
+        "week_tickets": "10.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "392.0 ألف",
+        "cum_tickets": "7.3 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "The Bikeriders",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "392.0 ألف",
+        "week_tickets": "7.3 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(16-22) 2024",
+      "films_screened": "32",
+      "revenue": "44.7 مليون",
+      "tickets": "919.4 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من يونيو"
+    }
+  },
+  "source": "99ff991c65360c992ba90c767f604cb21c070b0001113f8f286216557cee183e",
+  "taken": "2026-12-07"
+}

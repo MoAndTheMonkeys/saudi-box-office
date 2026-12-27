@@ -1,0 +1,906 @@
+{
+  "audited": {
+    "7f9ad8cb7e20": [
+      "gemini"
+    ],
+    "e95fc3f5ecb1": [
+      "gemini"
+    ]
+  },
+  "checks": [
+    {
+      "message": "219300 on 2026-09-26 plus 75000 this week, printed total 295100 (off by 800)",
+      "path": "entries/1/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "53100 on 2026-09-26 plus 59900 this week, printed total 113400 (off by 400)",
+      "path": "entries/2/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "17700000 on 2026-09-26 plus 323100 this week, printed total 18300000 (off by 276900)",
+      "path": "entries/10/cum_revenue",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "383100 on 2026-09-26 plus 9900 this week, printed total 399400 (off by 6400)",
+      "path": "entries/10/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    }
+  ],
+  "end_date": "2026-10-03",
+  "entries": [
+    {
+      "country": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "US",
+          "e95fc3f5ecb1": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "15M",
+          "e95fc3f5ecb1": "15M"
+        },
+        "status": "confirmed",
+        "value": 15000000
+      },
+      "cum_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "295.1K",
+          "e95fc3f5ecb1": "295.1K"
+        },
+        "status": "confirmed",
+        "value": 295100
+      },
+      "film_id": "resident-evil",
+      "rank": 1,
+      "rating": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "R18",
+          "e95fc3f5ecb1": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "resident-evil/1",
+      "title": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "Resident Evil",
+          "e95fc3f5ecb1": "Resident Evil"
+        },
+        "status": "confirmed",
+        "value": "Resident Evil"
+      },
+      "week_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "3.6M",
+          "e95fc3f5ecb1": "3.6M"
+        },
+        "status": "confirmed",
+        "value": 3600000
+      },
+      "week_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "75K",
+          "e95fc3f5ecb1": "75.0K"
+        },
+        "status": "confirmed",
+        "value": 75000
+      },
+      "weeks_in_release": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "3",
+          "e95fc3f5ecb1": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "US",
+          "e95fc3f5ecb1": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "5.8M",
+          "e95fc3f5ecb1": "5.8M"
+        },
+        "status": "confirmed",
+        "value": 5800000
+      },
+      "cum_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "113.4K",
+          "e95fc3f5ecb1": "113.4K"
+        },
+        "status": "confirmed",
+        "value": 113400
+      },
+      "film_id": "heart-of-the-beast",
+      "rank": 2,
+      "rating": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "PG15",
+          "e95fc3f5ecb1": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "heart-of-the-beast/1",
+      "title": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "Heart Of The Beast",
+          "e95fc3f5ecb1": "Heart Of The Beast"
+        },
+        "status": "confirmed",
+        "value": "Heart Of The Beast"
+      },
+      "week_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "3.2M",
+          "e95fc3f5ecb1": "3.2M"
+        },
+        "status": "confirmed",
+        "value": 3200000
+      },
+      "week_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "59.9K",
+          "e95fc3f5ecb1": "59.9K"
+        },
+        "status": "confirmed",
+        "value": 59900
+      },
+      "weeks_in_release": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "2",
+          "e95fc3f5ecb1": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "US",
+          "e95fc3f5ecb1": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "1.8M",
+          "e95fc3f5ecb1": "1.8M"
+        },
+        "status": "confirmed",
+        "value": 1800000
+      },
+      "cum_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "26.1K",
+          "e95fc3f5ecb1": "26.1K"
+        },
+        "status": "confirmed",
+        "value": 26100
+      },
+      "film_id": "digger",
+      "rank": 3,
+      "rating": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "R15",
+          "e95fc3f5ecb1": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "digger/1",
+      "title": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "Digger",
+          "e95fc3f5ecb1": "Digger"
+        },
+        "status": "confirmed",
+        "value": "Digger"
+      },
+      "week_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "1.8M",
+          "e95fc3f5ecb1": "1.8M"
+        },
+        "status": "confirmed",
+        "value": 1800000
+      },
+      "week_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "26.1K",
+          "e95fc3f5ecb1": "26.1K"
+        },
+        "status": "confirmed",
+        "value": 26100
+      },
+      "weeks_in_release": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "1",
+          "e95fc3f5ecb1": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "US",
+          "e95fc3f5ecb1": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "1.7M",
+          "e95fc3f5ecb1": "1.7M"
+        },
+        "status": "confirmed",
+        "value": 1700000
+      },
+      "cum_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "26.6K",
+          "e95fc3f5ecb1": "26.6K"
+        },
+        "status": "confirmed",
+        "value": 26600
+      },
+      "film_id": "verity",
+      "rank": 4,
+      "rating": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "R18",
+          "e95fc3f5ecb1": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "verity/1",
+      "title": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "Verity",
+          "e95fc3f5ecb1": "Verity"
+        },
+        "status": "confirmed",
+        "value": "Verity"
+      },
+      "week_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "1.7M",
+          "e95fc3f5ecb1": "1.7M"
+        },
+        "status": "confirmed",
+        "value": 1700000
+      },
+      "week_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "26.6K",
+          "e95fc3f5ecb1": "26.6K"
+        },
+        "status": "confirmed",
+        "value": 26600
+      },
+      "weeks_in_release": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "1",
+          "e95fc3f5ecb1": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "EG",
+          "e95fc3f5ecb1": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "7.9M",
+          "e95fc3f5ecb1": "7.9M"
+        },
+        "status": "confirmed",
+        "value": 7900000
+      },
+      "cum_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "147.1K",
+          "e95fc3f5ecb1": "147.1K"
+        },
+        "status": "confirmed",
+        "value": 147100
+      },
+      "film_id": "red-flag",
+      "rank": 5,
+      "rating": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "R15",
+          "e95fc3f5ecb1": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "red-flag/1",
+      "title": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "Red Flag",
+          "e95fc3f5ecb1": "ريد فلاج"
+        },
+        "status": "confirmed",
+        "value": "ريد فلاج"
+      },
+      "week_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "1.2M",
+          "e95fc3f5ecb1": "1.2M"
+        },
+        "status": "confirmed",
+        "value": 1200000
+      },
+      "week_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "23.3K",
+          "e95fc3f5ecb1": "23.3K"
+        },
+        "status": "confirmed",
+        "value": 23300
+      },
+      "weeks_in_release": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "4",
+          "e95fc3f5ecb1": "4"
+        },
+        "status": "confirmed",
+        "value": 4
+      }
+    },
+    {
+      "country": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "US",
+          "e95fc3f5ecb1": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "3M",
+          "e95fc3f5ecb1": "3M"
+        },
+        "status": "confirmed",
+        "value": 3000000
+      },
+      "cum_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "51.9K",
+          "e95fc3f5ecb1": "51.9K"
+        },
+        "status": "confirmed",
+        "value": 51900
+      },
+      "film_id": "avengers-endgame-encore",
+      "rank": 6,
+      "rating": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "PG12",
+          "e95fc3f5ecb1": "PG12"
+        },
+        "status": "confirmed",
+        "value": "PG12"
+      },
+      "run_id": "avengers-endgame-encore/1",
+      "title": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "Avengers Endgame: Encore",
+          "e95fc3f5ecb1": "Avengers Endgame: Encore"
+        },
+        "status": "confirmed",
+        "value": "Avengers Endgame: Encore"
+      },
+      "week_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "1.1M",
+          "e95fc3f5ecb1": "1.1M"
+        },
+        "status": "confirmed",
+        "value": 1100000
+      },
+      "week_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "20.5K",
+          "e95fc3f5ecb1": "20.5K"
+        },
+        "status": "confirmed",
+        "value": 20500
+      },
+      "weeks_in_release": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "2",
+          "e95fc3f5ecb1": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "EG",
+          "e95fc3f5ecb1": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "1.5M",
+          "e95fc3f5ecb1": "1.5M"
+        },
+        "status": "confirmed",
+        "value": 1500000
+      },
+      "cum_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "28.4K",
+          "e95fc3f5ecb1": "28.4K"
+        },
+        "status": "confirmed",
+        "value": 28400
+      },
+      "film_id": "shish-dou",
+      "rank": 7,
+      "rating": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "R15",
+          "e95fc3f5ecb1": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "shish-dou/1",
+      "title": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "Shish Dou",
+          "e95fc3f5ecb1": "شيش دو"
+        },
+        "status": "confirmed",
+        "value": "شيش دو"
+      },
+      "week_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "713.8K",
+          "e95fc3f5ecb1": "713.8K"
+        },
+        "status": "confirmed",
+        "value": 713800
+      },
+      "week_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "13.7K",
+          "e95fc3f5ecb1": "13.7K"
+        },
+        "status": "confirmed",
+        "value": 13700
+      },
+      "weeks_in_release": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "2",
+          "e95fc3f5ecb1": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "IN",
+          "e95fc3f5ecb1": "IN"
+        },
+        "status": "confirmed",
+        "value": "IN"
+      },
+      "cum_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "418.5K",
+          "e95fc3f5ecb1": "418.5K"
+        },
+        "status": "confirmed",
+        "value": 418500
+      },
+      "cum_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "10.9K",
+          "e95fc3f5ecb1": "10.9K"
+        },
+        "status": "confirmed",
+        "value": 10900
+      },
+      "film_id": "drishyam-the-conclusion",
+      "rank": 8,
+      "rating": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "PG12",
+          "e95fc3f5ecb1": "PG12"
+        },
+        "status": "confirmed",
+        "value": "PG12"
+      },
+      "run_id": "drishyam-the-conclusion/1",
+      "title": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "Drishyam: The Conclusion",
+          "e95fc3f5ecb1": "Drishyam: The Conclusion"
+        },
+        "status": "confirmed",
+        "value": "Drishyam: The Conclusion"
+      },
+      "week_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "418.5K",
+          "e95fc3f5ecb1": "418.5K"
+        },
+        "status": "confirmed",
+        "value": 418500
+      },
+      "week_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "10.9K",
+          "e95fc3f5ecb1": "10.9K"
+        },
+        "status": "confirmed",
+        "value": 10900
+      },
+      "weeks_in_release": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "1",
+          "e95fc3f5ecb1": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "US",
+          "e95fc3f5ecb1": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "79.1M",
+          "e95fc3f5ecb1": "79.1M"
+        },
+        "status": "confirmed",
+        "value": 79100000
+      },
+      "cum_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "1.4M",
+          "e95fc3f5ecb1": "1.4M"
+        },
+        "status": "confirmed",
+        "value": 1400000
+      },
+      "film_id": "the-odyssey",
+      "rank": 9,
+      "rating": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "R15",
+          "e95fc3f5ecb1": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "the-odyssey/1",
+      "title": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "The Odyssey",
+          "e95fc3f5ecb1": "The Odyssey"
+        },
+        "status": "confirmed",
+        "value": "The Odyssey"
+      },
+      "week_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "405.4K",
+          "e95fc3f5ecb1": "405.4K"
+        },
+        "status": "confirmed",
+        "value": 405400
+      },
+      "week_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "8.4K",
+          "e95fc3f5ecb1": "8.4K"
+        },
+        "status": "confirmed",
+        "value": 8400
+      },
+      "weeks_in_release": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "12",
+          "e95fc3f5ecb1": "12"
+        },
+        "status": "confirmed",
+        "value": 12
+      }
+    },
+    {
+      "country": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "SA",
+          "e95fc3f5ecb1": "SA"
+        },
+        "status": "confirmed",
+        "value": "SA"
+      },
+      "cum_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100000,
+        "printed": {
+          "7f9ad8cb7e20": "18.3M",
+          "e95fc3f5ecb1": "18.3M"
+        },
+        "status": "confirmed",
+        "value": 18300000
+      },
+      "cum_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "399.4K",
+          "e95fc3f5ecb1": "399.4K"
+        },
+        "status": "confirmed",
+        "value": 399400
+      },
+      "film_id": "aks-sir",
+      "rank": 10,
+      "rating": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "R15",
+          "e95fc3f5ecb1": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "aks-sir/1",
+      "title": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "Aks Sir",
+          "e95fc3f5ecb1": "عكس سير"
+        },
+        "status": "confirmed",
+        "value": "عكس سير"
+      },
+      "week_revenue": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "323.1K",
+          "e95fc3f5ecb1": "323.1K"
+        },
+        "status": "confirmed",
+        "value": 323100
+      },
+      "week_tickets": {
+        "chosen": "e95fc3f5ecb1",
+        "precision": 100,
+        "printed": {
+          "7f9ad8cb7e20": "9.9K",
+          "e95fc3f5ecb1": "9.9K"
+        },
+        "status": "confirmed",
+        "value": 9900
+      },
+      "weeks_in_release": {
+        "chosen": "e95fc3f5ecb1",
+        "printed": {
+          "7f9ad8cb7e20": "8",
+          "e95fc3f5ecb1": "8"
+        },
+        "status": "confirmed",
+        "value": 8
+      }
+    }
+  ],
+  "films_screened": {
+    "chosen": "e95fc3f5ecb1",
+    "printed": {
+      "7f9ad8cb7e20": "63",
+      "e95fc3f5ecb1": "63"
+    },
+    "status": "confirmed",
+    "value": 63
+  },
+  "label_ar": "الأسبوع الخامس من سبتمبر",
+  "label_en": "Fifth Week of September",
+  "month": "2026-09",
+  "ordinal": 5,
+  "reads": [
+    "e95fc3f5ecb1.a",
+    "e95fc3f5ecb1.b",
+    "7f9ad8cb7e20.a",
+    "7f9ad8cb7e20.b"
+  ],
+  "revenue": {
+    "chosen": "e95fc3f5ecb1",
+    "precision": 100000,
+    "printed": {
+      "7f9ad8cb7e20": "15.9M",
+      "e95fc3f5ecb1": "15.9 مليون"
+    },
+    "status": "confirmed",
+    "value": 15900000
+  },
+  "sources": [
+    {
+      "current": true,
+      "id": "e95fc3f5ecb1",
+      "lang": "ar",
+      "revision": 1,
+      "sha256": "e95fc3f5ecb193c33da4bf5dba56dbc1a13cfc755537b8ebd9c276097aafb16e"
+    },
+    {
+      "current": true,
+      "id": "7f9ad8cb7e20",
+      "lang": "en",
+      "revision": 1,
+      "sha256": "7f9ad8cb7e2017fad191b3168ce6b09b1a5a4b920dcdca625c6b3c9754c71b0e"
+    }
+  ],
+  "start": "2026-09-27",
+  "state": "published",
+  "tickets": {
+    "chosen": "e95fc3f5ecb1",
+    "precision": 100,
+    "printed": {
+      "7f9ad8cb7e20": "312.5K",
+      "e95fc3f5ecb1": "312.5 ألف"
+    },
+    "status": "confirmed",
+    "value": 312500
+  }
+}

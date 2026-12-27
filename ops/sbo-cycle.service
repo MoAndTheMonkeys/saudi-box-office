@@ -1,0 +1,11 @@
+[Unit]
+Description=SBO Commission discovery and verified publication
+
+[Service]
+Type=oneshot
+WorkingDirectory=@ROOT@/pipeline
+Environment=PATH=%h/.local/share/fnm/aliases/default/bin:%h/.local/share/vite-plus/fallback-bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=%h/.config/sbo/reviewer
+ExecStart=%h/.local/bin/uv run --frozen python -m sbo.cycle
+TimeoutStartSec=110min
+Nice=10

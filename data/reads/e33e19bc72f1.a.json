@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "bb063aa530ed380c0803250ff023b3b4c57a5e822ce303089c040887a7f05341",
+  "crop_version": 1,
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "6.7 مليون",
+        "cum_tickets": "125.9 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "فيها إيه يعني",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "4.5 مليون",
+        "week_tickets": "85.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "13.9 مليون",
+        "cum_tickets": "228.4 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "One Battle After Another",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "3.6 مليون",
+        "week_tickets": "58.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1 مليون",
+        "cum_tickets": "18.3 ألف",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "Tron: Ares",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "18.3 ألف"
+      },
+      {
+        "country": "JP",
+        "cum_revenue": "19.3 مليون",
+        "cum_tickets": "373.0 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "Demon Slayer: Kimetsu No Yaiba",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "827.3 ألف",
+        "week_tickets": "18.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "12.8 مليون",
+        "cum_tickets": "247.0 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "The Conjuring: Last Rites",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "785.6 ألف",
+        "week_tickets": "16.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "658.3 ألف",
+        "cum_tickets": "10.6 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "هيبتا : المناظرة الأخيرة",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "658.3 ألف",
+        "week_tickets": "10.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.5 مليون",
+        "cum_tickets": "23.6 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "The Smashing Machine",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "515.5 ألف",
+        "week_tickets": "8.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "4.6 مليون",
+        "cum_tickets": "93.0 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "ماما وبابا",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "361.8 ألف",
+        "week_tickets": "7.4 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "828.8 ألف",
+        "cum_tickets": "19.9 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Kantara A Legend: Chapter 1",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "334.3 ألف",
+        "week_tickets": "8.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "300.1 مليون",
+        "cum_tickets": "6.5 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Your Host",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "300.1 ألف",
+        "week_tickets": "6.5 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "( 5 - 11 ) 2025",
+      "films_screened": "56",
+      "revenue": "14.7 مليون",
+      "tickets": "282.0 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من أكتوبر"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "e33e19bc72f1a137b7c81e6877ef597a5a1760d0ae54c8f2474b50bedbea207c"
+}

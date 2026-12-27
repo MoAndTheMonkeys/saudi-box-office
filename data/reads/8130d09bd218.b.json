@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "d8c82505bd75200021047f3e88fde1577093a4d87b5c009f1328fd0a57329589",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "5.8 مليون",
+        "cum_tickets": "100.7 ألف",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Captain America: Brave New World",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "31.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.9 مليون",
+        "cum_tickets": "36.9 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Cleaner",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "22.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.5 مليون",
+        "cum_tickets": "104.4 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Se7en (Re-Release)",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "800.8 ألف",
+        "week_tickets": "16.1 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "24.4 مليون",
+        "cum_tickets": "583.2 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "هوبال",
+        "unsure": [],
+        "week_in_release": 9,
+        "week_revenue": "751.5 ألف",
+        "week_tickets": "19.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "29.4 مليون",
+        "cum_tickets": "560.8 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "الهنا اللي أنا فيه",
+        "unsure": [],
+        "week_in_release": 11,
+        "week_revenue": "588.0 ألف",
+        "week_tickets": "12.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "18.0 مليون",
+        "cum_tickets": "363.3 ألف",
+        "rank": 6,
+        "rating": "PG",
+        "title": "Mufasa: The Lion King",
+        "unsure": [],
+        "week_in_release": 11,
+        "week_revenue": "586.2 ألف",
+        "week_tickets": "14.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "10.6 مليون",
+        "cum_tickets": "231.2 ألف",
+        "rank": 7,
+        "rating": "PG",
+        "title": "Sonic The Hedgehog 3",
+        "unsure": [],
+        "week_in_release": 10,
+        "week_revenue": "388.1 ألف",
+        "week_tickets": "8.8 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "570.1 ألف",
+        "cum_tickets": "15.7 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Officer On Duty",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "296.6 ألف",
+        "week_tickets": "7.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "6.0 مليون",
+        "cum_tickets": "122.9 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "الدشاش",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "229.3 ألف",
+        "week_tickets": "4.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "921.6 ألف",
+        "cum_tickets": "12.7 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Bridget Jones: Mad About The Boy",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "215.3 ألف",
+        "week_tickets": "2.8 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(23 فبراير - 1 مارس) 2025",
+      "films_screened": "49",
+      "revenue": "8.5 مليون",
+      "tickets": "180.6 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من فبراير"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "8130d09bd2186e9bf6a03d8004a66f6a219e7add004e992d2b6cbee29096a038"
+}

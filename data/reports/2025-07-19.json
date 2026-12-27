@@ -1,0 +1,799 @@
+{
+  "audited": {
+    "37705f44472f": [
+      "gemini"
+    ]
+  },
+  "checks": [
+    {
+      "message": "340000 on 2025-07-12 plus 92800 this week, printed total 433500 (off by 700)",
+      "path": "entries/1/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "60100 on 2025-07-12 plus 70000 this week, printed total 130700 (off by 600)",
+      "path": "entries/3/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    }
+  ],
+  "end_date": "2025-07-19",
+  "entries": [
+    {
+      "country": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "26.3 مليون"
+        },
+        "status": "confirmed",
+        "value": 26300000
+      },
+      "cum_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "433.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 433500
+      },
+      "film_id": "f1-the-movie",
+      "rank": 1,
+      "rating": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "f1-the-movie/1",
+      "title": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "F1 The Movie"
+        },
+        "status": "confirmed",
+        "value": "F1 The Movie"
+      },
+      "week_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "5.5 مليون"
+        },
+        "status": "confirmed",
+        "value": 5500000
+      },
+      "week_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "92.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 92800
+      },
+      "weeks_in_release": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "4"
+        },
+        "status": "confirmed",
+        "value": 4
+      }
+    },
+    {
+      "country": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "SA"
+        },
+        "status": "confirmed",
+        "value": "SA"
+      },
+      "cum_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "22.6 مليون"
+        },
+        "status": "confirmed",
+        "value": 22600000
+      },
+      "cum_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "480.9 ألف"
+        },
+        "status": "confirmed",
+        "value": 480900
+      },
+      "film_id": "al-zarfa",
+      "rank": 2,
+      "rating": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "PG12"
+        },
+        "status": "confirmed",
+        "value": "PG12"
+      },
+      "run_id": "al-zarfa/1",
+      "title": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "الزرفة"
+        },
+        "status": "confirmed",
+        "value": "الزرفة"
+      },
+      "week_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "4.2 مليون"
+        },
+        "status": "confirmed",
+        "value": 4200000
+      },
+      "week_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "94.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 94400
+      },
+      "weeks_in_release": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "7.7 مليون"
+        },
+        "status": "confirmed",
+        "value": 7700000
+      },
+      "cum_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "130.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 130700
+      },
+      "film_id": "superman",
+      "rank": 3,
+      "rating": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "superman/1",
+      "title": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "Superman"
+        },
+        "status": "confirmed",
+        "value": "Superman"
+      },
+      "week_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "4.0 مليون"
+        },
+        "status": "confirmed",
+        "value": 4000000
+      },
+      "week_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "70.0 ألف"
+        },
+        "status": "confirmed",
+        "value": 70000
+      },
+      "weeks_in_release": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "3.5 مليون"
+        },
+        "status": "confirmed",
+        "value": 3500000
+      },
+      "cum_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "64.3 ألف"
+        },
+        "status": "confirmed",
+        "value": 64300
+      },
+      "film_id": "ahmed-w-ahmed",
+      "first_reported_week": 2,
+      "rank": 4,
+      "rating": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "ahmed-w-ahmed/1",
+      "title": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "احمد واحمد"
+        },
+        "status": "confirmed",
+        "value": "احمد واحمد"
+      },
+      "week_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "3.5 مليون"
+        },
+        "status": "confirmed",
+        "value": 3500000
+      },
+      "week_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "63.9 ألف"
+        },
+        "status": "confirmed",
+        "value": 63900
+      },
+      "weeks_in_release": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "7.9 مليون"
+        },
+        "status": "confirmed",
+        "value": 7900000
+      },
+      "cum_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "153.3 ألف"
+        },
+        "status": "confirmed",
+        "value": 153300
+      },
+      "film_id": "jurassic-world-rebirth",
+      "rank": 5,
+      "rating": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "jurassic-world-rebirth/1",
+      "title": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "Jurassic World Rebirth"
+        },
+        "status": "confirmed",
+        "value": "Jurassic World Rebirth"
+      },
+      "week_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "2.0 مليون"
+        },
+        "status": "confirmed",
+        "value": 2000000
+      },
+      "week_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "39.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 39800
+      },
+      "weeks_in_release": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "1.6 مليون"
+        },
+        "status": "confirmed",
+        "value": 1600000
+      },
+      "cum_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "32.1 ألف"
+        },
+        "status": "confirmed",
+        "value": 32100
+      },
+      "film_id": "i-know-what-you-did-last-summer",
+      "rank": 6,
+      "rating": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "i-know-what-you-did-last-summer/1",
+      "title": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "I Know What You Did Last"
+        },
+        "status": "confirmed",
+        "value": "I Know What You Did Last"
+      },
+      "week_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "1.6 مليون"
+        },
+        "status": "confirmed",
+        "value": 1600000
+      },
+      "week_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "32.1 ألف"
+        },
+        "status": "confirmed",
+        "value": 32100
+      },
+      "weeks_in_release": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "18.4 مليون"
+        },
+        "status": "confirmed",
+        "value": 18400000
+      },
+      "cum_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "393.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 393500
+      },
+      "film_id": "dangerous-animals",
+      "rank": 7,
+      "rating": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "dangerous-animals/1",
+      "title": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "Dangerous Animals"
+        },
+        "status": "confirmed",
+        "value": "Dangerous Animals"
+      },
+      "week_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "1.5 مليون"
+        },
+        "status": "confirmed",
+        "value": 1500000
+      },
+      "week_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "33.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 33800
+      },
+      "weeks_in_release": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "7"
+        },
+        "status": "confirmed",
+        "value": 7
+      }
+    },
+    {
+      "country": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "1.1 مليون"
+        },
+        "status": "confirmed",
+        "value": 1100000
+      },
+      "cum_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "23.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 23500
+      },
+      "film_id": "smurfs",
+      "rank": 8,
+      "rating": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "PG"
+        },
+        "status": "confirmed",
+        "value": "PG"
+      },
+      "run_id": "smurfs/1",
+      "title": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "Smurfs"
+        },
+        "status": "confirmed",
+        "value": "Smurfs"
+      },
+      "week_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "1.1 مليون"
+        },
+        "status": "confirmed",
+        "value": 1100000
+      },
+      "week_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "23.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 23500
+      },
+      "weeks_in_release": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "34.9 مليون"
+        },
+        "status": "confirmed",
+        "value": 34900000
+      },
+      "cum_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "786.9 ألف"
+        },
+        "status": "confirmed",
+        "value": 786900
+      },
+      "film_id": "lilo-stitch",
+      "rank": 9,
+      "rating": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "PG"
+        },
+        "status": "confirmed",
+        "value": "PG"
+      },
+      "run_id": "lilo-stitch/1",
+      "title": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "Lilo & Stitch"
+        },
+        "status": "confirmed",
+        "value": "Lilo & Stitch"
+      },
+      "week_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "711.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 711700
+      },
+      "week_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "18.1 ألف"
+        },
+        "status": "confirmed",
+        "value": 18100
+      },
+      "weeks_in_release": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "9"
+        },
+        "status": "confirmed",
+        "value": 9
+      }
+    },
+    {
+      "country": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "JP"
+        },
+        "status": "confirmed",
+        "value": "JP"
+      },
+      "cum_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100000,
+        "printed": {
+          "37705f44472f": "1.8 مليون"
+        },
+        "status": "confirmed",
+        "value": 1800000
+      },
+      "cum_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "41.3 ألف"
+        },
+        "status": "confirmed",
+        "value": 41300
+      },
+      "film_id": "detective-conan-one-eyed-flashback",
+      "rank": 10,
+      "rating": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "detective-conan-one-eyed-flashback/1",
+      "title": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "Detective Conan: One-Eyed Flashback"
+        },
+        "status": "confirmed",
+        "value": "Detective Conan: One-Eyed Flashback"
+      },
+      "week_revenue": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "409.1 ألف"
+        },
+        "status": "confirmed",
+        "value": 409100
+      },
+      "week_tickets": {
+        "chosen": "37705f44472f",
+        "precision": 100,
+        "printed": {
+          "37705f44472f": "9.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 9800
+      },
+      "weeks_in_release": {
+        "chosen": "37705f44472f",
+        "printed": {
+          "37705f44472f": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    }
+  ],
+  "films_screened": {
+    "chosen": "37705f44472f",
+    "printed": {
+      "37705f44472f": "38"
+    },
+    "status": "confirmed",
+    "value": 38
+  },
+  "label_ar": "الأسبوع الثالث من يوليو",
+  "month": "2025-07",
+  "ordinal": 3,
+  "reads": [
+    "37705f44472f.a",
+    "37705f44472f.b"
+  ],
+  "revenue": {
+    "chosen": "37705f44472f",
+    "precision": 100000,
+    "printed": {
+      "37705f44472f": "26.0 مليون"
+    },
+    "status": "confirmed",
+    "value": 26000000
+  },
+  "sources": [
+    {
+      "current": true,
+      "id": "37705f44472f",
+      "lang": "ar",
+      "revision": 1,
+      "sha256": "37705f44472fa4cbe4505b67c30b65d078c434f2d54d0f929a2e4f78f3272c18"
+    }
+  ],
+  "start": "2025-07-13",
+  "state": "published",
+  "tickets": {
+    "chosen": "37705f44472f",
+    "precision": 100,
+    "printed": {
+      "37705f44472f": "517.4 ألف"
+    },
+    "status": "confirmed",
+    "value": 517400
+  }
+}

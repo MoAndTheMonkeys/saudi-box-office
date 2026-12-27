@@ -1,0 +1,15 @@
+---
+// A 2:3 box with the film's name in it, which the poster covers when it loads. The name always stands beside the box,
+// so the picture needs no words. The caller sets the box's width.
+import { filmTitle, posterOf, smallPoster, type Film } from "../lib/data";
+import type { Lang } from "../lib/fmt";
+/** `big`: the film page's sharp file; a poster cut from a report never shows wider than twice its own width. */
+interface Props { film: Film; lang: Lang; big?: boolean; eager?: boolean }
+const { film, lang, big = false, eager = big } = Astro.props;
+const p = posterOf(film.id);
+const src = p && (!big ? smallPoster(p) : p.url.replace("/t/p/w342/", "/t/p/w500/"));
+---
+<span class:list={["pbox", { big }]} style={big && p?.source === "printed" ? `max-inline-size:${p.width * 2}px` : undefined}>
+  <span aria-hidden="true" dir="auto">{filmTitle(film, lang)}</span>
+  {p && <img src={src} alt="" width={p.width} height={p.height} loading={eager ? "eager" : "lazy"} decoding="async" />}
+</span>

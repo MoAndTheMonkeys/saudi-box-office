@@ -1,0 +1,43 @@
+---
+import Skyline from "../../../components/Skyline.astro";
+import WeekView from "../../../components/WeekView.astro";
+import Figure from "../../../components/Figure.astro";
+import Base from "../../../layouts/Base.astro";
+import { byEnd, lastChecked, reports, weeks } from "../../../lib/data";
+import { lastCheck, LANGS, sar, t, weekLabel, weekRange, type Lang } from "../../../lib/fmt";
+import { href } from "../../../lib/ui";
+export const getStaticPaths = () => LANGS.flatMap((lang) => weeks.map((w) => ({ params: { lang, end: w.end_date }, props: { w } })));
+const lang = Astro.params.lang as Lang;
+const { w } = Astro.props;
+const r = byEnd.get(w.end_date);
+const checking = w.status === "checking";
+const label = `${weekLabel(w, lang)} · ${weekRange(w.end_date, lang)}`;
+const nearest = [
+  { name: t(lang, "The report before it", "التقرير السابق له"), week: reports.findLast((x) => x.end_date < w.end_date)! },
+  { name: t(lang, "The report after it", "التقرير التالي له"), week: reports.find((x) => x.end_date > w.end_date)! },
+];
+---
+{r ? (
+  <Base lang={lang} path={`week/${w.end_date}/`} active="weeks" card={`/cards/${lang}/week-${w.end_date}.png`} title={label}
+    description={t(lang, `Saudi box office, ${label}: market revenue ${sar(r.revenue.value!, lang, r.revenue.precision)} and the top 10 films.`, `شباك التذاكر السعودي، ${label}: إيرادات السوق ${sar(r.revenue.value!, lang, r.revenue.precision)} وأعلى 10 أفلام.`)}>
+    <WeekView lang={lang} report={r} />
+  </Base>
+) : (
+  <Base lang={lang} path={`week/${w.end_date}/`} active="weeks" title={label} noindex
+    description={checking ? t(lang, `The report for ${label} is being checked.`, `تقرير ${label} قيد المراجعة.`) : t(lang, `No report for ${label} is on the Saudi Film Commission's pages.`, `لا يوجد في صفحات هيئة الأفلام تقرير عن ${label}.`)}>
+    <Skyline lang={lang} end={w.end_date}><h1>{weekLabel(w, lang)}</h1><p class="note"><bdi>{weekRange(w.end_date, lang)}</bdi></p></Skyline>
+    <section>
+      <h2>{checking ? t(lang, "This week's report is being checked", "تقرير هذا الأسبوع قيد المراجعة") : t(lang, "No report for this week on the Commission's pages", "لا يوجد تقرير لهذا الأسبوع في صفحات الهيئة")}</h2>
+      <p class="note">{checking
+        ? t(lang, "Its figures appear here once an independent reading has audited them against the image.", "تظهر أرقامه هنا بعد أن تدققها قراءة مستقلة مقابل الصورة.")
+        : t(lang, "A missing report is not a week without cinema-going: the Commission may have published one that is no longer on its pages.", "غياب التقرير لا يعني غياب الجمهور، وقد تكون الهيئة نشرت تقريرًا لم يعد في صفحاتها.")}
+        {!checking && lastChecked && <> ({lastCheck(lastChecked, lang)})</>}</p>
+      <ul>{nearest.map(({ name, week }) => <li><small>{name}</small><a class="link" href={href(lang, `week/${week.end_date}/`)}><bdi>{weekRange(week.end_date, lang)}</bdi></a> <Figure lang={lang} end={week.end_date} path="revenue" money /></li>)}</ul>
+    </section>
+  </Base>
+)}
+<style>
+  ul { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-block-start: 24px }
+  small { display: block }
+  li :global(.fig) { margin-inline-start: 10px; font-weight: 600 }
+</style>

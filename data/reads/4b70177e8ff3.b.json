@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "22891362d108ff1198bdd193b178c7ec624f6cb1d62691a20ff3abceb13965f0",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "18.2M",
+        "cum_tickets": "332.2K",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Hadoota",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "12.5M",
+        "week_tickets": "232K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.4M",
+        "cum_tickets": "22.8K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.4M",
+        "week_tickets": "22.8K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "881.7K",
+        "cum_tickets": "19.3K",
+        "rank": 3,
+        "rating": "R15",
+        "title": "Traveler’s Hell",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "881.7K",
+        "week_tickets": "19.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.2M",
+        "cum_tickets": "49.9K",
+        "rank": 4,
+        "rating": "PG",
+        "title": "The Cat In The Hat",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "621.9K",
+        "week_tickets": "15.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1M",
+        "cum_tickets": "19.8K",
+        "rank": 5,
+        "rating": "R15",
+        "title": "How To Rob A Bank",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "524.2K",
+        "week_tickets": "9.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "987.4K",
+        "cum_tickets": "17.3K",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Ebenezer",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "503.2K",
+        "week_tickets": "9.3K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "487.9K",
+        "cum_tickets": "13.9K",
+        "rank": 7,
+        "rating": "R15",
+        "title": "OM – Chapter 1: Udhiram",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "487.9K",
+        "week_tickets": "13.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.7M",
+        "cum_tickets": "164.4K",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Clayface",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "453K",
+        "week_tickets": "9.6K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "386.9K",
+        "cum_tickets": "7.9K",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "Crypto",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "386.9K",
+        "week_tickets": "7.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "363.8K",
+        "cum_tickets": "5.5K",
+        "rank": 10,
+        "rating": "R15",
+        "title": "You Can See Everything",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "363.8K",
+        "week_tickets": "5.5K"
+      }
+    ],
+    "header": {
+      "date_range": "( 15 – 21 ) 2026",
+      "films_screened": "68",
+      "revenue": "20.1M",
+      "tickets": "389.5K",
+      "unsure": [],
+      "week_label": "Third Week of November"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "4b70177e8ff3b61c15c1d5a4e3585940132cb231785faa4630d935cf49801aa7"
+}

@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "9fe0143377687307d6bc0e77f0f1625f0b8387f56ae544fb666f004ba54d7a75",
+  "crop_version": 1,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "4.0 مليون",
+        "cum_tickets": "71.2 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "الشاطر",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "4.0 مليون",
+        "week_tickets": "71.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.8 مليون",
+        "cum_tickets": "114.2 ألف",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "The Fantastic Four: First Steps",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3.5 مليون",
+        "week_tickets": "61.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "33.7 مليون",
+        "cum_tickets": "557.2 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "F1 The Movie",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "3.2 مليون",
+        "week_tickets": "55.1 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "10.2 مليون",
+        "cum_tickets": "193.7 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "أحمد وأحمد",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "2.4 مليون",
+        "week_tickets": "47.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.5 مليون",
+        "cum_tickets": "133.3 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "I Know What You Did Last Summer",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.1 مليون",
+        "week_tickets": "46.0 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "26.7 مليون",
+        "cum_tickets": "594.5 ألف",
+        "rank": 6,
+        "rating": "PG12",
+        "title": "الزرفة",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.9 مليون",
+        "week_tickets": "61.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.5 مليون",
+        "cum_tickets": "27.4 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "The Naked Gun",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.5 مليون",
+        "week_tickets": "27.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "10.6 مليون",
+        "cum_tickets": "183.9 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Superman",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "937.5 ألف",
+        "week_tickets": "18.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.3 مليون",
+        "cum_tickets": "77.8 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "Smurfs",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "815.8 ألف",
+        "week_tickets": "20.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "772.4 ألف",
+        "cum_tickets": "16.2 ألف",
+        "rank": 10,
+        "rating": "PG",
+        "title": "The Bad Guys 2",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "772.4 ألف",
+        "week_tickets": "16.2 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(27 يوليو – 2 أغسطس) 2025",
+      "films_screened": "45",
+      "revenue": "25.2 مليون",
+      "tickets": "518.7 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الخامس من يوليو"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "cea5ef75df41b7f3ce73c92ba083e756a23d6fd625ab378bab134259797d6bba"
+}

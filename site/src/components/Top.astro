@@ -1,0 +1,13 @@
+---
+// "Top 5%": where a run's figure stands among every run, said only in the upper half. It links to what it means.
+import { topPct } from "../lib/bench";
+import { pct, t, type Lang } from "../lib/fmt";
+import { href } from "../lib/ui";
+interface Props { lang: Lang; kind: Parameters<typeof topPct>[0]; value: number | undefined }
+const { lang, kind, value } = Astro.props;
+const top = topPct(kind, value);
+---
+{top && <a class="top" href={`${href(lang, "faq/")}#top-pct`}>{t(lang, `Top ${top}%`, `أعلى ${pct(top, lang)}`)}</a>}
+<style>
+  .top { color: var(--fg); font-weight: 600 }
+</style>

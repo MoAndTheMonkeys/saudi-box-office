@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "eab8d844753ab4985a5d57c07903dff9df29ba393868d110490c7684c2b8f59b",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "14.6 مليون",
+        "cum_tickets": "270.4 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "الهنا اللي أنا فيه",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "6.5 مليون",
+        "week_tickets": "121.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "10.1 مليون",
+        "cum_tickets": "188.9 ألف",
+        "rank": 2,
+        "rating": "PG",
+        "title": "Mufasa: The Lion King",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "3.2 مليون",
+        "week_tickets": "63.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.2 مليون",
+        "cum_tickets": "108.9 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "Sonic The Hedgehog 3",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.9 مليون",
+        "week_tickets": "61.3 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "1.5 مليون",
+        "cum_tickets": "32.7 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "هوبال",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.5 مليون",
+        "week_tickets": "32.7 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.5 مليون",
+        "cum_tickets": "26.9 ألف",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "المستريحة",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "26.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "39.9 مليون",
+        "cum_tickets": "940.1 ألف",
+        "rank": 6,
+        "rating": "R15",
+        "title": "ولاد رزق 3",
+        "unsure": [],
+        "week_in_release": 19,
+        "week_revenue": "945.0 ألف",
+        "week_tickets": "63.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "920.0 ألف",
+        "cum_tickets": "15.9 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Nosferatu",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "920.0 ألف",
+        "week_tickets": "15.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "18.5 مليون",
+        "cum_tickets": "394.8 ألف",
+        "rank": 8,
+        "rating": "PG",
+        "title": "Moana 2",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "808.8 ألف",
+        "week_tickets": "19.7 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "3.3 مليون",
+        "cum_tickets": "69.4 ألف",
+        "rank": 9,
+        "rating": "R15",
+        "title": "ليل نهار",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "665.8 ألف",
+        "week_tickets": "14.3 ألف"
+      },
+      {
+        "country": "GB",
+        "cum_revenue": "1.0 مليون",
+        "cum_tickets": "18.0 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "We Live In Time",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "551.9 ألف",
+        "week_tickets": "9.7 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "29 ديسمبر -4 يناير 2025",
+      "films_screened": "44",
+      "revenue": "21.6 مليون",
+      "tickets": "474.0 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من يناير"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "0504cb1acd69d39ea9a6a26e03849a2ecc88880e6e98d404022d1ab0f602bac5"
+}

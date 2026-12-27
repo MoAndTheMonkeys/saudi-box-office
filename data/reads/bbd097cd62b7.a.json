@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "7d011932a261e53fff04a5250b3a6a308a9fbd374bea0008a79e929ea40f9a05",
+  "crop_version": 1,
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "6.0 مليون",
+        "cum_tickets": "98.7 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Joker: Folie A Deux",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "6.0 مليون",
+        "week_tickets": "98.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.8 مليون",
+        "cum_tickets": "37.0 ألف",
+        "rank": 2,
+        "rating": "PG",
+        "title": "The Wild Robot",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "949.6 ألف",
+        "week_tickets": "21.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.2 مليون",
+        "cum_tickets": "101.9 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Speak No Evil",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "700.9 ألف",
+        "week_tickets": "14.2 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "19.1 مليون",
+        "cum_tickets": "414.8 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "X مراتي",
+        "unsure": [],
+        "week_in_release": 10,
+        "week_revenue": "693.1 ألف",
+        "week_tickets": "15.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "28.6 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Never Let Go",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "616.2 ألف",
+        "week_tickets": "13.1 ألف"
+      },
+      {
+        "country": "FR",
+        "cum_revenue": "1.7 مليون",
+        "cum_tickets": "48.5 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Weekend In Taipei",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "351.4 ألف",
+        "week_tickets": "6.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "730.4 ألف",
+        "cum_tickets": "16.0 ألف",
+        "rank": 7,
+        "rating": "R15",
+        "title": "Bagman",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "338.1 ألف",
+        "week_tickets": "7.6 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "621.4 ألف",
+        "cum_tickets": "11.1 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "عاشق",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "243.4 ألف",
+        "week_tickets": "4.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "214.6 ألف",
+        "cum_tickets": "4.9 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Blue Light",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "214.6 ألف",
+        "week_tickets": "4.9 ألف"
+      },
+      {
+        "country": "BD",
+        "cum_revenue": "360.8 ألف",
+        "cum_tickets": "8.3 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "MR-9: Do Or Die",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "173.7 ألف",
+        "week_tickets": "4.1 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "29 سبتمبر-5 أكتوبر 2024",
+      "films_screened": "53",
+      "revenue": "11.6 مليون",
+      "tickets": "222.1 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من أكتوبر"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "bbd097cd62b787e4aeca45294605e8362f52b7a3d79285ec3952fbd3f338a22f"
+}

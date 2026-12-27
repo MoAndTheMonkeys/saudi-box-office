@@ -1,0 +1,138 @@
+{
+  "auditor": "grok",
+  "model": "grok-4.7",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "12.7 مليون",
+        "cum_tickets": "237.0 ألف",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Venom: The Last Dance",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "3.6 مليون",
+        "week_tickets": "70.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "15.6 مليون",
+        "cum_tickets": "351.1 ألف",
+        "rank": 2,
+        "rating": "PG",
+        "title": "The Wild Robot",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "2.0 مليون",
+        "week_tickets": "47.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.8 مليون",
+        "cum_tickets": "30.7 ألف",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "Red One",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "30.7 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.7 مليون",
+        "cum_tickets": "30.9 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "آل شنب",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "863.7 ألف",
+        "week_tickets": "16.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.3 مليون",
+        "cum_tickets": "104.3 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Smile 2",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "822.0 ألف",
+        "week_tickets": "17.5 ألف"
+      },
+      {
+        "country": "GB",
+        "cum_revenue": "558.4 ألف",
+        "cum_tickets": "10.6 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Canary Black",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "558.4 ألف",
+        "week_tickets": "10.6 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "506.6 ألف",
+        "cum_tickets": "9.8 ألف",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "وداعاً حمدي",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "506.6 ألف",
+        "week_tickets": "9.8 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "528.3 ألف",
+        "cum_tickets": "13.4 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Lucky Baskhar",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "219.0 ألف",
+        "week_tickets": "5.5 ألف"
+      },
+      {
+        "country": "CN",
+        "cum_revenue": "412.8 ألف",
+        "cum_tickets": "9.8 ألف",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "Panda Plan",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "209.0 ألف",
+        "week_tickets": "5.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "365.2 ألف",
+        "cum_tickets": "7.4 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Cellar Door",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "155.2 ألف",
+        "week_tickets": "3.3 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "2024 (9-3)",
+      "films_screened": "56",
+      "revenue": "11.9 مليون",
+      "tickets": "244.0 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من نوفمبر"
+    }
+  },
+  "source": "ae60d116cb575d63d6de0ebc05fcd3d5fbc8692406fedc6797ad3233651ae147",
+  "taken": "2026-12-07"
+}

@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "d471e10ebedaffd789fb14a7720c4025e8673b7382b9d50f5e4e3ef3efe5a2a0",
+  "crop_version": 1,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "9.1 مليون",
+        "cum_tickets": "145.9 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "9.1 مليون",
+        "week_tickets": "145.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "5.2 مليون",
+        "cum_tickets": "97.9 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "إبن مين فيهم",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.9 مليون",
+        "week_tickets": "56.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "31.5 مليون",
+        "cum_tickets": "662.3 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "Toy Story 5",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "2.5 مليون",
+        "week_tickets": "60.1 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "12.7 مليون",
+        "cum_tickets": "239.0 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "صقر وكناريا",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "2.3 مليون",
+        "week_tickets": "47.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.0 مليون",
+        "cum_tickets": "78.0 ألف",
+        "rank": 5,
+        "rating": "PG12",
+        "title": "Moana",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.0 مليون",
+        "week_tickets": "42.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.8 مليون",
+        "cum_tickets": "77.6 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Evil Dead Burn",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.9 مليون",
+        "week_tickets": "41.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.6 مليون",
+        "cum_tickets": "29.9 ألف",
+        "rank": 7,
+        "rating": "R15",
+        "title": "شمشون ودليلة",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "29.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.1 مليون",
+        "cum_tickets": "124.2 ألف",
+        "rank": 8,
+        "rating": "PG",
+        "title": "Minions & Monsters",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "26.0 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "44.5 مليون",
+        "cum_tickets": "860.2 ألف",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "7 Dogs",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "678.5 ألف",
+        "week_tickets": "19.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "26.5 مليون",
+        "cum_tickets": "518.4 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Obsession",
+        "unsure": [],
+        "week_in_release": 9,
+        "week_revenue": "617.6 ألف",
+        "week_tickets": "13.8 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "( 12 - 18 ) 2026",
+      "films_screened": "53",
+      "revenue": "26.6 مليون",
+      "tickets": "527.1 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من يوليو"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "d59dc75f6d6271726c4774dc794189441b6f660038fe0e6c3faf32226b32f478"
+}

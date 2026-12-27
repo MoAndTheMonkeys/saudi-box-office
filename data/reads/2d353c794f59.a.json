@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "e9227f8c4cb32d2bfb0443110b78edbfca966ff66cd3e1cea9de1c020a90b9c9",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "5.4 مليون",
+        "cum_tickets": "86.8 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Gladiator II",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "5.4 مليون",
+        "week_tickets": "86.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "16.2 مليون",
+        "cum_tickets": "314.4 ألف",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "Venom: The Last Dance",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "3.4 مليون",
+        "week_tickets": "76.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "18.3 مليون",
+        "cum_tickets": "417.7 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "The Wild Robot",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "2.7 مليون",
+        "week_tickets": "65.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.2 مليون",
+        "cum_tickets": "82.2 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "Red One",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.4 مليون",
+        "week_tickets": "50.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.4 مليون",
+        "cum_tickets": "47.0 ألف",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "الهوى سلطان",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.4 مليون",
+        "week_tickets": "47.0 ألف"
+      },
+      {
+        "country": "GB",
+        "cum_revenue": "1.4 مليون",
+        "cum_tickets": "28.1 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Canary Black",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "788.0 ألف",
+        "week_tickets": "17.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "26.1 ألف",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "وداعاً حمدي",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "754.7 ألف",
+        "week_tickets": "16.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.0 مليون",
+        "cum_tickets": "121.3 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Smile 2",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "713.9 ألف",
+        "week_tickets": "16.6 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.2 مليون",
+        "cum_tickets": "42.0 ألف",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "آل شنب",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "508.6 ألف",
+        "week_tickets": "10.8 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "357.9 ألف",
+        "cum_tickets": "9.2 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Kanguva",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "357.9 ألف",
+        "week_tickets": "9.2 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(10-16) 2024",
+      "films_screened": "49",
+      "revenue": "20.6 مليون",
+      "tickets": "427.8 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من نوفمبر"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "2d353c794f594e42ea3439234793c3c7131595c391d97ef039ec562f7f35cda8"
+}

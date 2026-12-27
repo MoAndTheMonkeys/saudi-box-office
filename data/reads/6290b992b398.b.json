@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "019372de3d2b1347b0a56a27ae80cd067a065fb31cfe415e53bd8ee00cdc04a6",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "5.7M",
+        "cum_tickets": "100.2K",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Hadoota",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "5.7M",
+        "week_tickets": "100.2K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.3M",
+        "cum_tickets": "154.8K",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Clayface",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.2M",
+        "week_tickets": "23.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.6M",
+        "cum_tickets": "68.3K",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "The Mongoose",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "805.7K",
+        "week_tickets": "16.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.6M",
+        "cum_tickets": "34.5K",
+        "rank": 4,
+        "rating": "PG",
+        "title": "The Cat In The Hat",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "691.7K",
+        "week_tickets": "15.8K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "582.3K",
+        "cum_tickets": "10.2K",
+        "rank": 5,
+        "rating": "R15",
+        "title": "How To Rob A Bank",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "582.3K",
+        "week_tickets": "10.2K"
+      },
+      {
+        "country": "JP",
+        "cum_revenue": "1.3M",
+        "cum_tickets": "22.1K",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Godzilla Minus Zero",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "517.9K",
+        "week_tickets": "9.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "484.2K",
+        "cum_tickets": "8.1K",
+        "rank": 7,
+        "rating": "R15",
+        "title": "Ebenezer",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "484.2K",
+        "week_tickets": "8.1K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "1.1M",
+        "cum_tickets": "31K",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Scene",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "428.7K",
+        "week_tickets": "12.8K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "796.8K",
+        "cum_tickets": "13.5K",
+        "rank": 9,
+        "rating": "R18",
+        "title": "The Shawshank Redemption (Re-release)",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "370.2K",
+        "week_tickets": "6.9K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.2M",
+        "cum_tickets": "41.8K",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Wala Kan Ala El-Bal",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "356.6K",
+        "week_tickets": "7.6K"
+      }
+    ],
+    "header": {
+      "date_range": "( 8 – 14 ) 2026",
+      "films_screened": "55",
+      "revenue": "13.1M",
+      "tickets": "253.5K",
+      "unsure": [],
+      "week_label": "Second Week of November"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "6290b992b398369b68479db1c7fd6dd451d299ff9eff0c66626426abb4812502"
+}

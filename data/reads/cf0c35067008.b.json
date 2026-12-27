@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "50959deab0c53ff5dba61689cf08815f978c647e64322f38f9afff2243edc940",
+  "crop_version": 1,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "17.0M",
+        "cum_tickets": "314.0K",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Spider-Man: Brand New Day",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "17.0M",
+        "week_tickets": "314.0K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "41.2M",
+        "cum_tickets": "693.3K",
+        "rank": 2,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "15.0M",
+        "week_tickets": "263.3K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "10.6M",
+        "cum_tickets": "216.1K",
+        "rank": 3,
+        "rating": "R15",
+        "title": "خلي بالك من نفسك",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "6.7M",
+        "week_tickets": "140.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "34.4M",
+        "cum_tickets": "734.9K",
+        "rank": 4,
+        "rating": "PG",
+        "title": "Toy Story 5",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "1.4M",
+        "week_tickets": "35.0K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "14.9M",
+        "cum_tickets": "286.6K",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "صقر وكناريا",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "896.0K",
+        "week_tickets": "19.8K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "3.8M",
+        "cum_tickets": "74.7K",
+        "rank": 6,
+        "rating": "R15",
+        "title": "شمشون ودليلة",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "658.2K",
+        "week_tickets": "13.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.4M",
+        "cum_tickets": "111.3K",
+        "rank": 7,
+        "rating": "PG12",
+        "title": "Moana",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "587.5K",
+        "week_tickets": "14.4K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "7.0M",
+        "cum_tickets": "132.8K",
+        "rank": 8,
+        "rating": "R18",
+        "title": "إبن مين فيهم",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "534.4K",
+        "week_tickets": "10.8K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.2M",
+        "cum_tickets": "153.5K",
+        "rank": 9,
+        "rating": "PG",
+        "title": "Minions & Monsters",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "534.2K",
+        "week_tickets": "13.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.8M",
+        "cum_tickets": "102.9K",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Evil Dead Burn",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "432.3K",
+        "week_tickets": "10.0K"
+      }
+    ],
+    "header": {
+      "date_range": "(26 يوليو - 1 أغسطس) 2026",
+      "films_screened": "39",
+      "revenue": "44.7 مليون",
+      "tickets": "861.6 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الخامس من يوليو"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "cf0c35067008f1698681a166117b56922bb29b2c8e078cf971ed53c0a6b88d48"
+}

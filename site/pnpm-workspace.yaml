@@ -1,0 +1,6 @@
+minimumReleaseAgeExclude:
+  - '@fontsource/ibm-plex-sans-arabic@5.3.1'
+# wrangler's helpers want to run install scripts; a static-files deploy needs neither, so both are refused by name.
+allowBuilds:
+  esbuild: false
+  workerd: false

@@ -1,0 +1,138 @@
+{
+  "auditor": "claude",
+  "model": "claude-fable-5-2",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "2.1M",
+        "cum_tickets": "48.3K",
+        "rank": 5,
+        "rating": "PG12",
+        "title": "Hexed",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "454.3K",
+        "week_tickets": "10.8K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "5M",
+        "cum_tickets": "119.2K",
+        "rank": 4,
+        "rating": "R15",
+        "title": "جحيم العابرين",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "589.9K",
+        "week_tickets": "14.8K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.2M",
+        "cum_tickets": "92.7K",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "599.3K",
+        "week_tickets": "11.3K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "37.5M",
+        "cum_tickets": "703.7K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "حدوتة",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "3.1M",
+        "week_tickets": "62.2K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "41.3M",
+        "cum_tickets": "904.3K",
+        "rank": 1,
+        "rating": "R18",
+        "title": "العيون الساهرة",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "32.9M",
+        "week_tickets": "730.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "142.2K",
+        "cum_tickets": "3.1K",
+        "rank": 10,
+        "rating": "R15",
+        "title": "As Good as Dead 2",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "142.2K",
+        "week_tickets": "3.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "64.3M",
+        "cum_tickets": "1.3M",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "Spider-Man: Brand New Day",
+        "unsure": [],
+        "week_in_release": 20,
+        "week_revenue": "156.4K",
+        "week_tickets": "3.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "540.3K",
+        "cum_tickets": "14.8K",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Dune: Part Two Re-release (2024)",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "162.6K",
+        "week_tickets": "2.8K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "622.2K",
+        "cum_tickets": "19.0K",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Mayan Beyond The Shadows",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "279.2K",
+        "week_tickets": "8.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.5M",
+        "cum_tickets": "37.8K",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Focker In-Law",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "401.3K",
+        "week_tickets": "6.7K"
+      }
+    ],
+    "header": {
+      "date_range": "( 6 - 12 ) 2026",
+      "films_screened": "47",
+      "revenue": "40.0 مليون",
+      "tickets": "880.4 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من ديسمبر"
+    }
+  },
+  "source": "047020949fef424d79b71c4e4901c40cbbdc2f6f7b257dcb4cfe7f6bfa4e4d96",
+  "taken": "2026-12-14"
+}

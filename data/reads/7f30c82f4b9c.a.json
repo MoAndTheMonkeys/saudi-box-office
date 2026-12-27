@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "2b9a7aa6602bef07aad9341b0a916eb3a51636be98de629e995589c0b9983563",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "11.8 مليون",
+        "cum_tickets": "216.5 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "سيكو سيكو",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "3.0 مليون",
+        "week_tickets": "54.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.7 مليون",
+        "cum_tickets": "44.8 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Final Destination: Bloodlines",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.4 مليون",
+        "week_tickets": "39.6 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "13.0 مليون",
+        "cum_tickets": "261.9 ألف",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "إسعاف",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "39.8 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "2.7 مليون",
+        "cum_tickets": "55.4 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "فخر السويدي",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "32.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.5 مليون",
+        "cum_tickets": "147.1 ألف",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "Thunderbolts*",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "28.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.6 مليون",
+        "cum_tickets": "117.2 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Sinners",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "917.7 ألف",
+        "week_tickets": "17.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.8 مليون",
+        "cum_tickets": "98.3 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "The Accountant 2",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "763.8 ألف",
+        "week_tickets": "13.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.4 مليون",
+        "cum_tickets": "95.6 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Until Dawn",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "746.0 ألف",
+        "week_tickets": "16.5 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "26.9 مليون",
+        "cum_tickets": "588.4 ألف",
+        "rank": 9,
+        "rating": "PG12",
+        "title": "شباب البومب 2",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "536.9 ألف",
+        "week_tickets": "14.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "19.0 مليون",
+        "cum_tickets": "402.7 ألف",
+        "rank": 10,
+        "rating": "PG12",
+        "title": "A Minecraft Movie",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "447.0 ألف",
+        "week_tickets": "10.7 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(11-17) 2025",
+      "films_screened": "45",
+      "revenue": "15.3 مليون",
+      "tickets": "300.9 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من مايو"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "7f30c82f4b9c7aba9c7065e9c9ffb970cc53c8d77195031bf56f79d44fec6cb9"
+}

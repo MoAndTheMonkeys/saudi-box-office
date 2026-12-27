@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "9.3M",
+        "cum_tickets": "173.1K",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "مطلوب عائليا",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.4M",
+        "week_tickets": "46.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.3M",
+        "cum_tickets": "64.5K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "Whalefall",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.9M",
+        "week_tickets": "37.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.8M",
+        "cum_tickets": "31.9K",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Clayface",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.8M",
+        "week_tickets": "31.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.5M",
+        "cum_tickets": "139.0K",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Verity",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.7M",
+        "week_tickets": "26.6K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "3.3M",
+        "cum_tickets": "86.8K",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Jailer 2",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "945.3K",
+        "week_tickets": "26.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "19M",
+        "cum_tickets": "378.9K",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Resident Evil",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "803.4K",
+        "week_tickets": "17.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.4M",
+        "cum_tickets": "90.0K",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Other Mommy",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "757.7K",
+        "week_tickets": "16.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.3M",
+        "cum_tickets": "181.9K",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "Heart Of The Beast",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "678.6K",
+        "week_tickets": "13.2K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.4M",
+        "cum_tickets": "23.8K",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "Street Fighter",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "444.9K",
+        "week_tickets": "8.3K"
+      },
+      {
+        "country": "KR",
+        "cum_revenue": "316.5K",
+        "cum_tickets": "6.5K",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Train To Busan (Re:2026)",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "316.5K",
+        "week_tickets": "6.5K"
+      }
+    ],
+    "header": {
+      "date_range": "( 18 - 24 ) 2026",
+      "films_screened": "54",
+      "revenue": "13.5 مليون",
+      "tickets": "267.4 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من أكتوبر"
+    }
+  },
+  "source": "b0f865f372642e2216a7042293ff39071c2746bd68ef41c087cfc1609b1279e2",
+  "taken": "2026-12-07"
+}

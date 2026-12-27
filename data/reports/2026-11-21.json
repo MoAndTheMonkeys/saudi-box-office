@@ -1,0 +1,883 @@
+{
+  "audited": {
+    "4b70177e8ff3": [
+      "claude",
+      "codex"
+    ],
+    "7399d5d41c62": [
+      "claude",
+      "codex"
+    ]
+  },
+  "checks": [],
+  "end_date": "2026-11-21",
+  "entries": [
+    {
+      "country": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "EG",
+          "7399d5d41c62": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100000,
+        "printed": {
+          "4b70177e8ff3": "18.2M",
+          "7399d5d41c62": "18.2M"
+        },
+        "status": "confirmed",
+        "value": 18200000
+      },
+      "cum_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "332.2K",
+          "7399d5d41c62": "332.2K"
+        },
+        "status": "confirmed",
+        "value": 332200
+      },
+      "film_id": "hadoota",
+      "rank": 1,
+      "rating": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "PG15",
+          "7399d5d41c62": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "hadoota/1",
+      "title": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "Hadoota",
+          "7399d5d41c62": "حدوتة"
+        },
+        "status": "confirmed",
+        "value": "حدوتة"
+      },
+      "week_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100000,
+        "printed": {
+          "4b70177e8ff3": "12.5M",
+          "7399d5d41c62": "12.5M"
+        },
+        "status": "confirmed",
+        "value": 12500000
+      },
+      "week_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "232K",
+          "7399d5d41c62": "232.0K"
+        },
+        "status": "confirmed",
+        "value": 232000
+      },
+      "weeks_in_release": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "2",
+          "7399d5d41c62": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "US",
+          "7399d5d41c62": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100000,
+        "printed": {
+          "4b70177e8ff3": "1.4M",
+          "7399d5d41c62": "1.4M"
+        },
+        "status": "confirmed",
+        "value": 1400000
+      },
+      "cum_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "22.8K",
+          "7399d5d41c62": "22.8K"
+        },
+        "status": "confirmed",
+        "value": 22800
+      },
+      "film_id": "the-hunger-games-sunrise-on-the-reaping",
+      "rank": 2,
+      "rating": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "PG15",
+          "7399d5d41c62": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "the-hunger-games-sunrise-on-the-reaping/1",
+      "title": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "The Hunger Games: Sunrise on the Reaping",
+          "7399d5d41c62": "The Hunger Games: Sunrise on the Reaping"
+        },
+        "status": "confirmed",
+        "value": "The Hunger Games: Sunrise on the Reaping"
+      },
+      "week_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100000,
+        "printed": {
+          "4b70177e8ff3": "1.4M",
+          "7399d5d41c62": "1.4M"
+        },
+        "status": "confirmed",
+        "value": 1400000
+      },
+      "week_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "22.8K",
+          "7399d5d41c62": "22.8K"
+        },
+        "status": "confirmed",
+        "value": 22800
+      },
+      "weeks_in_release": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "1",
+          "7399d5d41c62": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "SA",
+          "7399d5d41c62": "SA"
+        },
+        "status": "confirmed",
+        "value": "SA"
+      },
+      "cum_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "881.7K",
+          "7399d5d41c62": "881.7K"
+        },
+        "status": "confirmed",
+        "value": 881700
+      },
+      "cum_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "19.3K",
+          "7399d5d41c62": "19.3K"
+        },
+        "status": "confirmed",
+        "value": 19300
+      },
+      "film_id": "travelers-hell",
+      "rank": 3,
+      "rating": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "R15",
+          "7399d5d41c62": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "travelers-hell/1",
+      "title": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "Traveler's Hell",
+          "7399d5d41c62": "جحيم العابرين"
+        },
+        "status": "confirmed",
+        "value": "جحيم العابرين"
+      },
+      "week_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "881.7K",
+          "7399d5d41c62": "881.7K"
+        },
+        "status": "confirmed",
+        "value": 881700
+      },
+      "week_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "19.3K",
+          "7399d5d41c62": "19.3K"
+        },
+        "status": "confirmed",
+        "value": 19300
+      },
+      "weeks_in_release": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "1",
+          "7399d5d41c62": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "US",
+          "7399d5d41c62": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100000,
+        "printed": {
+          "4b70177e8ff3": "2.2M",
+          "7399d5d41c62": "2.2M"
+        },
+        "status": "confirmed",
+        "value": 2200000
+      },
+      "cum_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "49.9K",
+          "7399d5d41c62": "49.9K"
+        },
+        "status": "confirmed",
+        "value": 49900
+      },
+      "film_id": "the-cat-in-the-hat",
+      "rank": 4,
+      "rating": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "PG",
+          "7399d5d41c62": "PG"
+        },
+        "status": "confirmed",
+        "value": "PG"
+      },
+      "run_id": "the-cat-in-the-hat/1",
+      "title": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "The Cat In The Hat",
+          "7399d5d41c62": "The Cat In The Hat"
+        },
+        "status": "confirmed",
+        "value": "The Cat In The Hat"
+      },
+      "week_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "621.9K",
+          "7399d5d41c62": "621.9K"
+        },
+        "status": "confirmed",
+        "value": 621900
+      },
+      "week_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "15.4K",
+          "7399d5d41c62": "15.4K"
+        },
+        "status": "confirmed",
+        "value": 15400
+      },
+      "weeks_in_release": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "3",
+          "7399d5d41c62": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "US",
+          "7399d5d41c62": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100000,
+        "printed": {
+          "4b70177e8ff3": "1.1M",
+          "7399d5d41c62": "1.1M"
+        },
+        "status": "confirmed",
+        "value": 1100000
+      },
+      "cum_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "19.8K",
+          "7399d5d41c62": "19.8K"
+        },
+        "status": "confirmed",
+        "value": 19800
+      },
+      "film_id": "how-to-rob-a-bank",
+      "rank": 5,
+      "rating": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "R15",
+          "7399d5d41c62": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "how-to-rob-a-bank/1",
+      "title": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "How To Rob A Bank",
+          "7399d5d41c62": "How To Rob A Bank"
+        },
+        "status": "confirmed",
+        "value": "How To Rob A Bank"
+      },
+      "week_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "524.2K",
+          "7399d5d41c62": "524.2K"
+        },
+        "status": "confirmed",
+        "value": 524200
+      },
+      "week_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "9.5K",
+          "7399d5d41c62": "9.5K"
+        },
+        "status": "confirmed",
+        "value": 9500
+      },
+      "weeks_in_release": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "2",
+          "7399d5d41c62": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "US",
+          "7399d5d41c62": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "987.4K",
+          "7399d5d41c62": "987.4K"
+        },
+        "status": "confirmed",
+        "value": 987400
+      },
+      "cum_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "17.3K",
+          "7399d5d41c62": "17.3K"
+        },
+        "status": "confirmed",
+        "value": 17300
+      },
+      "film_id": "ebenezer",
+      "rank": 6,
+      "rating": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "R15",
+          "7399d5d41c62": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "ebenezer/1",
+      "title": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "Ebenezer",
+          "7399d5d41c62": "Ebenezer"
+        },
+        "status": "confirmed",
+        "value": "Ebenezer"
+      },
+      "week_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "503.2K",
+          "7399d5d41c62": "503.2K"
+        },
+        "status": "confirmed",
+        "value": 503200
+      },
+      "week_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "9.3K",
+          "7399d5d41c62": "9.3K"
+        },
+        "status": "confirmed",
+        "value": 9300
+      },
+      "weeks_in_release": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "2",
+          "7399d5d41c62": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "IN",
+          "7399d5d41c62": "IN"
+        },
+        "status": "confirmed",
+        "value": "IN"
+      },
+      "cum_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "487.9K",
+          "7399d5d41c62": "487.9K"
+        },
+        "status": "confirmed",
+        "value": 487900
+      },
+      "cum_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "13.9K",
+          "7399d5d41c62": "13.9K"
+        },
+        "status": "confirmed",
+        "value": 13900
+      },
+      "film_id": "om-chapter-1-udhiram",
+      "rank": 7,
+      "rating": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "R15",
+          "7399d5d41c62": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "om-chapter-1-udhiram/1",
+      "title": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "OM – Chapter 1: Udhiram",
+          "7399d5d41c62": "OM – Chapter 1: Udhiram"
+        },
+        "status": "confirmed",
+        "value": "OM – Chapter 1: Udhiram"
+      },
+      "week_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "487.9K",
+          "7399d5d41c62": "487.9K"
+        },
+        "status": "confirmed",
+        "value": 487900
+      },
+      "week_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "13.9K",
+          "7399d5d41c62": "13.9K"
+        },
+        "status": "confirmed",
+        "value": 13900
+      },
+      "weeks_in_release": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "1",
+          "7399d5d41c62": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "US",
+          "7399d5d41c62": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100000,
+        "printed": {
+          "4b70177e8ff3": "8.7M",
+          "7399d5d41c62": "8.7M"
+        },
+        "status": "confirmed",
+        "value": 8700000
+      },
+      "cum_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "164.4K",
+          "7399d5d41c62": "164.4K"
+        },
+        "status": "confirmed",
+        "value": 164400
+      },
+      "film_id": "clayface",
+      "rank": 8,
+      "rating": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "R18",
+          "7399d5d41c62": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "clayface/1",
+      "title": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "Clayface",
+          "7399d5d41c62": "Clayface"
+        },
+        "status": "confirmed",
+        "value": "Clayface"
+      },
+      "week_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "453K",
+          "7399d5d41c62": "453.0K"
+        },
+        "status": "confirmed",
+        "value": 453000
+      },
+      "week_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "9.6K",
+          "7399d5d41c62": "9.6K"
+        },
+        "status": "confirmed",
+        "value": 9600
+      },
+      "weeks_in_release": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "5",
+          "7399d5d41c62": "5"
+        },
+        "status": "confirmed",
+        "value": 5
+      }
+    },
+    {
+      "country": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "EG",
+          "7399d5d41c62": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "386.9K",
+          "7399d5d41c62": "386.9K"
+        },
+        "status": "confirmed",
+        "value": 386900
+      },
+      "cum_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "7.9K",
+          "7399d5d41c62": "7.9K"
+        },
+        "status": "confirmed",
+        "value": 7900
+      },
+      "film_id": "crypto",
+      "rank": 9,
+      "rating": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "PG15",
+          "7399d5d41c62": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "crypto/1",
+      "title": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "Crypto",
+          "7399d5d41c62": "كريبتو"
+        },
+        "status": "confirmed",
+        "value": "كريبتو"
+      },
+      "week_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "386.9K",
+          "7399d5d41c62": "386.9K"
+        },
+        "status": "confirmed",
+        "value": 386900
+      },
+      "week_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "7.9K",
+          "7399d5d41c62": "7.9K"
+        },
+        "status": "confirmed",
+        "value": 7900
+      },
+      "weeks_in_release": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "1",
+          "7399d5d41c62": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "US",
+          "7399d5d41c62": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "363.8K",
+          "7399d5d41c62": "363.8K"
+        },
+        "status": "confirmed",
+        "value": 363800
+      },
+      "cum_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "5.5K",
+          "7399d5d41c62": "5.5K"
+        },
+        "status": "confirmed",
+        "value": 5500
+      },
+      "film_id": "you-can-see-everything",
+      "rank": 10,
+      "rating": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "R15",
+          "7399d5d41c62": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "you-can-see-everything/1",
+      "title": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "You Can See Everything",
+          "7399d5d41c62": "You Can See Everything"
+        },
+        "status": "confirmed",
+        "value": "You Can See Everything"
+      },
+      "week_revenue": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "363.8K",
+          "7399d5d41c62": "363.8K"
+        },
+        "status": "confirmed",
+        "value": 363800
+      },
+      "week_tickets": {
+        "chosen": "7399d5d41c62",
+        "precision": 100,
+        "printed": {
+          "4b70177e8ff3": "5.5K",
+          "7399d5d41c62": "5.5K"
+        },
+        "status": "confirmed",
+        "value": 5500
+      },
+      "weeks_in_release": {
+        "chosen": "7399d5d41c62",
+        "printed": {
+          "4b70177e8ff3": "1",
+          "7399d5d41c62": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    }
+  ],
+  "films_screened": {
+    "chosen": "7399d5d41c62",
+    "printed": {
+      "4b70177e8ff3": "68",
+      "7399d5d41c62": "68"
+    },
+    "status": "confirmed",
+    "value": 68
+  },
+  "label_ar": "الأسبوع الثالث من نوفمبر",
+  "label_en": "Third Week of November 2026",
+  "month": "2026-11",
+  "ordinal": 3,
+  "reads": [
+    "7399d5d41c62.a",
+    "7399d5d41c62.b",
+    "4b70177e8ff3.a",
+    "4b70177e8ff3.b"
+  ],
+  "revenue": {
+    "chosen": "7399d5d41c62",
+    "precision": 100000,
+    "printed": {
+      "4b70177e8ff3": "20.1M",
+      "7399d5d41c62": "20.1 مليون"
+    },
+    "status": "confirmed",
+    "value": 20100000
+  },
+  "sources": [
+    {
+      "current": true,
+      "id": "7399d5d41c62",
+      "lang": "ar",
+      "revision": 1,
+      "sha256": "7399d5d41c6298cf1161dc81d896a58da87dd4bdb5a490fdddee0298bfe9131b"
+    },
+    {
+      "current": true,
+      "id": "4b70177e8ff3",
+      "lang": "en",
+      "revision": 1,
+      "sha256": "4b70177e8ff3b61c15c1d5a4e3585940132cb231785faa4630d935cf49801aa7"
+    }
+  ],
+  "start": "2026-11-15",
+  "state": "published",
+  "tickets": {
+    "chosen": "7399d5d41c62",
+    "precision": 100,
+    "printed": {
+      "4b70177e8ff3": "389.5K",
+      "7399d5d41c62": "389.5 ألف"
+    },
+    "status": "confirmed",
+    "value": 389500
+  }
+}

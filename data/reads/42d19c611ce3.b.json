@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "befc9ed9dd2285757623257ced5bd81118cf7ef7de9ebb5b12fb270630c70719",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "21.4 مليون",
+        "cum_tickets": "458.1 ألف",
+        "rank": 1,
+        "rating": "PG12",
+        "title": "شباب البومب 2",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "2.8 مليون",
+        "week_tickets": "64.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "15.1 مليون",
+        "cum_tickets": "272.7 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "A Working Man",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "2.4 مليون",
+        "week_tickets": "45.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "14.1 مليون",
+        "cum_tickets": "290.1 ألف",
+        "rank": 3,
+        "rating": "PG12",
+        "title": "A Minecraft Movie",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.2 مليون",
+        "week_tickets": "48.9 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "1.8 مليون",
+        "cum_tickets": "32.5 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "إسعاف",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "32.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.3 مليون",
+        "cum_tickets": "54.8 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "The Amateur",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "26.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "834.5 ألف",
+        "cum_tickets": "15.8 ألف",
+        "rank": 6,
+        "rating": "PG",
+        "title": "Disney's Snow White",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "834.5 ألف",
+        "week_tickets": "15.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "819.0 ألف",
+        "cum_tickets": "13.0 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Sinners",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "819.0 ألف",
+        "week_tickets": "13.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "6.5 مليون",
+        "cum_tickets": "126.3 ألف",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "الصفا ثانوية البنات",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "772.8 ألف",
+        "week_tickets": "15.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "852.3 ألف",
+        "cum_tickets": "16.3 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "نجوم الساحل",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "395.4 ألف",
+        "week_tickets": "7.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "358.3 ألف",
+        "cum_tickets": "7.0 ألف",
+        "rank": 10,
+        "rating": "R15",
+        "title": "The Monkey",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "358.3 ألف",
+        "week_tickets": "7.0 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(13-19) 2025",
+      "films_screened": "46",
+      "revenue": "15.5 مليون",
+      "tickets": "309.6 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من أبريل"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "42d19c611ce365eb8da3b69b19d64899b1971c820ae613309c331704947477c2"
+}

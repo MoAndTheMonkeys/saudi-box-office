@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "6.0 مليون",
+        "cum_tickets": "102.6 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "طلقني",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3.5 مليون",
+        "week_tickets": "60.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.9 مليون",
+        "cum_tickets": "111.9 ألف",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "Avatar: Fire And Ash",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "29.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.7 مليون",
+        "cum_tickets": "48.5 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "Anaconda",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "29.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.0 مليون",
+        "cum_tickets": "44.6 ألف",
+        "rank": 4,
+        "rating": "PG",
+        "title": "The Spongebob Movie: Search For Squarepants",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.0 مليون",
+        "week_tickets": "24.2 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "4.8 مليون",
+        "cum_tickets": "72.0 ألف",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "الست",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "845.1 ألف",
+        "week_tickets": "12.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "12.2 مليون",
+        "cum_tickets": "263.2 ألف",
+        "rank": 6,
+        "rating": "PG",
+        "title": "Zootropolis 2",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "677.5 ألف",
+        "week_tickets": "16.3 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "29.9 مليون",
+        "cum_tickets": "543.9 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "السلم والثعبان",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "614.0 ألف",
+        "week_tickets": "12.8 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "751.4 ألف",
+        "cum_tickets": "19.3 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Sarvam Maya",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "416.7 ألف",
+        "week_tickets": "10.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "665.0 ألف",
+        "cum_tickets": "11.9 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Nuremberg",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "377.0 ألف",
+        "week_tickets": "6.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.7 مليون",
+        "cum_tickets": "135.1 ألف",
+        "rank": 10,
+        "rating": "R15",
+        "title": "Five Nights At Freddy's 2",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "265.4 ألف",
+        "week_tickets": "5.9 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(28 ديسمبر - 3 يناير) 2025-2026",
+      "films_screened": "33",
+      "revenue": "12.4 مليون",
+      "tickets": "233.9 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الخامس من"
+    }
+  },
+  "source": "56c51c8b4b2bad03c030e8852000d826fae62d367d241c66da0c89e2dda9d8bf",
+  "taken": "2026-12-07"
+}

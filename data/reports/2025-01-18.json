@@ -1,0 +1,793 @@
+{
+  "audited": {
+    "1234e1638535": [
+      "gemini"
+    ]
+  },
+  "checks": [
+    {
+      "message": "199100 on 2025-01-11 plus 105400 this week, printed total 304900 (off by 400)",
+      "path": "entries/1/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    }
+  ],
+  "end_date": "2025-01-18",
+  "entries": [
+    {
+      "country": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "SA"
+        },
+        "status": "confirmed",
+        "value": "SA"
+      },
+      "cum_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "14.0 مليون"
+        },
+        "status": "confirmed",
+        "value": 14000000
+      },
+      "cum_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "304.9 ألف"
+        },
+        "status": "confirmed",
+        "value": 304900
+      },
+      "film_id": "hobal",
+      "rank": 1,
+      "rating": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "hobal/1",
+      "title": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "هوبال"
+        },
+        "status": "confirmed",
+        "value": "هوبال"
+      },
+      "week_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "4.9 مليون"
+        },
+        "status": "confirmed",
+        "value": 4900000
+      },
+      "week_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "105.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 105400
+      },
+      "weeks_in_release": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "22.1 مليون"
+        },
+        "status": "confirmed",
+        "value": 22100000
+      },
+      "cum_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "414.0 ألف"
+        },
+        "status": "confirmed",
+        "value": 414000
+      },
+      "film_id": "el-hana-elly-ana-feeh",
+      "rank": 2,
+      "rating": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "el-hana-elly-ana-feeh/1",
+      "title": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "الهنا اللي أنا فيه"
+        },
+        "status": "confirmed",
+        "value": "الهنا اللي أنا فيه"
+      },
+      "week_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "2.7 مليون"
+        },
+        "status": "confirmed",
+        "value": 2700000
+      },
+      "week_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "51.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 51800
+      },
+      "weeks_in_release": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "5"
+        },
+        "status": "confirmed",
+        "value": 5
+      }
+    },
+    {
+      "country": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "3.8 مليون"
+        },
+        "status": "confirmed",
+        "value": 3800000
+      },
+      "cum_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "65.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 65500
+      },
+      "film_id": "den-of-thieves-2-pantera",
+      "rank": 3,
+      "rating": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "den-of-thieves-2-pantera/1",
+      "title": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "Den Of Thieves 2: Pantera"
+        },
+        "status": "confirmed",
+        "value": "Den Of Thieves 2: Pantera"
+      },
+      "week_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "1.7 مليون"
+        },
+        "status": "confirmed",
+        "value": 1700000
+      },
+      "week_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "29.3 ألف"
+        },
+        "status": "confirmed",
+        "value": 29300
+      },
+      "weeks_in_release": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "2.8 مليون"
+        },
+        "status": "confirmed",
+        "value": 2800000
+      },
+      "cum_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "53.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 53700
+      },
+      "film_id": "el-dashash",
+      "rank": 4,
+      "rating": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "el-dashash/1",
+      "title": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "الدشاش"
+        },
+        "status": "confirmed",
+        "value": "الدشاش"
+      },
+      "week_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "1.5 مليون"
+        },
+        "status": "confirmed",
+        "value": 1500000
+      },
+      "week_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "29.2 ألف"
+        },
+        "status": "confirmed",
+        "value": 29200
+      },
+      "weeks_in_release": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "14.5 مليون"
+        },
+        "status": "confirmed",
+        "value": 14500000
+      },
+      "cum_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "280.2 ألف"
+        },
+        "status": "confirmed",
+        "value": 280200
+      },
+      "film_id": "mufasa-the-lion-king",
+      "rank": 5,
+      "rating": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "PG"
+        },
+        "status": "confirmed",
+        "value": "PG"
+      },
+      "run_id": "mufasa-the-lion-king/1",
+      "title": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "Mufasa: The Lion King"
+        },
+        "status": "confirmed",
+        "value": "Mufasa: The Lion King"
+      },
+      "week_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "1.1 مليون"
+        },
+        "status": "confirmed",
+        "value": 1100000
+      },
+      "week_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "23.0 ألف"
+        },
+        "status": "confirmed",
+        "value": 23000
+      },
+      "weeks_in_release": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "5"
+        },
+        "status": "confirmed",
+        "value": 5
+      }
+    },
+    {
+      "country": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "8.7 مليون"
+        },
+        "status": "confirmed",
+        "value": 8700000
+      },
+      "cum_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "185.0 ألف"
+        },
+        "status": "confirmed",
+        "value": 185000
+      },
+      "film_id": "sonic-the-hedgehog-3",
+      "rank": 6,
+      "rating": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "PG"
+        },
+        "status": "confirmed",
+        "value": "PG"
+      },
+      "run_id": "sonic-the-hedgehog-3/1",
+      "title": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "Sonic The Hedgehog 3"
+        },
+        "status": "confirmed",
+        "value": "Sonic The Hedgehog 3"
+      },
+      "week_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "674.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 674500
+      },
+      "week_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "14.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 14600
+      },
+      "weeks_in_release": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "4"
+        },
+        "status": "confirmed",
+        "value": 4
+      }
+    },
+    {
+      "country": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "632.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 632700
+      },
+      "cum_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "11.2 ألف"
+        },
+        "status": "confirmed",
+        "value": 11200
+      },
+      "film_id": "wolf-man",
+      "rank": 7,
+      "rating": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "wolf-man/1",
+      "title": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "Wolf Man"
+        },
+        "status": "confirmed",
+        "value": "Wolf Man"
+      },
+      "week_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "632.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 632700
+      },
+      "week_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "11.2 ألف"
+        },
+        "status": "confirmed",
+        "value": 11200
+      },
+      "weeks_in_release": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100000,
+        "printed": {
+          "1234e1638535": "3.4 مليون"
+        },
+        "status": "confirmed",
+        "value": 3400000
+      },
+      "cum_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "65.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 65600
+      },
+      "film_id": "el-mestrayaha",
+      "rank": 8,
+      "rating": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "el-mestrayaha/1",
+      "title": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "المستريحة"
+        },
+        "status": "confirmed",
+        "value": "المستريحة"
+      },
+      "week_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "377.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 377700
+      },
+      "week_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "7.3 ألف"
+        },
+        "status": "confirmed",
+        "value": 7300
+      },
+      "weeks_in_release": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "259.0 ألف"
+        },
+        "status": "confirmed",
+        "value": 259000
+      },
+      "cum_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "5.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 5700
+      },
+      "film_id": "alarum",
+      "rank": 9,
+      "rating": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "alarum/1",
+      "title": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "Alarum"
+        },
+        "status": "confirmed",
+        "value": "Alarum"
+      },
+      "week_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "259.0 ألف"
+        },
+        "status": "confirmed",
+        "value": 259000
+      },
+      "week_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "5.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 5700
+      },
+      "weeks_in_release": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "IN"
+        },
+        "status": "confirmed",
+        "value": "IN"
+      },
+      "cum_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "431.3 ألف"
+        },
+        "status": "confirmed",
+        "value": 431300
+      },
+      "cum_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "10.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 10800
+      },
+      "film_id": "rekhachitram",
+      "first_reported_week": 2,
+      "rank": 10,
+      "rating": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "rekhachitram/1",
+      "title": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "Rekhachitram"
+        },
+        "status": "confirmed",
+        "value": "Rekhachitram"
+      },
+      "week_revenue": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "225.1 ألف"
+        },
+        "status": "confirmed",
+        "value": 225100
+      },
+      "week_tickets": {
+        "chosen": "1234e1638535",
+        "precision": 100,
+        "printed": {
+          "1234e1638535": "5.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 5700
+      },
+      "weeks_in_release": {
+        "chosen": "1234e1638535",
+        "printed": {
+          "1234e1638535": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    }
+  ],
+  "films_screened": {
+    "chosen": "1234e1638535",
+    "printed": {
+      "1234e1638535": "52"
+    },
+    "status": "confirmed",
+    "value": 52
+  },
+  "label_ar": "الأسبوع الثالث من يناير",
+  "month": "2025-01",
+  "ordinal": 3,
+  "reads": [
+    "1234e1638535.a",
+    "1234e1638535.b"
+  ],
+  "revenue": {
+    "chosen": "1234e1638535",
+    "precision": 100000,
+    "printed": {
+      "1234e1638535": "15.7 مليون"
+    },
+    "status": "confirmed",
+    "value": 15700000
+  },
+  "sources": [
+    {
+      "current": true,
+      "id": "1234e1638535",
+      "lang": "ar",
+      "revision": 1,
+      "sha256": "1234e1638535300823d8811d95438a9d8c6331d196a4c11dbc53691516bcff08"
+    }
+  ],
+  "start": "2025-01-12",
+  "state": "published",
+  "tickets": {
+    "chosen": "1234e1638535",
+    "precision": 100,
+    "printed": {
+      "1234e1638535": "320.5 ألف"
+    },
+    "status": "confirmed",
+    "value": 320500
+  }
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=SBO Saudi Box Office: is the unattended run keeping the site up to date (sbo watch)
+Documentation=file://@ROOT@/docs/weekly-run.md
+
+[Service]
+Type=oneshot
+WorkingDirectory=@ROOT@/pipeline
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# Exit 1 when the watch names a fault: the unit fails, and the box's monitoring raises the alarm.
+ExecStart=%h/.local/bin/uv run --frozen python -m sbo watch
+TimeoutStartSec=360
+Nice=10

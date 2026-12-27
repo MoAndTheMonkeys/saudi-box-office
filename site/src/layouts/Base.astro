@@ -1,0 +1,79 @@
+---
+import Icons from "../components/Icons.astro";
+import Tour from "../components/Tour.astro";
+import Logo from "../components/Logo.astro";
+import "../styles/fonts";
+import "../styles/base.css";
+import { includesDrafts, latest } from "../lib/data";
+import { t, type Lang } from "../lib/fmt";
+import { href } from "../lib/ui";
+
+/** `path` is the page's address after its language, `active` its key in the section bar, `card` its share picture. */
+interface Props { lang: Lang; title: string; description: string; path: string; active?: string; card?: string; noindex?: boolean }
+const { lang, title, description, path, active, card = `/cards/${lang}.png`, noindex = false } = Astro.props;
+const other: Lang = lang === "ar" ? "en" : "ar";
+const site = Astro.site!.href.replace(/\/$/, "");
+const name = t(lang, "SBO Saudi Box Office", "SBO شباك التذاكر السعودي");
+const nav = [
+  ["", "home", t(lang, "This week", "هذا الأسبوع")],
+  ["compare/", "compare", t(lang, "Compare", "قارن")],
+  ["films/", "films", t(lang, "Films", "الأفلام")],
+  ["saudi-films/", "saudi", t(lang, "Saudi films", "الأفلام السعودية")],
+  ["coming/", "coming", t(lang, "Coming soon", "قريبًا")],
+  ["trends/", "trends", t(lang, "Trends", "الاتجاهات")],
+  ["faq/", "faq", t(lang, "FAQ", "الأسئلة الشائعة")],
+];
+// the next report is awaited once the last week shown is ten days old
+const awaited = new Date(Date.parse(`${latest.end_date}T23:59:59+03:00`) + 10 * 864e5);
+---
+<!doctype html>
+<html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+  <head>
+    <meta charset="utf-8" />
+    {process.env.SBO_RELEASE && <meta name="sbo-release" content={process.env.SBO_RELEASE} />}
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} · {name}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${site}${href(lang, path)}`} />
+    <link rel="alternate" hreflang="ar" href={`${site}${href("ar", path)}`} />
+    <link rel="alternate" hreflang="en" href={`${site}${href("en", path)}`} />
+    {!path && <link rel="alternate" hreflang="x-default" href={`${site}/`} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${site}${href(lang, path)}`} />
+    <meta property="og:image" content={`${site}${card}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === "ar" ? "ar_SA" : "en_GB"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0f15" />
+    {(includesDrafts || noindex) && <meta name="robots" content={includesDrafts ? "noindex,nofollow" : "noindex"} />}
+    <Icons />
+    <script is:inline>
+      // An image can fail before the page's own script runs. Without it the title card underneath shows.
+      document.addEventListener("error", ({ target }) => { if (target instanceof HTMLImageElement && target.closest(".pbox")) target.remove(); }, true);
+    </script>
+    <script>import "../client/site";</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(lang, "Skip to the figures", "انتقل إلى الأرقام")}</a>
+    <header class="topbar">
+      <a class="brand" href={href(lang)}><Logo /><span>{t(lang, "Saudi Box Office", "شباك التذاكر السعودي")}</span></a>
+      <nav class="nav" aria-label={t(lang, "Sections", "الأقسام")}>
+        {nav.map(([p, key, label]) => <a href={href(lang, p)} aria-current={key === active ? "page" : undefined}>{label}</a>)}
+      </nav>
+      <a class="lang" href={href(other, path)} lang={other} hreflang={other} data-lang={other}>{other === "ar" ? "العربية" : "English"}</a>
+    </header>
+    <main id="main" tabindex="-1">
+      {includesDrafts && <p class="note">{t(lang, "Private preview: includes reports that are not published yet.", "معاينة خاصة: تتضمن تقارير لم تُنشر بعد.")}</p>}
+      <p class="note" hidden={new Date() < awaited} data-awaited={awaited.toISOString()}>{t(lang, "Awaiting the next Commission report.", "في انتظار تقرير الهيئة القادم.")}</p>
+      <slot />
+    </main>
+    <footer>
+      <p><bdi lang="en">SBO</bdi> {t(lang, "by", "من")} <bdi lang="en">Mo and the Monkeys</bdi> · <a href="mailto:moandthemonkeys@gmail.com"><bdi>moandthemonkeys@gmail.com</bdi></a> · <a href={href(lang, "faq/")}>{t(lang, "FAQ", "الأسئلة الشائعة")}</a></p>
+    </footer>
+    <Tour lang={lang} />
+  </body>
+</html>

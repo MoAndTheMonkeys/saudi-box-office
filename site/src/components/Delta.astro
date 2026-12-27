@@ -1,0 +1,9 @@
+---
+// A change between two printed figures: an arrow and a percentage, green up and red down.
+import { change, type Fig, type Lang } from "../lib/fmt";
+import { deltaHtml } from "../lib/markup";
+import { boxId } from "../lib/ui";
+interface Props { lang: Lang; now: Fig; before: Fig; label?: string }
+const { lang, now, before, label } = Astro.props;
+---
+<Fragment set:html={deltaHtml(change(now, before), lang, boxId(Astro.locals), label)} />

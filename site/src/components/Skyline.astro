@@ -1,0 +1,88 @@
+---
+// The market, week by week, and the way to every week: one bar a report week as tall as its market revenue, a blue tick
+// for the same week a year earlier, a dashed stub where the Commission's pages hold no report. The slot names the week.
+// The weeks are listed newest first and laid out in reverse, so the strip opens at the newest with scripts off, and time
+// runs as the page reads. client/skyline.ts brings an older week into view and gives the arrow keys.
+import { byEnd, latest, reports, weeks } from "../lib/data";
+import { addDays, month, noReport, num, sar, t, weekLabel, weekRange, type Lang } from "../lib/fmt";
+import { marksOf } from "../lib/marks";
+import { href } from "../lib/ui";
+interface Props { lang: Lang; end: string }
+const { lang, end } = Astro.props;
+const top = Math.max(...reports.map((r) => r.revenue.value!));
+const height = (at: string) => { const r = byEnd.get(at); return r && ((100 * r.revenue.value!) / top).toFixed(1); };
+const comma = t(lang, ", ", "، ");
+/** What a bar shows, in words: its week and its revenue, with the words of the marks that figure carries. */
+const said = (at: string) => {
+  const { value, precision } = byEnd.get(at)!.revenue, marks = marksOf(lang, at, ["revenue"]).filter((m) => m.tone !== "grey").map((m) => m.head);
+  return sar(value!, lang, precision) + (marks.length ? ` (${marks.join(comma)})` : "");
+};
+const bars = weeks.map((w, i) => {
+  const r = byEnd.get(w.end_date), m = Number(w.month.slice(5));
+  return {
+    end: w.end_date, open: w.end_date === end, height: height(w.end_date), before: height(addDays(w.end_date, -364)),
+    figure: r && num(r.revenue.value!, lang, r.revenue.precision),
+    // a month is named under its first week, with its year where a year starts
+    month: weeks[i - 1]?.month !== w.month && `${month(m, lang, true)}${i === 0 || m === 1 ? ` ${w.month.slice(0, 4)}` : ""}`,
+    name: `${weekLabel(w, lang)}${comma}${weekRange(w.end_date, lang)}: ${r ? said(w.end_date) : noReport(w.status, lang)}`,
+  };
+}).reverse();
+const steps = [
+  { at: end > reports[0].end_date && addDays(end, -7), name: t(lang, "Previous week", "الأسبوع السابق"), arrow: "M9 2 4 7l5 5" },
+  { at: end < latest.end_date && addDays(end, 7), name: t(lang, "Next week", "الأسبوع التالي"), arrow: "m5 2 5 5-5 5" },
+];
+---
+<div class="skyline">
+  <div class="week"><slot /></div>
+  <nav aria-label={t(lang, "Report weeks", "أسابيع التقارير")}>
+    {steps.map(({ at, name, arrow }) => <a class="step" href={at ? href(lang, `week/${at}/`) : undefined} aria-label={at ? name : undefined} aria-hidden={at ? undefined : "true"}><svg viewBox="0 0 14 14" aria-hidden="true"><path d={arrow} /></svg></a>)}
+    <ol data-skyline>
+      {bars.map((b) => (
+        <li><a href={href(lang, `week/${b.end}/`)} data-end={b.end} aria-label={b.name} aria-current={b.open ? "page" : undefined} tabindex={b.open ? 0 : -1}>
+          <span class="bars" data-figure={b.figure} style={b.height && `--v:${b.height}%`}><i class:list={{ none: !b.height }}></i>{b.before && <i class="before" style={`--v:${b.before}%`}></i>}</span>
+          {b.month && <small aria-hidden="true">{b.month}</small>}
+        </a></li>
+      ))}
+    </ol>
+  </nav>
+</div>
+<script>import "../client/skyline";</script>
+<style>
+  .skyline { display: grid; gap: 6px 24px; align-items: center }
+  .week { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px }
+  .week :global(h1) { font-size: 20px }
+  nav { display: flex; min-inline-size: 0 }
+  .step { flex: none; display: grid; align-items: center; inline-size: 24px; color: var(--mut) }
+  .step:last-of-type { order: 1 }
+  .step:not([href]) { display: none }
+  .step:hover { color: var(--fg) }
+  .step svg { inline-size: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
+  .step:dir(rtl) { transform: scaleX(-1) }
+  ol { --bar: 34px; flex: 1; min-inline-size: 0; display: flex; flex-direction: row-reverse; padding-inline-end: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+  li { flex: none }
+  li:first-child:has(small) { padding-inline-end: 24px } /* nothing past the newest week can be scrolled to: room for its month's name */
+  li a { position: relative; display: block; inline-size: 24px; padding-block-end: 14px }
+  li a:focus-visible { outline-offset: -2px }
+  .bars { position: relative; display: block; block-size: var(--bar) }
+  i { position: absolute; inset-block-end: 0; inset-inline: 4px; block-size: var(--v); background: var(--grey) }
+  .none { block-size: 7px; background: none; border: 1.5px dashed var(--grey); border-block-end: 0 }
+  .before { inset-block-end: calc(var(--v) - 1px); inset-inline: 2px; block-size: 2px; background: var(--last) }
+  a:hover i:not(.before, .none) { background: var(--mut) }
+  [aria-current] i:not(.before, .none) { background: var(--fg) }
+  [aria-current] .none { border-color: var(--fg) }
+  small { position: absolute; inset-block-end: 0; inset-inline-start: 4px; font-size: 11px; line-height: 12px; white-space: nowrap }
+  [aria-current] small { color: var(--fg) }
+  @media (min-width: 1000px) {
+    .week { display: block }
+    .week :global(h1) { display: inline; font-size: var(--lead) }
+    .skyline { grid-template-columns: 256px minmax(0, 1fr) }
+    ol { --bar: 58px; padding-inline-end: 20px }
+    li a { padding-block-start: 16px }
+    /* the figure of the open week, or of the one under the pointer or the keyboard, stands on its bar */
+    a:is([aria-current], :hover, :focus-visible) [data-figure]::before {
+      content: attr(data-figure); position: absolute; z-index: 1; inset-block-end: calc(var(--v) + 2px); inset-inline: -40px; inline-size: max-content;
+      margin-inline: auto; padding-inline: 2px; background: var(--bg); font-size: 11px; line-height: 14px; font-weight: 600; white-space: nowrap;
+    }
+    ol:has(a:not([aria-current]):is(:hover, :focus-visible)) [aria-current] ::before { content: none }
+  }
+</style>

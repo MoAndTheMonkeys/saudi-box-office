@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "9.1 مليون",
+        "cum_tickets": "199.1 ألف",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "هوبال",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "7.5 مليون",
+        "week_tickets": "166.3 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "19.3 مليون",
+        "cum_tickets": "362.1 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "الهنا اللي أنا فيه",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "4.7 مليون",
+        "week_tickets": "91.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "13.3 مليون",
+        "cum_tickets": "257.2 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "Mufasa: The Lion King",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "3.2 مليون",
+        "week_tickets": "68.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.0 مليون",
+        "cum_tickets": "170.4 ألف",
+        "rank": 4,
+        "rating": "PG",
+        "title": "Sonic The Hedgehog 3",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.7 مليون",
+        "week_tickets": "61.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.1 مليون",
+        "cum_tickets": "36.0 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Den Of Thieves 2: Pantera",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.1 مليون",
+        "week_tickets": "36.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "3.0 مليون",
+        "cum_tickets": "58.1 ألف",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "المستريحة",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.5 مليون",
+        "week_tickets": "31.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "24.2 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "الدشاش",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "24.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "19.5 مليون",
+        "cum_tickets": "419.4 ألف",
+        "rank": 8,
+        "rating": "PG",
+        "title": "Moana 2",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "970.0 ألف",
+        "week_tickets": "24.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.8 مليون",
+        "cum_tickets": "34.7 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Nosferatu",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "905.0 ألف",
+        "week_tickets": "18.7 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "3.7 مليون",
+        "cum_tickets": "78.2 ألف",
+        "rank": 10,
+        "rating": "R15",
+        "title": "ليل نهار",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "382.1 ألف",
+        "week_tickets": "8.8 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(5-11) 2025",
+      "films_screened": "45",
+      "revenue": "27.6 مليون",
+      "tickets": "583.5 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من يناير"
+    }
+  },
+  "source": "c489306f52f47447a84b4e86fee363c7ef388937a9835a216a632e24196959bf",
+  "taken": "2026-12-07"
+}

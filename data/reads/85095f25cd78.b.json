@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "6d328c16126027a914cf8cd295d4ac8ded378ec623c2efd8cd5b2fa5177e647f",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "34.1 مليون",
+        "cum_tickets": "628.7 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Bad Boys: Ride Or Die",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "22.0 مليون",
+        "week_tickets": "418.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.5 مليون",
+        "cum_tickets": "53.7 ألف",
+        "rank": 2,
+        "rating": "PG",
+        "title": "Inside Out 2",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.5 مليون",
+        "week_tickets": "53.7 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.1 مليون",
+        "cum_tickets": "42.4 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "ولاد رزق 3",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.1 مليون",
+        "week_tickets": "42.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.9 مليون",
+        "cum_tickets": "65.6 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "Tarot: The Death Card",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "777.8 ألف",
+        "week_tickets": "18.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.3 مليون",
+        "cum_tickets": "80.4 ألف",
+        "rank": 5,
+        "rating": "PG",
+        "title": "The Garfield Movie",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "636.5 ألف",
+        "week_tickets": "16.5 ألف"
+      },
+      {
+        "country": "JP",
+        "cum_revenue": "2.0 مليون",
+        "cum_tickets": "49.1 ألف",
+        "rank": 6,
+        "rating": "PG12",
+        "title": "Detective Conan",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "631.8 ألف",
+        "week_tickets": "16.2 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "24.2 مليون",
+        "cum_tickets": "570.5 ألف",
+        "rank": 7,
+        "rating": "PG12",
+        "title": "شباب البومب",
+        "unsure": [],
+        "week_in_release": 10,
+        "week_revenue": "625.5 ألف",
+        "week_tickets": "16.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.6 مليون",
+        "cum_tickets": "54.4 ألف",
+        "rank": 8,
+        "rating": "PG12",
+        "title": "تاني تاني",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "544.9 ألف",
+        "week_tickets": "12.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.0 مليون",
+        "cum_tickets": "22.7 ألف",
+        "rank": 9,
+        "rating": "R15",
+        "title": "The Watchers",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "504.7 ألف",
+        "week_tickets": "11.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "496.8 ألف",
+        "cum_tickets": "9.6 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "اللعب مع العيال",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "496.8 ألف",
+        "week_tickets": "9.6 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(9-15) 2024",
+      "films_screened": "41",
+      "revenue": "33.0 مليون",
+      "tickets": "665.8 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من يونيو"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "85095f25cd7802060533b27f0bda382b84b7e2c3dc3d385feed6834be2ec522e"
+}

@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "1d2aef414655afafe61fa982fb452f767bffa27080539a5f00993dd81b0617bc",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "11.4M",
+        "cum_tickets": "219.3K",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Resident Evil",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "5.9M",
+        "week_tickets": "123.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.6M",
+        "cum_tickets": "53.1K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "Heart Of The Beast",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.6M",
+        "week_tickets": "53.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.9M",
+        "cum_tickets": "31.2K",
+        "rank": 3,
+        "rating": "PG12",
+        "title": "Avengers Endgame: Encore",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.9M",
+        "week_tickets": "31.2K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "6.7M",
+        "cum_tickets": "123.6K",
+        "rank": 4,
+        "rating": "R15",
+        "title": "Red Flag",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.7M",
+        "week_tickets": "34.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "78.5M",
+        "cum_tickets": "1.3M",
+        "rank": 5,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 11,
+        "week_revenue": "834.5K",
+        "week_tickets": "17.0K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "747.8K",
+        "cum_tickets": "14.6K",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Shish Dou",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "747.8K",
+        "week_tickets": "14.6K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "17.7M",
+        "cum_tickets": "383.1K",
+        "rank": 7,
+        "rating": "R15",
+        "title": "Aks Sir",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "638.3K",
+        "week_tickets": "25.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "62.5M",
+        "cum_tickets": "1.2M",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "Spider-Man: Brand New Day",
+        "unsure": [],
+        "week_in_release": 9,
+        "week_revenue": "578.5K",
+        "week_tickets": "14.6K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "13.4M",
+        "cum_tickets": "253.8K",
+        "rank": 9,
+        "rating": "R15",
+        "title": "Mutiny",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "492.9K",
+        "week_tickets": "10.8K"
+      },
+      {
+        "country": "GB",
+        "cum_revenue": "727.6K",
+        "cum_tickets": "12.2K",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Pressure",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "405.6K",
+        "week_tickets": "7.0K"
+      }
+    ],
+    "header": {
+      "date_range": "(20 – 26) 2026",
+      "films_screened": "57",
+      "revenue": "18.6M",
+      "tickets": "409.4K",
+      "unsure": [],
+      "week_label": "Fourth Week of September"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "49adc9e1477eccaad02a000f3a2021e72aa258cd0fda6ce3e2287dd300918827"
+}

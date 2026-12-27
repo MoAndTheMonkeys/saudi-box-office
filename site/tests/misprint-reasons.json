@@ -1,0 +1,30 @@
+[
+  {
+    "path": "weeks_in_release",
+    "print": "5",
+    "set": "8",
+    "reasons": {
+      "The reports before and after print weeks 7 and 9. Printed: 5": "amber",
+      "The reports before and after print weeks 7 and 9. Printed: 5 \n": "amber",
+      "The reports before and after print weeks 7 and 9. Printed: 5.": "refused",
+      "The reports before and after print weeks 7 and 9. (Printed: 5)": "refused",
+      "The reports before and after print weeks 7 and 9. printed: 5": "refused",
+      "The reports before and after print weeks 7 and 9. PRINTED: 5": "refused",
+      "The reports before and after print weeks 7 and 9. Printed: ٥": "refused",
+      "The reports before and after print weeks 7 and 9. Printed:5": "refused",
+      "Printed: 5. The reports before and after print weeks 7 and 9.": "refused",
+      "Both readers read 5; the card prints 8, as the auditor read.": "misread"
+    }
+  },
+  {
+    "path": "rating",
+    "print": "",
+    "set": "R18",
+    "reasons": {
+      "Both readers read no rating; the card prints R18, as the auditor read. Printed: ": "refused",
+      "Both readers read no rating; the card prints R18, as the auditor read. Printed:": "refused",
+      "Both readers read no rating; the card prints R18, as the auditor read. Printed: R18": "refused",
+      "Both readers read no rating; the card prints R18, as the auditor read.": "misread"
+    }
+  }
+]

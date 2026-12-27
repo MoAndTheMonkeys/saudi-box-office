@@ -1,0 +1,7 @@
+---
+// The flag beside the country's name, never alone. Green is Saudi.
+import { countryName, type Lang } from "../lib/fmt";
+interface Props { code: string | null; lang: Lang }
+const { code, lang } = Astro.props;
+---
+{code && <span class:list={["ctry", { sa: code === "SA" }]}><img class="flag" src={`/flags/${code.toLowerCase()}.svg`} alt="" width="16" height="12" />{countryName(code, lang)}</span>}

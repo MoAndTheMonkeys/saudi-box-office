@@ -1,0 +1,124 @@
+"""Which poster a film is shown with, and the TMDB cache, where TMDB's terms allow six months of
+caching. Nothing reaches elCinema or TMDB: every poster is a blank picture, with the fit the test sets."""
+
+import os
+import time
+
+import pytest
+from PIL import Image
+from sbo import posters, store
+from sbo.figures import norm_title
+
+MOMENTS = "اللحظات اللذيذة"
+INSIDE = "فاصل من اللحظات اللذيذة"
+FILM = dict(id="the-film", title_ar=MOMENTS, keys=[norm_title(MOMENTS)])
+END = "2026-09-05"
+WEEK = dict(end=END, rank=1, sha="ab" * 32, lang="ar")
+
+
+@pytest.fixture
+def cache(monkeypatch, box):
+    monkeypatch.setattr(posters, "CACHE", box / "cache")
+    monkeypatch.setattr(posters, "OUT", box / "out")
+    monkeypatch.setenv("TMDB_KEY", "x")
+    return box / "cache"
+
+
+@pytest.mark.parametrize(
+    "days, answer, given",
+    [(1, None, {"old": 1}), (200, b'{"new": 1}', {"new": 1}), (200, b"", {})],
+    ids=["fresh", "past the six months", "past them and the new call fails"],
+)
+def test_a_tmdb_answer_is_served_from_the_cache_only_inside_its_limit(
+    cache, monkeypatch, days, answer, given
+):
+    def ask(body):
+        monkeypatch.setattr(
+            posters, "get", lambda *a: body if body is not None else pytest.fail("it was called")
+        )
+        return posters.tmdb("/search/movie", query="Film", year="2026")
+
+    assert ask(b'{"old": 1}') == {"old": 1}
+    (f,) = (cache / "tmdb-api").iterdir()
+    os.utime(f, (then := time.time() - days * 86400, then))
+    assert ask(answer) == given and f.exists() is bool(given)
+
+
+def test_a_full_refresh_forgets_every_tmdb_answer(cache):
+    """So none outlives the date set after it. elCinema's terms set no such limit."""
+    kinds = ("tmdb-api", "tmdb-thumb", "elcinema")
+    for kind in kinds:
+        store.write(cache / kind / "kept", b"cached")
+    posters.run(only=["one-film"], refresh=True)  # looking again at named films keeps the rest's answers
+    assert [(cache / kind).exists() for kind in kinds] == [True, True, True]
+    posters.run(refresh=True)
+    assert [(cache / kind).exists() for kind in kinds] == [False, False, True]
+
+
+@pytest.mark.parametrize(
+    "fits, title, shown",
+    [
+        ({"77": 0.80, "78": 0.30}, None, "elcinema"),  # the picture alone decides from ELC_SURE up
+        ({"77": 0.70, "78": 0.30}, None, "printed"),  # below it, elCinema's title must name the film as well
+        ({"77": 0.70, "78": 0.30}, INSIDE, "elcinema"),
+        ({"77": 0.80, "78": 0.70}, MOMENTS, "printed"),  # no clear lead over the next work
+        ({"77": 0.50}, MOMENTS, "printed"),  # below ELC_MIN
+    ],
+)
+def test_an_elcinema_poster_is_shown_only_when_its_fit_or_its_title_makes_it_the_film(
+    cache, monkeypatch, fits, title, shown
+):
+    monkeypatch.delenv("TMDB_KEY")
+    for wid in fits:
+        posters.saved(Image.new("RGB", (100, 150)), posters.elc_file(wid), 90)
+    monkeypatch.setattr(posters, "elc_poster", lambda wid, url: wid)
+    monkeypatch.setattr(posters, "fit", lambda ref, wid: fits[wid])
+    monkeypatch.setattr(posters, "ELC_TITLES", {"77": {title}} if title else {})
+    charts = {END: {wid: f"poster-{wid}.jpg" for wid in fits}}
+    got = posters.find(FILM, Image.new("RGB", (60, 90)), [WEEK], charts)
+    page = "https://elcinema.com/work/77/" if shown == "elcinema" else None
+    assert (got["source"], got.get("page")) == (shown, page)
+    assert (posters.OUT / "the-film.jpg").exists() and got["url"] == "/posters/the-film.jpg"
+
+
+@pytest.mark.parametrize(
+    "printed, elcinema, named",
+    [
+        (MOMENTS, MOMENTS, True),
+        ("ولاد رزق 3", "ولاد رزق ٣", True),  # the same title in Eastern Arabic digits
+        (MOMENTS, INSIDE, True),
+        ("Mortal Kombat", "Mortal Kombat II", True),
+        ("Mortal Kombat", "Mortal Kombat III", True),
+        # nearly the same letters: the same number written another way, or a number only one of them carries
+        ("Mortal Kombat II", "Mortal Kombat 2", True),
+        ("Mortal Combat", "Mortal Kombat 2", True),
+        # nearly the same letters, or one inside the other, and another number: another film of the series
+        ("Mortal Kombat II", "Mortal Kombat 3", False),
+        ("Bad Boys 2", "Bad Boys 4", False),
+        ("ولاد رزق 2", "ولاد رزق ٣", False),
+        ("Mortal Kombat II", "Mortal Kombat III", False),
+        ("Rocky V", "Rocky VI", False),
+        ("Bad Boys 2", "Bad Boys 20", False),
+        ("Bad Boys 2", "Bad Boys 2019", False),  # a year is a number of its own
+        ("شباب البومب 1", "شباب البومب 13", False),
+        ("نجمة", "نجمة الصباح", False),  # four letters inside another title name nothing
+        (MOMENTS, "شباب البومب", False),
+    ],
+)
+def test_a_title_names_the_film_when_it_is_the_same_or_near_and_carries_no_other_number(
+    monkeypatch, printed, elcinema, named
+):
+    monkeypatch.setattr(posters, "ELC_TITLES", {"77": {elcinema}})
+    assert posters.names_film("77", dict(keys=[norm_title(printed)], aliases=[printed])) is named
+
+
+@pytest.mark.parametrize(
+    "end, weeks",
+    [
+        ("2026-08-01", [(2026, 31), (2026, 30), (2026, 29)]),
+        ("2026-01-03", [(2026, 1), (2025, 53), (2025, 52)]),
+        ("2026-12-31", [(2026, 53), (2027, 1), (2026, 52), (2026, 51)]),
+    ],
+)
+def test_a_weeks_charts_cross_the_turn_of_the_year(end, weeks):
+    assert posters.chart_weeks(end) == weeks

@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "4c6678f3bd1846f4a4d25fc4b31f8c39fd8eb91752df36c630ef88c93f049d05",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "13.2 مليون",
+        "cum_tickets": "205.0 ألف",
+        "rank": 1,
+        "rating": "PG12",
+        "title": "Michael",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "8.6 مليون",
+        "week_tickets": "142.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.5 مليون",
+        "cum_tickets": "98.4 ألف",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "The Devil Wears Prada 2",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "6.5 مليون",
+        "week_tickets": "98.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "32.9 مليون",
+        "cum_tickets": "598.0 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "برشامة",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "3.5 مليون",
+        "week_tickets": "69.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.4 مليون",
+        "cum_tickets": "27.4 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Deep Water",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "27.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.3 مليون",
+        "cum_tickets": "82.9 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Lee Cronin's The Mummy",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "22.1 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "32.6 مليون",
+        "cum_tickets": "734.3 ألف",
+        "rank": 6,
+        "rating": "PG12",
+        "title": "شباب البومب 3",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "1.0 مليون",
+        "week_tickets": "24.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "12.4 مليون",
+        "cum_tickets": "251.2 ألف",
+        "rank": 7,
+        "rating": "PG",
+        "title": "The Super Mario Galaxy Movie",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "967.9 ألف",
+        "week_tickets": "22.3 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "800.7 ألف",
+        "cum_tickets": "22.1 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Patriot",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "800.7 ألف",
+        "week_tickets": "22.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "952.4 ألف",
+        "cum_tickets": "21.0 ألف",
+        "rank": 9,
+        "rating": "PG12",
+        "title": "Goat",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "388.4 ألف",
+        "week_tickets": "9.2 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "705.0 ألف",
+        "cum_tickets": "14.2 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "سفاح التجمع",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "345.8 ألف",
+        "week_tickets": "7.0 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "26 أبريل - 2 مايو 2026",
+      "films_screened": "43",
+      "revenue": "26.1 مليون",
+      "tickets": "475.8 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الخامس من أبريل"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "1ff3e36389c6b30b7c97bad30f31bb850baa1fb659a7ab6ddc0c3d56d79a4424"
+}

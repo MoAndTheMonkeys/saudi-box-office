@@ -1,0 +1,157 @@
+---
+// A run week by week: a column as tall as its revenue with its rank on top, and the figures of the same weeks under it.
+// Where a week has room for its figures, the table stands on its side and each week's figures lie under its own column;
+// where it has not, the table reads down, one row a week. Weeks in a row that the film is missing from share one entry.
+import Delta from "./Delta.astro";
+import Figure from "./Figure.astro";
+import Marks from "./Marks.astro";
+import Source from "./Source.astro";
+import { at, byEnd, sourceLink, weekStatus, type RunRow } from "../lib/data";
+import { addDays, day, fig, noReport, t, weekRange, type Lang } from "../lib/fmt";
+import { href } from "../lib/ui";
+/** `run`: which of the film's runs this is, when it has more than one. */
+interface Props { lang: Lang; rows: RunRow[]; name: string; saudi: boolean; run?: number }
+const { lang, rows, name, saudi, run } = Astro.props;
+const counter = (r: RunRow) => r.entry.weeks_in_release.value!, revenue = (r: RunRow) => r.entry.week_revenue.value!;
+const first = rows[0], last = rows.at(-1)!, found = new Map(rows.map((r) => [r.end, r])), top = Math.max(...rows.map(revenue));
+
+// every report week from the run's own week 1 to its last week in the top 10
+const ends: string[] = [];
+for (let end = addDays(first.end, -7 * (counter(first) - 1)); end <= last.end; end = addDays(end, 7)) ends.push(end);
+const weeks: ({ row: RunRow; before?: RunRow } | { row?: undefined; words: string; ends: string[] })[] = [];
+for (const end of ends) {
+  const row = found.get(end), previous = weeks.at(-1);
+  const words = byEnd.has(end) ? t(lang, "not in the top 10", "خارج أعلى 10") : noReport(weekStatus(end), lang);
+  if (row) weeks.push({ row, before: previous?.row });
+  else if (previous && !previous.row && previous.words === words) previous.ends.push(end);
+  else weeks.push({ words, ends: [end] });
+}
+const compared = weeks.some((w) => w.row && w.before);
+const year = (r?: RunRow) => r?.end.slice(0, 4);
+/** The days a stretch of weeks covers; a year is written once when both ends share it. */
+const days = (stretch: string[]) => {
+  const from = addDays(stretch[0], -6), to = stretch.at(-1)!;
+  return stretch.length === 1 ? weekRange(to, lang) : `${day(from, lang, from.slice(0, 4) !== to.slice(0, 4))} – ${day(to, lang, true)}`;
+};
+// narrow columns name every fifth week, clear of the first and the last
+const named = (r: RunRow) => r === first || r === last || (counter(r) % 5 === 0 && counter(r) - counter(first) > 1 && counter(last) - counter(r) > 1);
+---
+<section class="run" style={`--n:${ends.length}`} aria-label={t(lang, "Week by week", "أسبوعًا بأسبوع") + (run ? t(lang, `, run ${run}`, `، العرض ${run}`) : "")}>
+  <h2>{t(lang, "Weekly revenue and rank", "الإيراد الأسبوعي والمركز")}</h2>
+  <div class="week"><div class="all">
+    <div class:list={["chart", { sa: saudi }]} role="img" aria-label={t(lang, `Weekly revenue and rank of ${name} by week of run`, `الإيراد الأسبوعي لفيلم ${name} ومركزه حسب أسبوع العرض`)}>
+      {ends.map((end) => {
+        const row = found.get(end);
+        return row
+          ? <span class="col"><b>{row.entry.rank}</b><i style={`--v:${((100 * revenue(row)) / top).toFixed(1)}%`}></i><small class:list={{ named: named(row) }}>{row === first && <span class="word">{t(lang, "Week", "الأسبوع")} </span>}{counter(row)}</small></span>
+          : <span class="col">{!byEnd.has(end) && <i class="none"></i>}</span>;
+      })}
+    </div>
+    <table>
+      <thead><tr>
+        <th>{t(lang, "Week", "الأسبوع")}</th><th class="n rank">{t(lang, "Rank", "المركز")}</th><th class="n rev">{t(lang, "Revenue, SAR", "الإيراد، ريال")}</th>{compared && <th class="n chg">{t(lang, "Change", "التغيّر")}</th>}
+        <th class="n tix">{t(lang, "Tickets", "التذاكر")}</th><th class="n sum">{t(lang, "Total, SAR", "الإجمالي، ريال")}</th><th class="n src">{t(lang, "Source", "المصدر")}</th>
+      </tr></thead>
+      <tbody>
+        {weeks.map((w) => {
+          if (!w.row) return <tr class="out" style={`--span:${w.ends.length}`}><td colspan={compared ? 7 : 6}><span><bdi>{days(w.ends)}</bdi>: {w.words}</span></td></tr>;
+          const { end, entry: e, report } = w.row;
+          return (
+            <tr class="row" data-end={end}>
+              <th scope="row"><a class="open" href={href(lang, `week/${end}/`)} aria-label={`${t(lang, "Week", "الأسبوع")} ${counter(w.row)}${t(lang, ",", "،")} ${weekRange(end, lang)}`}>
+                  <span class="word">{t(lang, "Week", "الأسبوع")} </span>{counter(w.row)}</a>
+                <Marks lang={lang} end={end} path={[`entries/${e.rank}`, ...(["title", "weeks_in_release", "country", "rating"] as const).map((k) => at(e, k))]} />
+                <small><bdi>{weekRange(end, lang).slice(0, -5)}<span class:list={{ same: year(rows[rows.indexOf(w.row) - 1]) === year(w.row) }}> {year(w.row)}</span></bdi></small></th>
+              <td class="n rank">#{e.rank}</td>
+              <td class="n rev"><Figure lang={lang} end={end} path={at(e, "week_revenue")} /></td>
+              {compared && <td class="n chg">{w.before && <Delta lang={lang} now={fig(e.week_revenue)} before={fig(w.before.entry.week_revenue)} />}</td>}
+              <td class="n tix"><Figure lang={lang} end={end} path={at(e, "week_tickets")} /></td>
+              <td class="n sum"><Figure lang={lang} end={end} path={at(e, "cum_revenue")} /></td>
+              <td class="n src">{sourceLink(report, e.week_revenue.chosen).available
+                ? <Source lang={lang} report={report} id={e.week_revenue.chosen} />
+                : <small title={t(lang, "Original currently unavailable", "الأصل غير متاح حاليًا")}>{t(lang, "Offline", "غير متاح")}</small>}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div></div>
+</section>
+<style>
+  /* a short run stands beside the film's figures; a longer one needs a line of its own */
+  .run { flex: 1 1 min(84px + var(--n) * 130px, 100%); min-inline-size: 0; margin: 0; --part: calc(1 / var(--n)) }
+  /* a box as wide as one week, so that a container query can ask how much room a week has; its child is the full width.
+     Arabic writes a figure's scale as a word, so there a week counts as a fifth narrower than it is. */
+  .run:dir(rtl) { --part: calc(.82 / var(--n)) }
+  .week { container: week/inline-size; inline-size: calc(100% * var(--part)) }
+  .all { --head: 0px; inline-size: calc(100% / var(--part)) }
+
+  .chart { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); block-size: 170px; padding-inline-start: var(--head); --c: var(--mut) }
+  .chart.sa { --c: var(--accent) }
+  .col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-block-start: 20px; border-block-end: 1px solid var(--grey) }
+  .col b { block-size: 20px; margin-block-start: -20px; font-size: 11px; line-height: 20px }
+  .col i { block-size: var(--v); min-block-size: 2px; inline-size: calc(100% - 3px); max-inline-size: 88px; background: var(--c); border-radius: 2px 2px 0 0 }
+  .col .none { block-size: 10px; background: none; border: 1.5px dashed var(--grey); border-block-end: 0 }
+  .col small { position: absolute; inset-block-start: 100%; line-height: 20px }
+  table { margin-block-start: 32px }
+  .open { display: inline-block; min-inline-size: 4.8em }
+  .open + :global(.mark) { margin-inline-start: 9px } /* 24 px of its own for a finger */
+
+  .rank { color: var(--mut) }
+  h2 { font-size: var(--label); font-weight: 400; color: var(--mut); margin-block-end: 4px }
+  td.rev, .open { font-weight: 600 }
+  .out td { color: var(--mut); font-size: var(--label) }
+  .src :global(*) { color: var(--mut); font-size: var(--label) }
+
+  @container week (max-width: 13.9px) {
+    .col b { font-size: 10px; letter-spacing: -.04em }
+    .col .word { display: none }
+  }
+  @container week (max-width: 23.9px) {
+    .col small:not(.named) { display: none }
+    .col small:has(.word) { inset-inline-start: 2px; white-space: nowrap }
+  }
+  @container week (min-width: 24px) { .col .word { display: none } }
+  @container week (min-width: 30px) {
+    .col b { font-size: 14px }
+    .col b::before { content: "#"; color: var(--mut); font-weight: 400 }
+    .col i { inline-size: 78% }
+  }
+  /* reading down on a phone: two lines a week, headings in the same places */
+  @container week (max-width: 73.9px) {
+    @media (max-width: 767px) {
+      table, thead, tbody { display: block }
+      tr { display: grid; grid-template-columns: minmax(0, 1fr) 42px 82px 78px; column-gap: 8px; padding-block: 7px }
+      thead tr { padding-block: 0 6px }
+      :is(th, td) { padding: 0 }
+      th:first-child { grid-row: 1/3 }
+      .open { min-inline-size: 0; white-space: nowrap }
+      .same { display: none }
+      tbody th small { display: block }
+      .tix { grid-area: 2/3 }
+      .sum { grid-area: 2/4 }
+      .src { grid-area: 2/2 }
+      .out td { grid-column: 1/-1 }
+    }
+  }
+  /* on its side: a week is a column, under its own bar */
+  @container week (min-width: 74px) {
+    .all { --head: 84px }
+    .col small { display: none }
+    table { margin: 0; display: grid; grid-template: repeat(6, auto) / var(--head) repeat(var(--n), minmax(0, 1fr)) }
+    thead, tbody { display: contents }
+    tr { display: grid; grid-row: 1/-1; grid-template-rows: subgrid; border: 0 }
+    :is(th, td), :is(th, td):is(.n, :first-child) { display: grid; place-content: center; padding: 5px 0; text-align: center; white-space: normal; border-block-start: 1px solid var(--line) }
+    :is(thead, tbody) th:first-child { border: 0 }
+    thead th, thead th:is(.n, :first-child) { place-content: center start; text-align: start }
+    .rank { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; padding: 0; overflow: hidden }
+    tbody { font-size: 14px }
+    tbody .word { display: none }
+    .open { min-inline-size: 0 }
+    tbody th:first-child { display: block; align-content: start; padding-block-start: 6px }
+    tbody th small { display: block; line-height: 1.25 }
+    .out { grid-column: span var(--span) }
+    .out td { grid-row: 1/-1; padding-inline: 4px; font-size: var(--tiny); border: 0; text-wrap: balance }
+    .same { display: none }
+  }
+</style>

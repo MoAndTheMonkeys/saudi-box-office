@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "3b64fb79efcfa22b07ae16efb8e2e08ab52a6ad12102e881190c073615c37652",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "16.6 مليون",
+        "cum_tickets": "315.5 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Weapons",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "2.4 مليون",
+        "week_tickets": "46.3 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "5.8 مليون",
+        "cum_tickets": "119.0 ألف",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "روكي الغلابة",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "36.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.7 مليون",
+        "cum_tickets": "33.0 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "درويش",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "33.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.6 مليون",
+        "cum_tickets": "131.5 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Nobody 2",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "35.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "15.9 مليون",
+        "cum_tickets": "313.0 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "الشاطر",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "29.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1 مليون",
+        "cum_tickets": "20.2 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Caught Stealing",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "20.2 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "10.0 مليون",
+        "cum_tickets": "227.4 ألف",
+        "rank": 7,
+        "rating": "R15",
+        "title": "سوار",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "905.4 ألف",
+        "week_tickets": "21.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.1 مليون",
+        "cum_tickets": "51.3 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Materialists",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "900.7 ألف",
+        "week_tickets": "14.2 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "613.6 ألف",
+        "cum_tickets": "15.8 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Lokah Chapter One: Chandra",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "613.6 ألف",
+        "week_tickets": "15.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "38.5 مليون",
+        "cum_tickets": "642.3 ألف",
+        "rank": 10,
+        "rating": "R15",
+        "title": "F1 The Movie",
+        "unsure": [],
+        "week_in_release": 10,
+        "week_revenue": "460.7 ألف",
+        "week_tickets": "7.8 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(24-30) 2025",
+      "films_screened": "44",
+      "revenue": "16.8 مليون",
+      "tickets": "364.5 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من أغسطس"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "161cbcbbb7f7fdbd912049d70f463fb50fdb18814560c846277bdd35beb4b529"
+}

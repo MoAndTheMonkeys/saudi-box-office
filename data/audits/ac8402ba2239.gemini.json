@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "17.5 مليون",
+        "cum_tickets": "395 ألف",
+        "rank": 1,
+        "rating": "",
+        "title": "شباب البومب",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "4.8 مليون",
+        "week_tickets": "115 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "14.4 مليون",
+        "cum_tickets": "278.6 ألف",
+        "rank": 2,
+        "rating": "",
+        "title": "اللحظات اللذيذة",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "3.6 مليون",
+        "week_tickets": "47 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.9 مليون",
+        "cum_tickets": "80.6 ألف",
+        "rank": 3,
+        "rating": "",
+        "title": "Civil War",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.6 مليون",
+        "week_tickets": "45 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "4 مليون",
+        "cum_tickets": "72.6 ألف",
+        "rank": 4,
+        "rating": "",
+        "title": "شقو",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.2 مليون",
+        "week_tickets": "42 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.1 مليون",
+        "cum_tickets": "33 ألف",
+        "rank": 5,
+        "rating": "",
+        "title": "The Fall Guy",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.1 مليون",
+        "week_tickets": "33 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.3 مليون",
+        "cum_tickets": "107.5 ألف",
+        "rank": 6,
+        "rating": "",
+        "title": "Godzilla x Kong: The New Empire",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "32 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "867 ألف",
+        "cum_tickets": "16.5 ألف",
+        "rank": 7,
+        "rating": "",
+        "title": "Ghostbusters: Frozen Empire",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "867 ألف",
+        "week_tickets": "16.5 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "813 ألف",
+        "cum_tickets": "17.5 ألف",
+        "rank": 8,
+        "rating": "",
+        "title": "أحلام العصر",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "813 ألف",
+        "week_tickets": "17.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.5 مليون",
+        "cum_tickets": "109.4 ألف",
+        "rank": 9,
+        "rating": "",
+        "title": "Kung Fu Panda 4",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "781 ألف",
+        "week_tickets": "17 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "6.2 مليون",
+        "cum_tickets": "120.6 ألف",
+        "rank": 10,
+        "rating": "",
+        "title": "عالماشي",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "703 ألف",
+        "week_tickets": "15 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(28 أبريل - 4 مايو) 2024",
+      "films_screened": "40",
+      "revenue": "23 مليون",
+      "tickets": "467 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من مايو"
+    }
+  },
+  "source": "ac8402ba2239b3d0b44f463a1c33cf4d2b78dbbca3516aa5d1c6aefb2c816626",
+  "taken": "2026-12-07"
+}

@@ -1,0 +1,11 @@
+---
+// The marks of one value, or of several that share a place: red for an open check, amber for a figure the Commission
+// printed otherwise, a grey ring for a value a decision settled. `path` as review.json names it.
+import type { Lang } from "../lib/fmt";
+import { markHtml } from "../lib/markup";
+import { marksOf } from "../lib/marks";
+import { boxId } from "../lib/ui";
+interface Props { lang: Lang; end: string; path: string | string[] }
+const { lang, end, path } = Astro.props;
+---
+<Fragment set:html={marksOf(lang, end, [path].flat()).map((m) => markHtml(m, boxId(Astro.locals))).join("")} />

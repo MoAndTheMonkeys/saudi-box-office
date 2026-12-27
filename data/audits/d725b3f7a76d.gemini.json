@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "48.8M",
+        "cum_tickets": "953.9K",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Spider-Man: Brand New Day",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "11.0M",
+        "week_tickets": "226.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "61.6M",
+        "cum_tickets": "1.1M",
+        "rank": 2,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "9.0M",
+        "week_tickets": "157.3K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "7.1M",
+        "cum_tickets": "143.7K",
+        "rank": 3,
+        "rating": "R15",
+        "title": "الجواهرجي",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "4.4M",
+        "week_tickets": "89.1K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "3.5M",
+        "cum_tickets": "72K",
+        "rank": 4,
+        "rating": "R15",
+        "title": "عكس سير",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.5M",
+        "week_tickets": "72K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "18.5M",
+        "cum_tickets": "383.7K",
+        "rank": 5,
+        "rating": "R15",
+        "title": "خلي بالك من نفسك",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "2.9M",
+        "week_tickets": "60.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.3M",
+        "cum_tickets": "24.3K",
+        "rank": 6,
+        "rating": "R15",
+        "title": "The End Of Oak Street",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.3K",
+        "week_tickets": "24.3K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "46.6M",
+        "cum_tickets": "930K",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "7 dogs",
+        "unsure": [],
+        "week_in_release": 12,
+        "week_revenue": "680.6K",
+        "week_tickets": "18.6K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "36.2M",
+        "cum_tickets": "778.5K",
+        "rank": 8,
+        "rating": "PG",
+        "title": "Toy Story 5",
+        "unsure": [],
+        "week_in_release": 9,
+        "week_revenue": "655.9K",
+        "week_tickets": "16.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "412.4K",
+        "cum_tickets": "8.4K",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Above and Below",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "412.4K",
+        "week_tickets": "8.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "397.5K",
+        "cum_tickets": "9.5K",
+        "rank": 10,
+        "rating": "PG",
+        "title": "Paw Patrol: The Dino Movie",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "397.5K",
+        "week_tickets": "9.5K"
+      }
+    ],
+    "header": {
+      "date_range": "( 09 - 15 ) 2026",
+      "films_screened": "40",
+      "revenue": "35.8 مليون",
+      "tickets": "725.9 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من أغسطس"
+    }
+  },
+  "source": "d725b3f7a76db9659daa42f81cf3289489da2c7515c51348fdbbfd2478e9d5dc",
+  "taken": "2026-12-07"
+}

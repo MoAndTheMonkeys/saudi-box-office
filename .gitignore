@@ -1,0 +1,18 @@
+# Commission images and model evidence stay out of git (docs/adr/0003).
+raw/
+incoming/
+evidence/
+.venv/
+__pycache__/
+
+# Secrets never enter git: passwords, keys and sign-in codes live outside this folder (ops/config.example.toml).
+.env
+.env.*
+*.pw
+*.key
+*.pem
+secrets/
+credentials*.json
+store/
+# The Commission server's missing intermediate certificate is public and is needed by the fetcher.
+!pipeline/certs/*.pem

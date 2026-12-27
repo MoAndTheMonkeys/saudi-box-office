@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "26.1 مليون",
+        "cum_tickets": "428.7 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "16.9 مليون",
+        "week_tickets": "280.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "3.8 مليون",
+        "cum_tickets": "75.2 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "خلي بالك من نفسك",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.8 مليون",
+        "week_tickets": "75.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "33.1 مليون",
+        "cum_tickets": "701.4 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "Toy Story 5",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "38.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "3.1 مليون",
+        "cum_tickets": "61.1 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "شمشون ودليلة",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "31.1 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "14.1 مليون",
+        "cum_tickets": "269.5 ألف",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "صقر وكناريا",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "30.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "6.6 مليون",
+        "cum_tickets": "125.8 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "إبن مين فيهم",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "27.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.9 مليون",
+        "cum_tickets": "98.3 ألف",
+        "rank": 7,
+        "rating": "PG12",
+        "title": "Moana",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "872.6 ألف",
+        "week_tickets": "20.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.3 مليون",
+        "cum_tickets": "90.2 ألف",
+        "rank": 8,
+        "rating": "PG",
+        "title": "FIFA World Cup (2026)",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "829.1 ألف",
+        "week_tickets": "22.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.5 مليون",
+        "cum_tickets": "95.1 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Evil Dead Burn",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "771.2 ألف",
+        "week_tickets": "17.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.8 مليون",
+        "cum_tickets": "140.8 ألف",
+        "rank": 10,
+        "rating": "PG",
+        "title": "Minions & Monsters",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "678.5 ألف",
+        "week_tickets": "16.6 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "( 19 - 25 ) 2026",
+      "films_screened": "49",
+      "revenue": "31.2 مليون",
+      "tickets": "598.3 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من يوليو"
+    }
+  },
+  "source": "e63f1a18cf41f0d786dd6ae34d9e395ec71e43f19c98a0970862579eb651bb89",
+  "taken": "2026-12-07"
+}

@@ -1,0 +1,881 @@
+{
+  "audited": {
+    "4577bc469adc": [
+      "gemini"
+    ],
+    "879c4b6bcc5c": [
+      "gemini"
+    ]
+  },
+  "checks": [],
+  "end_date": "2026-11-07",
+  "entries": [
+    {
+      "country": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "US",
+          "879c4b6bcc5c": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100000,
+        "printed": {
+          "4577bc469adc": "7.3M",
+          "879c4b6bcc5c": "7.3M"
+        },
+        "status": "confirmed",
+        "value": 7300000
+      },
+      "cum_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "134.5K",
+          "879c4b6bcc5c": "134.5K"
+        },
+        "status": "confirmed",
+        "value": 134500
+      },
+      "film_id": "clayface",
+      "rank": 1,
+      "rating": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "R18",
+          "879c4b6bcc5c": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "clayface/1",
+      "title": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "Clayface",
+          "879c4b6bcc5c": "Clayface"
+        },
+        "status": "confirmed",
+        "value": "Clayface"
+      },
+      "week_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100000,
+        "printed": {
+          "4577bc469adc": "2.4M",
+          "879c4b6bcc5c": "2.4M"
+        },
+        "status": "confirmed",
+        "value": 2400000
+      },
+      "week_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "46.1K",
+          "879c4b6bcc5c": "46.1K"
+        },
+        "status": "confirmed",
+        "value": 46100
+      },
+      "weeks_in_release": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "3",
+          "879c4b6bcc5c": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "US",
+          "879c4b6bcc5c": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100000,
+        "printed": {
+          "4577bc469adc": "2.8M",
+          "879c4b6bcc5c": "2.8M"
+        },
+        "status": "confirmed",
+        "value": 2800000
+      },
+      "cum_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "53.6K",
+          "879c4b6bcc5c": "53.6K"
+        },
+        "status": "confirmed",
+        "value": 53600
+      },
+      "film_id": "the-mongoose",
+      "rank": 2,
+      "rating": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "PG15",
+          "879c4b6bcc5c": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "the-mongoose/1",
+      "title": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "The Mongoose",
+          "879c4b6bcc5c": "The Mongoose"
+        },
+        "status": "confirmed",
+        "value": "The Mongoose"
+      },
+      "week_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100000,
+        "printed": {
+          "4577bc469adc": "1.7M",
+          "879c4b6bcc5c": "1.7M"
+        },
+        "status": "confirmed",
+        "value": 1700000
+      },
+      "week_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "32.7K",
+          "879c4b6bcc5c": "32.7K"
+        },
+        "status": "confirmed",
+        "value": 32700
+      },
+      "weeks_in_release": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "2",
+          "879c4b6bcc5c": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "EG",
+          "879c4b6bcc5c": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100000,
+        "printed": {
+          "4577bc469adc": "1.9M",
+          "879c4b6bcc5c": "1.9M"
+        },
+        "status": "confirmed",
+        "value": 1900000
+      },
+      "cum_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "35K",
+          "879c4b6bcc5c": "35.0K"
+        },
+        "status": "confirmed",
+        "value": 35000
+      },
+      "film_id": "wala-kan-ala-el-bal",
+      "rank": 3,
+      "rating": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "PG15",
+          "879c4b6bcc5c": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "wala-kan-ala-el-bal/1",
+      "title": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "Wala Kan Ala El-Bal",
+          "879c4b6bcc5c": "ولا كان عالبال"
+        },
+        "status": "confirmed",
+        "value": "ولا كان عالبال"
+      },
+      "week_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100000,
+        "printed": {
+          "4577bc469adc": "1.1M",
+          "879c4b6bcc5c": "1.1M"
+        },
+        "status": "confirmed",
+        "value": 1100000
+      },
+      "week_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "20.9K",
+          "879c4b6bcc5c": "20.9K"
+        },
+        "status": "confirmed",
+        "value": 20900
+      },
+      "weeks_in_release": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "2",
+          "879c4b6bcc5c": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "US",
+          "879c4b6bcc5c": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "943.3K",
+          "879c4b6bcc5c": "943.3K"
+        },
+        "status": "confirmed",
+        "value": 943300
+      },
+      "cum_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "19.6K",
+          "879c4b6bcc5c": "19.6K"
+        },
+        "status": "confirmed",
+        "value": 19600
+      },
+      "film_id": "the-cat-in-the-hat",
+      "rank": 4,
+      "rating": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "PG",
+          "879c4b6bcc5c": "PG"
+        },
+        "status": "confirmed",
+        "value": "PG"
+      },
+      "run_id": "the-cat-in-the-hat/1",
+      "title": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "The Cat In The Hat",
+          "879c4b6bcc5c": "The Cat In The Hat"
+        },
+        "status": "confirmed",
+        "value": "The Cat In The Hat"
+      },
+      "week_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "943.3K",
+          "879c4b6bcc5c": "943.3K"
+        },
+        "status": "confirmed",
+        "value": 943300
+      },
+      "week_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "19.6K",
+          "879c4b6bcc5c": "19.6K"
+        },
+        "status": "confirmed",
+        "value": 19600
+      },
+      "weeks_in_release": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "1",
+          "879c4b6bcc5c": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "EG",
+          "879c4b6bcc5c": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100000,
+        "printed": {
+          "4577bc469adc": "11.7M",
+          "879c4b6bcc5c": "11.7M"
+        },
+        "status": "confirmed",
+        "value": 11700000
+      },
+      "cum_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "219.6K",
+          "879c4b6bcc5c": "219.6K"
+        },
+        "status": "confirmed",
+        "value": 219600
+      },
+      "film_id": "matloub-aeleyain",
+      "rank": 5,
+      "rating": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "PG15",
+          "879c4b6bcc5c": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "matloub-aeleyain/1",
+      "title": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "Matloub aeleyain",
+          "879c4b6bcc5c": "مطلوب عائليا"
+        },
+        "status": "confirmed",
+        "value": "مطلوب عائليا"
+      },
+      "week_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "926.5K",
+          "879c4b6bcc5c": "926.5K"
+        },
+        "status": "confirmed",
+        "value": 926500
+      },
+      "week_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "18.4K",
+          "879c4b6bcc5c": "18.4K"
+        },
+        "status": "confirmed",
+        "value": 18400
+      },
+      "weeks_in_release": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "5",
+          "879c4b6bcc5c": "5"
+        },
+        "status": "confirmed",
+        "value": 5
+      }
+    },
+    {
+      "country": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "JP",
+          "879c4b6bcc5c": "JP"
+        },
+        "status": "confirmed",
+        "value": "JP"
+      },
+      "cum_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "846.8K",
+          "879c4b6bcc5c": "846.8K"
+        },
+        "status": "confirmed",
+        "value": 846800
+      },
+      "cum_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "13.6K",
+          "879c4b6bcc5c": "13.6K"
+        },
+        "status": "confirmed",
+        "value": 13600
+      },
+      "film_id": "godzilla-minus-zero",
+      "rank": 6,
+      "rating": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "R15",
+          "879c4b6bcc5c": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "godzilla-minus-zero/1",
+      "title": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "Godzilla Minus Zero",
+          "879c4b6bcc5c": "Godzilla Minus Zero"
+        },
+        "status": "confirmed",
+        "value": "Godzilla Minus Zero"
+      },
+      "week_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "846.8K",
+          "879c4b6bcc5c": "846.8K"
+        },
+        "status": "confirmed",
+        "value": 846800
+      },
+      "week_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "13.6K",
+          "879c4b6bcc5c": "13.6K"
+        },
+        "status": "confirmed",
+        "value": 13600
+      },
+      "weeks_in_release": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "1",
+          "879c4b6bcc5c": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "EG",
+          "879c4b6bcc5c": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100000,
+        "printed": {
+          "4577bc469adc": "1.6M",
+          "879c4b6bcc5c": "1.6M"
+        },
+        "status": "confirmed",
+        "value": 1600000
+      },
+      "cum_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "29.9K",
+          "879c4b6bcc5c": "29.9K"
+        },
+        "status": "confirmed",
+        "value": 29900
+      },
+      "film_id": "naseeb",
+      "rank": 7,
+      "rating": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "PG15",
+          "879c4b6bcc5c": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "naseeb/1",
+      "title": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "Naseeb",
+          "879c4b6bcc5c": "نصيب"
+        },
+        "status": "confirmed",
+        "value": "نصيب"
+      },
+      "week_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "807.1K",
+          "879c4b6bcc5c": "807.1K"
+        },
+        "status": "confirmed",
+        "value": 807100
+      },
+      "week_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "15.7K",
+          "879c4b6bcc5c": "15.7K"
+        },
+        "status": "confirmed",
+        "value": 15700
+      },
+      "weeks_in_release": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "2",
+          "879c4b6bcc5c": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "US",
+          "879c4b6bcc5c": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100000,
+        "printed": {
+          "4577bc469adc": "5.1M",
+          "879c4b6bcc5c": "5.1M"
+        },
+        "status": "confirmed",
+        "value": 5100000
+      },
+      "cum_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "100.5K",
+          "879c4b6bcc5c": "100.5K"
+        },
+        "status": "confirmed",
+        "value": 100500
+      },
+      "film_id": "whalefall",
+      "rank": 8,
+      "rating": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "PG15",
+          "879c4b6bcc5c": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "whalefall/1",
+      "title": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "Whalefall",
+          "879c4b6bcc5c": "Whalefall"
+        },
+        "status": "confirmed",
+        "value": "Whalefall"
+      },
+      "week_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "674.6K",
+          "879c4b6bcc5c": "674.6K"
+        },
+        "status": "confirmed",
+        "value": 674600
+      },
+      "week_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "14.5K",
+          "879c4b6bcc5c": "14.5K"
+        },
+        "status": "confirmed",
+        "value": 14500
+      },
+      "weeks_in_release": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "4",
+          "879c4b6bcc5c": "4"
+        },
+        "status": "confirmed",
+        "value": 4
+      }
+    },
+    {
+      "country": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "IN",
+          "879c4b6bcc5c": "IN"
+        },
+        "status": "confirmed",
+        "value": "IN"
+      },
+      "cum_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "674.1K",
+          "879c4b6bcc5c": "674.1K"
+        },
+        "status": "confirmed",
+        "value": 674100
+      },
+      "cum_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "18.8K",
+          "879c4b6bcc5c": "18.8K"
+        },
+        "status": "confirmed",
+        "value": 18800
+      },
+      "film_id": "scene",
+      "rank": 9,
+      "rating": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "R18",
+          "879c4b6bcc5c": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "scene/1",
+      "title": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "Scene",
+          "879c4b6bcc5c": "Scene"
+        },
+        "status": "confirmed",
+        "value": "Scene"
+      },
+      "week_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "674.1K",
+          "879c4b6bcc5c": "674.1K"
+        },
+        "status": "confirmed",
+        "value": 674100
+      },
+      "week_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "18.8K",
+          "879c4b6bcc5c": "18.8K"
+        },
+        "status": "confirmed",
+        "value": 18800
+      },
+      "weeks_in_release": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "1",
+          "879c4b6bcc5c": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "US",
+          "879c4b6bcc5c": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100000,
+        "printed": {
+          "4577bc469adc": "10.3M",
+          "879c4b6bcc5c": "10.3M"
+        },
+        "status": "confirmed",
+        "value": 10300000
+      },
+      "cum_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "167.4K",
+          "879c4b6bcc5c": "167.4K"
+        },
+        "status": "confirmed",
+        "value": 167400
+      },
+      "film_id": "verity",
+      "rank": 10,
+      "rating": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "R18",
+          "879c4b6bcc5c": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "verity/1",
+      "title": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "Verity",
+          "879c4b6bcc5c": "Verity"
+        },
+        "status": "confirmed",
+        "value": "Verity"
+      },
+      "week_revenue": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "669.9K",
+          "879c4b6bcc5c": "669.9K"
+        },
+        "status": "confirmed",
+        "value": 669900
+      },
+      "week_tickets": {
+        "chosen": "879c4b6bcc5c",
+        "precision": 100,
+        "printed": {
+          "4577bc469adc": "10.4K",
+          "879c4b6bcc5c": "10.4K"
+        },
+        "status": "confirmed",
+        "value": 10400
+      },
+      "weeks_in_release": {
+        "chosen": "879c4b6bcc5c",
+        "printed": {
+          "4577bc469adc": "6",
+          "879c4b6bcc5c": "6"
+        },
+        "status": "confirmed",
+        "value": 6
+      }
+    }
+  ],
+  "films_screened": {
+    "chosen": "879c4b6bcc5c",
+    "printed": {
+      "4577bc469adc": "67",
+      "879c4b6bcc5c": "67"
+    },
+    "status": "confirmed",
+    "value": 67
+  },
+  "label_ar": "الأسبوع الأول من نوفمبر",
+  "label_en": "First Week of November",
+  "month": "2026-11",
+  "ordinal": 1,
+  "reads": [
+    "879c4b6bcc5c.a",
+    "879c4b6bcc5c.b",
+    "4577bc469adc.a",
+    "4577bc469adc.b"
+  ],
+  "revenue": {
+    "chosen": "879c4b6bcc5c",
+    "precision": 100000,
+    "printed": {
+      "4577bc469adc": "13.7M",
+      "879c4b6bcc5c": "13.7 مليون"
+    },
+    "status": "confirmed",
+    "value": 13700000
+  },
+  "sources": [
+    {
+      "current": true,
+      "id": "879c4b6bcc5c",
+      "lang": "ar",
+      "revision": 1,
+      "sha256": "879c4b6bcc5c73457e9cef8015702a3439874c276d48486b2d7a9b62d0524225"
+    },
+    {
+      "current": true,
+      "id": "4577bc469adc",
+      "lang": "en",
+      "revision": 1,
+      "sha256": "4577bc469adc27c7017f538e0538e9299c7593c248a1628bcd8d42eb81fe828c"
+    }
+  ],
+  "start": "2026-11-01",
+  "state": "published",
+  "tickets": {
+    "chosen": "879c4b6bcc5c",
+    "precision": 100,
+    "printed": {
+      "4577bc469adc": "275.3K",
+      "879c4b6bcc5c": "275.3 ألف"
+    },
+    "status": "confirmed",
+    "value": 275300
+  }
+}

@@ -1,0 +1,71 @@
+---
+// Compare films: is my film ahead of those films at the same week of their runs? The page is a
+// frame; client/compare/ draws in it from /data/bench.json.
+import Base from "../../layouts/Base.astro";
+import "../../styles/compare.css";
+import { film, films, filmTitle, latest } from "../../lib/data";
+import { count, LANGS, t, type Lang } from "../../lib/fmt";
+import { href } from "../../lib/ui";
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const say = (en: string, ar: string) => t(lang, en, ar);
+const every = count(films.length, "film", lang);
+const switches = [
+  { name: "measure", label: say("Measure", "المقياس"), choices: [["sar", say("Revenue", "الإيراد")], ["tix", say("Tickets", "التذاكر")]] },
+  { name: "mode", label: say("Weeks", "الأسابيع"), choices: [["cum", say("Total so far", "حتى الآن")], ["wk", say("That week", "ذلك الأسبوع")]] },
+];
+const terms = [["same-week", say("Same week of run", "الأسبوع نفسه من العرض")], ["first-full-week", say("First full week", "أول أسبوع كامل")], ["hold", say("Hold", "الصمود")], ["plus", say("+ (at least)", "+ (على الأقل)")]];
+const steps = [["-1", say("Earlier week", "أسبوع سابق"), "M9 2 4 7l5 5"], ["1", say("Later week", "أسبوع لاحق"), "m5 2 5 5-5 5"]];
+---
+<Base lang={lang} path="compare/" active="compare" title={say("Compare films", "قارن الأفلام")}
+  description={say(`Set any of ${every} side by side at the same week of their runs at the Saudi box office: revenue, tickets, hold and share, week by week.`,
+    `ضع أي فيلم من ${every} جنبًا إلى جنب في الأسبوع نفسه من عرضه في شباك التذاكر السعودي: الإيراد والتذاكر والصمود والحصة، أسبوعًا بأسبوع.`)}>
+  <div class="compare" id="compare" data-src="/data/bench.json">
+    <h1 id="heading">{say("Compare films", "قارن الأفلام")}</h1>
+    <noscript>
+      <p class="note">{say("Comparing films needs JavaScript. Each film's page has its weekly figures.", "تحتاج المقارنة إلى JavaScript. تجد أرقام كل فيلم الأسبوعية في صفحته.")} <a href={href(lang, "films/")}>{say("All films", "كل الأفلام")}</a></p>
+      <ol>{latest.entries.map((e) => <li><a class="link" href={href(lang, `film/${e.film_id}/`)}><bdi>{filmTitle(film(e.film_id), lang)}</bdi></a></li>)}</ol>
+    </noscript>
+    <p class="note" id="waiting" role="status" data-failed={say("The comparison could not load. Reload the page.", "تعذّر تحميل المقارنة. أعد تحميل الصفحة.")}>{say("Loading the films", "جارٍ تحميل الأفلام")}</p>
+
+    <div id="comparison" hidden>
+      <section class="race" aria-label={say("Films compared", "الأفلام المقارَنة")}>
+        <div class="controls">
+          {switches.map(({ name, label, choices }) => (
+            <div class="seg" role="radiogroup" aria-label={label}>{choices.map(([value, text]) => <label><input type="radio" name={name} value={value} />{text}</label>)}</div>
+          ))}
+          <p class="note step">{say("Each film at the same week of its run:", "كل فيلم في الأسبوع نفسه من عرضه:")}
+            <span>{steps.map(([by, label, arrow]) => <button type="button" data-step={by} aria-label={label}><svg viewBox="0 0 14 14" aria-hidden="true"><path d={arrow} /></svg></button>)}<output id="week"></output></span></p>
+        </div>
+        <p id="sentence" aria-live="polite"></p>
+        <ol id="films"></ol>
+        <button type="button" id="add"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 7v12M7 13h12" /></svg>{say("Add a film", "أضف فيلمًا")}</button>
+        <p class="foot note"><span><b>SBO</b> {say("Saudi Film Commission weekly reports", "التقارير الأسبوعية لهيئة الأفلام")}</span><output id="shared"></output>
+          <button type="button" class="btn" id="share"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 9V1.5M4 4l3-3 3 3M2 8v4.5h10V8" /></svg>{say("Share", "مشاركة")}</button></p>
+      </section>
+      <section>
+        <div class="head"><h2><span id="pace"></span> <small id="unit"></small></h2><p class="note" id="basis"></p></div>
+        <div class="slide"><div id="chart"></div><input type="range" id="slider" min="1" aria-label={say("Week of run", "أسبوع العرض")} /></div>
+      </section>
+      <section>
+        <div class="head"><h2>{say("Key numbers", "الأرقام الرئيسية")}</h2><p class="note" id="leader"></p></div>
+        <div class="scroll" id="keys"></div>
+      </section>
+      <section>
+        <details><summary>{say("Every week, as reported", "كل أسبوع كما نُشر")}</summary><div class="scroll" id="weeks"></div></details>
+      </section>
+      <p class="note">{say(
+        "The top 10 only, rounded as printed. A dashed line is a week with no report or outside the top 10. A plus is a floor: the film left the top 10, or a week of its run has no report.",
+        "أعلى 10 فقط، مقرَّبة كما طُبعت. الخط المتقطع أسبوع بلا تقرير أو خارج أعلى 10. علامة + حدّ أدنى: خرج الفيلم من أعلى 10، أو أن أسبوعًا من عرضه بلا تقرير.")}
+        {" "}{say("What the words mean:", "ماذا تعني الكلمات:")} {terms.map(([id, word], i) => <>{i > 0 && say(", ", "، ")}<a href={href(lang, `faq/#${id}`)}>{word}</a></>)}.</p>
+    </div>
+
+    <div id="picker">
+      <label><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="m13 13 5 5" /></svg><input type="search" autocomplete="off" aria-label={say("Search a film", "ابحث عن فيلم")} placeholder={say("Search in English or Arabic", "ابحث بالعربية أو الإنجليزية")} /></label>
+      <p class="note" role="status"></p>
+      <div data-found></div>
+    </div>
+    <dialog id="adding" aria-label={say("Add a film", "أضف فيلمًا")}><button type="button" data-close>{say("Close", "إغلاق")}</button></dialog>
+  </div>
+  <script>import "../../client/compare/main";</script>
+</Base>

@@ -1,0 +1,138 @@
+{
+  "auditor": "grok",
+  "model": "grok-4.7",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "14.2 مليون",
+        "cum_tickets": "293.4 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "جوازة توكسيك",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "5.9 مليون",
+        "week_tickets": "122.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "83.1 مليون",
+        "cum_tickets": "1.6 مليون",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Bad Boys: Ride Or Die",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "3.0 مليون",
+        "week_tickets": "65.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.6 مليون",
+        "cum_tickets": "44.1 ألف",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "Twisters",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.6 مليون",
+        "week_tickets": "44.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "10.0 مليون",
+        "cum_tickets": "220.7 ألف",
+        "rank": 4,
+        "rating": "PG",
+        "title": "Despicable Me 4",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.4 مليون",
+        "week_tickets": "59.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "35.1 مليون",
+        "cum_tickets": "744.9 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "ولاد رزق 3",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "2.2 مليون",
+        "week_tickets": "49.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "23.8 مليون",
+        "cum_tickets": "554.2 ألف",
+        "rank": 6,
+        "rating": "PG",
+        "title": "Inside Out 2",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "1.5 مليون",
+        "week_tickets": "37.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.4 مليون",
+        "cum_tickets": "28.2 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Longlegs",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "28.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "14.6 مليون",
+        "cum_tickets": "280.4 ألف",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "A Quiet Place: Day One",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "29.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "3.0 مليون",
+        "cum_tickets": "64.7 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "عصابة الماكس",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "623.1 ألف",
+        "week_tickets": "14.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "970.5 ألف",
+        "cum_tickets": "16.6 ألف",
+        "rank": 10,
+        "rating": "R15",
+        "title": "Fly Me To The Moon",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "449.5 ألف",
+        "week_tickets": "7.9 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(20-14) 2024",
+      "films_screened": "45",
+      "revenue": "22.4 مليون",
+      "tickets": "485.3 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من يوليو"
+    }
+  },
+  "source": "9ceefa52cbb11581a515f2e7bed252f0384ede78eab3cbd5304d31154314ff37",
+  "taken": "2026-12-07"
+}

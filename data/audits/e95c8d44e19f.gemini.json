@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "29.4 مليون",
+        "cum_tickets": "529.1 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "برشامة",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "4.8 مليون",
+        "week_tickets": "87.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.5 مليون",
+        "cum_tickets": "62.5 ألف",
+        "rank": 2,
+        "rating": "PG12",
+        "title": "Michael",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "4.5 مليون",
+        "week_tickets": "62.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.3 مليون",
+        "cum_tickets": "60.8 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Lee Cronin's The Mummy",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.9 مليون",
+        "week_tickets": "36.4 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "31.6 مليون",
+        "cum_tickets": "710.1 ألف",
+        "rank": 4,
+        "rating": "PG12",
+        "title": "شباب البومب 3",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "30.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "11.4 مليون",
+        "cum_tickets": "228.9 ألف",
+        "rank": 5,
+        "rating": "PG",
+        "title": "The Super Mario Galaxy Movie",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "26.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.5 مليون",
+        "cum_tickets": "26.8 ألف",
+        "rank": 6,
+        "rating": "R15",
+        "title": "EgyBest",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "743.0 ألف",
+        "week_tickets": "14.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "561.1 ألف",
+        "cum_tickets": "11.8 ألف",
+        "rank": 7,
+        "rating": "PG12",
+        "title": "Goat",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "561.1 ألف",
+        "week_tickets": "11.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "14.4 مليون",
+        "cum_tickets": "236.8 ألف",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "Project Hail Mary",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "498.1 ألف",
+        "week_tickets": "9.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "357.8 ألف",
+        "cum_tickets": "7.1 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "سفاح التجمع",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "357.8 ألف",
+        "week_tickets": "7.1 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "285.7 ألف",
+        "cum_tickets": "5.4 ألف",
+        "rank": 10,
+        "rating": "R15",
+        "title": "محاربة الصحراء",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "285.7 ألف",
+        "week_tickets": "5.4 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "( 19 - 25 ) 2026",
+      "films_screened": "47",
+      "revenue": "17.7 مليون",
+      "tickets": "328.4 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من أبريل"
+    }
+  },
+  "source": "e95c8d44e19ff21dbca9200c77e59493a789e6088f7ff357a16f77f2dbaa918d",
+  "taken": "2026-12-07"
+}

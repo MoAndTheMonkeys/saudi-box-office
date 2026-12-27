@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "b5b40c4dbee6609276ad2366f0cd9c75124e62080b7c6bb440a88d99e711d313",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "4.9 مليون",
+        "cum_tickets": "87.7 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "إن غاب القط",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "22.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.2 مليون",
+        "cum_tickets": "21.5 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Return To Silent Hill",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "21.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.9 مليون",
+        "cum_tickets": "88.4 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "Greenland 2: Migration",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "974.5 ألف",
+        "week_tickets": "17.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "10.3 مليون",
+        "cum_tickets": "181.9 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "طلقني",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "730.0 ألف",
+        "week_tickets": "14.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "646.5 ألف",
+        "cum_tickets": "9.5 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "Mercy",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "646.5 ألف",
+        "week_tickets": "9.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.7 مليون",
+        "cum_tickets": "32.0 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "28 Years Later: The Bone Temple",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "643.5 ألف",
+        "week_tickets": "12.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "399.6 ألف",
+        "cum_tickets": "7.3 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Primate",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "399.6 ألف",
+        "week_tickets": "7.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.5 مليون",
+        "cum_tickets": "105.5 ألف",
+        "rank": 8,
+        "rating": "PG",
+        "title": "The Spongebob Movie: Search For Squarepants",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "396.9 ألف",
+        "week_tickets": "9.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.6 مليون",
+        "cum_tickets": "157.3 ألف",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "Avatar: Fire And Ash",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "331.6 ألف",
+        "week_tickets": "6.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "14.2 مليون",
+        "cum_tickets": "311.9 ألف",
+        "rank": 10,
+        "rating": "PG",
+        "title": "Zootropolis 2",
+        "unsure": [],
+        "week_in_release": 9,
+        "week_revenue": "323.8 ألف",
+        "week_tickets": "7.9 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "( 18 - 24 ) 2026",
+      "films_screened": "53",
+      "revenue": "8.7 مليون",
+      "tickets": "166.5 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من يناير"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "0323c41309edf522ff42cb772e699f2147e0e7a998866ef2fba73c088bc09a69"
+}

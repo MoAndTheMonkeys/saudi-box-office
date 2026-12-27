@@ -1,0 +1,9 @@
+---
+// The tab and home-screen icons, for every page's head. The SVG's address carries its content hash: browsers keep a
+// site's icon by address and do not fetch it again on their own, so a new icon needs a new address (12 Dec 2026,
+// Chrome kept the old one). favicon.ico is the fallback some browsers still ask for; iPhones and iPads use the PNG.
+import { asset } from "../lib/ui";
+---
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={asset("apple-touch-icon.png")} />

@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "11.4M",
+        "cum_tickets": "219.3K",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Resident Evil",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "5.9M",
+        "week_tickets": "123.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.6M",
+        "cum_tickets": "53.1K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "Heart Of The Beast",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.6M",
+        "week_tickets": "53.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.9M",
+        "cum_tickets": "31.2K",
+        "rank": 3,
+        "rating": "PG12",
+        "title": "Avengers Endgame: Encore",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.9M",
+        "week_tickets": "31.2K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "6.7M",
+        "cum_tickets": "123.6K",
+        "rank": 4,
+        "rating": "R15",
+        "title": "ريد فلاج",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.7M",
+        "week_tickets": "34.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "78.5M",
+        "cum_tickets": "1.3M",
+        "rank": 5,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 11,
+        "week_revenue": "834.5K",
+        "week_tickets": "17.0K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "747.8K",
+        "cum_tickets": "14.6K",
+        "rank": 6,
+        "rating": "R15",
+        "title": "شيش دو",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "747.8K",
+        "week_tickets": "14.6K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "17.7M",
+        "cum_tickets": "383.1K",
+        "rank": 7,
+        "rating": "R15",
+        "title": "عكس سير",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "638.3K",
+        "week_tickets": "25.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "62.5M",
+        "cum_tickets": "1.2M",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "Spider-Man: Brand New Day",
+        "unsure": [],
+        "week_in_release": 9,
+        "week_revenue": "578.5K",
+        "week_tickets": "14.6K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "13.4M",
+        "cum_tickets": "253.8K",
+        "rank": 9,
+        "rating": "R15",
+        "title": "Mutiny",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "492.9K",
+        "week_tickets": "10.8K"
+      },
+      {
+        "country": "GB",
+        "cum_revenue": "727.6K",
+        "cum_tickets": "12.2K",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Pressure",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "405.6K",
+        "week_tickets": "7.0K"
+      }
+    ],
+    "header": {
+      "date_range": "( 20 - 26 ) 2026",
+      "films_screened": "57",
+      "revenue": "18.6 مليون",
+      "tickets": "409.4 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من سبتمبر"
+    }
+  },
+  "source": "b4222c16050d2f1b7420bab1c6197b160b96307e66a31b68b6f526a9d3a0b9a4",
+  "taken": "2026-12-07"
+}

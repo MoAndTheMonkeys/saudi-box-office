@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "5.6 مليون",
+        "cum_tickets": "108.4 ألف",
+        "rank": 1,
+        "rating": "PG",
+        "title": "Moana 2",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "5.6 مليون",
+        "week_tickets": "108.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "14.5 مليون",
+        "cum_tickets": "234.2 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Gladiator II",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "3.5 مليون",
+        "week_tickets": "57.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "8.9 مليون",
+        "cum_tickets": "174.4 ألف",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "الهوى سلطان",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.5 مليون",
+        "week_tickets": "47.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.1 مليون",
+        "cum_tickets": "56.0 ألف",
+        "rank": 4,
+        "rating": "PG",
+        "title": "Wicked",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "30.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "17.7 مليون",
+        "cum_tickets": "349.7 ألف",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "Venom: The Last Dance",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "587.3 ألف",
+        "week_tickets": "13.3 ألف"
+      },
+      {
+        "country": "PH",
+        "cum_revenue": "1.2 مليون",
+        "cum_tickets": "29.5 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Hello, Love, Again",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "523.4 ألف",
+        "week_tickets": "12.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "511.0 ألف",
+        "cum_tickets": "10.6 ألف",
+        "rank": 7,
+        "rating": "R15",
+        "title": "Elevation",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "511.0 ألف",
+        "week_tickets": "10.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "19.4 مليون",
+        "cum_tickets": "445.1 ألف",
+        "rank": 8,
+        "rating": "PG",
+        "title": "The Wild Robot",
+        "unsure": [],
+        "week_in_release": 10,
+        "week_revenue": "325.7 ألف",
+        "week_tickets": "8.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.1 مليون",
+        "cum_tickets": "103.5 ألف",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "Red One",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "306.3 ألف",
+        "week_tickets": "6.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "179.2 ألف",
+        "cum_tickets": "4.0 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Black Cab",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "179.2 ألف",
+        "week_tickets": "4.0 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(24-30) 2024",
+      "films_screened": "40",
+      "revenue": "16.2 مليون",
+      "tickets": "312.5 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من نوفمبر"
+    }
+  },
+  "source": "1d91425de23055ee81a1e427afb47e6d44f57ce737de01b268c6f238144b1bab",
+  "taken": "2026-12-07"
+}

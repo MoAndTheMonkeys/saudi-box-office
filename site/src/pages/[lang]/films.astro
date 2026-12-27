@@ -1,0 +1,12 @@
+---
+import FilmList from "../../components/FilmList.astro";
+import Base from "../../layouts/Base.astro";
+import { films } from "../../lib/data";
+import { count, LANGS, t, type Lang } from "../../lib/fmt";
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang, title = t(lang, "Films", "الأفلام");
+---
+<Base lang={lang} path="films/" active="films" title={title}
+  description={t(lang, `All ${count(films.length, "film", lang)} that reached the Saudi top 10, by revenue, tickets, hold and seven more measures.`, `كل الأفلام التي دخلت أعلى 10 في السعودية (${count(films.length, "film", lang)}) حسب الإيراد والتذاكر والصمود وسبعة مقاييس أخرى.`)}>
+  <FilmList lang={lang} films={films} title={title} />
+</Base>

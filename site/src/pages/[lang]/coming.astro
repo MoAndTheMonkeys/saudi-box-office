@@ -1,0 +1,29 @@
+---
+// The release calendar: every film the cinemas have dated, under the box office week it opens in, so that rivals stand together.
+import ComingFilm from "../../components/ComingFilm.astro";
+import Base from "../../layouts/Base.astro";
+import { byWeek, checked, coming } from "../../lib/coming";
+import { count, day, LANGS, t, weekRange, type Lang } from "../../lib/fmt";
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang, title = t(lang, "Coming soon", "قريبًا");
+---
+<Base lang={lang} path="coming/" active="coming" title={title}
+  description={t(lang, `${count(coming.length, "film", lang)} on the way to Saudi cinemas, by opening week.`, `${count(coming.length, "film", lang)} في الطريق إلى السينما السعودية حسب أسبوع العرض.`)}>
+  <h1>{title}</h1>
+  <p class="note">{t(lang, `${count(coming.length, "film", lang)} with a date at Muvi or Empire, read on ${day(checked, lang)}. Cinemas can move a date.`, `${count(coming.length, "film", lang)} لها موعد في موفي أو إمباير، بتاريخ ${day(checked, lang)}. قد تغيّر السينما الموعد.`)}</p>
+  {byWeek.map(([end, films]) => <section>
+    <div><h2><bdi>{weekRange(end, lang)}</bdi></h2><p class="note">{count(films.length, "film", lang)}</p></div>
+    <ul>{films.map((film) => <ComingFilm film={film} lang={lang} chains />)}</ul>
+  </section>)}
+</Base>
+<style>
+  section:not(:has(:global(.film:not([hidden])))) { display: none }
+  section { margin-block-start: 20px; padding-block-start: 16px; border-block-start: 1px solid var(--line) }
+  section > div { display: flex; align-items: baseline; gap: 4px 12px; margin-block-end: 12px }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 20px 16px }
+  @media (min-width: 1000px) {
+    section { display: grid; grid-template-columns: 170px minmax(0, 1fr) }
+    section > div { display: block }
+    ul { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) }
+  }
+</style>

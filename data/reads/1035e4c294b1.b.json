@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "8a906b049ad7c18d934e3a22c4fbe250d0637e954a29edbde363eeb034bd07fd",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "8.3 مليون",
+        "cum_tickets": "168.9 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "جوازة توكسيك",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "6.0 مليون",
+        "week_tickets": "123.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "80.1 مليون",
+        "cum_tickets": "1.5 مليون",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Bad Boys: Ride Or Die",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "5.4 مليون",
+        "week_tickets": "112.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.6 مليون",
+        "cum_tickets": "159.8 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "Despicable Me 4",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "4.2 مليون",
+        "week_tickets": "93.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "32.9 مليون",
+        "cum_tickets": "694.5 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "ولاد رزق 3",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "4.1 مليون",
+        "week_tickets": "87.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "13.2 مليون",
+        "cum_tickets": "249.6 ألف",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "A Quiet Place: Day One",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.9 مليون",
+        "week_tickets": "59.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "22.3 مليون",
+        "cum_tickets": "515.9 ألف",
+        "rank": 6,
+        "rating": "PG",
+        "title": "Inside Out 2",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "2.4 مليون",
+        "week_tickets": "57.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.4 مليون",
+        "cum_tickets": "50.2 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "عصابة الماكس",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "28.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "518.0 ألف",
+        "cum_tickets": "8.7 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Fly Me To The Moon",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "518.0 ألف",
+        "week_tickets": "8.7 ألف"
+      },
+      {
+        "country": "BE",
+        "cum_revenue": "431.9 ألف",
+        "cum_tickets": "9.7 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "The Last Breath",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "431.9 ألف",
+        "week_tickets": "9.7 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "391.8 ألف",
+        "cum_tickets": "9.1 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Indian 2",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "391.8 ألف",
+        "week_tickets": "9.1 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(7-13) 2024",
+      "films_screened": "43",
+      "revenue": "28.8 مليون",
+      "tickets": "617.3 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من يوليو"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "1035e4c294b1b20cd0cfecab6a9d7eff6cfdeb2312c3500e98518f725c5f2b22"
+}

@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "225e5c90b1e346a3cb614e579affcb46fc5c0d44cebad2473346907e9d97b592",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "25.5 مليون",
+        "cum_tickets": "457.9 ألف",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "7 Dogs",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "14.2 مليون",
+        "week_tickets": "258.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "10.9 مليون",
+        "cum_tickets": "213.0 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Obsession",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "5.2 مليون",
+        "week_tickets": "103.3 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "18.7 مليون",
+        "cum_tickets": "331.4 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "الكلام على إيه",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "4.5 مليون",
+        "week_tickets": "84.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.9 مليون",
+        "cum_tickets": "119.7 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "Backrooms",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.8 مليون",
+        "week_tickets": "57.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "39.2 مليون",
+        "cum_tickets": "663.7 ألف",
+        "rank": 5,
+        "rating": "PG12",
+        "title": "Michael",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "1.9 مليون",
+        "week_tickets": "36.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "9.8 مليون",
+        "cum_tickets": "210.0 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Deep Water",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "29.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.7 مليون",
+        "cum_tickets": "84.4 ألف",
+        "rank": 7,
+        "rating": "PG",
+        "title": "The Sheep Detectives",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "845.3 ألف",
+        "week_tickets": "20.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "3.3 مليون",
+        "cum_tickets": "62.4 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "أسد",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "700.4 ألف",
+        "week_tickets": "14.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "618.0 مليون",
+        "cum_tickets": "10.1 ألف",
+        "rank": 9,
+        "rating": "PG12",
+        "title": "Masters Of The Universe",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "618.0 ألف",
+        "week_tickets": "10.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "14.8 مليون",
+        "cum_tickets": "310.8 ألف",
+        "rank": 10,
+        "rating": "PG",
+        "title": "The Super Mario Galaxy Movie",
+        "unsure": [],
+        "week_in_release": 10,
+        "week_revenue": "311.7 ألف",
+        "week_tickets": "8.3 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "31 مايو - 6 يونيو 2026",
+      "films_screened": "49",
+      "revenue": "35.3 مليون",
+      "tickets": "695.9 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من يونيو"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "791fd1a7d82736251347ed33ff51882cbbcf0c5da2af17166fa3444773771482"
+}

@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "8b7c6da9f8a60932fc69fb6b70e1387dd35cc776008664462eb5088053bd8040",
+  "crop_version": 1,
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "29.3M",
+        "cum_tickets": "547.6K",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Hadoota",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "11.1M",
+        "week_tickets": "215.4K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "3.2M",
+        "cum_tickets": "76.4K",
+        "rank": 2,
+        "rating": "R15",
+        "title": "Traveler's Hell",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.4M",
+        "week_tickets": "57.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.6M",
+        "cum_tickets": "63.5K",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.2M",
+        "week_tickets": "40.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1M",
+        "cum_tickets": "25.3K",
+        "rank": 4,
+        "rating": "PG12",
+        "title": "Hexed",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.1M",
+        "week_tickets": "25.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1M",
+        "cum_tickets": "16.1K",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Focker-In-Law",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.1M",
+        "week_tickets": "16.1K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.2M",
+        "cum_tickets": "25.8K",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "Crypto",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "857.8K",
+        "week_tickets": "18K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.1M",
+        "cum_tickets": "72.1K",
+        "rank": 7,
+        "rating": "PG",
+        "title": "The Cat In The Hat",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "841.5K",
+        "week_tickets": "22.2K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "735K",
+        "cum_tickets": "16.3K",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "Ghost Soldier",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "437.1K",
+        "week_tickets": "10K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "698.3K",
+        "cum_tickets": "11.7K",
+        "rank": 9,
+        "rating": "R15",
+        "title": "You Can See Everything",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "334.5K",
+        "week_tickets": "6.1K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "333.5K",
+        "cum_tickets": "6.5K",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Lela Bazit Khalis",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "333.5K",
+        "week_tickets": "6.5K"
+      }
+    ],
+    "header": {
+      "date_range": "22 – 28 2026",
+      "films_screened": "65",
+      "revenue": "23.3M",
+      "tickets": "483.5K",
+      "unsure": [],
+      "week_label": "Fourth Week of November"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "c75d9c2d2ffe9e7c5dee0011ed6c8df1238ed4058d9e1477d2e8456a738ecd11"
+}

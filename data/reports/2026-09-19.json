@@ -1,0 +1,882 @@
+{
+  "audited": {
+    "1245b054c52d": [
+      "gemini"
+    ],
+    "7152617eb862": [
+      "gemini"
+    ]
+  },
+  "checks": [],
+  "end_date": "2026-09-19",
+  "entries": [
+    {
+      "country": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "US",
+          "7152617eb862": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "5.5M",
+          "7152617eb862": "5.5M"
+        },
+        "status": "confirmed",
+        "value": 5500000
+      },
+      "cum_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "96.2K",
+          "7152617eb862": "96.2K"
+        },
+        "status": "confirmed",
+        "value": 96200
+      },
+      "film_id": "resident-evil",
+      "rank": 1,
+      "rating": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "R18",
+          "7152617eb862": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "resident-evil/1",
+      "title": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "Resident Evil",
+          "7152617eb862": "Resident Evil"
+        },
+        "status": "confirmed",
+        "value": "Resident Evil"
+      },
+      "week_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "5.5M",
+          "7152617eb862": "5.5M"
+        },
+        "status": "confirmed",
+        "value": 5500000
+      },
+      "week_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "96.2K",
+          "7152617eb862": "96.2K"
+        },
+        "status": "confirmed",
+        "value": 96200
+      },
+      "weeks_in_release": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "1",
+          "7152617eb862": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "EG",
+          "7152617eb862": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "4.9M",
+          "7152617eb862": "4.9M"
+        },
+        "status": "confirmed",
+        "value": 4900000
+      },
+      "cum_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "89.1K",
+          "7152617eb862": "89.1K"
+        },
+        "status": "confirmed",
+        "value": 89100
+      },
+      "film_id": "red-flag",
+      "rank": 2,
+      "rating": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "R15",
+          "7152617eb862": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "red-flag/1",
+      "title": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "Red Flag",
+          "7152617eb862": "ريد فلاج"
+        },
+        "status": "confirmed",
+        "value": "ريد فلاج"
+      },
+      "week_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "2.8M",
+          "7152617eb862": "2.8M"
+        },
+        "status": "confirmed",
+        "value": 2800000
+      },
+      "week_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "50.9K",
+          "7152617eb862": "50.9K"
+        },
+        "status": "confirmed",
+        "value": 50900
+      },
+      "weeks_in_release": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "2",
+          "7152617eb862": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "US",
+          "7152617eb862": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "77.7M",
+          "7152617eb862": "77.7M"
+        },
+        "status": "confirmed",
+        "value": 77700000
+      },
+      "cum_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "1.3M",
+          "7152617eb862": "1.3M"
+        },
+        "status": "confirmed",
+        "value": 1300000
+      },
+      "film_id": "the-odyssey",
+      "rank": 3,
+      "rating": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "R15",
+          "7152617eb862": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "the-odyssey/1",
+      "title": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "The Odyssey",
+          "7152617eb862": "The Odyssey"
+        },
+        "status": "confirmed",
+        "value": "The Odyssey"
+      },
+      "week_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "1.1M",
+          "7152617eb862": "1.1M"
+        },
+        "status": "confirmed",
+        "value": 1100000
+      },
+      "week_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "20.4K",
+          "7152617eb862": "20.4K"
+        },
+        "status": "confirmed",
+        "value": 20400
+      },
+      "weeks_in_release": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "10",
+          "7152617eb862": "10"
+        },
+        "status": "confirmed",
+        "value": 10
+      }
+    },
+    {
+      "country": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "US",
+          "7152617eb862": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "12.9M",
+          "7152617eb862": "12.9M"
+        },
+        "status": "confirmed",
+        "value": 12900000
+      },
+      "cum_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "243K",
+          "7152617eb862": "243K"
+        },
+        "status": "confirmed",
+        "value": 243000
+      },
+      "film_id": "mutiny",
+      "rank": 4,
+      "rating": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "R15",
+          "7152617eb862": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "mutiny/1",
+      "title": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "Mutiny",
+          "7152617eb862": "Mutiny"
+        },
+        "status": "confirmed",
+        "value": "Mutiny"
+      },
+      "week_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "920.5K",
+          "7152617eb862": "920.5K"
+        },
+        "status": "confirmed",
+        "value": 920500
+      },
+      "week_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "18.5K",
+          "7152617eb862": "18.5K"
+        },
+        "status": "confirmed",
+        "value": 18500
+      },
+      "weeks_in_release": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "5",
+          "7152617eb862": "5"
+        },
+        "status": "confirmed",
+        "value": 5
+      }
+    },
+    {
+      "country": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "SA",
+          "7152617eb862": "SA"
+        },
+        "status": "confirmed",
+        "value": "SA"
+      },
+      "cum_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "17.1M",
+          "7152617eb862": "17.1M"
+        },
+        "status": "confirmed",
+        "value": 17100000
+      },
+      "cum_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "357.7K",
+          "7152617eb862": "357.7K"
+        },
+        "status": "confirmed",
+        "value": 357700
+      },
+      "film_id": "aks-sir",
+      "rank": 5,
+      "rating": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "R15",
+          "7152617eb862": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "aks-sir/1",
+      "title": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "Aks Sir",
+          "7152617eb862": "عكس سير"
+        },
+        "status": "confirmed",
+        "value": "عكس سير"
+      },
+      "week_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "714.9K",
+          "7152617eb862": "714.9K"
+        },
+        "status": "confirmed",
+        "value": 714900
+      },
+      "week_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "17.1K",
+          "7152617eb862": "17.1K"
+        },
+        "status": "confirmed",
+        "value": 17100
+      },
+      "weeks_in_release": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "6",
+          "7152617eb862": "6"
+        },
+        "status": "confirmed",
+        "value": 6
+      }
+    },
+    {
+      "country": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "US",
+          "7152617eb862": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "61.9M",
+          "7152617eb862": "61.9M"
+        },
+        "status": "confirmed",
+        "value": 61900000
+      },
+      "cum_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "1.2M",
+          "7152617eb862": "1.2M"
+        },
+        "status": "confirmed",
+        "value": 1200000
+      },
+      "film_id": "spider-man-brand-new-day",
+      "rank": 6,
+      "rating": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "PG15",
+          "7152617eb862": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "spider-man-brand-new-day/1",
+      "title": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "Spider-Man: Brand New Day",
+          "7152617eb862": "Spider-Man: Brand New Day"
+        },
+        "status": "confirmed",
+        "value": "Spider-Man: Brand New Day"
+      },
+      "week_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "705.6K",
+          "7152617eb862": "705.6K"
+        },
+        "status": "confirmed",
+        "value": 705600
+      },
+      "week_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "16K",
+          "7152617eb862": "16K"
+        },
+        "status": "confirmed",
+        "value": 16000
+      },
+      "weeks_in_release": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "8",
+          "7152617eb862": "8"
+        },
+        "status": "confirmed",
+        "value": 8
+      }
+    },
+    {
+      "country": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "US",
+          "7152617eb862": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "3.4M",
+          "7152617eb862": "3.4M"
+        },
+        "status": "confirmed",
+        "value": 3400000
+      },
+      "cum_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "66.2K",
+          "7152617eb862": "66.2K"
+        },
+        "status": "confirmed",
+        "value": 66200
+      },
+      "film_id": "fall-2-deadpoint",
+      "rank": 7,
+      "rating": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "PG15",
+          "7152617eb862": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "fall-2-deadpoint/1",
+      "title": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "Fall 2: Deadpoint",
+          "7152617eb862": "Fall 2: Deadpoint"
+        },
+        "status": "confirmed",
+        "value": "Fall 2: Deadpoint"
+      },
+      "week_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "676.3K",
+          "7152617eb862": "676.3K"
+        },
+        "status": "confirmed",
+        "value": 676300
+      },
+      "week_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "13.7K",
+          "7152617eb862": "13.7K"
+        },
+        "status": "confirmed",
+        "value": 13700
+      },
+      "weeks_in_release": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "3",
+          "7152617eb862": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "US",
+          "7152617eb862": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100000,
+        "printed": {
+          "1245b054c52d": "1.2M",
+          "7152617eb862": "1.2M"
+        },
+        "status": "confirmed",
+        "value": 1200000
+      },
+      "cum_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "17.4K",
+          "7152617eb862": "17.4K"
+        },
+        "status": "confirmed",
+        "value": 17400
+      },
+      "film_id": "practical-magic-2",
+      "rank": 8,
+      "rating": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "R15",
+          "7152617eb862": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "practical-magic-2/1",
+      "title": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "Practical Magic 2",
+          "7152617eb862": "Practical Magic 2"
+        },
+        "status": "confirmed",
+        "value": "Practical Magic 2"
+      },
+      "week_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "502.7K",
+          "7152617eb862": "502.7K"
+        },
+        "status": "confirmed",
+        "value": 502700
+      },
+      "week_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "7.9K",
+          "7152617eb862": "7.9K"
+        },
+        "status": "confirmed",
+        "value": 7900
+      },
+      "weeks_in_release": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "2",
+          "7152617eb862": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "US",
+          "7152617eb862": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "827.5K",
+          "7152617eb862": "827.5K"
+        },
+        "status": "confirmed",
+        "value": 827500
+      },
+      "cum_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "14.8K",
+          "7152617eb862": "14.8K"
+        },
+        "status": "confirmed",
+        "value": 14800
+      },
+      "film_id": "the-uprising",
+      "first_reported_week": 2,
+      "rank": 9,
+      "rating": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "R18",
+          "7152617eb862": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "the-uprising/1",
+      "title": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "The Uprising",
+          "7152617eb862": "The Uprising"
+        },
+        "status": "confirmed",
+        "value": "The Uprising"
+      },
+      "week_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "344K",
+          "7152617eb862": "344K"
+        },
+        "status": "confirmed",
+        "value": 344000
+      },
+      "week_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "6.1K",
+          "7152617eb862": "6.1K"
+        },
+        "status": "confirmed",
+        "value": 6100
+      },
+      "weeks_in_release": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "2",
+          "7152617eb862": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "GB",
+          "7152617eb862": "GB"
+        },
+        "status": "confirmed",
+        "value": "GB"
+      },
+      "cum_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "322K",
+          "7152617eb862": "322K"
+        },
+        "status": "confirmed",
+        "value": 322000
+      },
+      "cum_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "5.2K",
+          "7152617eb862": "5.2K"
+        },
+        "status": "confirmed",
+        "value": 5200
+      },
+      "film_id": "pressure",
+      "rank": 10,
+      "rating": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "PG15",
+          "7152617eb862": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "pressure/1",
+      "title": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "Pressure",
+          "7152617eb862": "Pressure"
+        },
+        "status": "confirmed",
+        "value": "Pressure"
+      },
+      "week_revenue": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "322K",
+          "7152617eb862": "322K"
+        },
+        "status": "confirmed",
+        "value": 322000
+      },
+      "week_tickets": {
+        "chosen": "7152617eb862",
+        "precision": 100,
+        "printed": {
+          "1245b054c52d": "5.2K",
+          "7152617eb862": "5.2K"
+        },
+        "status": "confirmed",
+        "value": 5200
+      },
+      "weeks_in_release": {
+        "chosen": "7152617eb862",
+        "printed": {
+          "1245b054c52d": "1",
+          "7152617eb862": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    }
+  ],
+  "films_screened": {
+    "chosen": "7152617eb862",
+    "printed": {
+      "1245b054c52d": "59",
+      "7152617eb862": "59"
+    },
+    "status": "confirmed",
+    "value": 59
+  },
+  "label_ar": "الأسبوع الثالث من سبتمبر",
+  "label_en": "Third Week of September",
+  "month": "2026-09",
+  "ordinal": 3,
+  "reads": [
+    "7152617eb862.a",
+    "7152617eb862.b",
+    "1245b054c52d.a",
+    "1245b054c52d.b"
+  ],
+  "revenue": {
+    "chosen": "7152617eb862",
+    "precision": 100000,
+    "printed": {
+      "1245b054c52d": "16M",
+      "7152617eb862": "16 مليون"
+    },
+    "status": "confirmed",
+    "value": 16000000
+  },
+  "sources": [
+    {
+      "current": true,
+      "id": "7152617eb862",
+      "lang": "ar",
+      "revision": 1,
+      "sha256": "7152617eb8624e03feb22c13c77aa8b6369f5eb93ca1b967af161cf55e853002"
+    },
+    {
+      "current": true,
+      "id": "1245b054c52d",
+      "lang": "en",
+      "revision": 1,
+      "sha256": "1245b054c52dcb1666bb9426eaa6f3f2bcd5e866d39c267d4a0df68a7d0854f4"
+    }
+  ],
+  "start": "2026-09-13",
+  "state": "published",
+  "tickets": {
+    "chosen": "7152617eb862",
+    "precision": 100,
+    "printed": {
+      "1245b054c52d": "329.2K",
+      "7152617eb862": "329.2 ألف"
+    },
+    "status": "confirmed",
+    "value": 329200
+  }
+}

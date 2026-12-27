@@ -1,0 +1,138 @@
+{
+  "auditor": "codex",
+  "model": "gpt-6.2-sol",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "1.4M",
+        "cum_tickets": "26.9K",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "Whalefall",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.4M",
+        "week_tickets": "26.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.7M",
+        "cum_tickets": "74.1K",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Other Mommy",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.7M",
+        "week_tickets": "35.2K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.8M",
+        "cum_tickets": "112.9K",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Verity",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.3M",
+        "week_tickets": "37.5K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "2.3M",
+        "cum_tickets": "59.6K",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Jailer 2",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.3M",
+        "week_tickets": "59.6K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "6.9M",
+        "cum_tickets": "127.2K",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "مطلوب عائليا",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3.6M",
+        "week_tickets": "67.2K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "322.4K",
+        "cum_tickets": "7.3K",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Forgotten Island",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "322.4K",
+        "week_tickets": "7.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.4M",
+        "cum_tickets": "51.9K",
+        "rank": 9,
+        "rating": "R15",
+        "title": "Digger",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "411.0K",
+        "week_tickets": "7.0K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "967.4K",
+        "cum_tickets": "15.5K",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "Street Fighter",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "967.4K",
+        "week_tickets": "15.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.7M",
+        "cum_tickets": "168.6K",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "Heart Of The Beast",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.1M",
+        "week_tickets": "21.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "18.2M",
+        "cum_tickets": "362.0K",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Resident Evil",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.3M",
+        "week_tickets": "26.7K"
+      }
+    ],
+    "header": {
+      "date_range": "(11 - 17) 2026",
+      "films_screened": "53",
+      "revenue": "16.5 مليون",
+      "tickets": "334.4 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من أكتوبر"
+    }
+  },
+  "source": "0f0db7427f0d2e3ad16961325c69768dca6090aaab5d9bc900e252a52b3d7b7a",
+  "taken": "2026-12-07"
+}

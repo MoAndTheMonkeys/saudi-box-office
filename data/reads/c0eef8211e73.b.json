@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "82bf25b1912a7c6861325ed71e6be633f5bc8ecb3fa6496ab41b747287ce8d85",
+  "crop_version": 1,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "24.5 مليون",
+        "cum_tickets": "500.0 ألف",
+        "rank": 1,
+        "rating": "PG",
+        "title": "Toy Story 5",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "8.2 مليون",
+        "week_tickets": "179.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "6.7 مليون",
+        "cum_tickets": "122.4 ألف",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "صقر وكناريا",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "4.5 مليون",
+        "week_tickets": "83.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.7 مليون",
+        "cum_tickets": "50.0 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "Minions & Monsters",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.7 مليون",
+        "week_tickets": "50.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "24.5 مليون",
+        "cum_tickets": "491.6 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Obsession",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "2.3 مليون",
+        "week_tickets": "45.3 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "42.2 مليون",
+        "cum_tickets": "782.3 ألف",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "7 Dogs",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "2.3 مليون",
+        "week_tickets": "46.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "29.8 مليون",
+        "cum_tickets": "556.5 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "الكلام على إيه",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "28.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.1 مليون",
+        "cum_tickets": "36.8 ألف",
+        "rank": 7,
+        "rating": "PG12",
+        "title": "Supergirl",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.0 مليون",
+        "week_tickets": "18.7 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "1.2 مليون",
+        "cum_tickets": "23.8 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "مسألة حياة او موت",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "835.9 ألف",
+        "week_tickets": "17.2 ألف"
+      },
+      {
+        "country": "GB",
+        "cum_revenue": "799.3 ألف",
+        "cum_tickets": "18.0 ألف",
+        "rank": 9,
+        "rating": "R15",
+        "title": "Hungry",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "473.0 ألف",
+        "week_tickets": "11.1 ألف"
+      },
+      {
+        "country": "HK",
+        "cum_revenue": "424.9 ألف",
+        "cum_tickets": "8.7 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "The Furious",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "424.9 ألف",
+        "week_tickets": "8.7 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(28 - 04) 2026",
+      "films_screened": "44",
+      "revenue": "26.3 مليون",
+      "tickets": "537.3 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من يوليو"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "c0eef8211e730877faec6397714679c65eaa955335a16385bdb770fecb0b0173"
+}

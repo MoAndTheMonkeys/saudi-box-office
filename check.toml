@@ -1,0 +1,101 @@
+# This project's check: `python3 check.py`. How steps, bans and debt work: the top of check.py.
+# Every step runs from the repo root. The Python tools come from pipeline/'s uv environment; the site's from site/.
+# The steps use a POSIX shell (${VAR:-default}, VAR=value command): this project runs on Linux and macOS, not Windows.
+
+[[step]]
+name = "format"
+run = "uv run --project pipeline ruff format --check ."
+
+[[step]]
+name = "lint"
+run = "uv run --project pipeline ruff check ."
+
+[[step]]
+name = "types"
+run = "cd pipeline && uv run mypy"
+
+[[step]]
+name = "tests"
+run = "cd pipeline && uv run pytest -q"
+
+[[step]]
+name = "replay"   # the files in git are what a full replay of the sources, reads and decisions gives
+run = "cd pipeline && uv run python -m sbo reconcile --check"
+
+[[step]]
+name = "gate"     # published figures, publish order, corrections. CI names the base: the PR's target, or the commit before a push
+run = 'cd pipeline && uv run python -m sbo gate --base "${SBO_GATE_BASE:-origin/main}"'
+
+[[step]]
+name = "site-units"   # the site's pure functions on states the real data is not in, under Node's own test runner
+run = "cd site && node --test tests/*.test.ts"
+
+[[step]]
+name = "verify-sbo"   # the browser driver loads, and finds its pages in data/ through the site's own rules, with no browser
+run = "node .claude/skills/verify-sbo/sbo.mjs states"
+
+[[step]]
+name = "site-types"
+run = "cd site && pnpm exec astro check"
+
+[[step]]
+name = "site-lint"
+run = "cd site && pnpm exec eslint ."
+
+[[step]]
+name = "site"     # the public build (published reports only), the public-build check, then the built site in browsers; CI splits the browser tests over jobs (SBO_TEST_SHARD=1/3)
+run = "cd site && SBO_PUBLIC=1 pnpm build && pnpm check:public && pnpm test ${SBO_TEST_SHARD:+--shard=$SBO_TEST_SHARD}"
+slow = true
+
+[[ban]]
+name = "box-path"   # every text file git knows: code and the documents an agent copies from
+pattern = '(?i)\b[a-z]:[\\/]+(dev|users)[\\/]|/home/\w+/|/Users/\w+/'
+why = "A literal path works on one box only, and a home folder names its user. In code, keep it in a config file, or take it from an argument, an environment variable, Path.home() or os.homedir(). In a document, write ~/ or $HOME, a path from the repo root, or a placeholder the reader fills in."
+
+[[ban]]
+name = "silenced"
+pattern = '(?i)#\s*((ruff|flake8)\s*:\s*)?noqa|#\s*type\s*:\s*ignore|#\s*mypy\s*:.*\b(ignore[-_]errors|disable[-_]error[-_]code)'
+files = ["**/*.py"]
+why = "Fix what the tool reports. When a rule is wrong for this project, change it in ruff.toml or pipeline/pyproject.toml in its own commit and say why."
+
+[[ban]]
+name = "silenced-js"
+pattern = 'eslint-disable|@ts-ignore|@ts-nocheck|@ts-expect-error'
+files = ["**/*.ts", "**/*.mts", "**/*.js", "**/*.mjs", "**/*.astro"]
+why = "Fix what the tool reports. When a rule is wrong for this project, change it in site/eslint.config.mjs in its own commit and say why."
+
+[[ban]]
+name = "focused-test"
+pattern = '\b(it|test|describe)\.only\('
+files = ["**/*.ts", "**/*.mts", "**/*.js", "**/*.mjs"]
+why = "A focused test hides the rest of the suite. Remove .only."
+
+[[ban]]
+name = "private-detail"   # every text file git knows: this repository is public
+pattern = '(?i)\.ts\.net\b|\btail[0-9a-f]{6}\b|\b(?!moandthemonkeys@gmail\.com\b|copyright@elcinema\.com\b)[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}\b'
+why = "This repository is public. Name a machine or an account in words and keep its address in ~/.config/sbo/config.toml. Only the site's public contact address and elCinema's published copyright address may be written out."
+
+[[ban]]
+name = "installation-detail"   # what belongs to one installation; data/ holds film titles and names, which are not ours to forbid
+pattern = '(?i:\bagents?[-_/ ](wiki|vault)\b|\b1password\b|\bop://)|~/(Agents|Developer)/|\$HOME/(Agents|Developer)/|\bMo\b(?! and the Monkeys)'
+exclude = ["data/**"]
+why = "This repository is public. A machine's paths, the names of its secrets and its people's names live in ~/.config/sbo/config.toml, which ops/config.example.toml explains. Write \"the maintainer\"."
+
+[[ban]]
+name = "public-runner"   # a stranger's pull request runs its own code
+pattern = 'self-hosted|pull_request_target|\bsecrets\.'
+files = [".github/**"]
+why = "This repository is public, so a pull request from anyone runs here: only GitHub's own machines, no secret and no write token."
+
+[[ban]]
+name = "pull-without-autostash"   # the runbook the daily agent follows
+pattern = 'git pull --rebase(?! --autostash)'
+files = ["docs/weekly-run.md"]
+why = "A run that stopped half way leaves data/ changed, and a pull that rebases refuses a changed tree, so the next run would stop at its first line. Write `git pull --rebase --autostash`."
+
+[[ban]]
+name = "ledger-patched-by-hand"
+pattern = 'setattr\(\s*spend\s*,\s*.LEDGER\b|sbo\.spend\.LEDGER\b|\bspend\.LEDGER\s*=(?!=)'
+files = ["pipeline/tests/**"]
+exclude = ["pipeline/tests/conftest.py"]
+why = "Every test already keeps the spend ledger in a folder of its own: the autouse fixture in pipeline/tests/conftest.py. Rely on it instead of patching spend.LEDGER again."

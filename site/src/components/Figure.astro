@@ -1,0 +1,13 @@
+---
+// One value of a report with every mark it carries. All figures a page takes from a report go through here, so none
+// loses its mark. The text is the value at its printed precision, or what the slot holds (a country, "Week 3").
+import Marks from "./Marks.astro";
+import { fieldAt } from "../lib/data";
+import { num, sar, type Lang } from "../lib/fmt";
+/** `path` names the value as review.json does ("revenue", or `at(entry, "week_revenue")`); `money` adds the currency. */
+interface Props { lang: Lang; end: string; path: string; money?: boolean; href?: string; class?: string }
+const { lang, end, path, money = false, href, class: cls } = Astro.props;
+const Tag = href ? "a" : "bdi";
+const text = () => { const f = fieldAt(end, path)!; return (money ? sar : num)(f.value as number, lang, f.precision); };
+---
+<span class:list={["fig", cls]}><Tag href={href}>{Astro.slots.has("default") ? <slot /> : text()}</Tag><Marks lang={lang} end={end} path={path} /></span>

@@ -1,0 +1,37 @@
+---
+// The bare address: a real page in both languages. Its script takes a reader to theirs (a remembered choice, then the
+// browser's); the plain links work without it.
+import Bare from "../layouts/Bare.astro";
+import { latest } from "../lib/data";
+import { sar, weekLabel, weekRange, type Lang } from "../lib/fmt";
+const title = "SBO شباك التذاكر السعودي · Saudi Box Office";
+const description = "أرقام شباك التذاكر السعودي أسبوعًا بأسبوع، من تقارير هيئة الأفلام. Weekly Saudi box office figures from Saudi Film Commission reports.";
+const at = (address: string) => new URL(address, Astro.site).href;
+const og = { type: "website", url: at("/"), title, description, image: at("/cards/home.png"), "image:width": "1200", "image:height": "630" };
+const revenue = (lang: Lang) => sar(latest.revenue.value!, lang, latest.revenue.precision);
+---
+<Bare title={title}>
+  <Fragment slot="head">
+    <meta name="description" content={description} />
+    <link rel="canonical" href={at("/")} />
+    {[["ar", "/ar/"], ["en", "/en/"], ["x-default", "/"]].map(([hreflang, address]) => <link rel="alternate" hreflang={hreflang} href={at(address)} />)}
+    {Object.entries(og).map(([name, content]) => <meta property={`og:${name}`} content={content} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      let lang;
+      try { lang = localStorage.getItem("sbo-lang"); } catch { /* storage is off */ }
+      if (lang !== "ar" && lang !== "en") lang = /^ar/i.test(navigator.language || "ar") ? "ar" : "en";
+      location.replace(`/${lang}/`);
+    </script>
+  </Fragment>
+  <Fragment slot="ar">
+    <h1>شباك التذاكر السعودي</h1>
+    <p>{weekLabel(latest, "ar")} (<bdi>{weekRange(latest.end_date, "ar")}</bdi>): إيرادات السوق <bdi>{revenue("ar")}</bdi></p>
+    <p class="links"><a class="btn" href="/ar/">ادخل بالعربية</a></p>
+  </Fragment>
+  <Fragment slot="en">
+    <h2>Saudi Box Office</h2>
+    <p>{weekLabel(latest, "en")} ({weekRange(latest.end_date, "en")}): market revenue {revenue("en")}</p>
+    <p class="links"><a class="btn" href="/en/">Continue in English</a></p>
+  </Fragment>
+</Bare>

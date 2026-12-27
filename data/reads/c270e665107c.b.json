@@ -1,0 +1,144 @@
+{
+  "complete": true,
+  "crop_sha256": "ee12f8391e1bee79823d6f83d7cf5a21e63b2743958e340f3c475a61403796b1",
+  "crop_version": 1,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "59.5M",
+        "cum_tickets": "1.3M",
+        "rank": 1,
+        "rating": "R15",
+        "title": "The Watchful Eyes",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "18.2M",
+        "week_tickets": "427.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "15.3M",
+        "cum_tickets": "277.3K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "Avengers: Doomsday",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "15.3M",
+        "week_tickets": "277.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.9M",
+        "cum_tickets": "45K",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "Dune: Part Three",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.9M",
+        "week_tickets": "45K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "38.9M",
+        "cum_tickets": "734.4K",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "Hadoota",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "1.4M",
+        "week_tickets": "30.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.5M",
+        "cum_tickets": "57.9K",
+        "rank": 5,
+        "rating": "PG12",
+        "title": "Hexed",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "374.2K",
+        "week_tickets": "9.6K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.4M",
+        "cum_tickets": "97.1K",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "214K",
+        "week_tickets": "4.4K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "5.2M",
+        "cum_tickets": "123.9K",
+        "rank": 7,
+        "rating": "R15",
+        "title": "Traveler’s Hell",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "178.2K",
+        "week_tickets": "4.8K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.6M",
+        "cum_tickets": "40.1K",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Focker In–Law",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "137.1K",
+        "week_tickets": "2.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "80.3M",
+        "cum_tickets": "1.4M",
+        "rank": 9,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 23,
+        "week_revenue": "97.3K",
+        "week_tickets": "1.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.4M",
+        "cum_tickets": "79.7K",
+        "rank": 10,
+        "rating": "PG",
+        "title": "The Cat in the Hat",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "89.9K",
+        "week_tickets": "2.5K"
+      }
+    ],
+    "header": {
+      "date_range": "( 13 – 19 ) 2026",
+      "films_screened": "35",
+      "revenue": "39.4M",
+      "tickets": "817.2K",
+      "unsure": [],
+      "week_label": "Third Week of December"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "c270e665107ce8ec5165e9871403daff0dbb0d7d7f102bbe55152d46bbdf426d",
+  "via": "openai-api"
+}

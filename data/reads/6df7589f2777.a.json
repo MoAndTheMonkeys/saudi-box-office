@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "984bca73a5aff114558e2fc3618c272234951be2deb36d3a855c62492eb6bfd2",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "29.1 مليون",
+        "cum_tickets": "480.8 ألف",
+        "rank": 1,
+        "rating": "PG12",
+        "title": "Michael",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "6.6 مليون",
+        "week_tickets": "111.1 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "3.5 مليون",
+        "cum_tickets": "60.6 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "الكلام على إيه",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.5 مليون",
+        "week_tickets": "60.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "15.1 مليون",
+        "cum_tickets": "232.9 ألف",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "The Devil Wears Prada 2",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.4 مليون",
+        "week_tickets": "38.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.5 مليون",
+        "cum_tickets": "115.8 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Deep Water",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "40.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.7 مليون",
+        "cum_tickets": "30.0 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "In The Grey",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "30.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "36.6 مليون",
+        "cum_tickets": "676.7 ألف",
+        "rank": 6,
+        "rating": "R15",
+        "title": "برشامة",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "27.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.2 مليون",
+        "cum_tickets": "27.5 ألف",
+        "rank": 7,
+        "rating": "PG",
+        "title": "The Sheep Detectives",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "708.4 ألف",
+        "week_tickets": "16.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "540.3 ألف",
+        "cum_tickets": "10.3 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Billie Eilish - Hit Me Hard And Soft: The Tour",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "540.3 ألف",
+        "week_tickets": "10.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "13.6 مليون",
+        "cum_tickets": "279.8 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "The Super Mario Galaxy Movie",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "496.8 ألف",
+        "week_tickets": "12.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.4 مليون",
+        "cum_tickets": "23.4 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Mortal Kombat II",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "464.7 ألف",
+        "week_tickets": "8.5 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "( 10 - 16 ) 2026",
+      "films_screened": "50",
+      "revenue": "22.1 مليون",
+      "tickets": "417.0 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من مايو"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "6df7589f27776c8cc7a93c471e1a1cf88b6a1b2d97b1c0b08bc870a6e46b6129"
+}

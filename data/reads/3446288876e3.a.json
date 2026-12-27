@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "508d6bcc1750042d2fdf34896ce1f9e2293c06b587467ef543bea196ee89298e",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "9.0 مليون",
+        "cum_tickets": "155.6 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "الكلام على إيه",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "5.5 مليون",
+        "week_tickets": "94.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "33.5 مليون",
+        "cum_tickets": "556.7 ألف",
+        "rank": 2,
+        "rating": "PG12",
+        "title": "Michael",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "4.3 مليون",
+        "week_tickets": "75.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.5 مليون",
+        "cum_tickets": "61.7 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "In The Grey",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "31.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.0 مليون",
+        "cum_tickets": "148.4 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Deep Water",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.5 مليون",
+        "week_tickets": "32.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "23.5 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Obsession",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "23.5 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "35.3 ألف",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "Drishyam 3",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "35.3 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.0 مليون",
+        "cum_tickets": "18.3 ألف",
+        "rank": 7,
+        "rating": "R15",
+        "title": "أسد",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.0 مليون",
+        "week_tickets": "18.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "16.0 مليون",
+        "cum_tickets": "249.3 ألف",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "The Devil Wears Prada 2",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "914.5 ألف",
+        "week_tickets": "16.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "727.1 ألف",
+        "cum_tickets": "11.1 ألف",
+        "rank": 9,
+        "rating": "PG12",
+        "title": "Star Wars: The Mandalorian And Grogu",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "727.1 ألف",
+        "week_tickets": "11.1 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "37.2 مليون",
+        "cum_tickets": "691.1 ألف",
+        "rank": 10,
+        "rating": "R15",
+        "title": "برشامة",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "635.3 ألف",
+        "week_tickets": "14.3 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "( 17 - 23 ) 2026",
+      "films_screened": "51",
+      "revenue": "22.5 مليون",
+      "tickets": "430.8 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من مايو"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "3446288876e345ea94bb5d1a80aaf4a77468005129fc02433b50b07899f0eb19"
+}

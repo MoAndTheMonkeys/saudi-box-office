@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "dd8d6d7c1971aefd3fcbf60ebd1da5c849647917746546d00be09d357530c022",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "8.0 مليون",
+        "cum_tickets": "146.7 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "الهنا اللي أنا فيه",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "5.9 مليون",
+        "week_tickets": "107.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.9 مليون",
+        "cum_tickets": "124.8 ألف",
+        "rank": 2,
+        "rating": "PG",
+        "title": "Mufasa: The Lion King",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3.8 مليون",
+        "week_tickets": "69.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.3 مليون",
+        "cum_tickets": "46.8 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "Sonic The Hedgehog 3",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.3 مليون",
+        "week_tickets": "46.8 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "2.6 مليون",
+        "cum_tickets": "54.8 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "ليل نهار",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "923.7 ألف",
+        "week_tickets": "19.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "17.7 مليون",
+        "cum_tickets": "374.7 ألف",
+        "rank": 5,
+        "rating": "PG",
+        "title": "Moana 2",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "826.5 ألف",
+        "week_tickets": "19.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "19.9 مليون",
+        "cum_tickets": "325.3 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Gladiator II",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "564.8 ألف",
+        "week_tickets": "9.5 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "901.0 ألف",
+        "cum_tickets": "21.8 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Marco",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "541.2 ألف",
+        "week_tickets": "13.1 ألف"
+      },
+      {
+        "country": "GB",
+        "cum_revenue": "482.0 ألف",
+        "cum_tickets": "8.2 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "We Live In Time",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "482.0 ألف",
+        "week_tickets": "8.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.3 مليون",
+        "cum_tickets": "40.0 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Kraven The Hunter",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "265.1 ألف",
+        "week_tickets": "5.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.4 مليون",
+        "cum_tickets": "101.7 ألف",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Wicked",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "231.1 ألف",
+        "week_tickets": "4.6 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(22-28) 2024",
+      "films_screened": "41",
+      "revenue": "17.3 مليون",
+      "tickets": "336.6 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من ديسمبر"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "57a1163e3c8eb4d56ac703f43f8f224ee812ecb5c15c63dc498b9d04d864a1a8"
+}

@@ -1,0 +1,829 @@
+{
+  "audited": {
+    "85095f25cd78": [
+      "gemini",
+      "grok"
+    ]
+  },
+  "checks": [
+    {
+      "message": "11600000 on 2024-06-08 plus 22000000 this week, printed total 34100000 (off by 500000)",
+      "path": "entries/1/cum_revenue",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "200800 on 2024-06-08 plus 418300 this week, printed total 628700 (off by 9600)",
+      "path": "entries/1/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "46500 on 2024-06-08 plus 18400 this week, printed total 65600 (off by 700)",
+      "path": "entries/4/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "63300 on 2024-06-08 plus 16500 this week, printed total 80400 (off by 600)",
+      "path": "entries/5/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "553500 on 2024-06-08 plus 16500 this week, printed total 570500 (off by 500)",
+      "path": "entries/7/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "41500 on 2024-06-08 plus 12300 this week, printed total 54400 (off by 600)",
+      "path": "entries/8/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "10400 on 2024-06-08 plus 11800 this week, printed total 22700 (off by 500)",
+      "path": "entries/9/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    }
+  ],
+  "end_date": "2024-06-15",
+  "entries": [
+    {
+      "country": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "34.1 مليون"
+        },
+        "status": "confirmed",
+        "value": 34100000
+      },
+      "cum_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "628.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 628700
+      },
+      "film_id": "bad-boys-ride-or-die",
+      "rank": 1,
+      "rating": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "bad-boys-ride-or-die/1",
+      "title": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "Bad Boys: Ride Or Die"
+        },
+        "status": "confirmed",
+        "value": "Bad Boys: Ride Or Die"
+      },
+      "week_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "22.0 مليون"
+        },
+        "status": "confirmed",
+        "value": 22000000
+      },
+      "week_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "418.3 ألف"
+        },
+        "status": "confirmed",
+        "value": 418300
+      },
+      "weeks_in_release": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "2.5 مليون"
+        },
+        "status": "confirmed",
+        "value": 2500000
+      },
+      "cum_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "53.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 53700
+      },
+      "film_id": "inside-out-2",
+      "rank": 2,
+      "rating": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "PG"
+        },
+        "status": "confirmed",
+        "value": "PG"
+      },
+      "run_id": "inside-out-2/1",
+      "title": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "Inside Out 2"
+        },
+        "status": "confirmed",
+        "value": "Inside Out 2"
+      },
+      "week_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "2.5 مليون"
+        },
+        "status": "confirmed",
+        "value": 2500000
+      },
+      "week_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "53.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 53700
+      },
+      "weeks_in_release": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "2.1 مليون"
+        },
+        "status": "confirmed",
+        "value": 2100000
+      },
+      "cum_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "42.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 42400
+      },
+      "film_id": "welad-rizk-3-el-qadia",
+      "rank": 3,
+      "rating": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "welad-rizk-3-el-qadia/1",
+      "title": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "ولاد رزق 3"
+        },
+        "status": "confirmed",
+        "value": "ولاد رزق 3"
+      },
+      "week_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "2.1 مليون"
+        },
+        "status": "confirmed",
+        "value": 2100000
+      },
+      "week_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "42.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 42400
+      },
+      "weeks_in_release": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "2.9 مليون"
+        },
+        "status": "confirmed",
+        "value": 2900000
+      },
+      "cum_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "65.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 65600
+      },
+      "film_id": "tarot-the-death-card",
+      "rank": 4,
+      "rating": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "tarot-the-death-card/1",
+      "title": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "Tarot: The Death Card"
+        },
+        "status": "confirmed",
+        "value": "Tarot: The Death Card"
+      },
+      "week_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "777.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 777800
+      },
+      "week_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "18.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 18400
+      },
+      "weeks_in_release": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "3.3 مليون"
+        },
+        "status": "confirmed",
+        "value": 3300000
+      },
+      "cum_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "80.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 80400
+      },
+      "film_id": "the-garfield-movie",
+      "rank": 5,
+      "rating": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "PG"
+        },
+        "status": "confirmed",
+        "value": "PG"
+      },
+      "run_id": "the-garfield-movie/1",
+      "title": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "The Garfield Movie"
+        },
+        "status": "confirmed",
+        "value": "The Garfield Movie"
+      },
+      "week_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "636.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 636500
+      },
+      "week_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "16.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 16500
+      },
+      "weeks_in_release": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "4"
+        },
+        "status": "confirmed",
+        "value": 4
+      }
+    },
+    {
+      "country": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "JP"
+        },
+        "status": "confirmed",
+        "value": "JP"
+      },
+      "cum_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "2.0 مليون"
+        },
+        "status": "confirmed",
+        "value": 2000000
+      },
+      "cum_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "49.1 ألف"
+        },
+        "status": "confirmed",
+        "value": 49100
+      },
+      "film_id": "detective-conan",
+      "rank": 6,
+      "rating": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "PG12"
+        },
+        "status": "confirmed",
+        "value": "PG12"
+      },
+      "run_id": "detective-conan/1",
+      "title": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "Detective Conan"
+        },
+        "status": "confirmed",
+        "value": "Detective Conan"
+      },
+      "week_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "631.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 631800
+      },
+      "week_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "16.2 ألف"
+        },
+        "status": "confirmed",
+        "value": 16200
+      },
+      "weeks_in_release": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "SA"
+        },
+        "status": "confirmed",
+        "value": "SA"
+      },
+      "cum_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "24.2 مليون"
+        },
+        "status": "confirmed",
+        "value": 24200000
+      },
+      "cum_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "570.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 570500
+      },
+      "film_id": "shabab-el-bomb",
+      "rank": 7,
+      "rating": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "PG12"
+        },
+        "status": "confirmed",
+        "value": "PG12"
+      },
+      "run_id": "shabab-el-bomb/1",
+      "title": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "شباب البومب"
+        },
+        "status": "confirmed",
+        "value": "شباب البومب"
+      },
+      "week_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "625.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 625500
+      },
+      "week_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "16.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 16500
+      },
+      "weeks_in_release": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "10"
+        },
+        "status": "confirmed",
+        "value": 10
+      }
+    },
+    {
+      "country": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "2.6 مليون"
+        },
+        "status": "confirmed",
+        "value": 2600000
+      },
+      "cum_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "54.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 54400
+      },
+      "film_id": "tani-tani",
+      "rank": 8,
+      "rating": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "PG12"
+        },
+        "status": "confirmed",
+        "value": "PG12"
+      },
+      "run_id": "tani-tani/1",
+      "title": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "تاني تاني"
+        },
+        "status": "confirmed",
+        "value": "تاني تاني"
+      },
+      "week_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "544.9 ألف"
+        },
+        "status": "confirmed",
+        "value": 544900
+      },
+      "week_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "12.3 ألف"
+        },
+        "status": "confirmed",
+        "value": 12300
+      },
+      "weeks_in_release": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100000,
+        "printed": {
+          "85095f25cd78": "1.0 مليون"
+        },
+        "status": "confirmed",
+        "value": 1000000
+      },
+      "cum_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "22.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 22700
+      },
+      "film_id": "the-watchers",
+      "rank": 9,
+      "rating": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "the-watchers/1",
+      "title": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "The Watchers"
+        },
+        "status": "confirmed",
+        "value": "The Watchers"
+      },
+      "week_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "504.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 504700
+      },
+      "week_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "11.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 11800
+      },
+      "weeks_in_release": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "496.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 496800
+      },
+      "cum_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "9.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 9600
+      },
+      "film_id": "al-leib-maa-al-eyal",
+      "rank": 10,
+      "rating": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "al-leib-maa-al-eyal/1",
+      "title": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "اللعب مع العيال"
+        },
+        "status": "confirmed",
+        "value": "اللعب مع العيال"
+      },
+      "week_revenue": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "496.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 496800
+      },
+      "week_tickets": {
+        "chosen": "85095f25cd78",
+        "precision": 100,
+        "printed": {
+          "85095f25cd78": "9.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 9600
+      },
+      "weeks_in_release": {
+        "chosen": "85095f25cd78",
+        "printed": {
+          "85095f25cd78": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    }
+  ],
+  "films_screened": {
+    "chosen": "85095f25cd78",
+    "printed": {
+      "85095f25cd78": "41"
+    },
+    "status": "confirmed",
+    "value": 41
+  },
+  "label_ar": "الأسبوع الثاني من يونيو",
+  "month": "2024-06",
+  "ordinal": 2,
+  "reads": [
+    "85095f25cd78.a",
+    "85095f25cd78.b"
+  ],
+  "revenue": {
+    "chosen": "85095f25cd78",
+    "precision": 100000,
+    "printed": {
+      "85095f25cd78": "33.0 مليون"
+    },
+    "status": "confirmed",
+    "value": 33000000
+  },
+  "sources": [
+    {
+      "current": true,
+      "id": "85095f25cd78",
+      "lang": "ar",
+      "revision": 1,
+      "sha256": "85095f25cd7802060533b27f0bda382b84b7e2c3dc3d385feed6834be2ec522e"
+    }
+  ],
+  "start": "2024-06-09",
+  "state": "published",
+  "tickets": {
+    "chosen": "85095f25cd78",
+    "precision": 100,
+    "printed": {
+      "85095f25cd78": "665.8 ألف"
+    },
+    "status": "confirmed",
+    "value": 665800
+  }
+}

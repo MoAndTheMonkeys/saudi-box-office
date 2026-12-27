@@ -1,0 +1,14 @@
+// The site on Cloudflare Workers static assets: the built pages in dist/, and one script that only counts readers'
+// actions (src/worker.ts). workers_dev and preview_urls stay off: they would serve the same pages at a second address.
+// Deploy from site/: the account id and the token come from the environment (docs/weekly-run.md, step 6).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saudi-box-office",
+  "compatibility_date": "2026-12-01",
+  "main": "src/worker.ts",
+  "analytics_engine_datasets": [{ "binding": "ACTIONS", "dataset": "sbo_actions" }],
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/act"], "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "sbo.moandthemonkeys.com", "custom_domain": true }]
+}

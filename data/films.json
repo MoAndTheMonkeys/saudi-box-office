@@ -1,0 +1,9865 @@
+{
+  "28-years-later": {
+    "aliases": [
+      "28 Years Later"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "28-years-later",
+    "keys": [
+      "28yearslater"
+    ],
+    "runs": [
+      {
+        "first": "2025-06-21",
+        "id": "28-years-later/1",
+        "last": "2025-07-12",
+        "weeks": [
+          "2025-06-21",
+          "2025-06-28",
+          "2025-07-05",
+          "2025-07-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "28 Years Later"
+  },
+  "28-years-later-the-bone-temple": {
+    "aliases": [
+      "28 Years Later: The Bone Temple"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "28-years-later-the-bone-temple",
+    "keys": [
+      "28yearslaterthebonetemple"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-17",
+        "id": "28-years-later-the-bone-temple/1",
+        "last": "2026-01-24",
+        "weeks": [
+          "2026-01-17",
+          "2026-01-24"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "28 Years Later: The Bone Temple"
+  },
+  "3al-mashi": {
+    "aliases": [
+      "عالماشي"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "3al-mashi",
+    "keys": [
+      "عالماشي"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-04",
+        "id": "3al-mashi/1",
+        "last": "2024-05-04",
+        "weeks": [
+          "2024-05-04"
+        ]
+      }
+    ],
+    "title_ar": "عالماشي",
+    "title_latin": "3al Mashi"
+  },
+  "7-dogs": {
+    "aliases": [
+      "7 Dogs",
+      "7 dogs"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "7-dogs",
+    "keys": [
+      "7dogs"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-30",
+        "id": "7-dogs/1",
+        "last": "2026-09-12",
+        "weeks": [
+          "2026-05-30",
+          "2026-06-06",
+          "2026-06-13",
+          "2026-06-20",
+          "2026-06-27",
+          "2026-07-04",
+          "2026-07-11",
+          "2026-07-18",
+          "2026-08-08",
+          "2026-08-15",
+          "2026-09-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "7 Dogs"
+  },
+  "a-big-bold-beautiful-journey": {
+    "aliases": [
+      "A Big Bold Beautiful Journey"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "a-big-bold-beautiful-journey",
+    "keys": [
+      "abigboldbeautifuljourney"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-20",
+        "id": "a-big-bold-beautiful-journey/1",
+        "last": "2025-10-04",
+        "weeks": [
+          "2025-09-20",
+          "2025-09-27",
+          "2025-10-04"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "A Big Bold Beautiful Journey"
+  },
+  "a-matter-of-life-and-death": {
+    "aliases": [
+      "مسألة حياة أو موت",
+      "مسألة حياة او موت"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "a-matter-of-life-and-death",
+    "keys": [
+      "مسالهحياهاوموت"
+    ],
+    "runs": [
+      {
+        "first": "2026-06-27",
+        "id": "a-matter-of-life-and-death/1",
+        "last": "2026-07-11",
+        "weeks": [
+          "2026-06-27",
+          "2026-07-04",
+          "2026-07-11"
+        ]
+      }
+    ],
+    "title_ar": "مسألة حياة أو موت",
+    "title_latin": "A Matter of Life and Death"
+  },
+  "a-minecraft-movie": {
+    "aliases": [
+      "A Minecraft Movie"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "a-minecraft-movie",
+    "keys": [
+      "aminecraftmovie"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-05",
+        "id": "a-minecraft-movie/1",
+        "last": "2025-05-17",
+        "weeks": [
+          "2025-04-05",
+          "2025-04-12",
+          "2025-04-19",
+          "2025-04-26",
+          "2025-05-03",
+          "2025-05-10",
+          "2025-05-17"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "A Minecraft Movie"
+  },
+  "a-quiet-place-day-one": {
+    "aliases": [
+      "A Quiet Place: Day One"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "a-quiet-place-day-one",
+    "keys": [
+      "aquietplacedayone"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-29",
+        "id": "a-quiet-place-day-one/1",
+        "last": "2024-07-27",
+        "weeks": [
+          "2024-06-29",
+          "2024-07-06",
+          "2024-07-13",
+          "2024-07-20",
+          "2024-07-27"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "A Quiet Place: Day One"
+  },
+  "a-working-man": {
+    "aliases": [
+      "A Working Man"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "a-working-man",
+    "keys": [
+      "aworkingman"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-05",
+        "id": "a-working-man/1",
+        "last": "2025-05-10",
+        "weeks": [
+          "2025-04-05",
+          "2025-04-12",
+          "2025-04-19",
+          "2025-04-26",
+          "2025-05-03",
+          "2025-05-10"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "A Working Man"
+  },
+  "aadu-3": {
+    "aliases": [
+      "Aadu 3"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "aadu-3",
+    "keys": [
+      "aadu3"
+    ],
+    "runs": [
+      {
+        "first": "2026-03-28",
+        "id": "aadu-3/1",
+        "last": "2026-03-28",
+        "weeks": [
+          "2026-03-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Aadu 3"
+  },
+  "abigail": {
+    "aliases": [
+      "Abigail"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "abigail",
+    "keys": [
+      "abigail"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-18",
+        "id": "abigail/1",
+        "last": "2024-05-25",
+        "weeks": [
+          "2024-05-18",
+          "2024-05-25"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Abigail"
+  },
+  "above-and-below": {
+    "aliases": [
+      "Above and Below"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "above-and-below",
+    "keys": [
+      "aboveandbelow"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-15",
+        "id": "above-and-below/1",
+        "last": "2026-08-15",
+        "weeks": [
+          "2026-08-15"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Above and Below"
+  },
+  "afraid": {
+    "aliases": [
+      "Afraid"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "afraid",
+    "keys": [
+      "afraid"
+    ],
+    "runs": [
+      {
+        "first": "2024-08-31",
+        "id": "afraid/1",
+        "last": "2024-09-07",
+        "weeks": [
+          "2024-08-31",
+          "2024-09-07"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Afraid"
+  },
+  "afterburn": {
+    "aliases": [
+      "Afterburn"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "afterburn",
+    "keys": [
+      "afterburn"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-23",
+        "id": "afterburn/1",
+        "last": "2025-08-23",
+        "weeks": [
+          "2025-08-23"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Afterburn"
+  },
+  "ahlam-alasr": {
+    "aliases": [
+      "أحلام العصر"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "ahlam-alasr",
+    "keys": [
+      "احلامالعصر"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-04",
+        "id": "ahlam-alasr/1",
+        "last": "2024-05-18",
+        "weeks": [
+          "2024-05-04",
+          "2024-05-11",
+          "2024-05-18"
+        ]
+      }
+    ],
+    "title_ar": "أحلام العصر",
+    "title_latin": "Ahlam Alasr"
+  },
+  "ahmed-w-ahmed": {
+    "aliases": [
+      "أحمد وأحمد",
+      "احمد واحمد"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "ahmed-w-ahmed",
+    "keys": [
+      "احمدواحمد"
+    ],
+    "runs": [
+      {
+        "first": "2025-07-19",
+        "id": "ahmed-w-ahmed/1",
+        "last": "2025-08-02",
+        "weeks": [
+          "2025-07-19",
+          "2025-07-26",
+          "2025-08-02"
+        ]
+      }
+    ],
+    "title_ar": "احمد واحمد",
+    "title_latin": "Ahmed w Ahmed"
+  },
+  "akher-ragel-fel-aalam": {
+    "aliases": [
+      "آخر راجل في العالم"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "akher-ragel-fel-aalam",
+    "keys": [
+      "اخرراجلفيالعالم"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-06",
+        "id": "akher-ragel-fel-aalam/1",
+        "last": "2025-09-06",
+        "weeks": [
+          "2025-09-06"
+        ]
+      }
+    ],
+    "title_ar": "آخر راجل في العالم",
+    "title_latin": "Akher Ragel Fel Aalam"
+  },
+  "aks-sir": {
+    "aliases": [
+      "Aks Sir",
+      "عكس سير"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "aks-sir",
+    "keys": [
+      "akssir",
+      "عكسسير"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-15",
+        "id": "aks-sir/1",
+        "last": "2026-10-03",
+        "weeks": [
+          "2026-08-15",
+          "2026-08-22",
+          "2026-08-29",
+          "2026-09-05",
+          "2026-09-12",
+          "2026-09-19",
+          "2026-09-26",
+          "2026-10-03"
+        ]
+      }
+    ],
+    "title_ar": "عكس سير",
+    "title_latin": "Aks Sir"
+  },
+  "al-leib-maa-al-eyal": {
+    "aliases": [
+      "اللعب مع العيال"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "al-leib-maa-al-eyal",
+    "keys": [
+      "اللعبمعالعيال"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-15",
+        "id": "al-leib-maa-al-eyal/1",
+        "last": "2024-06-29",
+        "weeks": [
+          "2024-06-15",
+          "2024-06-22",
+          "2024-06-29"
+        ]
+      }
+    ],
+    "title_ar": "اللعب مع العيال",
+    "title_latin": "Al Leib Maa Al Eyal"
+  },
+  "al-mashroa-x": {
+    "aliases": [
+      "المشروع X"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "al-mashroa-x",
+    "keys": [
+      "المشروعx"
+    ],
+    "runs": [
+      {
+        "first": "2025-06-07",
+        "id": "al-mashroa-x/1",
+        "last": "2025-06-28",
+        "weeks": [
+          "2025-06-07",
+          "2025-06-14",
+          "2025-06-21",
+          "2025-06-28"
+        ]
+      }
+    ],
+    "title_ar": "المشروع X",
+    "title_latin": "Al Mashroa X"
+  },
+  "al-sada-al-afadel": {
+    "aliases": [
+      "السادة الأفاضل"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "al-sada-al-afadel",
+    "keys": [
+      "السادهالافاضل"
+    ],
+    "runs": [
+      {
+        "first": "2025-11-29",
+        "id": "al-sada-al-afadel/1",
+        "last": "2025-12-13",
+        "weeks": [
+          "2025-11-29",
+          "2025-12-06",
+          "2025-12-13"
+        ]
+      }
+    ],
+    "title_ar": "السادة الأفاضل",
+    "title_latin": "Al Sada Al Afadel"
+  },
+  "al-safa-thaanawia-banat": {
+    "aliases": [
+      "الصفا ثانوية البنات"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "al-safa-thaanawia-banat",
+    "keys": [
+      "الصفاثانويهالبنات"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-05",
+        "id": "al-safa-thaanawia-banat/1",
+        "last": "2025-04-19",
+        "weeks": [
+          "2025-04-05",
+          "2025-04-12",
+          "2025-04-19"
+        ]
+      }
+    ],
+    "title_ar": "الصفا ثانوية البنات",
+    "title_latin": "Al Safa Thaanawia Banat"
+  },
+  "al-selm-w-al-thoban-leab-eyal": {
+    "aliases": [
+      "السلم والثعبان"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "al-selm-w-al-thoban-leab-eyal",
+    "keys": [
+      "السلموالثعبان"
+    ],
+    "runs": [
+      {
+        "first": "2025-11-29",
+        "id": "al-selm-w-al-thoban-leab-eyal/1",
+        "last": "2026-01-10",
+        "weeks": [
+          "2025-11-29",
+          "2025-12-06",
+          "2025-12-13",
+          "2025-12-20",
+          "2025-12-27",
+          "2026-01-03",
+          "2026-01-10"
+        ]
+      }
+    ],
+    "title_ar": "السلم والثعبان",
+    "title_latin": "Al Selm w Al Thoban: Leab Eyal"
+  },
+  "al-serb": {
+    "aliases": [
+      "السرب"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "al-serb",
+    "keys": [
+      "السرب"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-11",
+        "id": "al-serb/1",
+        "last": "2024-05-18",
+        "weeks": [
+          "2024-05-11",
+          "2024-05-18"
+        ]
+      }
+    ],
+    "title_ar": "السرب",
+    "title_latin": "Al Serb"
+  },
+  "al-shanab": {
+    "aliases": [
+      "آل شنب"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "al-shanab",
+    "keys": [
+      "الشنب"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-02",
+        "id": "al-shanab/1",
+        "last": "2024-11-16",
+        "weeks": [
+          "2024-11-02",
+          "2024-11-09",
+          "2024-11-16"
+        ]
+      }
+    ],
+    "title_ar": "آل شنب",
+    "title_latin": "Al Shanab"
+  },
+  "al-zarfa": {
+    "aliases": [
+      "الزرفة"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "al-zarfa",
+    "keys": [
+      "الزرفه"
+    ],
+    "runs": [
+      {
+        "first": "2025-07-05",
+        "id": "al-zarfa/1",
+        "last": "2025-08-23",
+        "weeks": [
+          "2025-07-05",
+          "2025-07-12",
+          "2025-07-19",
+          "2025-07-26",
+          "2025-08-02",
+          "2025-08-09",
+          "2025-08-16",
+          "2025-08-23"
+        ]
+      }
+    ],
+    "title_ar": "الزرفة",
+    "title_latin": "Al Zarfa"
+  },
+  "alarum": {
+    "aliases": [
+      "Alarum"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "alarum",
+    "keys": [
+      "alarum"
+    ],
+    "runs": [
+      {
+        "first": "2025-01-18",
+        "id": "alarum/1",
+        "last": "2025-01-18",
+        "weeks": [
+          "2025-01-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Alarum"
+  },
+  "alien-romulus": {
+    "aliases": [
+      "Alien: Romulus"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "alien-romulus",
+    "keys": [
+      "alienromulus"
+    ],
+    "runs": [
+      {
+        "first": "2024-08-17",
+        "id": "alien-romulus/1",
+        "last": "2024-08-31",
+        "weeks": [
+          "2024-08-17",
+          "2024-08-24",
+          "2024-08-31"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Alien: Romulus"
+  },
+  "anaconda": {
+    "aliases": [
+      "Anaconda"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "anaconda",
+    "keys": [
+      "anaconda"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-27",
+        "id": "anaconda/1",
+        "last": "2026-01-17",
+        "weeks": [
+          "2025-12-27",
+          "2026-01-03",
+          "2026-01-10",
+          "2026-01-17"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Anaconda"
+  },
+  "arm": {
+    "aliases": [
+      "ARM"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "arm",
+    "keys": [
+      "arm"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-14",
+        "id": "arm/1",
+        "last": "2024-09-21",
+        "weeks": [
+          "2024-09-14",
+          "2024-09-21"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "ARM"
+  },
+  "armor": {
+    "aliases": [
+      "Armor"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "armor",
+    "keys": [
+      "armor"
+    ],
+    "runs": [
+      {
+        "first": "2024-12-07",
+        "id": "armor/1",
+        "last": "2024-12-14",
+        "weeks": [
+          "2024-12-07",
+          "2024-12-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Armor"
+  },
+  "as-good-as-dead-2": {
+    "aliases": [
+      "As Good as Dead 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "as-good-as-dead-2",
+    "keys": [
+      "asgoodasdead2"
+    ],
+    "runs": [
+      {
+        "first": "2026-12-12",
+        "id": "as-good-as-dead-2/1",
+        "last": "2026-12-12",
+        "weeks": [
+          "2026-12-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "As Good as Dead 2"
+  },
+  "asad": {
+    "aliases": [
+      "أسد"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "asad",
+    "keys": [
+      "اسد"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-23",
+        "id": "asad/1",
+        "last": "2026-06-06",
+        "weeks": [
+          "2026-05-23",
+          "2026-05-30",
+          "2026-06-06"
+        ]
+      }
+    ],
+    "title_ar": "أسد",
+    "title_latin": "Asad"
+  },
+  "ashiq": {
+    "aliases": [
+      "عاشق"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "ashiq",
+    "keys": [
+      "عاشق"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-28",
+        "id": "ashiq/1",
+        "last": "2024-10-05",
+        "weeks": [
+          "2024-09-28",
+          "2024-10-05"
+        ]
+      }
+    ],
+    "title_ar": "عاشق",
+    "title_latin": "Ashiq"
+  },
+  "avatar-fire-and-ash": {
+    "aliases": [
+      "Avatar: Fire And Ash"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "avatar-fire-and-ash",
+    "keys": [
+      "avatarfireandash"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-20",
+        "id": "avatar-fire-and-ash/1",
+        "last": "2026-01-24",
+        "weeks": [
+          "2025-12-20",
+          "2025-12-27",
+          "2026-01-03",
+          "2026-01-10",
+          "2026-01-17",
+          "2026-01-24"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Avatar: Fire And Ash"
+  },
+  "avengers-doomsday": {
+    "aliases": [
+      "Avengers: Doomsday"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "avengers-doomsday",
+    "keys": [
+      "avengersdoomsday"
+    ],
+    "runs": [
+      {
+        "first": "2026-12-19",
+        "id": "avengers-doomsday/1",
+        "last": "2026-12-19",
+        "weeks": [
+          "2026-12-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Avengers: Doomsday"
+  },
+  "avengers-endgame-encore": {
+    "aliases": [
+      "Avengers Endgame: Encore"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "avengers-endgame-encore",
+    "keys": [
+      "avengersendgameencore"
+    ],
+    "runs": [
+      {
+        "first": "2026-09-26",
+        "id": "avengers-endgame-encore/1",
+        "last": "2026-10-10",
+        "weeks": [
+          "2026-09-26",
+          "2026-10-03",
+          "2026-10-10"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Avengers Endgame: Encore"
+  },
+  "backrooms": {
+    "aliases": [
+      "Backrooms"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "backrooms",
+    "keys": [
+      "backrooms"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-30",
+        "id": "backrooms/1",
+        "last": "2026-06-20",
+        "weeks": [
+          "2026-05-30",
+          "2026-06-06",
+          "2026-06-13",
+          "2026-06-20"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Backrooms"
+  },
+  "bad-boys-ride-or-die": {
+    "aliases": [
+      "Bad Boys: Ride Or Die"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "bad-boys-ride-or-die",
+    "keys": [
+      "badboysrideordie"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-08",
+        "id": "bad-boys-ride-or-die/1",
+        "last": "2024-08-17",
+        "weeks": [
+          "2024-06-08",
+          "2024-06-15",
+          "2024-06-22",
+          "2024-06-29",
+          "2024-07-06",
+          "2024-07-13",
+          "2024-07-20",
+          "2024-07-27",
+          "2024-08-03",
+          "2024-08-10",
+          "2024-08-17"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Bad Boys: Ride Or Die"
+  },
+  "bagman": {
+    "aliases": [
+      "Bagman"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "bagman",
+    "keys": [
+      "bagman"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-28",
+        "id": "bagman/1",
+        "last": "2024-10-05",
+        "weeks": [
+          "2024-09-28",
+          "2024-10-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Bagman"
+  },
+  "ballerina": {
+    "aliases": [
+      "Ballerina"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "ballerina",
+    "keys": [
+      "ballerina"
+    ],
+    "runs": [
+      {
+        "first": "2025-06-07",
+        "id": "ballerina/1",
+        "last": "2025-07-12",
+        "weeks": [
+          "2025-06-07",
+          "2025-06-14",
+          "2025-06-21",
+          "2025-06-28",
+          "2025-07-05",
+          "2025-07-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Ballerina"
+  },
+  "bazooka": {
+    "aliases": [
+      "Bazooka"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "bazooka",
+    "keys": [
+      "bazooka"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-12",
+        "id": "bazooka/1",
+        "last": "2025-04-12",
+        "weeks": [
+          "2025-04-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Bazooka"
+  },
+  "beast-of-war": {
+    "aliases": [
+      "Beast Of War"
+    ],
+    "countries": [
+      "AU"
+    ],
+    "country": "AU",
+    "id": "beast-of-war",
+    "keys": [
+      "beastofwar"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-20",
+        "id": "beast-of-war/1",
+        "last": "2025-09-27",
+        "weeks": [
+          "2025-09-20",
+          "2025-09-27"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Beast Of War"
+  },
+  "beetlejuice": {
+    "aliases": [
+      "Beetlejuice"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "beetlejuice",
+    "keys": [
+      "beetlejuice"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-07",
+        "id": "beetlejuice/1",
+        "last": "2024-09-21",
+        "weeks": [
+          "2024-09-07",
+          "2024-09-14",
+          "2024-09-21"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Beetlejuice"
+  },
+  "bershama": {
+    "aliases": [
+      "برشامة"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "bershama",
+    "keys": [
+      "برشامه"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-11",
+        "id": "bershama/1",
+        "last": "2026-05-23",
+        "weeks": [
+          "2026-04-11",
+          "2026-04-18",
+          "2026-04-25",
+          "2026-05-02",
+          "2026-05-09",
+          "2026-05-16",
+          "2026-05-23"
+        ]
+      }
+    ],
+    "title_ar": "برشامة",
+    "title_latin": "Bershama"
+  },
+  "bethlehem-kudumba-unit": {
+    "aliases": [
+      "Bethlehem Kudumba Unit"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "bethlehem-kudumba-unit",
+    "keys": [
+      "bethlehemkudumbaunit"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-29",
+        "id": "bethlehem-kudumba-unit/1",
+        "last": "2026-08-29",
+        "weeks": [
+          "2026-08-29"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Bethlehem Kudumba Unit"
+  },
+  "bha-bha-ba": {
+    "aliases": [
+      "Bha Bha Ba"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "bha-bha-ba",
+    "keys": [
+      "bhabhaba"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-20",
+        "id": "bha-bha-ba/1",
+        "last": "2025-12-20",
+        "weeks": [
+          "2025-12-20"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Bha Bha Ba"
+  },
+  "billie-eilish-hit-me-hard-and-soft-the-tour": {
+    "aliases": [
+      "Billie Eilish - Hit Me Hard And Soft: The Tour"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "billie-eilish-hit-me-hard-and-soft-the-tour",
+    "keys": [
+      "billieeilishhitmehardandsoftthetour"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-16",
+        "id": "billie-eilish-hit-me-hard-and-soft-the-tour/1",
+        "last": "2026-05-16",
+        "weeks": [
+          "2026-05-16"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Billie Eilish - Hit Me Hard And Soft: The Tour"
+  },
+  "black-cab": {
+    "aliases": [
+      "Black Cab"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "black-cab",
+    "keys": [
+      "blackcab"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-30",
+        "id": "black-cab/1",
+        "last": "2024-11-30",
+        "weeks": [
+          "2024-11-30"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Black Cab"
+  },
+  "blink-twice": {
+    "aliases": [
+      "Blink Twice"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "blink-twice",
+    "keys": [
+      "blinktwice"
+    ],
+    "runs": [
+      {
+        "first": "2024-08-24",
+        "id": "blink-twice/1",
+        "last": "2024-09-14",
+        "weeks": [
+          "2024-08-24",
+          "2024-08-31",
+          "2024-09-07",
+          "2024-09-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Blink Twice"
+  },
+  "blue-light": {
+    "aliases": [
+      "Blue Light"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "blue-light",
+    "keys": [
+      "bluelight"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-05",
+        "id": "blue-light/1",
+        "last": "2024-10-12",
+        "weeks": [
+          "2024-10-05",
+          "2024-10-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Blue Light"
+  },
+  "bougainvillea": {
+    "aliases": [
+      "Bougainvillea"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "bougainvillea",
+    "keys": [
+      "bougainvillea"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-19",
+        "id": "bougainvillea/1",
+        "last": "2024-10-19",
+        "weeks": [
+          "2024-10-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Bougainvillea"
+  },
+  "bridget-jones-mad-about-the-boy": {
+    "aliases": [
+      "Bridget Jones: Mad About The Boy"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "bridget-jones-mad-about-the-boy",
+    "keys": [
+      "bridgetjonesmadabouttheboy"
+    ],
+    "runs": [
+      {
+        "first": "2025-02-15",
+        "id": "bridget-jones-mad-about-the-boy/1",
+        "last": "2025-03-01",
+        "weeks": [
+          "2025-02-15",
+          "2025-02-22",
+          "2025-03-01"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Bridget Jones: Mad About The Boy"
+  },
+  "by-any-means": {
+    "aliases": [
+      "By Any Means"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "by-any-means",
+    "keys": [
+      "byanymeans"
+    ],
+    "runs": [
+      {
+        "first": "2026-09-05",
+        "id": "by-any-means/1",
+        "last": "2026-09-12",
+        "weeks": [
+          "2026-09-05",
+          "2026-09-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "By Any Means"
+  },
+  "canary-black": {
+    "aliases": [
+      "Canary Black"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "country": "GB",
+    "id": "canary-black",
+    "keys": [
+      "canaryblack"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-09",
+        "id": "canary-black/1",
+        "last": "2024-11-23",
+        "weeks": [
+          "2024-11-09",
+          "2024-11-16",
+          "2024-11-23"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Canary Black"
+  },
+  "captain-america-brave-new-world": {
+    "aliases": [
+      "Captain America: Brave New World"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "captain-america-brave-new-world",
+    "keys": [
+      "captainamericabravenewworld"
+    ],
+    "runs": [
+      {
+        "first": "2025-02-15",
+        "id": "captain-america-brave-new-world/1",
+        "last": "2025-03-01",
+        "weeks": [
+          "2025-02-15",
+          "2025-02-22",
+          "2025-03-01"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Captain America: Brave New World"
+  },
+  "cash-out": {
+    "aliases": [
+      "Cash Out"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "cash-out",
+    "keys": [
+      "cashout"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-19",
+        "id": "cash-out/1",
+        "last": "2024-10-26",
+        "weeks": [
+          "2024-10-19",
+          "2024-10-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Cash Out"
+  },
+  "caught-stealing": {
+    "aliases": [
+      "Caught Stealing"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "caught-stealing",
+    "keys": [
+      "caughtstealing"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-30",
+        "id": "caught-stealing/1",
+        "last": "2025-09-06",
+        "weeks": [
+          "2025-08-30",
+          "2025-09-06"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Caught Stealing"
+  },
+  "cellar-door": {
+    "aliases": [
+      "Cellar Door"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "cellar-door",
+    "keys": [
+      "cellardoor"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-02",
+        "id": "cellar-door/1",
+        "last": "2024-11-09",
+        "weeks": [
+          "2024-11-02",
+          "2024-11-09"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Cellar Door"
+  },
+  "civil-war": {
+    "aliases": [
+      "Civil War"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "civil-war",
+    "keys": [
+      "civilwar"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-04",
+        "id": "civil-war/1",
+        "last": "2024-05-11",
+        "weeks": [
+          "2024-05-04",
+          "2024-05-11"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Civil War"
+  },
+  "clayface": {
+    "aliases": [
+      "Clayface"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "clayface",
+    "keys": [
+      "clayface"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-24",
+        "id": "clayface/1",
+        "last": "2026-11-21",
+        "weeks": [
+          "2026-10-24",
+          "2026-10-31",
+          "2026-11-07",
+          "2026-11-14",
+          "2026-11-21"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Clayface"
+  },
+  "cleaner": {
+    "aliases": [
+      "Cleaner"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "cleaner",
+    "keys": [
+      "cleaner"
+    ],
+    "runs": [
+      {
+        "first": "2025-02-22",
+        "id": "cleaner/1",
+        "last": "2025-03-01",
+        "weeks": [
+          "2025-02-22",
+          "2025-03-01"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Cleaner"
+  },
+  "colony": {
+    "aliases": [
+      "Colony"
+    ],
+    "countries": [
+      "KR"
+    ],
+    "country": "KR",
+    "id": "colony",
+    "keys": [
+      "colony"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-29",
+        "id": "colony/1",
+        "last": "2026-09-05",
+        "weeks": [
+          "2026-08-29",
+          "2026-09-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Colony"
+  },
+  "coolie": {
+    "aliases": [
+      "Coolie"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "coolie",
+    "keys": [
+      "coolie"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-16",
+        "id": "coolie/1",
+        "last": "2025-08-16",
+        "weeks": [
+          "2025-08-16"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Coolie"
+  },
+  "coyote-vs-acme": {
+    "aliases": [
+      "Coyote Vs Acme"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "coyote-vs-acme",
+    "keys": [
+      "coyotevsacme"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-29",
+        "id": "coyote-vs-acme/1",
+        "last": "2026-09-05",
+        "weeks": [
+          "2026-08-29",
+          "2026-09-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Coyote Vs Acme"
+  },
+  "crime-101": {
+    "aliases": [
+      "Crime 101"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "crime-101",
+    "keys": [
+      "crime101"
+    ],
+    "runs": [
+      {
+        "first": "2026-02-14",
+        "id": "crime-101/1",
+        "last": "2026-02-14",
+        "weeks": [
+          "2026-02-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Crime 101"
+  },
+  "crypto": {
+    "aliases": [
+      "Crypto",
+      "كريبتو"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "crypto",
+    "keys": [
+      "crypto",
+      "كريبتو"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-21",
+        "id": "crypto/1",
+        "last": "2026-12-05",
+        "weeks": [
+          "2026-11-21",
+          "2026-11-28",
+          "2026-12-05"
+        ]
+      }
+    ],
+    "title_ar": "كريبتو",
+    "title_latin": "Crypto"
+  },
+  "daddys-head": {
+    "aliases": [
+      "Daddy's Head"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "country": "GB",
+    "id": "daddys-head",
+    "keys": [
+      "daddyshead"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-12",
+        "id": "daddys-head/1",
+        "last": "2024-10-12",
+        "weeks": [
+          "2024-10-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Daddy's Head"
+  },
+  "dangerous-animals": {
+    "aliases": [
+      "Dangerous Animals"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "dangerous-animals",
+    "keys": [
+      "dangerousanimals"
+    ],
+    "runs": [
+      {
+        "first": "2025-06-14",
+        "id": "dangerous-animals/1",
+        "last": "2025-07-26",
+        "weeks": [
+          "2025-06-14",
+          "2025-06-21",
+          "2025-06-28",
+          "2025-07-05",
+          "2025-07-12",
+          "2025-07-19",
+          "2025-07-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Dangerous Animals"
+  },
+  "darwish": {
+    "aliases": [
+      "درويش"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "darwish",
+    "keys": [
+      "درويش"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-30",
+        "id": "darwish/1",
+        "last": "2025-09-20",
+        "weeks": [
+          "2025-08-30",
+          "2025-09-06",
+          "2025-09-13",
+          "2025-09-20"
+        ]
+      }
+    ],
+    "title_ar": "درويش",
+    "title_latin": "Darwish"
+  },
+  "deadpool-wolverine": {
+    "aliases": [
+      "Deadpool & Wolverine"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "deadpool-wolverine",
+    "keys": [
+      "deadpoolwolverine"
+    ],
+    "runs": [
+      {
+        "first": "2024-07-27",
+        "id": "deadpool-wolverine/1",
+        "last": "2024-09-21",
+        "weeks": [
+          "2024-07-27",
+          "2024-08-03",
+          "2024-08-10",
+          "2024-08-17",
+          "2024-08-24",
+          "2024-08-31",
+          "2024-09-07",
+          "2024-09-14",
+          "2024-09-21"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Deadpool & Wolverine"
+  },
+  "deep-water": {
+    "aliases": [
+      "Deep Water"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "deep-water",
+    "keys": [
+      "deepwater"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-02",
+        "id": "deep-water/1",
+        "last": "2026-06-20",
+        "weeks": [
+          "2026-05-02",
+          "2026-05-09",
+          "2026-05-16",
+          "2026-05-23",
+          "2026-05-30",
+          "2026-06-06",
+          "2026-06-13",
+          "2026-06-20"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Deep Water"
+  },
+  "demon-slayer-kimetsu-no-yaiba": {
+    "aliases": [
+      "Demon Slayer: Kimetsu No Yaiba"
+    ],
+    "countries": [
+      "JP"
+    ],
+    "country": "JP",
+    "id": "demon-slayer-kimetsu-no-yaiba",
+    "keys": [
+      "demonslayerkimetsunoyaiba"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-13",
+        "id": "demon-slayer-kimetsu-no-yaiba/1",
+        "last": "2025-10-18",
+        "weeks": [
+          "2025-09-13",
+          "2025-09-20",
+          "2025-09-27",
+          "2025-10-04",
+          "2025-10-11",
+          "2025-10-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Demon Slayer: Kimetsu No Yaiba"
+  },
+  "den-of-thieves-2-pantera": {
+    "aliases": [
+      "Den Of Thieves 2: Pantera"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "den-of-thieves-2-pantera",
+    "keys": [
+      "denofthieves2pantera"
+    ],
+    "runs": [
+      {
+        "first": "2025-01-11",
+        "id": "den-of-thieves-2-pantera/1",
+        "last": "2025-02-01",
+        "weeks": [
+          "2025-01-11",
+          "2025-01-18",
+          "2025-01-25",
+          "2025-02-01"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Den Of Thieves 2: Pantera"
+  },
+  "desert-warrior": {
+    "aliases": [
+      "محاربة الصحراء"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "desert-warrior",
+    "keys": [
+      "محاربهالصحراء"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-25",
+        "id": "desert-warrior/1",
+        "last": "2026-04-25",
+        "weeks": [
+          "2026-04-25"
+        ]
+      }
+    ],
+    "title_ar": "محاربة الصحراء",
+    "title_latin": "Desert Warrior"
+  },
+  "despicable-me-4": {
+    "aliases": [
+      "Despicable Me 4"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "despicable-me-4",
+    "keys": [
+      "despicableme4"
+    ],
+    "runs": [
+      {
+        "first": "2024-07-06",
+        "id": "despicable-me-4/1",
+        "last": "2024-09-28",
+        "weeks": [
+          "2024-07-06",
+          "2024-07-13",
+          "2024-07-20",
+          "2024-07-27",
+          "2024-08-03",
+          "2024-08-10",
+          "2024-08-17",
+          "2024-08-24",
+          "2024-08-31",
+          "2024-09-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Despicable Me 4"
+  },
+  "detective-conan": {
+    "aliases": [
+      "Detective Conan"
+    ],
+    "countries": [
+      "JP"
+    ],
+    "country": "JP",
+    "id": "detective-conan",
+    "keys": [
+      "detectiveconan"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-01",
+        "id": "detective-conan/1",
+        "last": "2024-06-15",
+        "weeks": [
+          "2024-06-01",
+          "2024-06-08",
+          "2024-06-15"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Detective Conan"
+  },
+  "detective-conan-fallen-rider-of-the-highway": {
+    "aliases": [
+      "Detective Conan: Fallen Rider Of The Highway"
+    ],
+    "countries": [
+      "JP"
+    ],
+    "country": "JP",
+    "id": "detective-conan-fallen-rider-of-the-highway",
+    "keys": [
+      "detectiveconanfallenriderofthehighway"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-22",
+        "id": "detective-conan-fallen-rider-of-the-highway/1",
+        "last": "2026-08-22",
+        "weeks": [
+          "2026-08-22"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Detective Conan: Fallen Rider Of The Highway"
+  },
+  "detective-conan-one-eyed-flashback": {
+    "aliases": [
+      "Detective Conan: One-Eyed",
+      "Detective Conan: One-Eyed Flashback"
+    ],
+    "countries": [
+      "JP"
+    ],
+    "country": "JP",
+    "id": "detective-conan-one-eyed-flashback",
+    "keys": [
+      "detectiveconanoneeyed",
+      "detectiveconanoneeyedflashback"
+    ],
+    "runs": [
+      {
+        "first": "2025-07-12",
+        "id": "detective-conan-one-eyed-flashback/1",
+        "last": "2025-07-19",
+        "weeks": [
+          "2025-07-12",
+          "2025-07-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Detective Conan: One-Eyed Flashback"
+  },
+  "digger": {
+    "aliases": [
+      "Digger"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "digger",
+    "keys": [
+      "digger"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-03",
+        "id": "digger/1",
+        "last": "2026-10-17",
+        "weeks": [
+          "2026-10-03",
+          "2026-10-10",
+          "2026-10-17"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Digger"
+  },
+  "disclosure-day": {
+    "aliases": [
+      "Disclosure Day"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "disclosure-day",
+    "keys": [
+      "disclosureday"
+    ],
+    "runs": [
+      {
+        "first": "2026-06-13",
+        "id": "disclosure-day/1",
+        "last": "2026-06-20",
+        "weeks": [
+          "2026-06-13",
+          "2026-06-20"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Disclosure Day"
+  },
+  "disneys-snow-white": {
+    "aliases": [
+      "Disney's Snow White"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "disneys-snow-white",
+    "keys": [
+      "disneyssnowwhite"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-19",
+        "id": "disneys-snow-white/1",
+        "last": "2025-04-26",
+        "weeks": [
+          "2025-04-19",
+          "2025-04-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Disney's Snow White"
+  },
+  "dog-man": {
+    "aliases": [
+      "Dog Man"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "dog-man",
+    "keys": [
+      "dogman"
+    ],
+    "runs": [
+      {
+        "first": "2025-02-01",
+        "id": "dog-man/1",
+        "last": "2025-02-08",
+        "weeks": [
+          "2025-02-01",
+          "2025-02-08"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Dog Man"
+  },
+  "dolphin-boy-2": {
+    "aliases": [
+      "Dolphin Boy 2"
+    ],
+    "countries": [
+      "RU"
+    ],
+    "country": "RU",
+    "id": "dolphin-boy-2",
+    "keys": [
+      "dolphinboy2"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-17",
+        "id": "dolphin-boy-2/1",
+        "last": "2026-01-17",
+        "weeks": [
+          "2026-01-17"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Dolphin Boy 2"
+  },
+  "drishyam-3": {
+    "aliases": [
+      "Drishyam 3"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "drishyam-3",
+    "keys": [
+      "drishyam3"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-23",
+        "id": "drishyam-3/1",
+        "last": "2026-05-30",
+        "weeks": [
+          "2026-05-23",
+          "2026-05-30"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Drishyam 3"
+  },
+  "drishyam-the-conclusion": {
+    "aliases": [
+      "Drishyam: The Conclusion"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "drishyam-the-conclusion",
+    "keys": [
+      "drishyamtheconclusion"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-03",
+        "id": "drishyam-the-conclusion/1",
+        "last": "2026-10-10",
+        "weeks": [
+          "2026-10-03",
+          "2026-10-10"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Drishyam: The Conclusion"
+  },
+  "dune-part-three": {
+    "aliases": [
+      "Dune: Part Three"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "dune-part-three",
+    "keys": [
+      "dunepartthree"
+    ],
+    "runs": [
+      {
+        "first": "2026-12-19",
+        "id": "dune-part-three/1",
+        "last": "2026-12-19",
+        "weeks": [
+          "2026-12-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Dune: Part Three"
+  },
+  "dune-part-two-re-release-2024": {
+    "aliases": [
+      "Dune: Part Two Re-release (2024)"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "dune-part-two-re-release-2024",
+    "keys": [
+      "duneparttworerelease2024"
+    ],
+    "runs": [
+      {
+        "first": "2026-12-12",
+        "id": "dune-part-two-re-release-2024/1",
+        "last": "2026-12-12",
+        "weeks": [
+          "2026-12-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Dune: Part Two Re-release (2024)"
+  },
+  "ebenezer": {
+    "aliases": [
+      "Ebenezer"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "ebenezer",
+    "keys": [
+      "ebenezer"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-14",
+        "id": "ebenezer/1",
+        "last": "2026-11-21",
+        "weeks": [
+          "2026-11-14",
+          "2026-11-21"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Ebenezer"
+  },
+  "egybest": {
+    "aliases": [
+      "EgyBest"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "egybest",
+    "keys": [
+      "egybest"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-18",
+        "id": "egybest/1",
+        "last": "2026-04-25",
+        "weeks": [
+          "2026-04-18",
+          "2026-04-25"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "EgyBest"
+  },
+  "el-dashash": {
+    "aliases": [
+      "الدشاش"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "el-dashash",
+    "keys": [
+      "الدشاش"
+    ],
+    "runs": [
+      {
+        "first": "2025-01-11",
+        "id": "el-dashash/1",
+        "last": "2025-03-01",
+        "weeks": [
+          "2025-01-11",
+          "2025-01-18",
+          "2025-01-25",
+          "2025-02-01",
+          "2025-02-08",
+          "2025-02-15",
+          "2025-02-22",
+          "2025-03-01"
+        ]
+      }
+    ],
+    "title_ar": "الدشاش",
+    "title_latin": "El Dashash"
+  },
+  "el-gawahergy": {
+    "aliases": [
+      "El Gawahergy",
+      "الجواهرجي"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "el-gawahergy",
+    "keys": [
+      "elgawahergy",
+      "الجواهرجي"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-08",
+        "id": "el-gawahergy/1",
+        "last": "2026-09-12",
+        "weeks": [
+          "2026-08-08",
+          "2026-08-15",
+          "2026-08-22",
+          "2026-08-29",
+          "2026-09-05",
+          "2026-09-12"
+        ]
+      }
+    ],
+    "title_ar": "الجواهرجي",
+    "title_latin": "El Gawahergy"
+  },
+  "el-hana-elly-ana-feeh": {
+    "aliases": [
+      "الهنا اللي أنا فيه"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "el-hana-elly-ana-feeh",
+    "keys": [
+      "الهناالليانافيه"
+    ],
+    "runs": [
+      {
+        "first": "2024-12-21",
+        "id": "el-hana-elly-ana-feeh/1",
+        "last": "2025-03-01",
+        "weeks": [
+          "2024-12-21",
+          "2024-12-28",
+          "2025-01-04",
+          "2025-01-11",
+          "2025-01-18",
+          "2025-01-25",
+          "2025-02-01",
+          "2025-02-08",
+          "2025-02-15",
+          "2025-02-22",
+          "2025-03-01"
+        ]
+      }
+    ],
+    "title_ar": "الهنا اللي أنا فيه",
+    "title_latin": "El Hana Elly Ana Feeh"
+  },
+  "el-harifa-2-el-remontada": {
+    "aliases": [
+      "الحريفة 2"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "el-harifa-2-el-remontada",
+    "keys": [
+      "الحريفه2"
+    ],
+    "runs": [
+      {
+        "first": "2024-12-07",
+        "id": "el-harifa-2-el-remontada/1",
+        "last": "2024-12-21",
+        "weeks": [
+          "2024-12-07",
+          "2024-12-14",
+          "2024-12-21"
+        ]
+      }
+    ],
+    "title_ar": "الحريفة 2",
+    "title_latin": "El Harifa 2: El Remontada"
+  },
+  "el-hawaa-sultan": {
+    "aliases": [
+      "الهوى سلطان"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "el-hawaa-sultan",
+    "keys": [
+      "الهويسلطان"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-16",
+        "id": "el-hawaa-sultan/1",
+        "last": "2024-12-21",
+        "weeks": [
+          "2024-11-16",
+          "2024-11-23",
+          "2024-11-30",
+          "2024-12-07",
+          "2024-12-14",
+          "2024-12-21"
+        ]
+      }
+    ],
+    "title_ar": "الهوى سلطان",
+    "title_latin": "El Hawaa Sultan"
+  },
+  "el-kalam-ala-eh-awel-leila": {
+    "aliases": [
+      "الكلام على إيه"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "el-kalam-ala-eh-awel-leila",
+    "keys": [
+      "الكلامعليايه"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-16",
+        "id": "el-kalam-ala-eh-awel-leila/1",
+        "last": "2026-07-11",
+        "weeks": [
+          "2026-05-16",
+          "2026-05-23",
+          "2026-05-30",
+          "2026-06-06",
+          "2026-06-13",
+          "2026-06-20",
+          "2026-06-27",
+          "2026-07-04",
+          "2026-07-11"
+        ]
+      }
+    ],
+    "title_ar": "الكلام على إيه",
+    "title_latin": "El Kalam Ala Eh? (Awel Leila)"
+  },
+  "el-krash": {
+    "aliases": [
+      "الكراش"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "el-krash",
+    "keys": [
+      "الكراش"
+    ],
+    "runs": [
+      {
+        "first": "2026-06-13",
+        "id": "el-krash/1",
+        "last": "2026-06-27",
+        "weeks": [
+          "2026-06-13",
+          "2026-06-20",
+          "2026-06-27"
+        ]
+      }
+    ],
+    "title_ar": "الكراش",
+    "title_latin": "El Krash"
+  },
+  "el-makhfy": {
+    "aliases": [
+      "المخفي"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "el-makhfy",
+    "keys": [
+      "المخفي"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-26",
+        "id": "el-makhfy/1",
+        "last": "2024-11-02",
+        "weeks": [
+          "2024-10-26",
+          "2024-11-02"
+        ]
+      }
+    ],
+    "title_ar": "المخفي",
+    "title_latin": "El Makhfy"
+  },
+  "el-mestrayaha": {
+    "aliases": [
+      "المستريحة"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "el-mestrayaha",
+    "keys": [
+      "المستريحه"
+    ],
+    "runs": [
+      {
+        "first": "2025-01-04",
+        "id": "el-mestrayaha/1",
+        "last": "2025-01-18",
+        "weeks": [
+          "2025-01-04",
+          "2025-01-11",
+          "2025-01-18"
+        ]
+      }
+    ],
+    "title_ar": "المستريحة",
+    "title_latin": "El Mestrayaha"
+  },
+  "el-seniour": {
+    "aliases": [
+      "السينيور (عقدة الخواجة)"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "el-seniour",
+    "keys": [
+      "السينيورعقدهالخواجه"
+    ],
+    "runs": [
+      {
+        "first": "2024-08-10",
+        "id": "el-seniour/1",
+        "last": "2024-08-10",
+        "weeks": [
+          "2024-08-10"
+        ]
+      }
+    ],
+    "title_ar": "السينيور (عقدة الخواجة)",
+    "title_latin": "El Seniour"
+  },
+  "el-sett": {
+    "aliases": [
+      "الست"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "el-sett",
+    "keys": [
+      "الست"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-13",
+        "id": "el-sett/1",
+        "last": "2026-01-10",
+        "weeks": [
+          "2025-12-13",
+          "2025-12-20",
+          "2025-12-27",
+          "2026-01-03",
+          "2026-01-10"
+        ]
+      }
+    ],
+    "title_ar": "الست",
+    "title_latin": "El Sett"
+  },
+  "el-shater": {
+    "aliases": [
+      "الشاطر"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "el-shater",
+    "keys": [
+      "الشاطر"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-02",
+        "id": "el-shater/1",
+        "last": "2025-09-13",
+        "weeks": [
+          "2025-08-02",
+          "2025-08-09",
+          "2025-08-16",
+          "2025-08-23",
+          "2025-08-30",
+          "2025-09-06",
+          "2025-09-13"
+        ]
+      }
+    ],
+    "title_ar": "الشاطر",
+    "title_latin": "El Shater"
+  },
+  "elevation": {
+    "aliases": [
+      "Elevation"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "elevation",
+    "keys": [
+      "elevation"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-30",
+        "id": "elevation/1",
+        "last": "2024-12-07",
+        "weeks": [
+          "2024-11-30",
+          "2024-12-07"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Elevation"
+  },
+  "elio": {
+    "aliases": [
+      "Elio"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "elio",
+    "keys": [
+      "elio"
+    ],
+    "runs": [
+      {
+        "first": "2025-06-21",
+        "id": "elio/1",
+        "last": "2025-06-28",
+        "weeks": [
+          "2025-06-21",
+          "2025-06-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Elio"
+  },
+  "en-ghab-el-qot": {
+    "aliases": [
+      "إن غاب القط"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "en-ghab-el-qot",
+    "keys": [
+      "انغابالقط"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-10",
+        "id": "en-ghab-el-qot/1",
+        "last": "2026-02-14",
+        "weeks": [
+          "2026-01-10",
+          "2026-01-17",
+          "2026-01-24",
+          "2026-01-31",
+          "2026-02-07",
+          "2026-02-14"
+        ]
+      }
+    ],
+    "title_ar": "إن غاب القط",
+    "title_latin": "En Ghab El Qot"
+  },
+  "esaaf": {
+    "aliases": [
+      "إسعاف"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "esaaf",
+    "keys": [
+      "اسعاف"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-19",
+        "id": "esaaf/1",
+        "last": "2025-06-21",
+        "weeks": [
+          "2025-04-19",
+          "2025-04-26",
+          "2025-05-03",
+          "2025-05-10",
+          "2025-05-17",
+          "2025-05-24",
+          "2025-05-31",
+          "2025-06-07",
+          "2025-06-14",
+          "2025-06-21"
+        ]
+      }
+    ],
+    "title_ar": "إسعاف",
+    "title_latin": "Esaaf"
+  },
+  "esabet-el-max": {
+    "aliases": [
+      "عصابة الماكس"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "esabet-el-max",
+    "keys": [
+      "عصابهالماكس"
+    ],
+    "runs": [
+      {
+        "first": "2024-07-06",
+        "id": "esabet-el-max/1",
+        "last": "2024-07-27",
+        "weeks": [
+          "2024-07-06",
+          "2024-07-13",
+          "2024-07-20",
+          "2024-07-27"
+        ]
+      }
+    ],
+    "title_ar": "عصابة الماكس",
+    "title_latin": "Esabet El Max"
+  },
+  "evil-dead-burn": {
+    "aliases": [
+      "Evil Dead Burn"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "evil-dead-burn",
+    "keys": [
+      "evildeadburn"
+    ],
+    "runs": [
+      {
+        "first": "2026-07-11",
+        "id": "evil-dead-burn/1",
+        "last": "2026-08-01",
+        "weeks": [
+          "2026-07-11",
+          "2026-07-18",
+          "2026-07-25",
+          "2026-08-01"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Evil Dead Burn"
+  },
+  "ex-meraty": {
+    "aliases": [
+      "X مراتي"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "ex-meraty",
+    "keys": [
+      "xمراتي"
+    ],
+    "runs": [
+      {
+        "first": "2024-08-03",
+        "id": "ex-meraty/1",
+        "last": "2024-10-26",
+        "weeks": [
+          "2024-08-03",
+          "2024-08-10",
+          "2024-08-17",
+          "2024-08-24",
+          "2024-08-31",
+          "2024-09-07",
+          "2024-09-14",
+          "2024-09-21",
+          "2024-09-28",
+          "2024-10-05",
+          "2024-10-12",
+          "2024-10-19",
+          "2024-10-26"
+        ]
+      }
+    ],
+    "title_ar": "X مراتي",
+    "title_latin": "Ex Meraty"
+  },
+  "exit-protocol": {
+    "aliases": [
+      "Exit Protocol"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "exit-protocol",
+    "keys": [
+      "exitprotocol"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-20",
+        "id": "exit-protocol/1",
+        "last": "2025-12-20",
+        "weeks": [
+          "2025-12-20"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Exit Protocol"
+  },
+  "f1-the-movie": {
+    "aliases": [
+      "F1 The Movie"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "f1-the-movie",
+    "keys": [
+      "f1themovie"
+    ],
+    "runs": [
+      {
+        "first": "2025-06-28",
+        "id": "f1-the-movie/1",
+        "last": "2025-08-30",
+        "weeks": [
+          "2025-06-28",
+          "2025-07-05",
+          "2025-07-12",
+          "2025-07-19",
+          "2025-07-26",
+          "2025-08-02",
+          "2025-08-09",
+          "2025-08-16",
+          "2025-08-23",
+          "2025-08-30"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "F1 The Movie"
+  },
+  "fakhr-al-suwaidi": {
+    "aliases": [
+      "فخر السويدي"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "fakhr-al-suwaidi",
+    "keys": [
+      "فخرالسويدي"
+    ],
+    "runs": [
+      {
+        "first": "2025-05-10",
+        "id": "fakhr-al-suwaidi/1",
+        "last": "2025-06-14",
+        "weeks": [
+          "2025-05-10",
+          "2025-05-17",
+          "2025-05-24",
+          "2025-05-31",
+          "2025-06-07",
+          "2025-06-14"
+        ]
+      }
+    ],
+    "title_ar": "فخر السويدي",
+    "title_latin": "Fakhr Al Suwaidi"
+  },
+  "fall-2-deadpoint": {
+    "aliases": [
+      "Fall 2: Deadpoint"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "fall-2-deadpoint",
+    "keys": [
+      "fall2deadpoint"
+    ],
+    "runs": [
+      {
+        "first": "2026-09-05",
+        "id": "fall-2-deadpoint/1",
+        "last": "2026-09-19",
+        "weeks": [
+          "2026-09-05",
+          "2026-09-12",
+          "2026-09-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Fall 2: Deadpoint"
+  },
+  "family-business": {
+    "aliases": [
+      "فاميلي بيزنس"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "family-business",
+    "keys": [
+      "فاميليبيزنس"
+    ],
+    "runs": [
+      {
+        "first": "2026-03-28",
+        "id": "family-business/1",
+        "last": "2026-04-18",
+        "weeks": [
+          "2026-03-28",
+          "2026-04-11",
+          "2026-04-18"
+        ]
+      }
+    ],
+    "title_ar": "فاميلي بيزنس",
+    "title_latin": "Family Business"
+  },
+  "far-bi-7-tarwah": {
+    "aliases": [
+      "فار ب 7 ترواح"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "far-bi-7-tarwah",
+    "keys": [
+      "فارب7ترواح"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-05",
+        "id": "far-bi-7-tarwah/1",
+        "last": "2025-04-05",
+        "weeks": [
+          "2025-04-05"
+        ]
+      }
+    ],
+    "title_ar": "فار ب 7 ترواح",
+    "title_latin": "Far bi 7 Tarwah"
+  },
+  "fasel-men-el-lahazat-el-lazeeza": {
+    "aliases": [
+      "اللحظات اللذيذة"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "fasel-men-el-lahazat-el-lazeeza",
+    "keys": [
+      "اللحظاتاللذيذه"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-04",
+        "id": "fasel-men-el-lahazat-el-lazeeza/1",
+        "last": "2024-06-08",
+        "weeks": [
+          "2024-05-04",
+          "2024-05-11",
+          "2024-05-18",
+          "2024-05-25",
+          "2024-06-01",
+          "2024-06-08"
+        ]
+      }
+    ],
+    "title_ar": "اللحظات اللذيذة",
+    "title_latin": "Fasel Men El Lahazat El Lazeeza"
+  },
+  "feeha-eh-yaani": {
+    "aliases": [
+      "فيها إيه يعني"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "feeha-eh-yaani",
+    "keys": [
+      "فيهاايهيعني"
+    ],
+    "runs": [
+      {
+        "first": "2025-10-04",
+        "id": "feeha-eh-yaani/1",
+        "last": "2025-10-18",
+        "weeks": [
+          "2025-10-04",
+          "2025-10-11",
+          "2025-10-18"
+        ]
+      }
+    ],
+    "title_ar": "فيها إيه يعني",
+    "title_latin": "Feeha Eh Yaani"
+  },
+  "fifa-world-cup-2026": {
+    "aliases": [
+      "FIFA World Cup (2026)"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "fifa-world-cup-2026",
+    "keys": [
+      "fifaworldcup2026"
+    ],
+    "runs": [
+      {
+        "first": "2026-06-27",
+        "id": "fifa-world-cup-2026/1",
+        "last": "2026-07-25",
+        "weeks": [
+          "2026-06-27",
+          "2026-07-25"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "FIFA World Cup (2026)"
+  },
+  "fight-or-flight": {
+    "aliases": [
+      "Fight Or Flight"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "fight-or-flight",
+    "keys": [
+      "fightorflight"
+    ],
+    "runs": [
+      {
+        "first": "2025-06-28",
+        "id": "fight-or-flight/1",
+        "last": "2025-07-05",
+        "weeks": [
+          "2025-06-28",
+          "2025-07-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Fight Or Flight"
+  },
+  "final-destination-bloodlines": {
+    "aliases": [
+      "Final Destination: Bloodlines"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "final-destination-bloodlines",
+    "keys": [
+      "finaldestinationbloodlines"
+    ],
+    "runs": [
+      {
+        "first": "2025-05-17",
+        "id": "final-destination-bloodlines/1",
+        "last": "2025-06-07",
+        "weeks": [
+          "2025-05-17",
+          "2025-05-24",
+          "2025-05-31",
+          "2025-06-07"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Final Destination: Bloodlines"
+  },
+  "five-nights-at-freddys-2": {
+    "aliases": [
+      "Five Nights At Freddy's 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "five-nights-at-freddys-2",
+    "keys": [
+      "fivenightsatfreddys2"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-06",
+        "id": "five-nights-at-freddys-2/1",
+        "last": "2026-01-03",
+        "weeks": [
+          "2025-12-06",
+          "2025-12-13",
+          "2025-12-20",
+          "2025-12-27",
+          "2026-01-03"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Five Nights At Freddy's 2"
+  },
+  "flight-risk": {
+    "aliases": [
+      "Flight Risk"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "flight-risk",
+    "keys": [
+      "flightrisk"
+    ],
+    "runs": [
+      {
+        "first": "2025-01-25",
+        "id": "flight-risk/1",
+        "last": "2025-02-15",
+        "weeks": [
+          "2025-01-25",
+          "2025-02-01",
+          "2025-02-08",
+          "2025-02-15"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Flight Risk"
+  },
+  "fly-me-to-the-moon": {
+    "aliases": [
+      "Fly Me To The Moon"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "fly-me-to-the-moon",
+    "keys": [
+      "flymetothemoon"
+    ],
+    "runs": [
+      {
+        "first": "2024-07-13",
+        "id": "fly-me-to-the-moon/1",
+        "last": "2024-07-20",
+        "weeks": [
+          "2024-07-13",
+          "2024-07-20"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Fly Me To The Moon"
+  },
+  "focker-in-law": {
+    "aliases": [
+      "Focker In-Law",
+      "Focker-In-Law"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "focker-in-law",
+    "keys": [
+      "fockerinlaw"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-28",
+        "id": "focker-in-law/1",
+        "last": "2026-12-19",
+        "weeks": [
+          "2026-11-28",
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Focker-In-Law"
+  },
+  "forgotten-island": {
+    "aliases": [
+      "Forgotten Island"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "forgotten-island",
+    "keys": [
+      "forgottenisland"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-17",
+        "id": "forgotten-island/1",
+        "last": "2026-10-17",
+        "weeks": [
+          "2026-10-17"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Forgotten Island"
+  },
+  "freakier-friday": {
+    "aliases": [
+      "Freakier Friday"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "freakier-friday",
+    "keys": [
+      "freakierfriday"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-09",
+        "id": "freakier-friday/1",
+        "last": "2025-08-23",
+        "weeks": [
+          "2025-08-09",
+          "2025-08-16",
+          "2025-08-23"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Freakier Friday"
+  },
+  "furiosa-a-mad-max-saga": {
+    "aliases": [
+      "Furiosa: A Mad Max Saga"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "furiosa-a-mad-max-saga",
+    "keys": [
+      "furiosaamadmaxsaga"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-25",
+        "id": "furiosa-a-mad-max-saga/1",
+        "last": "2024-06-08",
+        "weeks": [
+          "2024-05-25",
+          "2024-06-01",
+          "2024-06-08"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Furiosa: A Mad Max Saga"
+  },
+  "gabbys-dollhouse-the-movie": {
+    "aliases": [
+      "Gabby's Dollhouse: The Movie"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "gabbys-dollhouse-the-movie",
+    "keys": [
+      "gabbysdollhousethemovie"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-27",
+        "id": "gabbys-dollhouse-the-movie/1",
+        "last": "2025-09-27",
+        "weeks": [
+          "2025-09-27"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Gabby's Dollhouse: The Movie"
+  },
+  "gawaza-toxic": {
+    "aliases": [
+      "جوازة توكسيك"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "gawaza-toxic",
+    "keys": [
+      "جوازهتوكسيك"
+    ],
+    "runs": [
+      {
+        "first": "2024-07-06",
+        "id": "gawaza-toxic/1",
+        "last": "2024-09-14",
+        "weeks": [
+          "2024-07-06",
+          "2024-07-13",
+          "2024-07-20",
+          "2024-07-27",
+          "2024-08-03",
+          "2024-08-10",
+          "2024-08-17",
+          "2024-08-24",
+          "2024-08-31",
+          "2024-09-07",
+          "2024-09-14"
+        ]
+      }
+    ],
+    "title_ar": "جوازة توكسيك",
+    "title_latin": "Gawaza Toxic"
+  },
+  "gawaza-wala-gnaza": {
+    "aliases": [
+      "جوازة ولا جنازة"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "gawaza-wala-gnaza",
+    "keys": [
+      "جوازهولاجنازه"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-10",
+        "id": "gawaza-wala-gnaza/1",
+        "last": "2026-01-17",
+        "weeks": [
+          "2026-01-10",
+          "2026-01-17"
+        ]
+      }
+    ],
+    "title_ar": "جوازة ولا جنازة",
+    "title_latin": "Gawaza Wala Gnaza"
+  },
+  "ghost-soldier": {
+    "aliases": [
+      "Ghost Soldier"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "ghost-soldier",
+    "keys": [
+      "ghostsoldier"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-28",
+        "id": "ghost-soldier/1",
+        "last": "2026-11-28",
+        "weeks": [
+          "2026-11-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Ghost Soldier"
+  },
+  "ghostbusters-frozen-empire": {
+    "aliases": [
+      "Ghostbusters: Frozen Empire"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "ghostbusters-frozen-empire",
+    "keys": [
+      "ghostbustersfrozenempire"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-04",
+        "id": "ghostbusters-frozen-empire/1",
+        "last": "2024-05-04",
+        "weeks": [
+          "2024-05-04"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Ghostbusters: Frozen Empire"
+  },
+  "gladiator-ii": {
+    "aliases": [
+      "Gladiator II"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "gladiator-ii",
+    "keys": [
+      "gladiatorii"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-16",
+        "id": "gladiator-ii/1",
+        "last": "2024-12-28",
+        "weeks": [
+          "2024-11-16",
+          "2024-11-23",
+          "2024-11-30",
+          "2024-12-07",
+          "2024-12-14",
+          "2024-12-21",
+          "2024-12-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Gladiator II"
+  },
+  "goat": {
+    "aliases": [
+      "Goat"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "goat",
+    "keys": [
+      "goat"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-25",
+        "id": "goat/1",
+        "last": "2026-05-02",
+        "weeks": [
+          "2026-04-25",
+          "2026-05-02"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Goat"
+  },
+  "godzilla-minus-zero": {
+    "aliases": [
+      "Godzilla Minus Zero"
+    ],
+    "countries": [
+      "JP"
+    ],
+    "country": "JP",
+    "id": "godzilla-minus-zero",
+    "keys": [
+      "godzillaminuszero"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-07",
+        "id": "godzilla-minus-zero/1",
+        "last": "2026-11-14",
+        "weeks": [
+          "2026-11-07",
+          "2026-11-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Godzilla Minus Zero"
+  },
+  "godzilla-x-kong-the-new-empire": {
+    "aliases": [
+      "Godzilla x Kong: The New Empire"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "godzilla-x-kong-the-new-empire",
+    "keys": [
+      "godzillaxkongthenewempire"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-04",
+        "id": "godzilla-x-kong-the-new-empire/1",
+        "last": "2024-05-11",
+        "weeks": [
+          "2024-05-04",
+          "2024-05-11"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Godzilla x Kong: The New Empire"
+  },
+  "good-bad-ugly": {
+    "aliases": [
+      "Good Bad Ugly"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "good-bad-ugly",
+    "keys": [
+      "goodbadugly"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-12",
+        "id": "good-bad-ugly/1",
+        "last": "2025-04-12",
+        "weeks": [
+          "2025-04-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Good Bad Ugly"
+  },
+  "goodfellas-1990": {
+    "aliases": [
+      "Goodfellas (1990)"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "goodfellas-1990",
+    "keys": [
+      "goodfellas1990"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-11",
+        "id": "goodfellas-1990/1",
+        "last": "2026-04-18",
+        "weeks": [
+          "2026-04-11",
+          "2026-04-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Goodfellas (1990)"
+  },
+  "greenland-2-migration": {
+    "aliases": [
+      "Greenland 2: Migration"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "greenland-2-migration",
+    "keys": [
+      "greenland2migration"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-10",
+        "id": "greenland-2-migration/1",
+        "last": "2026-01-31",
+        "weeks": [
+          "2026-01-10",
+          "2026-01-17",
+          "2026-01-24",
+          "2026-01-31"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Greenland 2: Migration"
+  },
+  "hadoota": {
+    "aliases": [
+      "Hadoota",
+      "حدوتة"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "hadoota",
+    "keys": [
+      "hadoota",
+      "حدوته"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-14",
+        "id": "hadoota/1",
+        "last": "2026-12-19",
+        "weeks": [
+          "2026-11-14",
+          "2026-11-21",
+          "2026-11-28",
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19"
+        ]
+      }
+    ],
+    "title_ar": "حدوتة",
+    "title_latin": "Hadoota"
+  },
+  "hamnet": {
+    "aliases": [
+      "Hamnet"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "hamnet",
+    "keys": [
+      "hamnet"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-31",
+        "id": "hamnet/1",
+        "last": "2026-02-14",
+        "weeks": [
+          "2026-01-31",
+          "2026-02-07",
+          "2026-02-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Hamnet"
+  },
+  "heart-of-the-beast": {
+    "aliases": [
+      "Heart Of The Beast"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "heart-of-the-beast",
+    "keys": [
+      "heartofthebeast"
+    ],
+    "runs": [
+      {
+        "first": "2026-09-26",
+        "id": "heart-of-the-beast/1",
+        "last": "2026-10-31",
+        "weeks": [
+          "2026-09-26",
+          "2026-10-03",
+          "2026-10-10",
+          "2026-10-17",
+          "2026-10-24",
+          "2026-10-31"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Heart Of The Beast"
+  },
+  "hellboy-the-crooked-man": {
+    "aliases": [
+      "Hellboy: The Crooked Man"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "hellboy-the-crooked-man",
+    "keys": [
+      "hellboythecrookedman"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-12",
+        "id": "hellboy-the-crooked-man/1",
+        "last": "2024-10-12",
+        "weeks": [
+          "2024-10-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Hellboy: The Crooked Man"
+  },
+  "hello-love-again": {
+    "aliases": [
+      "Hello, Love, Again"
+    ],
+    "countries": [
+      "PH"
+    ],
+    "country": "PH",
+    "id": "hello-love-again",
+    "keys": [
+      "helloloveagain"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-23",
+        "id": "hello-love-again/1",
+        "last": "2024-11-30",
+        "weeks": [
+          "2024-11-23",
+          "2024-11-30"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Hello, Love, Again"
+  },
+  "hepta-2-al-monathara-al-akheera": {
+    "aliases": [
+      "هيبتا : المناظرة الأخيرة"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "hepta-2-al-monathara-al-akheera",
+    "keys": [
+      "هيبتاالمناظرهالاخيره"
+    ],
+    "runs": [
+      {
+        "first": "2025-10-11",
+        "id": "hepta-2-al-monathara-al-akheera/1",
+        "last": "2025-10-18",
+        "weeks": [
+          "2025-10-11",
+          "2025-10-18"
+        ]
+      }
+    ],
+    "title_ar": "هيبتا : المناظرة الأخيرة",
+    "title_latin": "Hepta 2: Al Monathara Al Akheera"
+  },
+  "hexed": {
+    "aliases": [
+      "Hexed"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "hexed",
+    "keys": [
+      "hexed"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-28",
+        "id": "hexed/1",
+        "last": "2026-12-19",
+        "weeks": [
+          "2026-11-28",
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Hexed"
+  },
+  "hobal": {
+    "aliases": [
+      "هوبال"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "hobal",
+    "keys": [
+      "هوبال"
+    ],
+    "runs": [
+      {
+        "first": "2025-01-04",
+        "id": "hobal/1",
+        "last": "2025-03-01",
+        "weeks": [
+          "2025-01-04",
+          "2025-01-11",
+          "2025-01-18",
+          "2025-01-25",
+          "2025-02-01",
+          "2025-02-08",
+          "2025-02-15",
+          "2025-02-22",
+          "2025-03-01"
+        ]
+      }
+    ],
+    "title_ar": "هوبال",
+    "title_latin": "Hobal"
+  },
+  "hokum": {
+    "aliases": [
+      "Hokum"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "hokum",
+    "keys": [
+      "hokum"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-09",
+        "id": "hokum/1",
+        "last": "2026-05-09",
+        "weeks": [
+          "2026-05-09"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Hokum"
+  },
+  "hoppers": {
+    "aliases": [
+      "Hoppers"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "hoppers",
+    "keys": [
+      "hoppers"
+    ],
+    "runs": [
+      {
+        "first": "2026-03-28",
+        "id": "hoppers/1",
+        "last": "2026-03-28",
+        "weeks": [
+          "2026-03-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Hoppers"
+  },
+  "how-to-rob-a-bank": {
+    "aliases": [
+      "How To Rob A Bank"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "how-to-rob-a-bank",
+    "keys": [
+      "howtorobabank"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-14",
+        "id": "how-to-rob-a-bank/1",
+        "last": "2026-11-21",
+        "weeks": [
+          "2026-11-14",
+          "2026-11-21"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "How To Rob A Bank"
+  },
+  "how-to-train-your-dragon": {
+    "aliases": [
+      "How To Train Your Dragon"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "how-to-train-your-dragon",
+    "keys": [
+      "howtotrainyourdragon"
+    ],
+    "runs": [
+      {
+        "first": "2025-06-14",
+        "id": "how-to-train-your-dragon/1",
+        "last": "2025-07-05",
+        "weeks": [
+          "2025-06-14",
+          "2025-06-21",
+          "2025-06-28",
+          "2025-07-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "How To Train Your Dragon"
+  },
+  "hungry": {
+    "aliases": [
+      "Hungry"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "country": "GB",
+    "id": "hungry",
+    "keys": [
+      "hungry"
+    ],
+    "runs": [
+      {
+        "first": "2026-06-27",
+        "id": "hungry/1",
+        "last": "2026-07-04",
+        "weeks": [
+          "2026-06-27",
+          "2026-07-04"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Hungry"
+  },
+  "i-know-what-you-did-last-summer": {
+    "aliases": [
+      "I Know What You Did Last",
+      "I Know What You Did Last Summer"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "i-know-what-you-did-last-summer",
+    "keys": [
+      "iknowwhatyoudidlast",
+      "iknowwhatyoudidlastsummer"
+    ],
+    "runs": [
+      {
+        "first": "2025-07-19",
+        "id": "i-know-what-you-did-last-summer/1",
+        "last": "2025-08-09",
+        "weeks": [
+          "2025-07-19",
+          "2025-07-26",
+          "2025-08-02",
+          "2025-08-09"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "I Know What You Did Last Summer"
+  },
+  "ibn-meen-feehom": {
+    "aliases": [
+      "إبن مين فيهم",
+      "ابن مين فيهم"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "ibn-meen-feehom",
+    "keys": [
+      "ابنمينفيهم"
+    ],
+    "runs": [
+      {
+        "first": "2026-07-11",
+        "id": "ibn-meen-feehom/1",
+        "last": "2026-08-01",
+        "weeks": [
+          "2026-07-11",
+          "2026-07-18",
+          "2026-07-25",
+          "2026-08-01"
+        ]
+      }
+    ],
+    "title_ar": "ابن مين فيهم",
+    "title_latin": "Ibn Meen Feehom"
+  },
+  "ice-cream-man": {
+    "aliases": [
+      "Ice Cream Man"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "ice-cream-man",
+    "keys": [
+      "icecreamman"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-08",
+        "id": "ice-cream-man/1",
+        "last": "2026-08-08",
+        "weeks": [
+          "2026-08-08"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Ice Cream Man"
+  },
+  "if": {
+    "aliases": [
+      "IF"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "if",
+    "keys": [
+      "if"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-18",
+        "id": "if/1",
+        "last": "2024-05-25",
+        "weeks": [
+          "2024-05-18",
+          "2024-05-25"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "IF"
+  },
+  "in-the-grey": {
+    "aliases": [
+      "In The Grey"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "in-the-grey",
+    "keys": [
+      "inthegrey"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-16",
+        "id": "in-the-grey/1",
+        "last": "2026-05-30",
+        "weeks": [
+          "2026-05-16",
+          "2026-05-23",
+          "2026-05-30"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "In The Grey"
+  },
+  "indian-2": {
+    "aliases": [
+      "Indian 2"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "indian-2",
+    "keys": [
+      "indian2"
+    ],
+    "runs": [
+      {
+        "first": "2024-07-13",
+        "id": "indian-2/1",
+        "last": "2024-07-13",
+        "weeks": [
+          "2024-07-13"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Indian 2"
+  },
+  "inside-out-2": {
+    "aliases": [
+      "Inside Out 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "inside-out-2",
+    "keys": [
+      "insideout2"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-15",
+        "id": "inside-out-2/1",
+        "last": "2024-09-28",
+        "weeks": [
+          "2024-06-15",
+          "2024-06-22",
+          "2024-06-29",
+          "2024-07-06",
+          "2024-07-13",
+          "2024-07-20",
+          "2024-07-27",
+          "2024-08-03",
+          "2024-08-10",
+          "2024-08-17",
+          "2024-09-14",
+          "2024-09-21",
+          "2024-09-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Inside Out 2"
+  },
+  "insidious-out-of-the-further": {
+    "aliases": [
+      "Insidious: Out Of The Further"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "insidious-out-of-the-further",
+    "keys": [
+      "insidiousoutofthefurther"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-22",
+        "id": "insidious-out-of-the-further/1",
+        "last": "2026-09-05",
+        "weeks": [
+          "2026-08-22",
+          "2026-08-29",
+          "2026-09-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Insidious: Out Of The Further"
+  },
+  "into-the-deep": {
+    "aliases": [
+      "Into The Deep"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "into-the-deep",
+    "keys": [
+      "intothedeep"
+    ],
+    "runs": [
+      {
+        "first": "2025-01-25",
+        "id": "into-the-deep/1",
+        "last": "2025-01-25",
+        "weeks": [
+          "2025-01-25"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Into The Deep"
+  },
+  "it-ends-with-us": {
+    "aliases": [
+      "It Ends With Us"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "it-ends-with-us",
+    "keys": [
+      "itendswithus"
+    ],
+    "runs": [
+      {
+        "first": "2024-08-10",
+        "id": "it-ends-with-us/1",
+        "last": "2024-09-21",
+        "weeks": [
+          "2024-08-10",
+          "2024-08-17",
+          "2024-08-24",
+          "2024-08-31",
+          "2024-09-07",
+          "2024-09-14",
+          "2024-09-21"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "It Ends With Us"
+  },
+  "jailer-2": {
+    "aliases": [
+      "Jailer 2"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "jailer-2",
+    "keys": [
+      "jailer2"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-17",
+        "id": "jailer-2/1",
+        "last": "2026-10-24",
+        "weeks": [
+          "2026-10-17",
+          "2026-10-24"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Jailer 2"
+  },
+  "joker-folie-a-deux": {
+    "aliases": [
+      "Joker: Folie A Deux"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "joker-folie-a-deux",
+    "keys": [
+      "jokerfolieadeux"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-05",
+        "id": "joker-folie-a-deux/1",
+        "last": "2024-10-26",
+        "weeks": [
+          "2024-10-05",
+          "2024-10-12",
+          "2024-10-19",
+          "2024-10-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Joker: Folie A Deux"
+  },
+  "jujutsu-kaisen-execution": {
+    "aliases": [
+      "Jujutsu Kaisen: Execution"
+    ],
+    "countries": [
+      "JP"
+    ],
+    "country": "JP",
+    "id": "jujutsu-kaisen-execution",
+    "keys": [
+      "jujutsukaisenexecution"
+    ],
+    "runs": [
+      {
+        "first": "2025-11-29",
+        "id": "jujutsu-kaisen-execution/1",
+        "last": "2025-11-29",
+        "weeks": [
+          "2025-11-29"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Jujutsu Kaisen: Execution"
+  },
+  "jurassic-world-rebirth": {
+    "aliases": [
+      "Jurassic World Rebirth"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "jurassic-world-rebirth",
+    "keys": [
+      "jurassicworldrebirth"
+    ],
+    "runs": [
+      {
+        "first": "2025-07-05",
+        "id": "jurassic-world-rebirth/1",
+        "last": "2025-07-26",
+        "weeks": [
+          "2025-07-05",
+          "2025-07-12",
+          "2025-07-19",
+          "2025-07-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Jurassic World Rebirth"
+  },
+  "kalamkaval": {
+    "aliases": [
+      "Kalamkaval"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "kalamkaval",
+    "keys": [
+      "kalamkaval"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-06",
+        "id": "kalamkaval/1",
+        "last": "2025-12-13",
+        "weeks": [
+          "2025-12-06",
+          "2025-12-13"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Kalamkaval"
+  },
+  "kalki-2898-ad": {
+    "aliases": [
+      "Kalki 2898 AD"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "kalki-2898-ad",
+    "keys": [
+      "kalki2898ad"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-29",
+        "id": "kalki-2898-ad/1",
+        "last": "2024-07-06",
+        "weeks": [
+          "2024-06-29",
+          "2024-07-06"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Kalki 2898 AD"
+  },
+  "kanguva": {
+    "aliases": [
+      "Kanguva"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "kanguva",
+    "keys": [
+      "kanguva"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-16",
+        "id": "kanguva/1",
+        "last": "2024-11-16",
+        "weeks": [
+          "2024-11-16"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Kanguva"
+  },
+  "kantara-a-legend-chapter-1": {
+    "aliases": [
+      "Kantara A Legend: Chapter 1"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "kantara-a-legend-chapter-1",
+    "keys": [
+      "kantaraalegendchapter1"
+    ],
+    "runs": [
+      {
+        "first": "2025-10-04",
+        "id": "kantara-a-legend-chapter-1/1",
+        "last": "2025-10-11",
+        "weeks": [
+          "2025-10-04",
+          "2025-10-11"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Kantara A Legend: Chapter 1"
+  },
+  "karate-kid-legends": {
+    "aliases": [
+      "Karate Kid: Legends"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "karate-kid-legends",
+    "keys": [
+      "karatekidlegends"
+    ],
+    "runs": [
+      {
+        "first": "2025-05-31",
+        "id": "karate-kid-legends/1",
+        "last": "2025-06-14",
+        "weeks": [
+          "2025-05-31",
+          "2025-06-07",
+          "2025-06-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Karate Kid: Legends"
+  },
+  "khalifa": {
+    "aliases": [
+      "Khalifa"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "khalifa",
+    "keys": [
+      "khalifa"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-22",
+        "id": "khalifa/1",
+        "last": "2026-08-22",
+        "weeks": [
+          "2026-08-22"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Khalifa"
+  },
+  "khally-balak-min-nafsak": {
+    "aliases": [
+      "خلي بالك من نفسك"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "khally-balak-min-nafsak",
+    "keys": [
+      "خليبالكمننفسك"
+    ],
+    "runs": [
+      {
+        "first": "2026-07-25",
+        "id": "khally-balak-min-nafsak/1",
+        "last": "2026-08-22",
+        "weeks": [
+          "2026-07-25",
+          "2026-08-01",
+          "2026-08-08",
+          "2026-08-15",
+          "2026-08-22"
+        ]
+      }
+    ],
+    "title_ar": "خلي بالك من نفسك",
+    "title_latin": "Khally Balak Min Nafsak"
+  },
+  "kingdom-of-the-planet-of-the-apes": {
+    "aliases": [
+      "Kingdom Of The Planet Of The Apes"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "kingdom-of-the-planet-of-the-apes",
+    "keys": [
+      "kingdomoftheplanetoftheapes"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-11",
+        "id": "kingdom-of-the-planet-of-the-apes/1",
+        "last": "2024-06-08",
+        "weeks": [
+          "2024-05-11",
+          "2024-05-18",
+          "2024-05-25",
+          "2024-06-01",
+          "2024-06-08"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Kingdom Of The Planet Of The Apes"
+  },
+  "kishkindha-kaandam": {
+    "aliases": [
+      "Kishkindha Kaandam"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "kishkindha-kaandam",
+    "keys": [
+      "kishkindhakaandam"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-21",
+        "id": "kishkindha-kaandam/1",
+        "last": "2024-09-21",
+        "weeks": [
+          "2024-09-21"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Kishkindha Kaandam"
+  },
+  "kraven-the-hunter": {
+    "aliases": [
+      "Kraven The Hunter"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "kraven-the-hunter",
+    "keys": [
+      "kraventhehunter"
+    ],
+    "runs": [
+      {
+        "first": "2024-12-14",
+        "id": "kraven-the-hunter/1",
+        "last": "2024-12-28",
+        "weeks": [
+          "2024-12-14",
+          "2024-12-21",
+          "2024-12-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Kraven The Hunter"
+  },
+  "kung-fu-panda-4": {
+    "aliases": [
+      "Kung Fu Panda 4"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "kung-fu-panda-4",
+    "keys": [
+      "kungfupanda4"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-04",
+        "id": "kung-fu-panda-4/1",
+        "last": "2024-05-04",
+        "weeks": [
+          "2024-05-04"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Kung Fu Panda 4"
+  },
+  "l2-empuraan": {
+    "aliases": [
+      "L2: Empuraan"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "l2-empuraan",
+    "keys": [
+      "l2empuraan"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-05",
+        "id": "l2-empuraan/1",
+        "last": "2025-04-05",
+        "weeks": [
+          "2025-04-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "L2: Empuraan"
+  },
+  "lail-nahar": {
+    "aliases": [
+      "ليل نهار"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "lail-nahar",
+    "keys": [
+      "ليلنهار"
+    ],
+    "runs": [
+      {
+        "first": "2024-12-14",
+        "id": "lail-nahar/1",
+        "last": "2025-01-11",
+        "weeks": [
+          "2024-12-14",
+          "2024-12-21",
+          "2024-12-28",
+          "2025-01-04",
+          "2025-01-11"
+        ]
+      }
+    ],
+    "title_ar": "ليل نهار",
+    "title_latin": "Lail Nahar"
+  },
+  "land-of-bad": {
+    "aliases": [
+      "Land Of Bad"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "land-of-bad",
+    "keys": [
+      "landofbad"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-11",
+        "id": "land-of-bad/1",
+        "last": "2024-05-18",
+        "weeks": [
+          "2024-05-11",
+          "2024-05-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Land Of Bad"
+  },
+  "lee-cronins-the-mummy": {
+    "aliases": [
+      "Lee Cronin's The Mummy"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "lee-cronins-the-mummy",
+    "keys": [
+      "leecroninsthemummy"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-18",
+        "id": "lee-cronins-the-mummy/1",
+        "last": "2026-05-09",
+        "weeks": [
+          "2026-04-18",
+          "2026-04-25",
+          "2026-05-02",
+          "2026-05-09"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Lee Cronin's The Mummy"
+  },
+  "lela-bazit-khalis": {
+    "aliases": [
+      "Lela Bazit Khalis",
+      "ليلة باظت خالص"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "lela-bazit-khalis",
+    "keys": [
+      "lelabazitkhalis",
+      "ليلهباظتخالص"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-28",
+        "id": "lela-bazit-khalis/1",
+        "last": "2026-12-05",
+        "weeks": [
+          "2026-11-28",
+          "2026-12-05"
+        ]
+      }
+    ],
+    "title_ar": "ليلة باظت خالص",
+    "title_latin": "Lela Bazit Khalis"
+  },
+  "lilo-stitch": {
+    "aliases": [
+      "Lilo & Stitch"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "lilo-stitch",
+    "keys": [
+      "lilostitch"
+    ],
+    "runs": [
+      {
+        "first": "2025-05-24",
+        "id": "lilo-stitch/1",
+        "last": "2025-07-19",
+        "weeks": [
+          "2025-05-24",
+          "2025-05-31",
+          "2025-06-07",
+          "2025-06-14",
+          "2025-06-21",
+          "2025-06-28",
+          "2025-07-05",
+          "2025-07-12",
+          "2025-07-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Lilo & Stitch"
+  },
+  "locked": {
+    "aliases": [
+      "Locked"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "locked",
+    "keys": [
+      "locked"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-05",
+        "id": "locked/1",
+        "last": "2025-04-05",
+        "weeks": [
+          "2025-04-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Locked"
+  },
+  "lokah-chapter-one-chandra": {
+    "aliases": [
+      "Lokah Chapter One: Chandra"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "lokah-chapter-one-chandra",
+    "keys": [
+      "lokahchapteronechandra"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-30",
+        "id": "lokah-chapter-one-chandra/1",
+        "last": "2025-09-13",
+        "weeks": [
+          "2025-08-30",
+          "2025-09-06",
+          "2025-09-13"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Lokah Chapter One: Chandra"
+  },
+  "longlegs": {
+    "aliases": [
+      "Longlegs"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "longlegs",
+    "keys": [
+      "longlegs"
+    ],
+    "runs": [
+      {
+        "first": "2024-07-20",
+        "id": "longlegs/1",
+        "last": "2024-08-03",
+        "weeks": [
+          "2024-07-20",
+          "2024-07-27",
+          "2024-08-03"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Longlegs"
+  },
+  "love-hurts": {
+    "aliases": [
+      "Love Hurts"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "love-hurts",
+    "keys": [
+      "lovehurts"
+    ],
+    "runs": [
+      {
+        "first": "2025-02-08",
+        "id": "love-hurts/1",
+        "last": "2025-02-15",
+        "weeks": [
+          "2025-02-08",
+          "2025-02-15"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Love Hurts"
+  },
+  "lucky-baskhar": {
+    "aliases": [
+      "Lucky Baskhar"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "lucky-baskhar",
+    "keys": [
+      "luckybaskhar"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-02",
+        "id": "lucky-baskhar/1",
+        "last": "2024-11-09",
+        "weeks": [
+          "2024-11-02",
+          "2024-11-09"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Lucky Baskhar"
+  },
+  "mama-w-baba": {
+    "aliases": [
+      "ماما وبابا"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "mama-w-baba",
+    "keys": [
+      "ماماوبابا"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-13",
+        "id": "mama-w-baba/1",
+        "last": "2025-10-18",
+        "weeks": [
+          "2025-09-13",
+          "2025-09-20",
+          "2025-09-27",
+          "2025-10-04",
+          "2025-10-11",
+          "2025-10-18"
+        ]
+      }
+    ],
+    "title_ar": "ماما وبابا",
+    "title_latin": "Mama w Baba"
+  },
+  "marco": {
+    "aliases": [
+      "Marco"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "marco",
+    "keys": [
+      "marco"
+    ],
+    "runs": [
+      {
+        "first": "2024-12-21",
+        "id": "marco/1",
+        "last": "2024-12-28",
+        "weeks": [
+          "2024-12-21",
+          "2024-12-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Marco"
+  },
+  "marty-supreme": {
+    "aliases": [
+      "Marty Supreme"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "marty-supreme",
+    "keys": [
+      "martysupreme"
+    ],
+    "runs": [
+      {
+        "first": "2026-03-28",
+        "id": "marty-supreme/1",
+        "last": "2026-03-28",
+        "weeks": [
+          "2026-03-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Marty Supreme"
+  },
+  "maruko-friends-promise": {
+    "aliases": [
+      "ماروكو الصغيرة : وعد الأصدقاء"
+    ],
+    "countries": [
+      "JP"
+    ],
+    "country": "JP",
+    "id": "maruko-friends-promise",
+    "keys": [
+      "ماروكوالصغيرهوعدالاصدقاء"
+    ],
+    "runs": [
+      {
+        "first": "2025-10-18",
+        "id": "maruko-friends-promise/1",
+        "last": "2025-10-18",
+        "weeks": [
+          "2025-10-18"
+        ]
+      }
+    ],
+    "title_ar": "ماروكو الصغيرة : وعد الأصدقاء",
+    "title_latin": "Maruko: Friend's Promise"
+  },
+  "masters-of-the-universe": {
+    "aliases": [
+      "Masters Of The Universe"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "masters-of-the-universe",
+    "keys": [
+      "mastersoftheuniverse"
+    ],
+    "runs": [
+      {
+        "first": "2026-06-06",
+        "id": "masters-of-the-universe/1",
+        "last": "2026-06-13",
+        "weeks": [
+          "2026-06-06",
+          "2026-06-13"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Masters Of The Universe"
+  },
+  "materialists": {
+    "aliases": [
+      "Materialists"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "materialists",
+    "keys": [
+      "materialists"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-16",
+        "id": "materialists/1",
+        "last": "2025-08-30",
+        "weeks": [
+          "2025-08-16",
+          "2025-08-23",
+          "2025-08-30"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Materialists"
+  },
+  "matloub-aeleyain": {
+    "aliases": [
+      "Matloub aeleyain",
+      "مطلوب عائليا",
+      "مطلوب عائليًا"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "matloub-aeleyain",
+    "keys": [
+      "matloubaeleyain",
+      "مطلوبعائليا"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-10",
+        "id": "matloub-aeleyain/1",
+        "last": "2026-11-07",
+        "weeks": [
+          "2026-10-10",
+          "2026-10-17",
+          "2026-10-24",
+          "2026-10-31",
+          "2026-11-07"
+        ]
+      }
+    ],
+    "title_ar": "مطلوب عائليًا",
+    "title_latin": "Matloub aeleyain"
+  },
+  "mayan-beyond-the-shadows": {
+    "aliases": [
+      "Mayan Beyond The Shadows"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "mayan-beyond-the-shadows",
+    "keys": [
+      "mayanbeyondtheshadows"
+    ],
+    "runs": [
+      {
+        "first": "2026-12-05",
+        "id": "mayan-beyond-the-shadows/1",
+        "last": "2026-12-12",
+        "weeks": [
+          "2026-12-05",
+          "2026-12-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Mayan Beyond The Shadows"
+  },
+  "mercy": {
+    "aliases": [
+      "Mercy"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "mercy",
+    "keys": [
+      "mercy"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-24",
+        "id": "mercy/1",
+        "last": "2026-01-31",
+        "weeks": [
+          "2026-01-24",
+          "2026-01-31"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Mercy"
+  },
+  "michael": {
+    "aliases": [
+      "Michael"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "michael",
+    "keys": [
+      "michael"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-25",
+        "id": "michael/1",
+        "last": "2026-06-20",
+        "weeks": [
+          "2026-04-25",
+          "2026-05-02",
+          "2026-05-09",
+          "2026-05-16",
+          "2026-05-23",
+          "2026-05-30",
+          "2026-06-06",
+          "2026-06-13",
+          "2026-06-20"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Michael"
+  },
+  "mickey-17": {
+    "aliases": [
+      "Mickey 17"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "mickey-17",
+    "keys": [
+      "mickey17"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-12",
+        "id": "mickey-17/1",
+        "last": "2025-04-12",
+        "weeks": [
+          "2025-04-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Mickey 17"
+  },
+  "minions-monsters": {
+    "aliases": [
+      "Minions & Monsters"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "minions-monsters",
+    "keys": [
+      "minionsmonsters"
+    ],
+    "runs": [
+      {
+        "first": "2026-07-04",
+        "id": "minions-monsters/1",
+        "last": "2026-08-08",
+        "weeks": [
+          "2026-07-04",
+          "2026-07-11",
+          "2026-07-18",
+          "2026-07-25",
+          "2026-08-01",
+          "2026-08-08"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Minions & Monsters"
+  },
+  "mission-impossible-the-final-reckoning": {
+    "aliases": [
+      "Mission: Impossible - The Final Reckoning"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "mission-impossible-the-final-reckoning",
+    "keys": [
+      "missionimpossiblethefinalreckoning"
+    ],
+    "runs": [
+      {
+        "first": "2025-05-24",
+        "id": "mission-impossible-the-final-reckoning/1",
+        "last": "2025-06-21",
+        "weeks": [
+          "2025-05-24",
+          "2025-05-31",
+          "2025-06-07",
+          "2025-06-14",
+          "2025-06-21"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Mission: Impossible - The Final Reckoning"
+  },
+  "moana": {
+    "aliases": [
+      "Moana"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "moana",
+    "keys": [
+      "moana"
+    ],
+    "runs": [
+      {
+        "first": "2026-07-11",
+        "id": "moana/1",
+        "last": "2026-08-08",
+        "weeks": [
+          "2026-07-11",
+          "2026-07-18",
+          "2026-07-25",
+          "2026-08-01",
+          "2026-08-08"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Moana"
+  },
+  "moana-2": {
+    "aliases": [
+      "Moana 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "moana-2",
+    "keys": [
+      "moana2"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-30",
+        "id": "moana-2/1",
+        "last": "2025-01-11",
+        "weeks": [
+          "2024-11-30",
+          "2024-12-07",
+          "2024-12-14",
+          "2024-12-21",
+          "2024-12-28",
+          "2025-01-04",
+          "2025-01-11"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Moana 2"
+  },
+  "mortal-kombat-ii": {
+    "aliases": [
+      "Mortal Kombat II"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "mortal-kombat-ii",
+    "keys": [
+      "mortalkombatii"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-09",
+        "id": "mortal-kombat-ii/1",
+        "last": "2026-05-16",
+        "weeks": [
+          "2026-05-09",
+          "2026-05-16"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Mortal Kombat II"
+  },
+  "mr-9-do-or-die": {
+    "aliases": [
+      "MR-9: Do Or Die"
+    ],
+    "countries": [
+      "BD"
+    ],
+    "country": "BD",
+    "id": "mr-9-do-or-die",
+    "keys": [
+      "mr9doordie"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-05",
+        "id": "mr-9-do-or-die/1",
+        "last": "2024-10-05",
+        "weeks": [
+          "2024-10-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "MR-9: Do Or Die"
+  },
+  "mufasa-the-lion-king": {
+    "aliases": [
+      "Mufasa: The Lion King"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "mufasa-the-lion-king",
+    "keys": [
+      "mufasathelionking"
+    ],
+    "runs": [
+      {
+        "first": "2024-12-21",
+        "id": "mufasa-the-lion-king/1",
+        "last": "2025-03-01",
+        "weeks": [
+          "2024-12-21",
+          "2024-12-28",
+          "2025-01-04",
+          "2025-01-11",
+          "2025-01-18",
+          "2025-01-25",
+          "2025-02-01",
+          "2025-02-08",
+          "2025-02-15",
+          "2025-02-22",
+          "2025-03-01"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Mufasa: The Lion King"
+  },
+  "mutiny": {
+    "aliases": [
+      "Mutiny"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "mutiny",
+    "keys": [
+      "mutiny"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-22",
+        "id": "mutiny/1",
+        "last": "2026-09-26",
+        "weeks": [
+          "2026-08-22",
+          "2026-08-29",
+          "2026-09-05",
+          "2026-09-12",
+          "2026-09-19",
+          "2026-09-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Mutiny"
+  },
+  "naseeb": {
+    "aliases": [
+      "Naseeb",
+      "نصيب"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "naseeb",
+    "keys": [
+      "naseeb",
+      "نصيب"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-31",
+        "id": "naseeb/1",
+        "last": "2026-11-07",
+        "weeks": [
+          "2026-10-31",
+          "2026-11-07"
+        ]
+      }
+    ],
+    "title_ar": "نصيب",
+    "title_latin": "Naseeb"
+  },
+  "never-let-go": {
+    "aliases": [
+      "Never Let Go"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "never-let-go",
+    "keys": [
+      "neverletgo"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-28",
+        "id": "never-let-go/1",
+        "last": "2024-10-12",
+        "weeks": [
+          "2024-09-28",
+          "2024-10-05",
+          "2024-10-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Never Let Go"
+  },
+  "nobody-2": {
+    "aliases": [
+      "Nobody 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "nobody-2",
+    "keys": [
+      "nobody2"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-16",
+        "id": "nobody-2/1",
+        "last": "2025-09-13",
+        "weeks": [
+          "2025-08-16",
+          "2025-08-23",
+          "2025-08-30",
+          "2025-09-06",
+          "2025-09-13"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Nobody 2"
+  },
+  "nogoum-al-sahel": {
+    "aliases": [
+      "نجوم الساحل"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "nogoum-al-sahel",
+    "keys": [
+      "نجومالساحل"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-12",
+        "id": "nogoum-al-sahel/1",
+        "last": "2025-04-19",
+        "weeks": [
+          "2025-04-12",
+          "2025-04-19"
+        ]
+      }
+    ],
+    "title_ar": "نجوم الساحل",
+    "title_latin": "Nogoum Al Sahel"
+  },
+  "norah": {
+    "aliases": [
+      "نورة"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "norah",
+    "keys": [
+      "نوره"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-22",
+        "id": "norah/1",
+        "last": "2024-07-06",
+        "weeks": [
+          "2024-06-22",
+          "2024-06-29",
+          "2024-07-06"
+        ]
+      }
+    ],
+    "title_ar": "نورة",
+    "title_latin": "Norah"
+  },
+  "nosferatu": {
+    "aliases": [
+      "Nosferatu"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "nosferatu",
+    "keys": [
+      "nosferatu"
+    ],
+    "runs": [
+      {
+        "first": "2025-01-04",
+        "id": "nosferatu/1",
+        "last": "2025-01-11",
+        "weeks": [
+          "2025-01-04",
+          "2025-01-11"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Nosferatu"
+  },
+  "novocaine": {
+    "aliases": [
+      "Novocaine"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "novocaine",
+    "keys": [
+      "novocaine"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-05",
+        "id": "novocaine/1",
+        "last": "2025-04-12",
+        "weeks": [
+          "2025-04-05",
+          "2025-04-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Novocaine"
+  },
+  "now-you-see-me-now-you-dont": {
+    "aliases": [
+      "Now You See Me: Now You Don't"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "now-you-see-me-now-you-dont",
+    "keys": [
+      "nowyouseemenowyoudont"
+    ],
+    "runs": [
+      {
+        "first": "2025-11-29",
+        "id": "now-you-see-me-now-you-dont/1",
+        "last": "2025-12-27",
+        "weeks": [
+          "2025-11-29",
+          "2025-12-06",
+          "2025-12-13",
+          "2025-12-20",
+          "2025-12-27"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Now You See Me: Now You Don't"
+  },
+  "nuremberg": {
+    "aliases": [
+      "Nuremberg"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "nuremberg",
+    "keys": [
+      "nuremberg"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-03",
+        "id": "nuremberg/1",
+        "last": "2026-01-03",
+        "weeks": [
+          "2026-01-03"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Nuremberg"
+  },
+  "obsession": {
+    "aliases": [
+      "Obsession"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "obsession",
+    "keys": [
+      "obsession"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-23",
+        "id": "obsession/1",
+        "last": "2026-07-18",
+        "weeks": [
+          "2026-05-23",
+          "2026-05-30",
+          "2026-06-06",
+          "2026-06-13",
+          "2026-06-20",
+          "2026-06-27",
+          "2026-07-04",
+          "2026-07-11",
+          "2026-07-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Obsession"
+  },
+  "officer-on-duty": {
+    "aliases": [
+      "Officer On Duty"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "officer-on-duty",
+    "keys": [
+      "officeronduty"
+    ],
+    "runs": [
+      {
+        "first": "2025-02-22",
+        "id": "officer-on-duty/1",
+        "last": "2025-03-01",
+        "weeks": [
+          "2025-02-22",
+          "2025-03-01"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Officer On Duty"
+  },
+  "om-chapter-1-udhiram": {
+    "aliases": [
+      "OM – Chapter 1: Udhiram"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "om-chapter-1-udhiram",
+    "keys": [
+      "omchapter1udhiram"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-21",
+        "id": "om-chapter-1-udhiram/1",
+        "last": "2026-11-21",
+        "weeks": [
+          "2026-11-21"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "OM – Chapter 1: Udhiram"
+  },
+  "one-battle-after-another": {
+    "aliases": [
+      "One Battle After Another"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "one-battle-after-another",
+    "keys": [
+      "onebattleafteranother"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-27",
+        "id": "one-battle-after-another/1",
+        "last": "2025-10-18",
+        "weeks": [
+          "2025-09-27",
+          "2025-10-04",
+          "2025-10-11",
+          "2025-10-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "One Battle After Another"
+  },
+  "other-mommy": {
+    "aliases": [
+      "Other Mommy"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "other-mommy",
+    "keys": [
+      "othermommy"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-10",
+        "id": "other-mommy/1",
+        "last": "2026-10-24",
+        "weeks": [
+          "2026-10-10",
+          "2026-10-17",
+          "2026-10-24"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Other Mommy"
+  },
+  "panda-plan": {
+    "aliases": [
+      "Panda Plan"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "country": "CN",
+    "id": "panda-plan",
+    "keys": [
+      "pandaplan"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-02",
+        "id": "panda-plan/1",
+        "last": "2024-11-09",
+        "weeks": [
+          "2024-11-02",
+          "2024-11-09"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Panda Plan"
+  },
+  "pani": {
+    "aliases": [
+      "Pani"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "pani",
+    "keys": [
+      "pani"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-26",
+        "id": "pani/1",
+        "last": "2024-11-02",
+        "weeks": [
+          "2024-10-26",
+          "2024-11-02"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Pani"
+  },
+  "patriot": {
+    "aliases": [
+      "Patriot"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "patriot",
+    "keys": [
+      "patriot"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-02",
+        "id": "patriot/1",
+        "last": "2026-05-02",
+        "weeks": [
+          "2026-05-02"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Patriot"
+  },
+  "paw-patrol-the-dino-movie": {
+    "aliases": [
+      "Paw Patrol: The Dino Movie"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "paw-patrol-the-dino-movie",
+    "keys": [
+      "pawpatrolthedinomovie"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-15",
+        "id": "paw-patrol-the-dino-movie/1",
+        "last": "2026-08-15",
+        "weeks": [
+          "2026-08-15"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Paw Patrol: The Dino Movie"
+  },
+  "pension-dalal": {
+    "aliases": [
+      "بنسيون دلال"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "pension-dalal",
+    "keys": [
+      "بنسيوندلال"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-12",
+        "id": "pension-dalal/1",
+        "last": "2024-11-02",
+        "weeks": [
+          "2024-10-12",
+          "2024-10-19",
+          "2024-10-26",
+          "2024-11-02"
+        ]
+      }
+    ],
+    "title_ar": "بنسيون دلال",
+    "title_latin": "Pension Dalal"
+  },
+  "practical-magic-2": {
+    "aliases": [
+      "Practical Magic 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "practical-magic-2",
+    "keys": [
+      "practicalmagic2"
+    ],
+    "runs": [
+      {
+        "first": "2026-09-12",
+        "id": "practical-magic-2/1",
+        "last": "2026-09-19",
+        "weeks": [
+          "2026-09-12",
+          "2026-09-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Practical Magic 2"
+  },
+  "pressure": {
+    "aliases": [
+      "Pressure"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "country": "GB",
+    "id": "pressure",
+    "keys": [
+      "pressure"
+    ],
+    "runs": [
+      {
+        "first": "2026-09-19",
+        "id": "pressure/1",
+        "last": "2026-09-26",
+        "weeks": [
+          "2026-09-19",
+          "2026-09-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Pressure"
+  },
+  "primate": {
+    "aliases": [
+      "Primate"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "primate",
+    "keys": [
+      "primate"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-24",
+        "id": "primate/1",
+        "last": "2026-01-31",
+        "weeks": [
+          "2026-01-24",
+          "2026-01-31"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Primate"
+  },
+  "project-hail-mary": {
+    "aliases": [
+      "Project Hail Mary"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "project-hail-mary",
+    "keys": [
+      "projecthailmary"
+    ],
+    "runs": [
+      {
+        "first": "2026-03-28",
+        "id": "project-hail-mary/1",
+        "last": "2026-04-25",
+        "weeks": [
+          "2026-03-28",
+          "2026-04-11",
+          "2026-04-18",
+          "2026-04-25"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Project Hail Mary"
+  },
+  "protector": {
+    "aliases": [
+      "Protector"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "protector",
+    "keys": [
+      "protector"
+    ],
+    "runs": [
+      {
+        "first": "2026-03-28",
+        "id": "protector/1",
+        "last": "2026-03-28",
+        "weeks": [
+          "2026-03-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Protector"
+  },
+  "pushpa-2-the-rule": {
+    "aliases": [
+      "Pushpa 2: The Rule"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "pushpa-2-the-rule",
+    "keys": [
+      "pushpa2therule"
+    ],
+    "runs": [
+      {
+        "first": "2024-12-07",
+        "id": "pushpa-2-the-rule/1",
+        "last": "2024-12-14",
+        "weeks": [
+          "2024-12-07",
+          "2024-12-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Pushpa 2: The Rule"
+  },
+  "qasr-el-basha": {
+    "aliases": [
+      "قصر الباشا"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "qasr-el-basha",
+    "keys": [
+      "قصرالباشا"
+    ],
+    "runs": [
+      {
+        "first": "2025-11-29",
+        "id": "qasr-el-basha/1",
+        "last": "2025-12-06",
+        "weeks": [
+          "2025-11-29",
+          "2025-12-06"
+        ]
+      }
+    ],
+    "title_ar": "قصر الباشا",
+    "title_latin": "Qasr El Basha"
+  },
+  "ready-or-not-2-here-i-come": {
+    "aliases": [
+      "Ready Or Not 2: Here I Come"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "ready-or-not-2-here-i-come",
+    "keys": [
+      "readyornot2hereicome"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-11",
+        "id": "ready-or-not-2-here-i-come/1",
+        "last": "2026-04-11",
+        "weeks": [
+          "2026-04-11"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Ready Or Not 2: Here I Come"
+  },
+  "red-flag": {
+    "aliases": [
+      "Red Flag",
+      "ريد فلاج"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "red-flag",
+    "keys": [
+      "redflag",
+      "ريدفلاج"
+    ],
+    "runs": [
+      {
+        "first": "2026-09-12",
+        "id": "red-flag/1",
+        "last": "2026-10-10",
+        "weeks": [
+          "2026-09-12",
+          "2026-09-19",
+          "2026-09-26",
+          "2026-10-03",
+          "2026-10-10"
+        ]
+      }
+    ],
+    "title_ar": "ريد فلاج",
+    "title_latin": "Red Flag"
+  },
+  "red-one": {
+    "aliases": [
+      "Red One"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "red-one",
+    "keys": [
+      "redone"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-09",
+        "id": "red-one/1",
+        "last": "2024-12-07",
+        "weeks": [
+          "2024-11-09",
+          "2024-11-16",
+          "2024-11-23",
+          "2024-11-30",
+          "2024-12-07"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Red One"
+  },
+  "rekhachitram": {
+    "aliases": [
+      "Rekhachitram"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "rekhachitram",
+    "keys": [
+      "rekhachitram"
+    ],
+    "runs": [
+      {
+        "first": "2025-01-18",
+        "id": "rekhachitram/1",
+        "last": "2025-01-18",
+        "weeks": [
+          "2025-01-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Rekhachitram"
+  },
+  "reminders-of-him": {
+    "aliases": [
+      "Reminders Of Him"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "reminders-of-him",
+    "keys": [
+      "remindersofhim"
+    ],
+    "runs": [
+      {
+        "first": "2026-03-28",
+        "id": "reminders-of-him/1",
+        "last": "2026-03-28",
+        "weeks": [
+          "2026-03-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Reminders Of Him"
+  },
+  "resident-evil": {
+    "aliases": [
+      "Resident Evil"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "resident-evil",
+    "keys": [
+      "residentevil"
+    ],
+    "runs": [
+      {
+        "first": "2026-09-19",
+        "id": "resident-evil/1",
+        "last": "2026-10-31",
+        "weeks": [
+          "2026-09-19",
+          "2026-09-26",
+          "2026-10-03",
+          "2026-10-10",
+          "2026-10-17",
+          "2026-10-24",
+          "2026-10-31"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Resident Evil"
+  },
+  "restart": {
+    "aliases": [
+      "ريستارت"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "restart",
+    "keys": [
+      "ريستارت"
+    ],
+    "runs": [
+      {
+        "first": "2025-05-31",
+        "id": "restart/1",
+        "last": "2025-07-12",
+        "weeks": [
+          "2025-05-31",
+          "2025-06-07",
+          "2025-06-14",
+          "2025-06-21",
+          "2025-06-28",
+          "2025-07-05",
+          "2025-07-12"
+        ]
+      }
+    ],
+    "title_ar": "ريستارت",
+    "title_latin": "Restart"
+  },
+  "return-to-silent-hill": {
+    "aliases": [
+      "Return To Silent Hill"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "return-to-silent-hill",
+    "keys": [
+      "returntosilenthill"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-24",
+        "id": "return-to-silent-hill/1",
+        "last": "2026-02-07",
+        "weeks": [
+          "2026-01-24",
+          "2026-01-31",
+          "2026-02-07"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Return To Silent Hill"
+  },
+  "rocky-el-ghalaba": {
+    "aliases": [
+      "روكي الغلابة"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "rocky-el-ghalaba",
+    "keys": [
+      "روكيالغلابه"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-16",
+        "id": "rocky-el-ghalaba/1",
+        "last": "2025-09-13",
+        "weeks": [
+          "2025-08-16",
+          "2025-08-23",
+          "2025-08-30",
+          "2025-09-06",
+          "2025-09-13"
+        ]
+      }
+    ],
+    "title_ar": "روكي الغلابة",
+    "title_latin": "Rocky El Ghalaba"
+  },
+  "roofman": {
+    "aliases": [
+      "Roofman"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "roofman",
+    "keys": [
+      "roofman"
+    ],
+    "runs": [
+      {
+        "first": "2025-10-18",
+        "id": "roofman/1",
+        "last": "2025-10-18",
+        "weeks": [
+          "2025-10-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Roofman"
+  },
+  "saffah-el-tagammou": {
+    "aliases": [
+      "سفاح التجمع"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "saffah-el-tagammou",
+    "keys": [
+      "سفاحالتجمع"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-25",
+        "id": "saffah-el-tagammou/1",
+        "last": "2026-05-02",
+        "weeks": [
+          "2026-04-25",
+          "2026-05-02"
+        ]
+      }
+    ],
+    "title_ar": "سفاح التجمع",
+    "title_latin": "Saffah El Tagammou"
+  },
+  "saiyaara": {
+    "aliases": [
+      "Saiyaara"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "saiyaara",
+    "keys": [
+      "saiyaara"
+    ],
+    "runs": [
+      {
+        "first": "2025-07-26",
+        "id": "saiyaara/1",
+        "last": "2025-07-26",
+        "weeks": [
+          "2025-07-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Saiyaara"
+  },
+  "saqr-w-kanarya": {
+    "aliases": [
+      "صقر وكناريا"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "saqr-w-kanarya",
+    "keys": [
+      "صقروكناريا"
+    ],
+    "runs": [
+      {
+        "first": "2026-06-27",
+        "id": "saqr-w-kanarya/1",
+        "last": "2026-08-08",
+        "weeks": [
+          "2026-06-27",
+          "2026-07-04",
+          "2026-07-11",
+          "2026-07-18",
+          "2026-07-25",
+          "2026-08-01",
+          "2026-08-08"
+        ]
+      }
+    ],
+    "title_ar": "صقر وكناريا",
+    "title_latin": "Saqr w Kanarya"
+  },
+  "sarvam-maya": {
+    "aliases": [
+      "Sarvam Maya"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "sarvam-maya",
+    "keys": [
+      "sarvammaya"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-27",
+        "id": "sarvam-maya/1",
+        "last": "2026-01-03",
+        "weeks": [
+          "2025-12-27",
+          "2026-01-03"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Sarvam Maya"
+  },
+  "scene": {
+    "aliases": [
+      "Scene"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "scene",
+    "keys": [
+      "scene"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-07",
+        "id": "scene/1",
+        "last": "2026-11-14",
+        "weeks": [
+          "2026-11-07",
+          "2026-11-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Scene"
+  },
+  "scream-7": {
+    "aliases": [
+      "Scream 7"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "scream-7",
+    "keys": [
+      "scream7"
+    ],
+    "runs": [
+      {
+        "first": "2026-03-28",
+        "id": "scream-7/1",
+        "last": "2026-04-18",
+        "weeks": [
+          "2026-03-28",
+          "2026-04-11",
+          "2026-04-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Scream 7"
+  },
+  "se7en-re-release": {
+    "aliases": [
+      "Se7en (Re-Release)"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "se7en-re-release",
+    "keys": [
+      "se7enrerelease"
+    ],
+    "runs": [
+      {
+        "first": "2025-02-01",
+        "id": "se7en-re-release/1",
+        "last": "2025-03-01",
+        "weeks": [
+          "2025-02-01",
+          "2025-02-08",
+          "2025-02-15",
+          "2025-02-22",
+          "2025-03-01"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Se7en (Re-Release)"
+  },
+  "send-help": {
+    "aliases": [
+      "Send Help"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "send-help",
+    "keys": [
+      "sendhelp"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-31",
+        "id": "send-help/1",
+        "last": "2026-02-14",
+        "weeks": [
+          "2026-01-31",
+          "2026-02-07",
+          "2026-02-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Send Help"
+  },
+  "shabab-el-bomb": {
+    "aliases": [
+      "شباب البومب"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "shabab-el-bomb",
+    "keys": [
+      "شبابالبومب"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-04",
+        "id": "shabab-el-bomb/1",
+        "last": "2024-07-06",
+        "weeks": [
+          "2024-05-04",
+          "2024-05-11",
+          "2024-05-18",
+          "2024-05-25",
+          "2024-06-01",
+          "2024-06-08",
+          "2024-06-15",
+          "2024-06-22",
+          "2024-06-29",
+          "2024-07-06"
+        ]
+      }
+    ],
+    "title_ar": "شباب البومب",
+    "title_latin": "Shabab El Bomb"
+  },
+  "shabab-el-bomb-2": {
+    "aliases": [
+      "شباب البومب 2"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "shabab-el-bomb-2",
+    "keys": [
+      "شبابالبومب2"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-05",
+        "id": "shabab-el-bomb-2/1",
+        "last": "2025-05-17",
+        "weeks": [
+          "2025-04-05",
+          "2025-04-12",
+          "2025-04-19",
+          "2025-04-26",
+          "2025-05-03",
+          "2025-05-10",
+          "2025-05-17"
+        ]
+      }
+    ],
+    "title_ar": "شباب البومب 2",
+    "title_latin": "Shabab El Bomb 2"
+  },
+  "shabab-el-bomb-3": {
+    "aliases": [
+      "شباب البومب 3"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "shabab-el-bomb-3",
+    "keys": [
+      "شبابالبومب3"
+    ],
+    "runs": [
+      {
+        "first": "2026-03-28",
+        "id": "shabab-el-bomb-3/1",
+        "last": "2026-05-09",
+        "weeks": [
+          "2026-03-28",
+          "2026-04-11",
+          "2026-04-18",
+          "2026-04-25",
+          "2026-05-02",
+          "2026-05-09"
+        ]
+      }
+    ],
+    "title_ar": "شباب البومب 3",
+    "title_latin": "Shabab El Bomb 3"
+  },
+  "shamshon-w-dalilah": {
+    "aliases": [
+      "شمشون ودليلة"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "shamshon-w-dalilah",
+    "keys": [
+      "شمشونودليله"
+    ],
+    "runs": [
+      {
+        "first": "2026-07-18",
+        "id": "shamshon-w-dalilah/1",
+        "last": "2026-08-01",
+        "weeks": [
+          "2026-07-18",
+          "2026-07-25",
+          "2026-08-01"
+        ]
+      }
+    ],
+    "title_ar": "شمشون ودليلة",
+    "title_latin": "Shamshon w Dalilah"
+  },
+  "shekko": {
+    "aliases": [
+      "شقو"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "shekko",
+    "keys": [
+      "شقو"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-04",
+        "id": "shekko/1",
+        "last": "2024-05-25",
+        "weeks": [
+          "2024-05-04",
+          "2024-05-11",
+          "2024-05-18",
+          "2024-05-25"
+        ]
+      }
+    ],
+    "title_ar": "شقو",
+    "title_latin": "Shekko"
+  },
+  "shelter": {
+    "aliases": [
+      "Shelter"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "shelter",
+    "keys": [
+      "shelter"
+    ],
+    "runs": [
+      {
+        "first": "2026-01-31",
+        "id": "shelter/1",
+        "last": "2026-02-14",
+        "weeks": [
+          "2026-01-31",
+          "2026-02-07",
+          "2026-02-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Shelter"
+  },
+  "shish-dou": {
+    "aliases": [
+      "Shish Dou",
+      "شيش دو"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "shish-dou",
+    "keys": [
+      "shishdou",
+      "شيشدو"
+    ],
+    "runs": [
+      {
+        "first": "2026-09-26",
+        "id": "shish-dou/1",
+        "last": "2026-10-03",
+        "weeks": [
+          "2026-09-26",
+          "2026-10-03"
+        ]
+      }
+    ],
+    "title_ar": "شيش دو",
+    "title_latin": "Shish Dou"
+  },
+  "sikandar": {
+    "aliases": [
+      "Sikandar"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "sikandar",
+    "keys": [
+      "sikandar"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-05",
+        "id": "sikandar/1",
+        "last": "2025-04-05",
+        "weeks": [
+          "2025-04-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Sikandar"
+  },
+  "siko-siko": {
+    "aliases": [
+      "سيكو سيكو"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "siko-siko",
+    "keys": [
+      "سيكوسيكو"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-26",
+        "id": "siko-siko/1",
+        "last": "2025-06-07",
+        "weeks": [
+          "2025-04-26",
+          "2025-05-03",
+          "2025-05-10",
+          "2025-05-17",
+          "2025-05-24",
+          "2025-05-31",
+          "2025-06-07"
+        ]
+      }
+    ],
+    "title_ar": "سيكو سيكو",
+    "title_latin": "Siko Siko"
+  },
+  "sinners": {
+    "aliases": [
+      "Sinners"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "sinners",
+    "keys": [
+      "sinners"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-19",
+        "id": "sinners/1",
+        "last": "2025-05-24",
+        "weeks": [
+          "2025-04-19",
+          "2025-04-26",
+          "2025-05-03",
+          "2025-05-10",
+          "2025-05-17",
+          "2025-05-24"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Sinners"
+  },
+  "sisu-road-to-revenge": {
+    "aliases": [
+      "Sisu: Road To Revenge"
+    ],
+    "countries": [
+      "FI"
+    ],
+    "country": "FI",
+    "id": "sisu-road-to-revenge",
+    "keys": [
+      "sisuroadtorevenge"
+    ],
+    "runs": [
+      {
+        "first": "2025-11-29",
+        "id": "sisu-road-to-revenge/1",
+        "last": "2025-11-29",
+        "weeks": [
+          "2025-11-29"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Sisu: Road To Revenge"
+  },
+  "siwar": {
+    "aliases": [
+      "سوار"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "siwar",
+    "keys": [
+      "سوار"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-09",
+        "id": "siwar/1",
+        "last": "2025-09-06",
+        "weeks": [
+          "2025-08-09",
+          "2025-08-16",
+          "2025-08-23",
+          "2025-08-30",
+          "2025-09-06"
+        ]
+      }
+    ],
+    "title_ar": "سوار",
+    "title_latin": "Siwar"
+  },
+  "smile-2": {
+    "aliases": [
+      "Smile 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "smile-2",
+    "keys": [
+      "smile2"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-19",
+        "id": "smile-2/1",
+        "last": "2024-11-23",
+        "weeks": [
+          "2024-10-19",
+          "2024-10-26",
+          "2024-11-02",
+          "2024-11-09",
+          "2024-11-16",
+          "2024-11-23"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Smile 2"
+  },
+  "smurfs": {
+    "aliases": [
+      "Smurfs"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "smurfs",
+    "keys": [
+      "smurfs"
+    ],
+    "runs": [
+      {
+        "first": "2025-07-19",
+        "id": "smurfs/1",
+        "last": "2025-08-02",
+        "weeks": [
+          "2025-07-19",
+          "2025-07-26",
+          "2025-08-02"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Smurfs"
+  },
+  "sonic-the-hedgehog-3": {
+    "aliases": [
+      "Sonic The Hedgehog 3"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "sonic-the-hedgehog-3",
+    "keys": [
+      "sonicthehedgehog3"
+    ],
+    "runs": [
+      {
+        "first": "2024-12-28",
+        "id": "sonic-the-hedgehog-3/1",
+        "last": "2025-03-01",
+        "weeks": [
+          "2024-12-28",
+          "2025-01-04",
+          "2025-01-11",
+          "2025-01-18",
+          "2025-01-25",
+          "2025-02-01",
+          "2025-02-22",
+          "2025-03-01"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Sonic The Hedgehog 3"
+  },
+  "sound-of-hope": {
+    "aliases": [
+      "Sound Of Hope"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "sound-of-hope",
+    "keys": [
+      "soundofhope"
+    ],
+    "runs": [
+      {
+        "first": "2024-08-24",
+        "id": "sound-of-hope/1",
+        "last": "2024-08-24",
+        "weeks": [
+          "2024-08-24"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Sound Of Hope"
+  },
+  "speak-no-evil": {
+    "aliases": [
+      "Speak No Evil"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "speak-no-evil",
+    "keys": [
+      "speaknoevil"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-14",
+        "id": "speak-no-evil/1",
+        "last": "2024-10-19",
+        "weeks": [
+          "2024-09-14",
+          "2024-09-21",
+          "2024-09-28",
+          "2024-10-05",
+          "2024-10-12",
+          "2024-10-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Speak No Evil"
+  },
+  "spider-man-brand-new-day": {
+    "aliases": [
+      "Spider-Man: Brand New Day"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "spider-man-brand-new-day",
+    "keys": [
+      "spidermanbrandnewday"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-01",
+        "id": "spider-man-brand-new-day/1",
+        "last": "2026-12-12",
+        "weeks": [
+          "2026-08-01",
+          "2026-08-08",
+          "2026-08-15",
+          "2026-08-22",
+          "2026-08-29",
+          "2026-09-05",
+          "2026-09-12",
+          "2026-09-19",
+          "2026-09-26",
+          "2026-12-05",
+          "2026-12-12"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Spider-Man: Brand New Day"
+  },
+  "star-wars-the-mandalorian-and-grogu": {
+    "aliases": [
+      "Star Wars: The Mandalorian And Grogu"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "star-wars-the-mandalorian-and-grogu",
+    "keys": [
+      "starwarsthemandalorianandgrogu"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-23",
+        "id": "star-wars-the-mandalorian-and-grogu/1",
+        "last": "2026-05-23",
+        "weeks": [
+          "2026-05-23"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Star Wars: The Mandalorian And Grogu"
+  },
+  "street-fighter": {
+    "aliases": [
+      "Street Fighter"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "street-fighter",
+    "keys": [
+      "streetfighter"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-17",
+        "id": "street-fighter/1",
+        "last": "2026-10-24",
+        "weeks": [
+          "2026-10-17",
+          "2026-10-24"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Street Fighter"
+  },
+  "sukkar-sabaabaa-wa-hoboub-al-kharziz": {
+    "aliases": [
+      "سكر: سبعبع وحبوب الخرزيز"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "sukkar-sabaabaa-wa-hoboub-al-kharziz",
+    "keys": [
+      "سكرسبعبعوحبوبالخرزيز"
+    ],
+    "runs": [
+      {
+        "first": "2025-01-25",
+        "id": "sukkar-sabaabaa-wa-hoboub-al-kharziz/1",
+        "last": "2025-02-01",
+        "weeks": [
+          "2025-01-25",
+          "2025-02-01"
+        ]
+      }
+    ],
+    "title_ar": "سكر: سبعبع وحبوب الخرزيز",
+    "title_latin": "Sukkar: Sabaabaa wa Hoboub Al Kharziz"
+  },
+  "supergirl": {
+    "aliases": [
+      "Supergirl"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "supergirl",
+    "keys": [
+      "supergirl"
+    ],
+    "runs": [
+      {
+        "first": "2026-06-27",
+        "id": "supergirl/1",
+        "last": "2026-07-04",
+        "weeks": [
+          "2026-06-27",
+          "2026-07-04"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Supergirl"
+  },
+  "superman": {
+    "aliases": [
+      "Superman"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "superman",
+    "keys": [
+      "superman"
+    ],
+    "runs": [
+      {
+        "first": "2025-07-12",
+        "id": "superman/1",
+        "last": "2025-08-02",
+        "weeks": [
+          "2025-07-12",
+          "2025-07-19",
+          "2025-07-26",
+          "2025-08-02"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Superman"
+  },
+  "tallaqni": {
+    "aliases": [
+      "طلقني"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "tallaqni",
+    "keys": [
+      "طلقني"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-27",
+        "id": "tallaqni/1",
+        "last": "2026-02-14",
+        "weeks": [
+          "2025-12-27",
+          "2026-01-03",
+          "2026-01-10",
+          "2026-01-17",
+          "2026-01-24",
+          "2026-01-31",
+          "2026-02-07",
+          "2026-02-14"
+        ]
+      }
+    ],
+    "title_ar": "طلقني",
+    "title_latin": "Tallaqni"
+  },
+  "tani-tani": {
+    "aliases": [
+      "تاني تاني"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "tani-tani",
+    "keys": [
+      "تانيتاني"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-01",
+        "id": "tani-tani/1",
+        "last": "2024-06-15",
+        "weeks": [
+          "2024-06-01",
+          "2024-06-08",
+          "2024-06-15"
+        ]
+      }
+    ],
+    "title_ar": "تاني تاني",
+    "title_latin": "Tani Tani"
+  },
+  "tarot-the-death-card": {
+    "aliases": [
+      "Tarot: The Death Card"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "tarot-the-death-card",
+    "keys": [
+      "tarotthedeathcard"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-01",
+        "id": "tarot-the-death-card/1",
+        "last": "2024-06-22",
+        "weeks": [
+          "2024-06-01",
+          "2024-06-08",
+          "2024-06-15",
+          "2024-06-22"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Tarot: The Death Card"
+  },
+  "the-accountant-2": {
+    "aliases": [
+      "The Accountant 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-accountant-2",
+    "keys": [
+      "theaccountant2"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-26",
+        "id": "the-accountant-2/1",
+        "last": "2025-05-24",
+        "weeks": [
+          "2025-04-26",
+          "2025-05-03",
+          "2025-05-10",
+          "2025-05-17",
+          "2025-05-24"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Accountant 2"
+  },
+  "the-amateur": {
+    "aliases": [
+      "The Amateur"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-amateur",
+    "keys": [
+      "theamateur"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-12",
+        "id": "the-amateur/1",
+        "last": "2025-04-26",
+        "weeks": [
+          "2025-04-12",
+          "2025-04-19",
+          "2025-04-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Amateur"
+  },
+  "the-apprentice-the-trump-story": {
+    "aliases": [
+      "The Apprentice: The Trump Story"
+    ],
+    "countries": [
+      "CA"
+    ],
+    "country": "CA",
+    "id": "the-apprentice-the-trump-story",
+    "keys": [
+      "theapprenticethetrumpstory"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-19",
+        "id": "the-apprentice-the-trump-story/1",
+        "last": "2024-10-26",
+        "weeks": [
+          "2024-10-19",
+          "2024-10-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Apprentice: The Trump Story"
+  },
+  "the-bad-guys-2": {
+    "aliases": [
+      "The Bad Guys 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-bad-guys-2",
+    "keys": [
+      "thebadguys2"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-02",
+        "id": "the-bad-guys-2/1",
+        "last": "2025-08-09",
+        "weeks": [
+          "2025-08-02",
+          "2025-08-09"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Bad Guys 2"
+  },
+  "the-bayou": {
+    "aliases": [
+      "The Bayou"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "country": "GB",
+    "id": "the-bayou",
+    "keys": [
+      "thebayou"
+    ],
+    "runs": [
+      {
+        "first": "2025-02-08",
+        "id": "the-bayou/1",
+        "last": "2025-02-15",
+        "weeks": [
+          "2025-02-08",
+          "2025-02-15"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Bayou"
+  },
+  "the-bikeriders": {
+    "aliases": [
+      "The Bikeriders"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-bikeriders",
+    "keys": [
+      "thebikeriders"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-22",
+        "id": "the-bikeriders/1",
+        "last": "2024-06-29",
+        "weeks": [
+          "2024-06-22",
+          "2024-06-29"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Bikeriders"
+  },
+  "the-black-phone-2": {
+    "aliases": [
+      "The Black Phone 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-black-phone-2",
+    "keys": [
+      "theblackphone2"
+    ],
+    "runs": [
+      {
+        "first": "2025-10-18",
+        "id": "the-black-phone-2/1",
+        "last": "2025-10-18",
+        "weeks": [
+          "2025-10-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Black Phone 2"
+  },
+  "the-bride": {
+    "aliases": [
+      "The Bride"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-bride",
+    "keys": [
+      "thebride"
+    ],
+    "runs": [
+      {
+        "first": "2026-03-28",
+        "id": "the-bride/1",
+        "last": "2026-03-28",
+        "weeks": [
+          "2026-03-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Bride"
+  },
+  "the-cat-in-the-hat": {
+    "aliases": [
+      "The Cat In The Hat",
+      "The Cat in the Hat"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-cat-in-the-hat",
+    "keys": [
+      "thecatinthehat"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-07",
+        "id": "the-cat-in-the-hat/1",
+        "last": "2026-12-19",
+        "weeks": [
+          "2026-11-07",
+          "2026-11-14",
+          "2026-11-21",
+          "2026-11-28",
+          "2026-12-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Cat In The Hat"
+  },
+  "the-clean-up-crew": {
+    "aliases": [
+      "The Clean Up Crew"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-clean-up-crew",
+    "keys": [
+      "thecleanupcrew"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-14",
+        "id": "the-clean-up-crew/1",
+        "last": "2024-09-14",
+        "weeks": [
+          "2024-09-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Clean Up Crew"
+  },
+  "the-conjuring-last-rites": {
+    "aliases": [
+      "The Conjuring: Last Rites"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-conjuring-last-rites",
+    "keys": [
+      "theconjuringlastrites"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-13",
+        "id": "the-conjuring-last-rites/1",
+        "last": "2025-10-18",
+        "weeks": [
+          "2025-09-13",
+          "2025-09-20",
+          "2025-09-27",
+          "2025-10-04",
+          "2025-10-11",
+          "2025-10-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Conjuring: Last Rites"
+  },
+  "the-crow": {
+    "aliases": [
+      "The Crow"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-crow",
+    "keys": [
+      "thecrow"
+    ],
+    "runs": [
+      {
+        "first": "2024-08-24",
+        "id": "the-crow/1",
+        "last": "2024-08-24",
+        "weeks": [
+          "2024-08-24"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Crow"
+  },
+  "the-day-the-earth-blew-up-a-looney-tunes-movie": {
+    "aliases": [
+      "The Day The Earth Blew Up: A Looney Tunes Movie"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-day-the-earth-blew-up-a-looney-tunes-movie",
+    "keys": [
+      "thedaytheearthblewupalooneytunesmovie"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-05",
+        "id": "the-day-the-earth-blew-up-a-looney-tunes-movie/1",
+        "last": "2025-04-05",
+        "weeks": [
+          "2025-04-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Day The Earth Blew Up: A Looney Tunes Movie"
+  },
+  "the-death-of-robin-hood": {
+    "aliases": [
+      "The Death Of Robin Hood"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-death-of-robin-hood",
+    "keys": [
+      "thedeathofrobinhood"
+    ],
+    "runs": [
+      {
+        "first": "2026-06-20",
+        "id": "the-death-of-robin-hood/1",
+        "last": "2026-06-20",
+        "weeks": [
+          "2026-06-20"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Death Of Robin Hood"
+  },
+  "the-devil-wears-prada-2": {
+    "aliases": [
+      "The Devil Wears Prada 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-devil-wears-prada-2",
+    "keys": [
+      "thedevilwearsprada2"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-02",
+        "id": "the-devil-wears-prada-2/1",
+        "last": "2026-05-23",
+        "weeks": [
+          "2026-05-02",
+          "2026-05-09",
+          "2026-05-16",
+          "2026-05-23"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Devil Wears Prada 2"
+  },
+  "the-end-of-oak-street": {
+    "aliases": [
+      "The End Of Oak Street"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-end-of-oak-street",
+    "keys": [
+      "theendofoakstreet"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-15",
+        "id": "the-end-of-oak-street/1",
+        "last": "2026-08-22",
+        "weeks": [
+          "2026-08-15",
+          "2026-08-22"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The End Of Oak Street"
+  },
+  "the-fall-guy": {
+    "aliases": [
+      "The Fall Guy"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-fall-guy",
+    "keys": [
+      "thefallguy"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-04",
+        "id": "the-fall-guy/1",
+        "last": "2024-06-01",
+        "weeks": [
+          "2024-05-04",
+          "2024-05-11",
+          "2024-05-18",
+          "2024-05-25",
+          "2024-06-01"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Fall Guy"
+  },
+  "the-fantastic-four-first-steps": {
+    "aliases": [
+      "The Fantastic Four: First Steps"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-fantastic-four-first-steps",
+    "keys": [
+      "thefantasticfourfirststeps"
+    ],
+    "runs": [
+      {
+        "first": "2025-07-26",
+        "id": "the-fantastic-four-first-steps/1",
+        "last": "2025-08-09",
+        "weeks": [
+          "2025-07-26",
+          "2025-08-02",
+          "2025-08-09"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Fantastic Four: First Steps"
+  },
+  "the-furious": {
+    "aliases": [
+      "The Furious"
+    ],
+    "countries": [
+      "HK"
+    ],
+    "country": "HK",
+    "id": "the-furious",
+    "keys": [
+      "thefurious"
+    ],
+    "runs": [
+      {
+        "first": "2026-07-04",
+        "id": "the-furious/1",
+        "last": "2026-07-04",
+        "weeks": [
+          "2026-07-04"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Furious"
+  },
+  "the-garfield-movie": {
+    "aliases": [
+      "The Garfield",
+      "The Garfield Movie"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-garfield-movie",
+    "keys": [
+      "thegarfield",
+      "thegarfieldmovie"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-25",
+        "id": "the-garfield-movie/1",
+        "last": "2024-06-22",
+        "weeks": [
+          "2024-05-25",
+          "2024-06-01",
+          "2024-06-08",
+          "2024-06-15",
+          "2024-06-22"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Garfield Movie"
+  },
+  "the-greatest-of-all-time-g-o-a-t": {
+    "aliases": [
+      "The Greatest Of All Time (G.O.A.T)"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "the-greatest-of-all-time-g-o-a-t",
+    "keys": [
+      "thegreatestofalltimegoat"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-07",
+        "id": "the-greatest-of-all-time-g-o-a-t/1",
+        "last": "2024-09-07",
+        "weeks": [
+          "2024-09-07"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Greatest Of All Time (G.O.A.T)"
+  },
+  "the-housemaid": {
+    "aliases": [
+      "The Housemaid"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-housemaid",
+    "keys": [
+      "thehousemaid"
+    ],
+    "runs": [
+      {
+        "first": "2026-02-07",
+        "id": "the-housemaid/1",
+        "last": "2026-02-14",
+        "weeks": [
+          "2026-02-07",
+          "2026-02-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Housemaid"
+  },
+  "the-hunger-games-sunrise-on-the-reaping": {
+    "aliases": [
+      "The Hunger Games: Sunrise on the Reaping"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-hunger-games-sunrise-on-the-reaping",
+    "keys": [
+      "thehungergamessunriseonthereaping"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-21",
+        "id": "the-hunger-games-sunrise-on-the-reaping/1",
+        "last": "2026-12-19",
+        "weeks": [
+          "2026-11-21",
+          "2026-11-28",
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Hunger Games: Sunrise on the Reaping"
+  },
+  "the-last-breath": {
+    "aliases": [
+      "The Last Breath"
+    ],
+    "countries": [
+      "BE"
+    ],
+    "country": "BE",
+    "id": "the-last-breath",
+    "keys": [
+      "thelastbreath"
+    ],
+    "runs": [
+      {
+        "first": "2024-07-13",
+        "id": "the-last-breath/1",
+        "last": "2024-07-13",
+        "weeks": [
+          "2024-07-13"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Last Breath"
+  },
+  "the-long-walk": {
+    "aliases": [
+      "The Long Walk"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-long-walk",
+    "keys": [
+      "thelongwalk"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-20",
+        "id": "the-long-walk/1",
+        "last": "2025-09-27",
+        "weeks": [
+          "2025-09-20",
+          "2025-09-27"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Long Walk"
+  },
+  "the-mongoose": {
+    "aliases": [
+      "The Mongoose"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-mongoose",
+    "keys": [
+      "themongoose"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-31",
+        "id": "the-mongoose/1",
+        "last": "2026-11-14",
+        "weeks": [
+          "2026-10-31",
+          "2026-11-07",
+          "2026-11-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Mongoose"
+  },
+  "the-monkey": {
+    "aliases": [
+      "The Monkey"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-monkey",
+    "keys": [
+      "themonkey"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-19",
+        "id": "the-monkey/1",
+        "last": "2025-04-19",
+        "weeks": [
+          "2025-04-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Monkey"
+  },
+  "the-naked-gun": {
+    "aliases": [
+      "The Naked Gun"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-naked-gun",
+    "keys": [
+      "thenakedgun"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-02",
+        "id": "the-naked-gun/1",
+        "last": "2025-08-09",
+        "weeks": [
+          "2025-08-02",
+          "2025-08-09"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Naked Gun"
+  },
+  "the-odyssey": {
+    "aliases": [
+      "The Odyssey"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-odyssey",
+    "keys": [
+      "theodyssey"
+    ],
+    "runs": [
+      {
+        "first": "2026-07-18",
+        "id": "the-odyssey/1",
+        "last": "2026-12-19",
+        "weeks": [
+          "2026-07-18",
+          "2026-07-25",
+          "2026-08-01",
+          "2026-08-08",
+          "2026-08-15",
+          "2026-08-22",
+          "2026-08-29",
+          "2026-09-05",
+          "2026-09-12",
+          "2026-09-19",
+          "2026-09-26",
+          "2026-10-03",
+          "2026-10-10",
+          "2026-12-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Odyssey"
+  },
+  "the-running-man": {
+    "aliases": [
+      "The Running Man"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-running-man",
+    "keys": [
+      "therunningman"
+    ],
+    "runs": [
+      {
+        "first": "2025-11-29",
+        "id": "the-running-man/1",
+        "last": "2025-11-29",
+        "weeks": [
+          "2025-11-29"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Running Man"
+  },
+  "the-shackle": {
+    "aliases": [
+      "القيد"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "the-shackle",
+    "keys": [
+      "القيد"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-06",
+        "id": "the-shackle/1",
+        "last": "2025-09-20",
+        "weeks": [
+          "2025-09-06",
+          "2025-09-13",
+          "2025-09-20"
+        ]
+      }
+    ],
+    "title_ar": "القيد",
+    "title_latin": "The Shackle"
+  },
+  "the-shadows-edge": {
+    "aliases": [
+      "The Shadow's Edge"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "country": "CN",
+    "id": "the-shadows-edge",
+    "keys": [
+      "theshadowsedge"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-20",
+        "id": "the-shadows-edge/1",
+        "last": "2025-10-04",
+        "weeks": [
+          "2025-09-20",
+          "2025-09-27",
+          "2025-10-04"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Shadow's Edge"
+  },
+  "the-shawshank-redemption-re-release": {
+    "aliases": [
+      "The Shawshank Redemption (Re-release)",
+      "The Shawshank Redemption (إعادة عرض)"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-shawshank-redemption-re-release",
+    "keys": [
+      "theshawshankredemptionrerelease",
+      "theshawshankredemptionاعادهعرض"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-14",
+        "id": "the-shawshank-redemption-re-release/1",
+        "last": "2026-11-14",
+        "weeks": [
+          "2026-11-14"
+        ]
+      }
+    ],
+    "title_ar": "The Shawshank Redemption (إعادة عرض)",
+    "title_latin": "The Shawshank Redemption (Re-release)"
+  },
+  "the-sheep-detectives": {
+    "aliases": [
+      "The Sheep Detectives"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-sheep-detectives",
+    "keys": [
+      "thesheepdetectives"
+    ],
+    "runs": [
+      {
+        "first": "2026-05-09",
+        "id": "the-sheep-detectives/1",
+        "last": "2026-06-13",
+        "weeks": [
+          "2026-05-09",
+          "2026-05-16",
+          "2026-05-30",
+          "2026-06-06",
+          "2026-06-13"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Sheep Detectives"
+  },
+  "the-shining": {
+    "aliases": [
+      "The Shining"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-shining",
+    "keys": [
+      "theshining"
+    ],
+    "runs": [
+      {
+        "first": "2026-02-07",
+        "id": "the-shining/1",
+        "last": "2026-02-14",
+        "weeks": [
+          "2026-02-07",
+          "2026-02-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Shining"
+  },
+  "the-smashing-machine": {
+    "aliases": [
+      "The Smashing Machine"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-smashing-machine",
+    "keys": [
+      "thesmashingmachine"
+    ],
+    "runs": [
+      {
+        "first": "2025-10-04",
+        "id": "the-smashing-machine/1",
+        "last": "2025-10-11",
+        "weeks": [
+          "2025-10-04",
+          "2025-10-11"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Smashing Machine"
+  },
+  "the-spongebob-movie-search-for-squarepants": {
+    "aliases": [
+      "The Spongebob Movie: Search For Squarepants"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-spongebob-movie-search-for-squarepants",
+    "keys": [
+      "thespongebobmoviesearchforsquarepants"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-27",
+        "id": "the-spongebob-movie-search-for-squarepants/1",
+        "last": "2026-02-14",
+        "weeks": [
+          "2025-12-27",
+          "2026-01-03",
+          "2026-01-10",
+          "2026-01-17",
+          "2026-01-24",
+          "2026-01-31",
+          "2026-02-07",
+          "2026-02-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Spongebob Movie: Search For Squarepants"
+  },
+  "the-strangers-chapter-1": {
+    "aliases": [
+      "The Strangers: Chapter 1"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-strangers-chapter-1",
+    "keys": [
+      "thestrangerschapter1"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-22",
+        "id": "the-strangers-chapter-1/1",
+        "last": "2024-06-29",
+        "weeks": [
+          "2024-06-22",
+          "2024-06-29"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Strangers: Chapter 1"
+  },
+  "the-strangers-chapter-2": {
+    "aliases": [
+      "The Strangers: Chapter 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-strangers-chapter-2",
+    "keys": [
+      "thestrangerschapter2"
+    ],
+    "runs": [
+      {
+        "first": "2025-09-27",
+        "id": "the-strangers-chapter-2/1",
+        "last": "2025-10-04",
+        "weeks": [
+          "2025-09-27",
+          "2025-10-04"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Strangers: Chapter 2"
+  },
+  "the-super-mario-galaxy-movie": {
+    "aliases": [
+      "The Super Mario Galaxy Movie"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-super-mario-galaxy-movie",
+    "keys": [
+      "thesupermariogalaxymovie"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-11",
+        "id": "the-super-mario-galaxy-movie/1",
+        "last": "2026-06-06",
+        "weeks": [
+          "2026-04-11",
+          "2026-04-18",
+          "2026-04-25",
+          "2026-05-02",
+          "2026-05-09",
+          "2026-05-16",
+          "2026-06-06"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Super Mario Galaxy Movie"
+  },
+  "the-uprising": {
+    "aliases": [
+      "The Uprising"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-uprising",
+    "keys": [
+      "theuprising"
+    ],
+    "runs": [
+      {
+        "first": "2026-09-19",
+        "id": "the-uprising/1",
+        "last": "2026-09-19",
+        "weeks": [
+          "2026-09-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Uprising"
+  },
+  "the-watchers": {
+    "aliases": [
+      "The Watchers"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-watchers",
+    "keys": [
+      "thewatchers"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-08",
+        "id": "the-watchers/1",
+        "last": "2024-06-15",
+        "weeks": [
+          "2024-06-08",
+          "2024-06-15"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Watchers"
+  },
+  "the-watchful-eyes": {
+    "aliases": [
+      "The Watchful Eyes",
+      "العيون الساهرة"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "the-watchful-eyes",
+    "keys": [
+      "thewatchfuleyes",
+      "العيونالساهره"
+    ],
+    "runs": [
+      {
+        "first": "2026-12-05",
+        "id": "the-watchful-eyes/1",
+        "last": "2026-12-19",
+        "weeks": [
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19"
+        ]
+      }
+    ],
+    "title_ar": "العيون الساهرة",
+    "title_latin": "The Watchful Eyes"
+  },
+  "the-wild-robot": {
+    "aliases": [
+      "The Wild Robot"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-wild-robot",
+    "keys": [
+      "thewildrobot"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-28",
+        "id": "the-wild-robot/1",
+        "last": "2024-11-30",
+        "weeks": [
+          "2024-09-28",
+          "2024-10-05",
+          "2024-10-12",
+          "2024-10-19",
+          "2024-10-26",
+          "2024-11-02",
+          "2024-11-09",
+          "2024-11-16",
+          "2024-11-23",
+          "2024-11-30"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Wild Robot"
+  },
+  "they-will-kill-you": {
+    "aliases": [
+      "They Will Kill You"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "they-will-kill-you",
+    "keys": [
+      "theywillkillyou"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-11",
+        "id": "they-will-kill-you/1",
+        "last": "2026-04-11",
+        "weeks": [
+          "2026-04-11"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "They Will Kill You"
+  },
+  "thudarum": {
+    "aliases": [
+      "Thudarum"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "thudarum",
+    "keys": [
+      "thudarum"
+    ],
+    "runs": [
+      {
+        "first": "2025-05-03",
+        "id": "thudarum/1",
+        "last": "2025-05-03",
+        "weeks": [
+          "2025-05-03"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Thudarum"
+  },
+  "thunderbolts": {
+    "aliases": [
+      "Thunderbolts*"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "thunderbolts",
+    "keys": [
+      "thunderbolts"
+    ],
+    "runs": [
+      {
+        "first": "2025-05-03",
+        "id": "thunderbolts/1",
+        "last": "2025-05-31",
+        "weeks": [
+          "2025-05-03",
+          "2025-05-10",
+          "2025-05-17",
+          "2025-05-24",
+          "2025-05-31"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Thunderbolts*"
+  },
+  "toxic": {
+    "aliases": [
+      "Toxic"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "toxic",
+    "keys": [
+      "toxic"
+    ],
+    "runs": [
+      {
+        "first": "2026-08-29",
+        "id": "toxic/1",
+        "last": "2026-08-29",
+        "weeks": [
+          "2026-08-29"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Toxic"
+  },
+  "toy-story-5": {
+    "aliases": [
+      "Toy Story 5"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "toy-story-5",
+    "keys": [
+      "toystory5"
+    ],
+    "runs": [
+      {
+        "first": "2026-06-20",
+        "id": "toy-story-5/1",
+        "last": "2026-08-15",
+        "weeks": [
+          "2026-06-20",
+          "2026-06-27",
+          "2026-07-04",
+          "2026-07-11",
+          "2026-07-18",
+          "2026-07-25",
+          "2026-08-01",
+          "2026-08-08",
+          "2026-08-15"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Toy Story 5"
+  },
+  "train-to-busan-re-2026": {
+    "aliases": [
+      "Train To Busan (Re:2026)"
+    ],
+    "countries": [
+      "KR"
+    ],
+    "country": "KR",
+    "id": "train-to-busan-re-2026",
+    "keys": [
+      "traintobusanre2026"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-24",
+        "id": "train-to-busan-re-2026/1",
+        "last": "2026-10-24",
+        "weeks": [
+          "2026-10-24"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Train To Busan (Re:2026)"
+  },
+  "transformers-one": {
+    "aliases": [
+      "Transformers One"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "transformers-one",
+    "keys": [
+      "transformersone"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-21",
+        "id": "transformers-one/1",
+        "last": "2024-09-28",
+        "weeks": [
+          "2024-09-21",
+          "2024-09-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Transformers One"
+  },
+  "trap": {
+    "aliases": [
+      "Trap"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "trap",
+    "keys": [
+      "trap"
+    ],
+    "runs": [
+      {
+        "first": "2024-08-03",
+        "id": "trap/1",
+        "last": "2024-08-31",
+        "weeks": [
+          "2024-08-03",
+          "2024-08-10",
+          "2024-08-17",
+          "2024-08-24",
+          "2024-08-31"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Trap"
+  },
+  "trap-house": {
+    "aliases": [
+      "Trap House"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "trap-house",
+    "keys": [
+      "traphouse"
+    ],
+    "runs": [
+      {
+        "first": "2025-11-29",
+        "id": "trap-house/1",
+        "last": "2025-12-06",
+        "weeks": [
+          "2025-11-29",
+          "2025-12-06"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Trap House"
+  },
+  "travelers-hell": {
+    "aliases": [
+      "Traveler's Hell",
+      "جحيم العابرين"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "country": "SA",
+    "id": "travelers-hell",
+    "keys": [
+      "travelershell",
+      "جحيمالعابرين"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-21",
+        "id": "travelers-hell/1",
+        "last": "2026-12-19",
+        "weeks": [
+          "2026-11-21",
+          "2026-11-28",
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19"
+        ]
+      }
+    ],
+    "title_ar": "جحيم العابرين",
+    "title_latin": "Traveler's Hell"
+  },
+  "tron-ares": {
+    "aliases": [
+      "Tron: Ares"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "tron-ares",
+    "keys": [
+      "tronares"
+    ],
+    "runs": [
+      {
+        "first": "2025-10-11",
+        "id": "tron-ares/1",
+        "last": "2025-10-18",
+        "weeks": [
+          "2025-10-11",
+          "2025-10-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Tron: Ares"
+  },
+  "turbo": {
+    "aliases": [
+      "Turbo"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "turbo",
+    "keys": [
+      "turbo"
+    ],
+    "runs": [
+      {
+        "first": "2024-05-25",
+        "id": "turbo/1",
+        "last": "2024-06-01",
+        "weeks": [
+          "2024-05-25",
+          "2024-06-01"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Turbo"
+  },
+  "twisters": {
+    "aliases": [
+      "Twisters"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "twisters",
+    "keys": [
+      "twisters"
+    ],
+    "runs": [
+      {
+        "first": "2024-07-20",
+        "id": "twisters/1",
+        "last": "2024-08-17",
+        "weeks": [
+          "2024-07-20",
+          "2024-07-27",
+          "2024-08-03",
+          "2024-08-10",
+          "2024-08-17"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Twisters"
+  },
+  "until-dawn": {
+    "aliases": [
+      "Until Dawn"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "until-dawn",
+    "keys": [
+      "untildawn"
+    ],
+    "runs": [
+      {
+        "first": "2025-04-26",
+        "id": "until-dawn/1",
+        "last": "2025-05-31",
+        "weeks": [
+          "2025-04-26",
+          "2025-05-03",
+          "2025-05-10",
+          "2025-05-17",
+          "2025-05-24",
+          "2025-05-31"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Until Dawn"
+  },
+  "vaazha-ii-biopic-of-a-billion-bros": {
+    "aliases": [
+      "Vaazha II: Biopic Of A Billion Bros"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "vaazha-ii-biopic-of-a-billion-bros",
+    "keys": [
+      "vaazhaiibiopicofabillionbros"
+    ],
+    "runs": [
+      {
+        "first": "2026-04-11",
+        "id": "vaazha-ii-biopic-of-a-billion-bros/1",
+        "last": "2026-04-18",
+        "weeks": [
+          "2026-04-11",
+          "2026-04-18"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Vaazha II: Biopic Of A Billion Bros"
+  },
+  "venom-the-last-dance": {
+    "aliases": [
+      "Venom: The Last Dance"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "venom-the-last-dance",
+    "keys": [
+      "venomthelastdance"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-26",
+        "id": "venom-the-last-dance/1",
+        "last": "2024-12-14",
+        "weeks": [
+          "2024-10-26",
+          "2024-11-02",
+          "2024-11-09",
+          "2024-11-16",
+          "2024-11-23",
+          "2024-11-30",
+          "2024-12-07",
+          "2024-12-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Venom: The Last Dance"
+  },
+  "verity": {
+    "aliases": [
+      "Verity"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "verity",
+    "keys": [
+      "verity"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-03",
+        "id": "verity/1",
+        "last": "2026-11-07",
+        "weeks": [
+          "2026-10-03",
+          "2026-10-10",
+          "2026-10-17",
+          "2026-10-24",
+          "2026-10-31",
+          "2026-11-07"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Verity"
+  },
+  "vettaiyan": {
+    "aliases": [
+      "Vettaiyan"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "vettaiyan",
+    "keys": [
+      "vettaiyan"
+    ],
+    "runs": [
+      {
+        "first": "2024-10-12",
+        "id": "vettaiyan/1",
+        "last": "2024-10-19",
+        "weeks": [
+          "2024-10-12",
+          "2024-10-19"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Vettaiyan"
+  },
+  "vidaamuyarchi": {
+    "aliases": [
+      "Vidaamuyarchi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "vidaamuyarchi",
+    "keys": [
+      "vidaamuyarchi"
+    ],
+    "runs": [
+      {
+        "first": "2025-02-08",
+        "id": "vidaamuyarchi/1",
+        "last": "2025-02-08",
+        "weeks": [
+          "2025-02-08"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Vidaamuyarchi"
+  },
+  "wa-lana-fel-khayal-hob": {
+    "aliases": [
+      "ولنا في الخيال...حب؟"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "wa-lana-fel-khayal-hob",
+    "keys": [
+      "ولنافيالخيالحب؟"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-06",
+        "id": "wa-lana-fel-khayal-hob/1",
+        "last": "2025-12-20",
+        "weeks": [
+          "2025-12-06",
+          "2025-12-13",
+          "2025-12-20"
+        ]
+      }
+    ],
+    "title_ar": "ولنا في الخيال...حب؟",
+    "title_latin": "Wa Lana Fel Khayal Hob"
+  },
+  "wake-up": {
+    "aliases": [
+      "Wake Up"
+    ],
+    "countries": [
+      "CA"
+    ],
+    "country": "CA",
+    "id": "wake-up",
+    "keys": [
+      "wakeup"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-07",
+        "id": "wake-up/1",
+        "last": "2024-09-07",
+        "weeks": [
+          "2024-09-07"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Wake Up"
+  },
+  "wala-kan-ala-el-bal": {
+    "aliases": [
+      "Wala Kan Ala El-Bal",
+      "ولا كان عالبال",
+      "ولا كان على البال"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "wala-kan-ala-el-bal",
+    "keys": [
+      "walakanalaelbal",
+      "ولاكانعالبال",
+      "ولاكانعليالبال"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-31",
+        "id": "wala-kan-ala-el-bal/1",
+        "last": "2026-11-14",
+        "weeks": [
+          "2026-10-31",
+          "2026-11-07",
+          "2026-11-14"
+        ]
+      }
+    ],
+    "title_ar": "ولا كان على البال",
+    "title_latin": "Wala Kan Ala El-Bal"
+  },
+  "wdaean-hamdi": {
+    "aliases": [
+      "وداعاً حمدي"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "wdaean-hamdi",
+    "keys": [
+      "وداعاحمدي"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-09",
+        "id": "wdaean-hamdi/1",
+        "last": "2024-11-23",
+        "weeks": [
+          "2024-11-09",
+          "2024-11-16",
+          "2024-11-23"
+        ]
+      }
+    ],
+    "title_ar": "وداعاً حمدي",
+    "title_latin": "Wdaean Hamdi"
+  },
+  "we-live-in-time": {
+    "aliases": [
+      "We Live In Time"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "country": "GB",
+    "id": "we-live-in-time",
+    "keys": [
+      "weliveintime"
+    ],
+    "runs": [
+      {
+        "first": "2024-12-28",
+        "id": "we-live-in-time/1",
+        "last": "2025-01-04",
+        "weeks": [
+          "2024-12-28",
+          "2025-01-04"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "We Live In Time"
+  },
+  "weapons": {
+    "aliases": [
+      "Weapons"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "weapons",
+    "keys": [
+      "weapons"
+    ],
+    "runs": [
+      {
+        "first": "2025-08-09",
+        "id": "weapons/1",
+        "last": "2025-09-20",
+        "weeks": [
+          "2025-08-09",
+          "2025-08-16",
+          "2025-08-23",
+          "2025-08-30",
+          "2025-09-06",
+          "2025-09-13",
+          "2025-09-20"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Weapons"
+  },
+  "weekend-in-taipei": {
+    "aliases": [
+      "Weekend In Taipei"
+    ],
+    "countries": [
+      "FR"
+    ],
+    "country": "FR",
+    "id": "weekend-in-taipei",
+    "keys": [
+      "weekendintaipei"
+    ],
+    "runs": [
+      {
+        "first": "2024-09-21",
+        "id": "weekend-in-taipei/1",
+        "last": "2024-10-05",
+        "weeks": [
+          "2024-09-21",
+          "2024-09-28",
+          "2024-10-05"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Weekend In Taipei"
+  },
+  "welad-rizk-3-el-qadia": {
+    "aliases": [
+      "ولاد رزق 3"
+    ],
+    "countries": [
+      "EG"
+    ],
+    "country": "EG",
+    "id": "welad-rizk-3-el-qadia",
+    "keys": [
+      "ولادرزق3"
+    ],
+    "runs": [
+      {
+        "first": "2024-06-15",
+        "id": "welad-rizk-3-el-qadia/1",
+        "last": "2025-01-04",
+        "weeks": [
+          "2024-06-15",
+          "2024-06-22",
+          "2024-06-29",
+          "2024-07-06",
+          "2024-07-13",
+          "2024-07-20",
+          "2024-07-27",
+          "2024-08-03",
+          "2025-01-04"
+        ]
+      }
+    ],
+    "title_ar": "ولاد رزق 3",
+    "title_latin": "Welad Rizk 3: El Qadia"
+  },
+  "whalefall": {
+    "aliases": [
+      "Whalefall"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "whalefall",
+    "keys": [
+      "whalefall"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-17",
+        "id": "whalefall/1",
+        "last": "2026-11-07",
+        "weeks": [
+          "2026-10-17",
+          "2026-10-24",
+          "2026-10-31",
+          "2026-11-07"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Whalefall"
+  },
+  "wicked": {
+    "aliases": [
+      "Wicked"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "wicked",
+    "keys": [
+      "wicked"
+    ],
+    "runs": [
+      {
+        "first": "2024-11-23",
+        "id": "wicked/1",
+        "last": "2024-12-28",
+        "weeks": [
+          "2024-11-23",
+          "2024-11-30",
+          "2024-12-07",
+          "2024-12-14",
+          "2024-12-21",
+          "2024-12-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Wicked"
+  },
+  "wicked-for-good": {
+    "aliases": [
+      "Wicked: For Good"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "wicked-for-good",
+    "keys": [
+      "wickedforgood"
+    ],
+    "runs": [
+      {
+        "first": "2025-11-29",
+        "id": "wicked-for-good/1",
+        "last": "2025-12-13",
+        "weeks": [
+          "2025-11-29",
+          "2025-12-06",
+          "2025-12-13"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Wicked: For Good"
+  },
+  "wildcat": {
+    "aliases": [
+      "Wildcat"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "country": "GB",
+    "id": "wildcat",
+    "keys": [
+      "wildcat"
+    ],
+    "runs": [
+      {
+        "first": "2025-12-13",
+        "id": "wildcat/1",
+        "last": "2025-12-20",
+        "weeks": [
+          "2025-12-13",
+          "2025-12-20"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Wildcat"
+  },
+  "wildwood": {
+    "aliases": [
+      "Wildwood"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "wildwood",
+    "keys": [
+      "wildwood"
+    ],
+    "runs": [
+      {
+        "first": "2026-10-31",
+        "id": "wildwood/1",
+        "last": "2026-10-31",
+        "weeks": [
+          "2026-10-31"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Wildwood"
+  },
+  "wolf-man": {
+    "aliases": [
+      "Wolf Man"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "wolf-man",
+    "keys": [
+      "wolfman"
+    ],
+    "runs": [
+      {
+        "first": "2025-01-18",
+        "id": "wolf-man/1",
+        "last": "2025-01-25",
+        "weeks": [
+          "2025-01-18",
+          "2025-01-25"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Wolf Man"
+  },
+  "wrong-place": {
+    "aliases": [
+      "Wrong Place"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "wrong-place",
+    "keys": [
+      "wrongplace"
+    ],
+    "runs": [
+      {
+        "first": "2024-08-31",
+        "id": "wrong-place/1",
+        "last": "2024-09-07",
+        "weeks": [
+          "2024-08-31",
+          "2024-09-07"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Wrong Place"
+  },
+  "you-can-see-everything": {
+    "aliases": [
+      "You Can See Everything"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "you-can-see-everything",
+    "keys": [
+      "youcanseeeverything"
+    ],
+    "runs": [
+      {
+        "first": "2026-11-21",
+        "id": "you-can-see-everything/1",
+        "last": "2026-11-28",
+        "weeks": [
+          "2026-11-21",
+          "2026-11-28"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "You Can See Everything"
+  },
+  "your-host": {
+    "aliases": [
+      "Your Host"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "your-host",
+    "keys": [
+      "yourhost"
+    ],
+    "runs": [
+      {
+        "first": "2025-10-11",
+        "id": "your-host/1",
+        "last": "2025-10-11",
+        "weeks": [
+          "2025-10-11"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Your Host"
+  },
+  "zootropolis-2": {
+    "aliases": [
+      "Zootropolis 2"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "zootropolis-2",
+    "keys": [
+      "zootropolis2"
+    ],
+    "runs": [
+      {
+        "first": "2025-11-29",
+        "id": "zootropolis-2/1",
+        "last": "2026-02-14",
+        "weeks": [
+          "2025-11-29",
+          "2025-12-06",
+          "2025-12-13",
+          "2025-12-20",
+          "2025-12-27",
+          "2026-01-03",
+          "2026-01-10",
+          "2026-01-17",
+          "2026-01-24",
+          "2026-02-07",
+          "2026-02-14"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Zootropolis 2"
+  }
+}

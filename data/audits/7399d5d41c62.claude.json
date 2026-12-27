@@ -1,0 +1,138 @@
+{
+  "auditor": "claude",
+  "model": "claude-fable-5-2",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "18.2M",
+        "cum_tickets": "332.2K",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "حدوتة",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "12.5M",
+        "week_tickets": "232.0K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.4M",
+        "cum_tickets": "22.8K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.4M",
+        "week_tickets": "22.8K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "881.7K",
+        "cum_tickets": "19.3K",
+        "rank": 3,
+        "rating": "R15",
+        "title": "جحيم العابرين",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "881.7K",
+        "week_tickets": "19.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.2M",
+        "cum_tickets": "49.9K",
+        "rank": 4,
+        "rating": "PG",
+        "title": "The Cat In The Hat",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "621.9K",
+        "week_tickets": "15.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1M",
+        "cum_tickets": "19.8K",
+        "rank": 5,
+        "rating": "R15",
+        "title": "How To Rob A Bank",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "524.2K",
+        "week_tickets": "9.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "987.4K",
+        "cum_tickets": "17.3K",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Ebenezer",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "503.2K",
+        "week_tickets": "9.3K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "487.9K",
+        "cum_tickets": "13.9K",
+        "rank": 7,
+        "rating": "R15",
+        "title": "OM – Chapter 1: Udhiram",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "487.9K",
+        "week_tickets": "13.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.7M",
+        "cum_tickets": "164.4K",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Clayface",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "453.0K",
+        "week_tickets": "9.6K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "386.9K",
+        "cum_tickets": "7.9K",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "كريبتو",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "386.9K",
+        "week_tickets": "7.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "363.8K",
+        "cum_tickets": "5.5K",
+        "rank": 10,
+        "rating": "R15",
+        "title": "You Can See Everything",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "363.8K",
+        "week_tickets": "5.5K"
+      }
+    ],
+    "header": {
+      "date_range": "( 15 – 21 ) 2026",
+      "films_screened": "68",
+      "revenue": "20.1 مليون",
+      "tickets": "389.5 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من نوفمبر"
+    }
+  },
+  "source": "7399d5d41c6298cf1161dc81d896a58da87dd4bdb5a490fdddee0298bfe9131b",
+  "taken": "2026-12-07"
+}

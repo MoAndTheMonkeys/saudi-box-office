@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "378ea4f30d018a4a70fbdb9041657bf2b2a4772d7dc7cbba1d108ce962588271",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "7.3M",
+        "cum_tickets": "134.5K",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Clayface",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.4M",
+        "week_tickets": "46.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.8M",
+        "cum_tickets": "53.6K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "The Mongoose",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.7M",
+        "week_tickets": "32.7K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.9M",
+        "cum_tickets": "35K",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "Wala Kan Ala El-Bal",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.1M",
+        "week_tickets": "20.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "943.3K",
+        "cum_tickets": "19.6K",
+        "rank": 4,
+        "rating": "PG",
+        "title": "The Cat In The Hat",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "943.3K",
+        "week_tickets": "19.6K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "11.7M",
+        "cum_tickets": "219.6K",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "Matloub aeleyain",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "926.5K",
+        "week_tickets": "18.4K"
+      },
+      {
+        "country": "JP",
+        "cum_revenue": "846.8K",
+        "cum_tickets": "13.6K",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Godzilla Minus Zero",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "846.8K",
+        "week_tickets": "13.6K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.6M",
+        "cum_tickets": "29.9K",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "Naseeb",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "807.1K",
+        "week_tickets": "15.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.1M",
+        "cum_tickets": "100.5K",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "Whalefall",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "674.6K",
+        "week_tickets": "14.5K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "674.1K",
+        "cum_tickets": "18.8K",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Scene",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "674.1K",
+        "week_tickets": "18.8K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "10.3M",
+        "cum_tickets": "167.4K",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Verity",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "669.9K",
+        "week_tickets": "10.4K"
+      }
+    ],
+    "header": {
+      "date_range": "( 1 – 7 ) 2026",
+      "films_screened": "67",
+      "revenue": "13.7M",
+      "tickets": "275.3K",
+      "unsure": [],
+      "week_label": "First Week of November"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "4577bc469adc27c7017f538e0538e9299c7593c248a1628bcd8d42eb81fe828c"
+}

@@ -1,0 +1,14 @@
+# Pages that were folded away on 12 Dec 2026: the Data page became the FAQ, All weeks went.
+/en/data/ /en/faq/ 301
+/ar/data/ /ar/faq/ 301
+/en/data /en/faq/ 301
+/ar/data /ar/faq/ 301
+/en/weeks/ /en/ 301
+/ar/weeks/ /ar/ 301
+/en/weeks /en/ 301
+/ar/weeks /ar/ 301
+# The films list holds every film itself.
+/en/films/all/ /en/films/ 301
+/ar/films/all/ /ar/films/ 301
+/en/films/all /en/films/ 301
+/ar/films/all /ar/films/ 301

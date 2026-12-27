@@ -1,0 +1,152 @@
+/* The Compare page. Each film keeps one colour, on its bar, its line and its column: the judged film is white. The four
+   beside it stay apart from each other and from white without red-green sight (tests/compare.test.ts), and none is
+   Saudi green, the blue of "the year before" or the red of a doubt. */
+.compare {
+  --c1: #a583f7; --c2: #f0cb46; --c3: #41cdee; --c4: #d17d35;
+  --poster: 40px; --room: 66px; /* what stands at the end of the longest bar */
+
+  .c0 { --c: var(--fg) }
+  .c1 { --c: var(--c1) }
+  .c2 { --c: var(--c2) }
+  .c3 { --c: var(--c3) }
+  .c4 { --c: var(--c4) }
+  &:has(#waiting) { min-block-size: 100svh }
+  &:has(#waiting) #picker { display: none }
+  #comparison > section:first-child { margin-block-start: 0 }
+  #comparison > .note { margin-block-start: 28px }
+  svg:not(.chart, .tri) { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+  noscript ol { margin-block-start: 12px; line-height: 2 }
+
+  /* ---- the choices over the race */
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+  .seg label { padding-inline: 11px }
+  .step { display: flex; flex-wrap: wrap; align-items: center; font-size: var(--tiny); justify-content: space-between; column-gap: 8px; flex: 1 0 100% }
+  .step span { display: flex; align-items: center }
+  .step button { display: grid; place-items: center; inline-size: 32px; block-size: 36px; border-radius: 8px; color: var(--fg) }
+  .step button:hover { background: var(--lift) }
+  .step button[aria-disabled=true] { opacity: .3; cursor: default; background: none }
+  .step button:last-of-type { order: 1 }
+  .step svg { inline-size: 14px }
+  .step output { min-inline-size: 58px; text-align: center; color: var(--fg); font-size: 14px; font-weight: 600 }
+
+  /* ---- the answer */
+  #sentence { margin-block: 10px 14px; font-size: clamp(23px, 15px + 2vw, 38px); line-height: 1.22; letter-spacing: -.01em; color: var(--mut); text-wrap: balance }
+  #sentence b { color: var(--fg) }
+  .sum { white-space: nowrap }
+  #sentence .mark { vertical-align: .2em }
+
+  /* ---- one bar a film */
+  #films li { position: relative; display: grid; grid-template: "poster who value out" auto "poster bar bar bar" minmax(20px, auto) "poster note note note" auto / var(--poster) minmax(0, 1fr) auto 24px; column-gap: 10px; padding-block: 12px; border-block-start: 1px solid var(--line) }
+  #films .pbox { grid-area: poster }
+  .who { grid-area: who; align-self: center }
+  .who a { display: block; padding-block: 3px; font-size: 16px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere }
+  .who a:hover { text-decoration: underline; text-underline-offset: 3px }
+  .who button { padding-block: 4px; color: var(--mut); font-size: var(--tiny); text-decoration: underline; text-decoration-color: var(--grey); text-underline-offset: 3px }
+  .who button:hover { color: var(--fg) }
+  .who small { line-height: 24px }
+  .bar { display: contents }
+  .bar > i { grid-area: bar; align-self: center; block-size: 14px; inline-size: calc(var(--v) * (100% - var(--room)) / 100); border-radius: 2px; background: var(--c); transition: inline-size .18s ease-out }
+  .bar .value { grid-area: value; align-self: center; font-size: 19px; font-weight: 600; white-space: nowrap; text-align: end }
+  .bar .change { grid-area: bar; place-self: center end; font-size: 14px }
+  #films p { grid-area: note; color: var(--mut); font-size: var(--label); line-height: 1.4 }
+  #films p b { color: var(--fg); font-weight: 400 }
+  .out { grid-area: out; align-self: center; display: grid; place-items: center; block-size: 32px; margin-inline-end: -6px; color: var(--grey) }
+  .out:hover { color: var(--fg) }
+  .out svg { inline-size: 11px }
+  .plus { font-size: .62em; font-weight: 600; color: var(--mut); vertical-align: .5em; line-height: 0; margin-inline-start: 1px }
+
+  #add { display: flex; align-items: center; gap: 10px; inline-size: 100%; padding-block: 12px; border-block-start: 1px solid var(--line); color: var(--mut); font-size: 14px }
+  #add:hover { color: var(--fg) }
+  #add svg { inline-size: var(--poster); block-size: 40px; padding: 8px; border: 1px dashed var(--grey); border-radius: 3px }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-block-start: 14px; border-block-start: 1px solid var(--line) }
+  .foot output { overflow-wrap: anywhere; user-select: all; color: var(--fg) }
+  .foot output:empty { display: none }
+  .foot .btn { margin-inline-start: auto }
+  .btn svg { inline-size: 14px }
+
+  /* ---- the pace chart */
+  .slide { position: relative; border-radius: 4px }
+  .slide:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 4px }
+  #chart { cursor: ew-resize; touch-action: pan-y; user-select: none }
+  #slider { position: absolute; inset: 0; inline-size: 100%; margin: 0; opacity: 0; pointer-events: none }
+  .chart .ln.c0 { stroke-width: 3 }
+  .chart .read { stroke: var(--mut); stroke-dasharray: 3 4 }
+  .chart .name { fill: var(--c); font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round }
+  .chart .at { stroke: var(--bg); stroke-width: 2.5 }
+  .chart .doubt { --c: var(--bg); stroke: var(--red); stroke-width: 2.5 }
+
+  /* ---- the tables: a film a column, the names of the rows stay in place on a phone */
+  :is(#keys, #weeks) {
+    position: relative;
+    table { inline-size: auto; min-inline-size: 100% }
+    :is(th, td) { vertical-align: top; white-space: nowrap }
+    :is(tbody th, thead td) { position: sticky; inset-inline-start: 0; z-index: 2; background: var(--bg); min-inline-size: 118px; max-inline-size: 150px; white-space: normal }
+    small { display: block; line-height: 1.5 }
+    thead th { min-inline-size: 116px; max-inline-size: 190px; padding-block-end: 6px; white-space: normal; line-height: 1.3; font-size: var(--label); font-weight: 600; color: var(--fg) }
+    thead th::before { content: ""; display: block; block-size: 3px; margin-block-end: 6px; border-radius: 2px; background: var(--c) }
+    .value { font-weight: 600 }
+    .value i { margin-inline-start: 5px; font-size: 10px; font-style: normal; vertical-align: 1px }
+    td small { white-space: normal }
+    .change { display: block; font-size: var(--label) }
+    .plain .dlt { color: var(--mut) }
+    tbody tr:hover :is(th, td), [aria-current] :is(th, td) { background: var(--lift) }
+  }
+  .group th { padding-block: 20px 6px; color: var(--mut); font-size: var(--label); max-inline-size: none !important }
+  .group:hover th { background: var(--bg) !important }
+  summary { padding-block: 6px; font-size: 17px; font-weight: 600; cursor: pointer }
+  :is(#films p, #basis, small) a { padding-block: 4px; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--grey); text-underline-offset: 3px }
+
+  /* ---- the picker */
+  #picker { margin-block-start: 14px }
+  #picker label { display: flex; align-items: center; gap: 10px; padding-inline: 14px; border: 1px solid var(--grey); border-radius: 10px; color: var(--mut) }
+  #picker label:focus-within { outline: 2px solid var(--fg); outline-offset: 1px }
+  #picker label svg { inline-size: 18px }
+  #picker input { flex: 1; min-inline-size: 0; block-size: 48px; border: 0; outline: 0; background: none; color: var(--fg); font-size: 16px }
+  #picker input::placeholder { color: var(--mut); opacity: 1 }
+  #picker [role=status]:not(:empty) { margin-block: 14px 4px }
+  #picker h2 { margin-block: 20px 4px; font-size: var(--label); font-weight: 400; color: var(--mut) }
+  #picker ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); column-gap: 24px }
+  #picker li { border-block-end: 1px solid var(--line) }
+  #picker li button { display: flex; align-items: center; gap: 12px; inline-size: 100%; block-size: 100%; padding-block: 8px; text-align: start; font-weight: 600; line-height: 1.3 }
+  #picker li button:enabled:hover { background: var(--lift) }
+  #picker li button:disabled { opacity: .4; cursor: default }
+  #picker li small { display: block; margin-block-start: 2px }
+  dialog { inline-size: min(560px, 100vw); max-inline-size: 100vw; block-size: min(720px, 100dvh); max-block-size: 100dvh; margin: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); overscroll-behavior: contain }
+  dialog::backdrop { background: rgb(4 7 10 / .75) }
+  dialog #picker { margin: 0 }
+  dialog #picker label { position: sticky; inset-block-start: 0; z-index: 1; margin-inline-end: 72px; background: var(--bg) }
+  [data-close] { float: inline-end; block-size: 48px; padding-inline: 8px; font-size: 14px }
+
+  @media (max-width: 639px) { dialog { block-size: 100dvh; border: 0; border-radius: 0 } } /* the phone's keyboard covers its foot */
+  @media (max-width: 359px) {
+    .seg label { padding-inline: 8px }
+    .who a { font-size: 15px }
+    .bar .value { font-size: 16px }
+  }
+  @media (min-width: 768px) {
+    #picker input { font-size: 17px }
+    .step { flex: 1; justify-content: end; font-size: var(--label) }
+    .step button { inline-size: 36px }
+    .step output { min-inline-size: 66px; font-size: 15px }
+    :is(#keys, #weeks) .change { display: inline; margin-inline-start: 10px }
+    :is(#keys, #weeks) td small { white-space: nowrap }
+    #sentence { margin-block: 18px 20px }
+  }
+  @media (min-width: 1000px) {
+    --poster: 44px; --room: 236px;
+    #films li { grid-template: "poster who bar out" auto "poster note bar out" 1fr / var(--poster) minmax(0, 33%) minmax(0, 1fr) 24px; column-gap: 14px; row-gap: 3px }
+    .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px }
+    /* the figure stands at the end of its bar, which leaves room for the longest one */
+    .bar { grid-area: bar; display: flex; align-items: center; gap: 12px; margin-inline-start: 10px }
+    .bar > i { flex: none; block-size: 36px; border-radius: 3px }
+    .bar .value { font-size: var(--lead) }
+    .bar .change { font-size: 15px }
+  }
+  @starting-style { .bar > i { inline-size: calc(var(--from) * (100% - var(--room)) / 100) } }
+
+  @media (scripting: none) { :is(#waiting, #picker) { display: none } }
+  @media print {
+    --c1: #6a45c9; --c2: #8a6d00; --c3: #0b7690; --c4: #a3541a;
+    :is(.step button, #add, #share, .out, .who button, #shared) { display: none }
+  }
+}

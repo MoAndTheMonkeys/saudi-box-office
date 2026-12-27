@@ -1,0 +1,811 @@
+{
+  "audited": {
+    "cd22a7d4dd6c": [
+      "gemini",
+      "grok"
+    ]
+  },
+  "checks": [
+    {
+      "message": "194500 on 2024-10-19 plus 59400 this week, printed total 255400 (off by 1500)",
+      "path": "entries/2/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "35100 on 2024-10-19 plus 28600 this week, printed total 64100 (off by 400)",
+      "path": "entries/3/cum_tickets",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "361600 on 2024-10-19 plus 348000 this week, printed total 715300 (off by 5700)",
+      "path": "entries/5/cum_revenue",
+      "rule": "cum_band",
+      "status": "noted"
+    },
+    {
+      "message": "217600 on 2024-10-19 plus 193000 this week, printed total 412100 (off by 1500)",
+      "path": "entries/8/cum_revenue",
+      "rule": "cum_band",
+      "status": "noted"
+    }
+  ],
+  "end_date": "2024-10-26",
+  "entries": [
+    {
+      "country": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100000,
+        "printed": {
+          "cd22a7d4dd6c": "4.4 مليون"
+        },
+        "status": "confirmed",
+        "value": 4400000
+      },
+      "cum_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "77.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 77600
+      },
+      "film_id": "venom-the-last-dance",
+      "rank": 1,
+      "rating": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "PG15"
+        },
+        "status": "confirmed",
+        "value": "PG15"
+      },
+      "run_id": "venom-the-last-dance/1",
+      "title": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "Venom: The Last Dance"
+        },
+        "status": "confirmed",
+        "value": "Venom: The Last Dance"
+      },
+      "week_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100000,
+        "printed": {
+          "cd22a7d4dd6c": "4.4 مليون"
+        },
+        "status": "confirmed",
+        "value": 4400000
+      },
+      "week_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "77.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 77600
+      },
+      "weeks_in_release": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100000,
+        "printed": {
+          "cd22a7d4dd6c": "11.5 مليون"
+        },
+        "status": "confirmed",
+        "value": 11500000
+      },
+      "cum_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "255.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 255400
+      },
+      "film_id": "the-wild-robot",
+      "rank": 2,
+      "rating": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "PG"
+        },
+        "status": "confirmed",
+        "value": "PG"
+      },
+      "run_id": "the-wild-robot/1",
+      "title": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "The Wild Robot"
+        },
+        "status": "confirmed",
+        "value": "The Wild Robot"
+      },
+      "week_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100000,
+        "printed": {
+          "cd22a7d4dd6c": "2.6 مليون"
+        },
+        "status": "confirmed",
+        "value": 2600000
+      },
+      "week_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "59.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 59400
+      },
+      "weeks_in_release": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "5"
+        },
+        "status": "confirmed",
+        "value": 5
+      }
+    },
+    {
+      "country": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100000,
+        "printed": {
+          "cd22a7d4dd6c": "3.4 مليون"
+        },
+        "status": "confirmed",
+        "value": 3400000
+      },
+      "cum_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "64.1 ألف"
+        },
+        "status": "confirmed",
+        "value": 64100
+      },
+      "film_id": "smile-2",
+      "rank": 3,
+      "rating": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "smile-2/1",
+      "title": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "Smile 2"
+        },
+        "status": "confirmed",
+        "value": "Smile 2"
+      },
+      "week_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100000,
+        "printed": {
+          "cd22a7d4dd6c": "1.4 مليون"
+        },
+        "status": "confirmed",
+        "value": 1400000
+      },
+      "week_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "28.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 28600
+      },
+      "weeks_in_release": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100000,
+        "printed": {
+          "cd22a7d4dd6c": "2.7 مليون"
+        },
+        "status": "confirmed",
+        "value": 2700000
+      },
+      "cum_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "51.3 ألف"
+        },
+        "status": "confirmed",
+        "value": 51300
+      },
+      "film_id": "pension-dalal",
+      "rank": 4,
+      "rating": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "pension-dalal/1",
+      "title": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "بنسيون دلال"
+        },
+        "status": "confirmed",
+        "value": "بنسيون دلال"
+      },
+      "week_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "501.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 501400
+      },
+      "week_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "10.2 ألف"
+        },
+        "status": "confirmed",
+        "value": 10200
+      },
+      "weeks_in_release": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "715.3 ألف"
+        },
+        "status": "confirmed",
+        "value": 715300
+      },
+      "cum_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "15.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 15400
+      },
+      "film_id": "cash-out",
+      "rank": 5,
+      "rating": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "cash-out/1",
+      "title": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "Cash Out"
+        },
+        "status": "confirmed",
+        "value": "Cash Out"
+      },
+      "week_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "348.0 ألف"
+        },
+        "status": "confirmed",
+        "value": 348000
+      },
+      "week_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "7.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 7500
+      },
+      "weeks_in_release": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "2"
+        },
+        "status": "confirmed",
+        "value": 2
+      }
+    },
+    {
+      "country": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "337.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 337400
+      },
+      "cum_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "6.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 6600
+      },
+      "film_id": "el-makhfy",
+      "rank": 6,
+      "rating": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "el-makhfy/1",
+      "title": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "المخفي"
+        },
+        "status": "confirmed",
+        "value": "المخفي"
+      },
+      "week_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "337.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 337400
+      },
+      "week_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "6.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 6600
+      },
+      "weeks_in_release": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    },
+    {
+      "country": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "US"
+        },
+        "status": "confirmed",
+        "value": "US"
+      },
+      "cum_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100000,
+        "printed": {
+          "cd22a7d4dd6c": "10.6 مليون"
+        },
+        "status": "confirmed",
+        "value": 10600000
+      },
+      "cum_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "180.2 ألف"
+        },
+        "status": "confirmed",
+        "value": 180200
+      },
+      "film_id": "joker-folie-a-deux",
+      "rank": 7,
+      "rating": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "joker-folie-a-deux/1",
+      "title": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "Joker: Folie A Deux"
+        },
+        "status": "confirmed",
+        "value": "Joker: Folie A Deux"
+      },
+      "week_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "302.1 ألف"
+        },
+        "status": "confirmed",
+        "value": 302100
+      },
+      "week_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "5.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 5800
+      },
+      "weeks_in_release": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "4"
+        },
+        "status": "confirmed",
+        "value": 4
+      }
+    },
+    {
+      "country": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "CA"
+        },
+        "status": "confirmed",
+        "value": "CA"
+      },
+      "cum_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "412.1 ألف"
+        },
+        "status": "confirmed",
+        "value": 412100
+      },
+      "cum_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "5.7 ألف"
+        },
+        "status": "confirmed",
+        "value": 5700
+      },
+      "film_id": "the-apprentice-the-trump-story",
+      "rank": 8,
+      "rating": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "the-apprentice-the-trump-story/1",
+      "title": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "The Apprentice: The Trump Story"
+        },
+        "status": "confirmed",
+        "value": "The Apprentice: The Trump Story"
+      },
+      "week_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "193.0 ألف"
+        },
+        "status": "confirmed",
+        "value": 193000
+      },
+      "week_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "2.5 ألف"
+        },
+        "status": "confirmed",
+        "value": 2500
+      },
+      "weeks_in_release": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "3"
+        },
+        "status": "confirmed",
+        "value": 3
+      }
+    },
+    {
+      "country": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "EG"
+        },
+        "status": "confirmed",
+        "value": "EG"
+      },
+      "cum_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100000,
+        "printed": {
+          "cd22a7d4dd6c": "20.4 مليون"
+        },
+        "status": "confirmed",
+        "value": 20400000
+      },
+      "cum_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "442.2 ألف"
+        },
+        "status": "confirmed",
+        "value": 442200
+      },
+      "film_id": "ex-meraty",
+      "rank": 9,
+      "rating": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "R15"
+        },
+        "status": "confirmed",
+        "value": "R15"
+      },
+      "run_id": "ex-meraty/1",
+      "title": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "X مراتي"
+        },
+        "status": "confirmed",
+        "value": "X مراتي"
+      },
+      "week_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "167.1 ألف"
+        },
+        "status": "confirmed",
+        "value": 167100
+      },
+      "week_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "3.4 ألف"
+        },
+        "status": "confirmed",
+        "value": 3400
+      },
+      "weeks_in_release": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "13"
+        },
+        "status": "confirmed",
+        "value": 13
+      }
+    },
+    {
+      "country": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "IN"
+        },
+        "status": "confirmed",
+        "value": "IN"
+      },
+      "cum_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "158.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 158600
+      },
+      "cum_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "3.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 3800
+      },
+      "film_id": "pani",
+      "rank": 10,
+      "rating": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "R18"
+        },
+        "status": "confirmed",
+        "value": "R18"
+      },
+      "run_id": "pani/1",
+      "title": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "Pani"
+        },
+        "status": "confirmed",
+        "value": "Pani"
+      },
+      "week_revenue": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "158.6 ألف"
+        },
+        "status": "confirmed",
+        "value": 158600
+      },
+      "week_tickets": {
+        "chosen": "cd22a7d4dd6c",
+        "precision": 100,
+        "printed": {
+          "cd22a7d4dd6c": "3.8 ألف"
+        },
+        "status": "confirmed",
+        "value": 3800
+      },
+      "weeks_in_release": {
+        "chosen": "cd22a7d4dd6c",
+        "printed": {
+          "cd22a7d4dd6c": "1"
+        },
+        "status": "confirmed",
+        "value": 1
+      }
+    }
+  ],
+  "films_screened": {
+    "chosen": "cd22a7d4dd6c",
+    "printed": {
+      "cd22a7d4dd6c": "55"
+    },
+    "status": "confirmed",
+    "value": 55
+  },
+  "label_ar": "الأسبوع الرابع من أكتوبر",
+  "month": "2024-10",
+  "ordinal": 4,
+  "reads": [
+    "cd22a7d4dd6c.a",
+    "cd22a7d4dd6c.b"
+  ],
+  "revenue": {
+    "chosen": "cd22a7d4dd6c",
+    "precision": 100000,
+    "printed": {
+      "cd22a7d4dd6c": "11.2 مليون"
+    },
+    "status": "confirmed",
+    "value": 11200000
+  },
+  "sources": [
+    {
+      "current": true,
+      "id": "cd22a7d4dd6c",
+      "lang": "ar",
+      "revision": 1,
+      "sha256": "cd22a7d4dd6cb04bd17c424400842ea925eed2a4bfae97777ab226814caacfe4"
+    }
+  ],
+  "start": "2024-10-20",
+  "state": "published",
+  "tickets": {
+    "chosen": "cd22a7d4dd6c",
+    "precision": 100,
+    "printed": {
+      "cd22a7d4dd6c": "224.1 ألف"
+    },
+    "status": "confirmed",
+    "value": 224100
+  }
+}

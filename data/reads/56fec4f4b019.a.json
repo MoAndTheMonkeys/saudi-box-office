@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "59d7931844b6094548283e0a8e6d3021545fbc2e516545e942df0eb81abb84b3",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "10.3 مليون",
+        "cum_tickets": "197.7 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "It Ends With Us",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.8 مليون",
+        "week_tickets": "55.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "11.7 مليون",
+        "cum_tickets": "240.4 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "مراتي X",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "40.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "23.6 مليون",
+        "cum_tickets": "435.4 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Deadpool & Wolverine",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.2 مليون",
+        "week_tickets": "26.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.8 مليون",
+        "cum_tickets": "33.4 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "Alien: Romulus",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "808.9 ألف",
+        "week_tickets": "16.1 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "27.3 مليون",
+        "cum_tickets": "574.3 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "جوازة توكسيك",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "754.5 ألف",
+        "week_tickets": "18.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "721.2 ألف",
+        "cum_tickets": "14.4 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Blink Twice",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "721.2 ألف",
+        "week_tickets": "14.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.8 مليون",
+        "cum_tickets": "79.5 ألف",
+        "rank": 7,
+        "rating": "R15",
+        "title": "Trap",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "366.2 ألف",
+        "week_tickets": "8.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "359.3 ألف",
+        "cum_tickets": "7.3 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "The Crow",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "359.3 ألف",
+        "week_tickets": "7.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "15.0 مليون",
+        "cum_tickets": "347.1 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "Despicable Me 4",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "334.2 ألف",
+        "week_tickets": "9.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "319.5 ألف",
+        "cum_tickets": "6.0 ألف",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Sound Of Hope",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "319.5 ألف",
+        "week_tickets": "6.0 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(18-24) 2024",
+      "films_screened": "47",
+      "revenue": "11.5 مليون",
+      "tickets": "260.4 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من أغسطس"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "56fec4f4b019086794255eabe289be65c86fe18386d8818279e61b26aeb098a6"
+}

@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "29.3M",
+        "cum_tickets": "547.6K",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "حدوتة",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "11.1M",
+        "week_tickets": "215.4K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "3.2M",
+        "cum_tickets": "76.4K",
+        "rank": 2,
+        "rating": "R15",
+        "title": "جحيم العابرين",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.4M",
+        "week_tickets": "57.1K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.6M",
+        "cum_tickets": "63.5K",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.2M",
+        "week_tickets": "40.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1M",
+        "cum_tickets": "25.3K",
+        "rank": 4,
+        "rating": "PG12",
+        "title": "Hexed",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.1M",
+        "week_tickets": "25.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1M",
+        "cum_tickets": "16.1K",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Focker-In-Law",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.1M",
+        "week_tickets": "16.1K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.2M",
+        "cum_tickets": "25.8K",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "كريبتو",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "857.8K",
+        "week_tickets": "18.0K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.1M",
+        "cum_tickets": "72.1K",
+        "rank": 7,
+        "rating": "PG",
+        "title": "The Cat In The Hat",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "841.5K",
+        "week_tickets": "22.2K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "735.0K",
+        "cum_tickets": "16.3K",
+        "rank": 8,
+        "rating": "PG15",
+        "title": "Ghost Soldier",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "437.1K",
+        "week_tickets": "10.0K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "698.3K",
+        "cum_tickets": "11.7K",
+        "rank": 9,
+        "rating": "R15",
+        "title": "You Can See Everything",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "334.5K",
+        "week_tickets": "6.1K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "333.5K",
+        "cum_tickets": "6.5K",
+        "rank": 10,
+        "rating": "R18",
+        "title": "ليلة باظت خالص",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "333.5K",
+        "week_tickets": "6.5K"
+      }
+    ],
+    "header": {
+      "date_range": "(22 - 28) 2026",
+      "films_screened": "65",
+      "revenue": "23.3 مليون",
+      "tickets": "483.5 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من نوفمبر"
+    }
+  },
+  "source": "141cec761a9d7c68802e54e90b44c04263d7f88a3c5091ddd6753d68d720afc9",
+  "taken": "2026-12-07"
+}

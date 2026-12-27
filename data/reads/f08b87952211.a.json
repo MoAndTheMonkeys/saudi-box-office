@@ -1,0 +1,145 @@
+{
+  "complete": true,
+  "crop_sha256": "09a834148976871ec7a38f081fe25dd29142f0b59ec9fbc81fe67fbda7ecac96",
+  "crop_version": 1,
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "74.4M",
+        "cum_tickets": "1.3M",
+        "rank": 1,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "3M",
+        "week_tickets": "49.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "10.2M",
+        "cum_tickets": "189.8K",
+        "rank": 2,
+        "rating": "R15",
+        "title": "Mutiny",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.7M",
+        "week_tickets": "50.3K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "14.9M",
+        "cum_tickets": "308.4K",
+        "rank": 3,
+        "rating": "R15",
+        "title": "Aks Sir",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "2.6M",
+        "week_tickets": "53K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "59.9M",
+        "cum_tickets": "1.2M",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "Spider-Man: Brand New Day",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "2M",
+        "week_tickets": "39.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.3M",
+        "cum_tickets": "24.2K",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "Fall 2: Deadpoint",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.3M",
+        "week_tickets": "24.2K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.1M",
+        "cum_tickets": "84.3K",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Insidious: Out Of The Further",
+        "unsure": [
+          "title"
+        ],
+        "week_in_release": 3,
+        "week_revenue": "1.1M",
+        "week_tickets": "22.8K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "12.1M",
+        "cum_tickets": "244.0K",
+        "rank": 7,
+        "rating": "R15",
+        "title": "El Gawahergy",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "970.8K",
+        "week_tickets": "19.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "811.8K",
+        "cum_tickets": "14.1K",
+        "rank": 8,
+        "rating": "R18",
+        "title": "By Any Means",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "811.8K",
+        "week_tickets": "14.1K"
+      },
+      {
+        "country": "KR",
+        "cum_revenue": "1.5M",
+        "cum_tickets": "30.6K",
+        "rank": 9,
+        "rating": "R15",
+        "title": "Colony",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "780.7K",
+        "week_tickets": "16.5K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.1M",
+        "cum_tickets": "24.7K",
+        "rank": 10,
+        "rating": "PG",
+        "title": "Coyote Vs Acme",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "519.9K",
+        "week_tickets": "12.2K"
+      }
+    ],
+    "header": {
+      "date_range": "30 August - 5 September 2026",
+      "films_screened": "49",
+      "revenue": "19.3M",
+      "tickets": "392.9K",
+      "unsure": [],
+      "week_label": "First Week of September"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "f08b879522114274657267f16fdd2c1cf727bf780e9447c77696f01bc1384082"
+}

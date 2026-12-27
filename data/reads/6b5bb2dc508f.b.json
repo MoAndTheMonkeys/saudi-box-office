@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "6ec80c4f038bc13d93956a089bf5b00949fd452c9e320a7c63d63b1d83421d02",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "22.1 مليون",
+        "cum_tickets": "525.6 ألف",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "هوبال",
+        "unsure": [],
+        "week_in_release": 6,
+        "week_revenue": "1.8 مليون",
+        "week_tickets": "40.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.9 مليون",
+        "cum_tickets": "53.2 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Se7en (Re-Release)",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "30.7 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "27.3 مليون",
+        "cum_tickets": "517.2 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "الهنا اللي أنا فيه",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "27.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.5 مليون",
+        "cum_tickets": "77.9 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Flight Risk",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "19.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "5.1 مليون",
+        "cum_tickets": "103.4 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "الدشاش",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "590.8 ألف",
+        "week_tickets": "12.5 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "549.2 ألف",
+        "cum_tickets": "13.2 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Vidaamuyarchi",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "549.2 ألف",
+        "week_tickets": "13.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "16.6 مليون",
+        "cum_tickets": "328.8 ألف",
+        "rank": 7,
+        "rating": "PG",
+        "title": "Mufasa: The Lion King",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "544.5 ألف",
+        "week_tickets": "12.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "496.1 ألف",
+        "cum_tickets": "7.4 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Love Hurts",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "496.1 ألف",
+        "week_tickets": "7.4 ألف"
+      },
+      {
+        "country": "GB",
+        "cum_revenue": "425.8 ألف",
+        "cum_tickets": "8.4 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "The Bayou",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "425.8 ألف",
+        "week_tickets": "8.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "758.5 ألف",
+        "cum_tickets": "16.8 ألف",
+        "rank": 10,
+        "rating": "PG",
+        "title": "Dog Man",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "330.4 ألف",
+        "week_tickets": "7.6 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(2-8) 2025",
+      "films_screened": "46",
+      "revenue": "10.9 مليون",
+      "tickets": "225.3 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من فبراير"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "6b5bb2dc508fd188bafddb31fd0ccb1573e5f3a30cc53297642a073d78516014"
+}

@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "12.3 مليون",
+        "cum_tickets": "252.3 ألف",
+        "rank": 1,
+        "rating": "PG12",
+        "title": "شباب البومب 2",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "12.3 مليون",
+        "week_tickets": "252.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.0 مليون",
+        "cum_tickets": "140.9 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "A Working Man",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "8.0 مليون",
+        "week_tickets": "140.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.5 مليون",
+        "cum_tickets": "148.5 ألف",
+        "rank": 3,
+        "rating": "PG12",
+        "title": "A Minecraft Movie",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "7.5 مليون",
+        "week_tickets": "148.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "4.0 مليون",
+        "cum_tickets": "75.7 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "الصفا ثانوية البنات",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3.9 مليون",
+        "week_tickets": "75.5 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "3.9 مليون",
+        "cum_tickets": "82.9 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "L2: Empuraan",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.2 مليون",
+        "week_tickets": "45.8 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "1.6 مليون",
+        "cum_tickets": "35.9 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Sikandar",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.6 مليون",
+        "week_tickets": "35.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.5 مليون",
+        "cum_tickets": "26.9 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Novocaine",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.5 مليون",
+        "week_tickets": "26.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "769.8 ألف",
+        "cum_tickets": "15.4 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Locked",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "769.2 ألف",
+        "week_tickets": "15.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "339.8 ألف",
+        "cum_tickets": "7.8 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "The Day The Earth Blew Up: A Looney Tunes Movie",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "339.8 ألف",
+        "week_tickets": "7.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "328.0 ألف",
+        "cum_tickets": "6.7 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "فار ب 7 ترواح",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "326.8 ألف",
+        "week_tickets": "6.7 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(30 مارس - 5 أبريل) 2025",
+      "films_screened": "39",
+      "revenue": "39.6 مليون",
+      "tickets": "781.6 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من أبريل"
+    }
+  },
+  "source": "a934157ea82845ef224b61391310435cc41cfee98daec2c227d6b9df375bdda5",
+  "taken": "2026-12-07"
+}

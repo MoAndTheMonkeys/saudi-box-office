@@ -1,0 +1,145 @@
+{
+  "complete": true,
+  "crop_sha256": "00fb1c83eb54dad458ca47d9311aea0c22232c25a2d5e554e37d4934c9188412",
+  "crop_version": 1,
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "74.4 مليون",
+        "cum_tickets": "1.4 مليون",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Bad Boys: Ride Or Die",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "8.6 مليون",
+        "week_tickets": "180.0 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "28.6 مليون",
+        "cum_tickets": "601.9 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "ولاد رزق 3",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "6.4 مليون",
+        "week_tickets": "138.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "10.1 مليون",
+        "cum_tickets": "187.1 ألف",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "A Quiet Place: Day One",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "5.2 مليون",
+        "week_tickets": "102.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "19.8 مليون",
+        "cum_tickets": "456.6 ألف",
+        "rank": 4,
+        "rating": "PG",
+        "title": "Inside Out 2",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "4.0 مليون",
+        "week_tickets": "98.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.1 مليون",
+        "cum_tickets": "61.8 ألف",
+        "rank": 5,
+        "rating": "PG",
+        "title": "Despicable Me 4",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.1 مليون",
+        "week_tickets": "61.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.1 مليون",
+        "cum_tickets": "41.9 ألف",
+        "rank": 6,
+        "rating": "R15",
+        "title": "جوازة توكسيك",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.1 مليون",
+        "week_tickets": "41.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.0 مليون",
+        "cum_tickets": "20.3 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "عصابة الماكس",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "1.0 مليون",
+        "week_tickets": "20.3 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "26.1 مليون",
+        "cum_tickets": "618.0 ألف",
+        "rank": 8,
+        "rating": "PG12",
+        "title": "شباب البومب",
+        "unsure": [],
+        "week_in_release": 13,
+        "week_revenue": "421.6 ألف",
+        "week_tickets": "11.3 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "1.8 مليون",
+        "cum_tickets": "40.2 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "نورة",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "366.8 ألف",
+        "week_tickets": "8.9 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "1.1 مليون",
+        "cum_tickets": "24.5 ألف",
+        "rank": 10,
+        "rating": "PG15",
+        "title": "Kalki 2898 AD",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "360.7 ألف",
+        "week_tickets": "8.9 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(30-6) 2024",
+      "films_screened": "48",
+      "revenue": "32.8 مليون",
+      "tickets": "705.7 ألف",
+      "unsure": [
+        "date_range"
+      ],
+      "week_label": "الأسبوع الأول من يوليو"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "de0206dc314d134b9f002cdcbbb64d9158b58400dccfe916bd852fab4d1ed32c"
+}

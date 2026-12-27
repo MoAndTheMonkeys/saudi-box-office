@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "crop_sha256": "4346ca87e6f481887c17f0469ee53be7c598def511d70d819326480979047b2e",
+  "crop_version": 1,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "8.4M",
+        "cum_tickets": "173.9K",
+        "rank": 1,
+        "rating": "R18",
+        "title": "العيون الساهرة",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "8.4M",
+        "week_tickets": "173.9K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "34.7M",
+        "cum_tickets": "653.4K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "حدوتة",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "5.5M",
+        "week_tickets": "105.5K"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "4.4M",
+        "cum_tickets": "103.9K",
+        "rank": 3,
+        "rating": "R15",
+        "title": "جحيم العابرين",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.1M",
+        "week_tickets": "26.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.6M",
+        "cum_tickets": "81.8K",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.1M",
+        "week_tickets": "19.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.1M",
+        "cum_tickets": "31.1K",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Focker In-Law",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1M",
+        "week_tickets": "15.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.7M",
+        "cum_tickets": "38.2K",
+        "rank": 6,
+        "rating": "PG12",
+        "title": "Hexed",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "572.1K",
+        "week_tickets": "13.1K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "1.7M",
+        "cum_tickets": "34.8K",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "كريبتو",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "390.2K",
+        "week_tickets": "8.0K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "377.7K",
+        "cum_tickets": "12.0K",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Mayan Beyond The Shadows",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "377.7K",
+        "week_tickets": "12.0K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "64.2M",
+        "cum_tickets": "1.3M",
+        "rank": 9,
+        "rating": "PG15",
+        "title": "Spider-Man: Brand New Day",
+        "unsure": [],
+        "week_in_release": 19,
+        "week_revenue": "292.7K",
+        "week_tickets": "5.9K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "630.9K",
+        "cum_tickets": "12.2K",
+        "rank": 10,
+        "rating": "R18",
+        "title": "ليلة باظت خالص",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "290.0K",
+        "week_tickets": "5.5K"
+      }
+    ],
+    "header": {
+      "date_range": "(29 نوفمبر - 5 ديسمبر) 2026",
+      "films_screened": "57",
+      "revenue": "21.1 مليون",
+      "tickets": "429.8 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من ديسمبر"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "d9929c13c915f48ba31aea3d99d9b7822401f63d42d3b38b3570d04855afe02f"
+}

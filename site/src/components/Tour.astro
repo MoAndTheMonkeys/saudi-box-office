@@ -1,0 +1,70 @@
+---
+// The first visit's tour: four steps in a cinema ticket, each with the picture its page shows. The browser's
+// own dialog keeps the focus inside, closes on Escape and gives the focus back; client/tour.ts turns the steps.
+import Delta from "./Delta.astro";
+import Figure from "./Figure.astro";
+import Logo from "./Logo.astro";
+import Split from "./Split.astro";
+import { at, film, filmTitle, latest, neighbour } from "../lib/data";
+import { fig, t, type Lang } from "../lib/fmt";
+import { filmParts } from "../lib/market";
+import { marked, pace } from "../lib/pictures";
+import { boxId } from "../lib/ui";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const end = latest.end_date, first = latest.entries[0], before = neighbour(end, -7).report?.entries.find((e) => e.run_id === first.run_id);
+const marks = marked(lang, () => boxId(Astro.locals));
+---
+<dialog id="tour" aria-label={t(lang, "SBO tour", "جولة في الموقع")} data-nosnippet>
+  <form method="dialog">
+    <header><Logo /><progress max="4" value="1" aria-label={t(lang, "Tour step", "خطوة الجولة")}></progress><button data-skip>{t(lang, "Skip", "تخطّي")}</button></header>
+    <div aria-live="polite">
+      <section>
+        <div class="shown"><Split lang={lang} label={t(lang, "Share of market revenue, by film", "حصة كل فيلم من إيرادات السوق")} parts={filmParts(latest, lang)} whole={fig(latest.revenue)} /></div>
+        <h2>{t(lang, "Who took the week", "من تصدّر الأسبوع؟")}</h2>
+        <p>{t(lang, "Free weekly figures from the Saudi Film Commission’s reports. The bar is the week’s revenue, cut into its films. Green is Saudi.", "أرقام أسبوعية مجانية من تقارير هيئة الأفلام السعودية. الشريط هو إيراد الأسبوع مقسّمًا على أفلامه، والأخضر سعودي.")}</p>
+      </section>
+      <section hidden>
+        <div class="shown row"><b>1</b><bdi>{filmTitle(film(first.film_id), lang)}</bdi><b><Figure lang={lang} end={end} path={at(first, "week_revenue")} /></b>{before && <Delta lang={lang} now={fig(first.week_revenue)} before={fig(before.week_revenue)} />}</div>
+        <h2>{t(lang, "The top 10", "أعلى 10")}</h2>
+        <p>{t(lang, "Each film with its week, its change on the week before and its total. Open one to see its whole run.", "كل فيلم بإيراد أسبوعه وتغيّره عن الأسبوع السابق وإجماليه. افتح أي فيلم لترى مسيرة عرضه كاملة.")}</p>
+      </section>
+      <section hidden>
+        <div class="shown row" set:html={marks.red + marks.amber + marks.grey} />
+        <h2>{t(lang, "What the dots mean", "ماذا تعني النقاط؟")}</h2>
+        <p>{t(lang, "Red: in doubt. Amber: a misprint, corrected. Grey: checked and settled. Tap one to see why.", "الحمراء رقم محل شك، والصفراء خطأ مطبعي صُحّح، والرمادية رقم رُوجع وحُسم. اضغط على أي نقطة لمعرفة السبب.")}</p>
+      </section>
+      <section hidden>
+        <div class="shown" set:html={pace(lang, 380, 90)} />
+        <h2>{t(lang, "Compare films", "قارن الأفلام")}</h2>
+        <p>{t(lang, "Set a film against up to four others at the same week of their runs.", "ضع فيلمًا أمام أربعة أفلام أخرى في الأسبوع نفسه من عرضها.")}</p>
+        <p>{lang === "ar" ? <>لتغيير اللغة، اضغط على <bdi lang="en">English</bdi> أعلى الصفحة.</> : <>Switch languages with <bdi lang="ar">العربية</bdi> at the top.</>}</p>
+      </section>
+    </div>
+    <footer><button type="button" data-back hidden>{t(lang, "Back", "السابق")}</button><button type="button" class="btn" data-next autofocus><span>{t(lang, "Next", "التالي")}</span><span hidden>{t(lang, "Finish", "إنهاء")}</span></button></footer>
+  </form>
+</dialog>
+<style>
+  dialog { inline-size: min(440px, 100% - 24px); max-block-size: calc(100dvh - 24px); margin-block-end: 12px; padding: 0; border: 1px solid #354556; border-radius: 16px; background: var(--lift); color: var(--fg) }
+  dialog::backdrop { background: rgb(2 6 11/.72) }
+  :global(html:has(#tour[open])) { overflow: hidden }
+  :is(header, footer) { display: flex; align-items: center; gap: 16px; padding: 8px 20px }
+  header { justify-content: space-between }
+  header :global(.logo) { block-size: 20px }
+  progress { appearance: none; inline-size: 88px; block-size: 4px; border: 0; border-radius: 2px; overflow: hidden; background: var(--grey); color: var(--accent) }
+  progress::-webkit-progress-bar { background: var(--grey) }
+  progress::-webkit-progress-value { background: var(--accent) }
+  progress::-moz-progress-bar { background: var(--accent) }
+  footer { border-block-start: 2px dashed var(--grey); padding-block: 14px } /* the ticket's perforation */
+  :is(header, footer) button { min-block-size: 44px }
+  .btn { flex: 1; justify-content: center; font-size: 16px }
+  section { margin: 0; padding: 4px 20px 20px }
+  .shown { display: grid; align-content: center; block-size: 112px; padding-inline: 16px; border-radius: 8px; background: var(--bg) }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px }
+  .row bdi { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  h2 { font-size: var(--lead); margin-block: 16px 6px }
+  p { font-size: 16px; text-wrap: pretty }
+  p + p { margin-block-start: 4px }
+  @media (min-width: 640px) { dialog { margin-block-end: auto } }
+  @media print { dialog { display: none } }
+</style>

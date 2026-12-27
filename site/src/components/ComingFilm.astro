@@ -1,0 +1,27 @@
+---
+// One film that is not out yet: its poster, its name, what the cinemas say of it, and its trailer. `chains`: also which cinemas date it.
+import Country from "./Country.astro";
+import { CHAINS, comingTitle, opens, orLater, type Chain, type Coming } from "../lib/coming";
+import { day, knownCountry, t, type Lang } from "../lib/fmt";
+interface Props { film: Coming; lang: Lang; chains?: boolean }
+const { film, lang, chains = false } = Astro.props;
+const later = orLater(film), title = comingTitle(film, lang);
+const names = (Object.keys(film.dates) as Chain[]).map((chain) => CHAINS[chain][lang === "ar" ? 1 : 0]).join(t(lang, ", ", "، "));
+const facts = [film.runtime && t(lang, `${film.runtime} min`, `${film.runtime} دقيقة`), film.rating].filter(Boolean).join(" · ");
+---
+<li class="film" data-opens={opens(film)}>
+  <span class="pbox"><span aria-hidden="true" dir="auto">{title}</span>{film.poster && <img src={film.poster} alt="" width="342" height="513" loading="lazy" decoding="async" />}</span>
+  <p class="date">{day(opens(film), lang)}{later && <> {t(lang, "or", "أو")} {day(later, lang)}</>}</p>
+  <h3><bdi>{title}</bdi></h3>
+  <p class="note">{knownCountry(film.country) && <Country code={film.country} lang={lang} />}</p>
+  <p class="note">{facts}</p>
+  {chains && <p class="note">{names}</p>}
+  {film.trailer && <a class="link note" href={film.trailer} rel="noopener" data-trailer={film.id} aria-label={`${t(lang, "Trailer", "الإعلان")}: ${title}`}>{t(lang, "Trailer", "الإعلان")}</a>}
+</li>
+<style>
+  .film { min-inline-size: 0 }
+  .pbox { border-radius: 6px; font-size: 14px; margin-block-end: 8px }
+  h3 { font-size: 14px; font-weight: 600; line-height: 1.3 }
+  .date { font-size: var(--label); font-weight: 600; color: var(--last) }
+  .link { display: inline-block; padding-block: 4px }
+</style>

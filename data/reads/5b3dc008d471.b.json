@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "514a90357e126f07f06f49c67e624f5e3ba21e97fb4554d6a39ff0aa016e3f3d",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "3.5 مليون",
+        "cum_tickets": "87.6 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Speak No Evil",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.3 مليون",
+        "week_tickets": "32.3 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "18.4 مليون",
+        "cum_tickets": "399.6 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "X مراتي",
+        "unsure": [],
+        "week_in_release": 9,
+        "week_revenue": "1.1 مليون",
+        "week_tickets": "30.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "801.8 ألف",
+        "cum_tickets": "15.5 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "The Wild Robot",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "801.8 ألف",
+        "week_tickets": "15.5 ألف"
+      },
+      {
+        "country": "FR",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "41.6 ألف",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Weekend In Taipei",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "775.5 ألف",
+        "week_tickets": "21.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "718.7 ألف",
+        "cum_tickets": "15.4 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "Never Let Go",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "658.4 ألف",
+        "week_tickets": "12.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "43.8 ألف",
+        "rank": 6,
+        "rating": "PG12",
+        "title": "Transformers One",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "629.1 ألف",
+        "week_tickets": "20.9 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "387.5 ألف",
+        "cum_tickets": "8.3 ألف",
+        "rank": 7,
+        "rating": "R15",
+        "title": "Bagman",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "387.5 ألف",
+        "week_tickets": "8.3 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "375.7 ألف",
+        "cum_tickets": "6.4 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "عاشق",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "375.7 ألف",
+        "week_tickets": "6.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "16.5 مليون",
+        "cum_tickets": "397.4 ألف",
+        "rank": 9,
+        "rating": "PG",
+        "title": "Despicable Me 4",
+        "unsure": [],
+        "week_in_release": 13,
+        "week_revenue": "333.7 ألف",
+        "week_tickets": "13.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "28.9 مليون",
+        "cum_tickets": "693.5 ألف",
+        "rank": 10,
+        "rating": "PG",
+        "title": "Inside Out 2",
+        "unsure": [],
+        "week_in_release": 16,
+        "week_revenue": "322.2 ألف",
+        "week_tickets": "12.7 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(22-28) 2024",
+      "films_screened": "58",
+      "revenue": "10.8 مليون",
+      "tickets": "304.7 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من سبتمبر"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "5b3dc008d4719a26747ac07736f716ffbed651fb2aeb2aedd69628bf919a8f56"
+}

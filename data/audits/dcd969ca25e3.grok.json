@@ -1,0 +1,138 @@
+{
+  "auditor": "grok",
+  "model": "grok-4.7",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "4.1 مليون",
+        "cum_tickets": "67.2 ألف",
+        "rank": 1,
+        "rating": "",
+        "title": "Furiosa: A Mad Max Saga",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.1 مليون",
+        "week_tickets": "37.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "21.5 مليون",
+        "cum_tickets": "431.7 ألف",
+        "rank": 2,
+        "rating": "",
+        "title": "اللحظات اللذيذة",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.0 مليون",
+        "week_tickets": "21.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.8 مليون",
+        "cum_tickets": "41.4 ألف",
+        "rank": 3,
+        "rating": "",
+        "title": "The Garfield Movie",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "951.7 ألف",
+        "week_tickets": "23.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.9 مليون",
+        "cum_tickets": "136.5 ألف",
+        "rank": 4,
+        "rating": "",
+        "title": "Kingdom Of The Planet Of The Apes",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "869.3 ألف",
+        "week_tickets": "18.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "824.7 ألف",
+        "cum_tickets": "17.6 ألف",
+        "rank": 5,
+        "rating": "",
+        "title": "Tarot: The Death Card",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "824.7 ألف",
+        "week_tickets": "17.6 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "761.2 ألف",
+        "cum_tickets": "14.8 ألف",
+        "rank": 6,
+        "rating": "",
+        "title": "تاني تاني",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "761.2 ألف",
+        "week_tickets": "14.8 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "23.2 مليون",
+        "cum_tickets": "543.1 ألف",
+        "rank": 7,
+        "rating": "",
+        "title": "شباب البومب",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "692.3 ألف",
+        "week_tickets": "18.6 ألف"
+      },
+      {
+        "country": "JP",
+        "cum_revenue": "532.0 ألف",
+        "cum_tickets": "12.4 ألف",
+        "rank": 8,
+        "rating": "",
+        "title": "Detective Conan",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "532.0 ألف",
+        "week_tickets": "12.4 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "1.4 مليون",
+        "cum_tickets": "34.7 ألف",
+        "rank": 9,
+        "rating": "",
+        "title": "Turbo",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "517.9 ألف",
+        "week_tickets": "13.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.9 مليون",
+        "cum_tickets": "120.0 ألف",
+        "rank": 10,
+        "rating": "",
+        "title": "The Fall Guy",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "513.7 ألف",
+        "week_tickets": "9.1 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(26 مايو - 1 يونيو) 2024",
+      "films_screened": "51",
+      "revenue": "12.1 مليون",
+      "tickets": "261.9 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الخامس من مايو"
+    }
+  },
+  "source": "dcd969ca25e31b67d356616dac6117a4be84bb7cc403f0b8abc458008f53d0e8",
+  "taken": "2026-12-07"
+}

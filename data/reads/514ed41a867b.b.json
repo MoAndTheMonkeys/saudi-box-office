@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "5e8144476aeba8e3a05a22c642fc7138b597e5fadd751b706fd6da0c880fca48",
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "JP",
+        "cum_revenue": "14.5 مليون",
+        "cum_tickets": "271.5 ألف",
+        "rank": 1,
+        "rating": "R15",
+        "title": "Demon Slayer: Kimetsu No Yaiba",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "5.2 مليون",
+        "week_tickets": "102.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "8.6 مليون",
+        "cum_tickets": "160.4 ألف",
+        "rank": 2,
+        "rating": "R18",
+        "title": "The Conjuring: Last Rites",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "4.0 مليون",
+        "week_tickets": "76.7 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.3 مليون",
+        "cum_tickets": "47.8 ألف",
+        "rank": 3,
+        "rating": "R15",
+        "title": "ماما وبابا",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.4 مليون",
+        "week_tickets": "27.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "816.9 ألف",
+        "cum_tickets": "13.1 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "A Big Bold Beautiful Journey",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "816.9 ألف",
+        "week_tickets": "13.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "559.8 ألف",
+        "cum_tickets": "10.8 ألف",
+        "rank": 5,
+        "rating": "R18",
+        "title": "The Long Walk",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "559.8 ألف",
+        "week_tickets": "10.8 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "5.0 مليون",
+        "cum_tickets": "111.8 ألف",
+        "rank": 6,
+        "rating": "R15",
+        "title": "درويش",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "425.4 ألف",
+        "week_tickets": "8.0 ألف"
+      },
+      {
+        "country": "AU",
+        "cum_revenue": "303.2 ألف",
+        "cum_tickets": "6.1 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Beast Of War",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "303.2 ألف",
+        "week_tickets": "6.1 ألف"
+      },
+      {
+        "country": "CN",
+        "cum_revenue": "246.6 ألف",
+        "cum_tickets": "5.6 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "The Shadow's Edge",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "246.6 ألف",
+        "week_tickets": "5.6 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "2.0 مليون",
+        "cum_tickets": "56.4 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "القيد",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "229.7 ألف",
+        "week_tickets": "7.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "19.3 مليون",
+        "cum_tickets": "390.0 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Weapons",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "225.0 ألف",
+        "week_tickets": "5.2 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(14 - 20) 2025",
+      "films_screened": "60",
+      "revenue": "15.7 مليون",
+      "tickets": "328.2 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثالث من سبتمبر"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "514ed41a867bdbb756982dd27b0dbce0564e4e7f97d36162aab612256231bb2f"
+}

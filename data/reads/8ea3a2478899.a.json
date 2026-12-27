@@ -1,0 +1,144 @@
+{
+  "complete": true,
+  "crop_sha256": "482d233971cb53834b06f8eec79381a540087f560b69509a21e9e9b7489033ca",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "9.0 مليون",
+        "cum_tickets": "184.0 ألف",
+        "rank": 1,
+        "rating": "PG12",
+        "title": "الزرفة",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "9.0 مليون",
+        "week_tickets": "184.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "13.5 مليون",
+        "cum_tickets": "219.0 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "F1 The Movie",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "8.4 مليون",
+        "week_tickets": "138.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "14.7 مليون",
+        "cum_tickets": "311.8 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Dangerous Animals",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "2.9 مليون",
+        "week_tickets": "61.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.6 مليون",
+        "cum_tickets": "47.8 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "Jurassic World Rebirth",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.6 مليون",
+        "week_tickets": "47.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "32.9 مليون",
+        "cum_tickets": "737.0 ألف",
+        "rank": 5,
+        "rating": "PG",
+        "title": "Lilo & Stitch",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "41.5 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.9 مليون",
+        "cum_tickets": "158.9 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "28 Years Later",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.7 مليون",
+        "week_tickets": "36.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "14.7 مليون",
+        "cum_tickets": "303.5 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Ballerina",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "1.0 مليون",
+        "week_tickets": "23.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.3 مليون",
+        "cum_tickets": "26.9 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Fight Or Flight",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "575.9 ألف",
+        "week_tickets": "12.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "20.5 ألف",
+        "cum_tickets": "403.5 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "ريستارت",
+        "unsure": [
+          "cum_revenue"
+        ],
+        "week_in_release": 6,
+        "week_revenue": "548.5 ألف",
+        "week_tickets": "12.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "6.4 مليون",
+        "cum_tickets": "129.0 ألف",
+        "rank": 10,
+        "rating": "PG12",
+        "title": "How To Train Your Dragon",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "509.2 ألف",
+        "week_tickets": "12.3 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(29-05) 2025",
+      "films_screened": "46",
+      "revenue": "31.7 مليون",
+      "tickets": "635.3 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الأول من يوليو"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "8ea3a24788994894c20893de9579c35e2567686f28aeaf7ce9e65b17405dcc8b"
+}

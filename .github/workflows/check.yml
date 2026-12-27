@@ -1,0 +1,89 @@
+# The same check an agent runs before a commit: python3 check.py (its steps are in check.toml).
+# It runs offline: no model, no Commission site and no key.
+# A pull request's run is split over jobs so the wait is short; .github/scripts/parts.py names them. One that changes
+# nothing the site step reads runs the fast steps alone. One that does also runs the site step in three jobs at once,
+# each opening a third of the browser tests. A push to main runs the whole check in one job.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  # A newer push to a PR replaces its older run. A push to main has a group of its own, so no newer push can
+  # cancel or replace it: the merge gate compares each push with the commit before it, and a skipped run would
+  # leave a push unchecked (GitHub replaces a pending run in a shared group even without cancel-in-progress).
+  group: check-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+jobs:
+  parts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      parts: ${{ steps.parts.outputs.parts }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # a pull request's changed files are read against its target branch
+      - id: parts
+        run: python3 .github/scripts/parts.py "$GITHUB_EVENT_NAME" "$GITHUB_BASE_REF" | tee -a "$GITHUB_OUTPUT"
+  check:
+    needs: parts
+    name: check (${{ matrix.name }})
+    strategy:
+      fail-fast: false  # every part reports, so one push shows all that is red
+      matrix:
+        include: ${{ fromJSON(needs.parts.outputs.parts) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      UV_LOCKED: "1"  # pipeline/uv.lock must already match pipeline/pyproject.toml
+      # The merge gate's base: the PR's target branch, or on main the commit before this push
+      # (the push that creates main has none, and is compared with itself).
+      SBO_GATE_BASE: ${{ (github.event_name == 'pull_request' && format('origin/{0}', github.base_ref)) || (github.event.created && github.sha) || github.event.before }}
+      SBO_TEST_SHARD: ${{ matrix.shard }}  # this job's share of the browser tests (check.toml, step site); empty for all of them
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # the gate reads the reports at its base commit
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: pipeline/.python-version  # the python3 of check.py, which uv does not run
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2 (setup-uv has no moving v10 tag)
+        with:
+          python-version: "3.14"  # pipeline/.python-version: the Python the live pipeline runs on
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24  # what the live site is built and deployed with
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+      - name: The site's packages
+        working-directory: site
+        run: pnpm install --frozen-lockfile
+      - name: The three browsers the site's tests open
+        if: matrix.browsers
+        working-directory: site
+        run: pnpm exec playwright install --with-deps chromium webkit firefox
+      - name: The share cards already drawn (each kept under the hash of its page, so only a changed card is drawn again)
+        if: matrix.browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: site/.cards-cache
+          key: cards-${{ hashFiles('site/src/**', 'site/public/**', 'data/**') }}
+          restore-keys: cards-
+      - run: python3 check.py ${{ matrix.args }} -v  # a failed step in full: without -v, check.py prints only its last 40 lines
+  passed:
+    # The one name branch protection can require: the jobs above differ from one pull request to the next.
+    name: check
+    needs: [parts, check]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.parts.result }} ${{ needs.check.result }}" = "success success"

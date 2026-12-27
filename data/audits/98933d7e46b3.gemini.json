@@ -1,0 +1,138 @@
+{
+  "auditor": "gemini",
+  "model": "gemini-4-neon",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "9.1 مليون",
+        "cum_tickets": "152.9 ألف",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Joker: Folie A Deux",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "3.0 مليون",
+        "week_tickets": "52.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.0 مليون",
+        "cum_tickets": "87.2 ألف",
+        "rank": 2,
+        "rating": "PG",
+        "title": "The Wild Robot",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "2.2 مليون",
+        "week_tickets": "49.5 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "993.4 ألف",
+        "cum_tickets": "18.5 ألف",
+        "rank": 3,
+        "rating": "R18",
+        "title": "بنسيون دلال",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "993.4 ألف",
+        "week_tickets": "18.5 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "755.4 ألف",
+        "cum_tickets": "18.3 ألف",
+        "rank": 4,
+        "rating": "R15",
+        "title": "Vettaiyan",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "755.4 ألف",
+        "week_tickets": "18.3 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "19.8 مليون",
+        "cum_tickets": "429.5 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "X مراتي",
+        "unsure": [],
+        "week_in_release": 11,
+        "week_revenue": "637.1 ألف",
+        "week_tickets": "14.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.9 مليون",
+        "cum_tickets": "114.3 ألف",
+        "rank": 6,
+        "rating": "R18",
+        "title": "Speak No Evil",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "608.7 ألف",
+        "week_tickets": "12.1 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.7 مليون",
+        "cum_tickets": "36.9 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "Never Let Go",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "363.5 ألف",
+        "week_tickets": "8.0 ألف"
+      },
+      {
+        "country": "GB",
+        "cum_revenue": "268.4 ألف",
+        "cum_tickets": "6.0 ألف",
+        "rank": 8,
+        "rating": "R15",
+        "title": "Daddy's Head",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "268.4 ألف",
+        "week_tickets": "6.0 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "235.0 ألف",
+        "cum_tickets": "4.4 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "Hellboy: The Crooked Man",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "235.0 ألف",
+        "week_tickets": "4.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "409.4 ألف",
+        "cum_tickets": "9.6 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "Blue Light",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "186.9 ألف",
+        "week_tickets": "4.5 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(6-12) 2024",
+      "films_screened": "52",
+      "revenue": "10.7 مليون",
+      "tickets": "222.6 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الثاني من أكتوبر"
+    }
+  },
+  "source": "98933d7e46b3118db87ddbf7464ab4dcdb748ddc182c6df2a89535dd56f15993",
+  "taken": "2026-12-07"
+}

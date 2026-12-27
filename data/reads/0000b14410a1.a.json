@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "13c8db1c217c2b2cc2b60a5064c271e556c6654763d83fa1ac6618b615d8571d",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "EG",
+        "cum_revenue": "3.3M",
+        "cum_tickets": "59.6K",
+        "rank": 1,
+        "rating": "PG15",
+        "title": "Matloub aeleyain",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.3M",
+        "week_tickets": "59.6K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.5M",
+        "cum_tickets": "75.2K",
+        "rank": 2,
+        "rating": "R18",
+        "title": "Verity",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.9M",
+        "week_tickets": "48.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "16.9M",
+        "cum_tickets": "335.2K",
+        "rank": 3,
+        "rating": "R18",
+        "title": "Resident Evil",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "2M",
+        "week_tickets": "41.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2M",
+        "cum_tickets": "38.7K",
+        "rank": 4,
+        "rating": "R18",
+        "title": "Other Mommy",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2M",
+        "week_tickets": "38.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "7.6M",
+        "cum_tickets": "147K",
+        "rank": 5,
+        "rating": "PG15",
+        "title": "Heart Of The Beast",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "1.8M",
+        "week_tickets": "34.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3M",
+        "cum_tickets": "44.9K",
+        "rank": 6,
+        "rating": "R15",
+        "title": "Digger",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "1.2M",
+        "week_tickets": "19K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "8.4M",
+        "cum_tickets": "157.1K",
+        "rank": 7,
+        "rating": "R15",
+        "title": "Red Flag",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "520.8K",
+        "week_tickets": "10.4K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "789.1K",
+        "cum_tickets": "20.9K",
+        "rank": 8,
+        "rating": "PG12",
+        "title": "Drishyam: The Conclusion",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "365.4K",
+        "week_tickets": "9.9K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.3M",
+        "cum_tickets": "57.8K",
+        "rank": 9,
+        "rating": "PG12",
+        "title": "Avengers Endgame: Encore",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "313.5K",
+        "week_tickets": "6.2K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "79.4M",
+        "cum_tickets": "1.4M",
+        "rank": 10,
+        "rating": "R15",
+        "title": "The Odyssey",
+        "unsure": [],
+        "week_in_release": 13,
+        "week_revenue": "306.9K",
+        "week_tickets": "5.5K"
+      }
+    ],
+    "header": {
+      "date_range": "4–10 2026",
+      "films_screened": "58",
+      "revenue": "16.2M",
+      "tickets": "313.2K",
+      "unsure": [],
+      "week_label": "First Week of October"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "0000b14410a1d5e64d3527cdc78851028519f36972e6258fba3cab38253ad45d"
+}

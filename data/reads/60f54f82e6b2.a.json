@@ -1,0 +1,142 @@
+{
+  "complete": true,
+  "crop_sha256": "d6679867681eced047ddc6c899f980ecf4c00fde56058484632da6530319c7e4",
+  "model": "claude-opus-5-5",
+  "prep": "cards",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "US",
+        "cum_revenue": "65.5 مليون",
+        "cum_tickets": "1.2 مليون",
+        "rank": 1,
+        "rating": "R18",
+        "title": "Bad Boys: Ride Or Die",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "11.4 مليون",
+        "week_tickets": "232.4 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "21.9 مليون",
+        "cum_tickets": "457.5 ألف",
+        "rank": 2,
+        "rating": "R15",
+        "title": "ولاد رزق 3",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "8.6 مليون",
+        "week_tickets": "181.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "15.7 مليون",
+        "cum_tickets": "354.5 ألف",
+        "rank": 3,
+        "rating": "PG",
+        "title": "Inside Out 2",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "5.7 مليون",
+        "week_tickets": "133.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "4.6 مليون",
+        "cum_tickets": "79.9 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "A Quiet Place: Day One",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "4.6 مليون",
+        "week_tickets": "79.9 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "1.4 مليون",
+        "cum_tickets": "30.8 ألف",
+        "rank": 5,
+        "rating": "PG",
+        "title": "نورة",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "818.2 ألف",
+        "week_tickets": "18.5 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "620.4 ألف",
+        "cum_tickets": "13.9 ألف",
+        "rank": 6,
+        "rating": "PG15",
+        "title": "Kalki 2898 AD",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "620.4 ألف",
+        "week_tickets": "13.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "2.9 مليون",
+        "cum_tickets": "62.8 ألف",
+        "rank": 7,
+        "rating": "R18",
+        "title": "اللعب مع العيال",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "573.8 ألف",
+        "week_tickets": "13.4 ألف"
+      },
+      {
+        "country": "SA",
+        "cum_revenue": "25.6 مليون",
+        "cum_tickets": "606.4 ألف",
+        "rank": 8,
+        "rating": "PG12",
+        "title": "شباب البومب",
+        "unsure": [],
+        "week_in_release": 12,
+        "week_revenue": "566.2 ألف",
+        "week_tickets": "14.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "1.6 مليون",
+        "cum_tickets": "36.5 ألف",
+        "rank": 9,
+        "rating": "R18",
+        "title": "The Strangers: Chapter 1",
+        "unsure": [],
+        "week_in_release": 3,
+        "week_revenue": "321.7 ألف",
+        "week_tickets": "7.8 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "647.2 ألف",
+        "cum_tickets": "12.8 ألف",
+        "rank": 10,
+        "rating": "R18",
+        "title": "The Bikeriders",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "247.9 ألف",
+        "week_tickets": "5.3 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(23-29) 2024",
+      "films_screened": "47",
+      "revenue": "34.5 مليون",
+      "tickets": "727.8 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من يونيو"
+    }
+  },
+  "role": "a",
+  "served_by": "claude-opus-5-5",
+  "source": "60f54f82e6b22a188dd7088b87625ada64ec274ff3bbc07e4c8ba11c6df1a573"
+}

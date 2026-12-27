@@ -1,0 +1,16 @@
+---
+// The SBO wordmark: S and B in the text colour, the O a film gate whose two halves meet on the 45° of the S.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+const o = "M0 58V33C0 11.5 11.5 0 34 0H66C88.5 0 100 11.5 100 32L76 56V36Q76 29 69 29H34Q29 29 25.5 32.5ZM21.65 9.25h6.7q2.4 0 2.4 2.4v5.7q0 2.4 -2.4 2.4h-6.7q-2.4 0 -2.4 -2.4v-5.7q0 -2.4 2.4 -2.4ZM46.65 9.25h6.7q2.4 0 2.4 2.4v5.7q0 2.4 -2.4 2.4h-6.7q-2.4 0 -2.4 -2.4v-5.7q0 -2.4 2.4 -2.4ZM71.65 9.25h6.7q2.4 0 2.4 2.4v5.7q0 2.4 -2.4 2.4h-6.7q-2.4 0 -2.4 -2.4v-5.7q0 -2.4 2.4 -2.4Z";
+---
+<svg class:list={["logo", cls]} viewBox="0 0 282 100" role="img" aria-label="SBO" lang="en">
+  <g fill="currentColor" fill-rule="evenodd">
+    <path d="M85 2L63 24H35.5C29.6 24 26.5 26.2 26.5 30.3C26.5 34.1 29 36 35.4 37.2L55.8 41C75 44.6 85 53.8 85 69.5C85 88.1 71.1 98 49 98H0L22 76H49.5C55.4 76 58.5 73.8 58.5 69.7C58.5 65.9 56 64 49.6 62.8L29.2 59C10 55.4 0 46.2 0 30.5C0 11.9 13.9 2 36 2Z" />
+    <path transform="translate(92 0)" d="M0 2H47C68.7 2 80.5 11.3 80.5 27C80.5 37.3 74.6 44.9 65.4 48.1C76.6 50.8 83 58.6 83 70.3C83 88.4 70.4 98 48.5 98H0ZM26 22V40H43.5C50.7 40 54.5 36.8 54.5 31C54.5 25.2 50.7 22 43.5 22ZM26 59V78H45C52.6 78 56.7 74.7 56.7 68.5C56.7 62.3 52.6 59 45 59Z" />
+  </g>
+  <g transform="translate(182 0)" fill-rule="evenodd" style="fill:var(--accent,#3bd288)">
+    <path d={o} />
+    <path transform="rotate(180 50 50)" d={o} />
+  </g>
+</svg>
