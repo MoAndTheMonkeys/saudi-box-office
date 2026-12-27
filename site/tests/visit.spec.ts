@@ -57,6 +57,7 @@ for (const lang of LANGS)
     });
 
     test("each mark, and each change without a percentage, opens its reason, whole, inside the screen", ALL, async ({ page }) => {
+      test.setTimeout(90_000); // every mark of four pages, one by one, on a machine that may be busy
       for (const [path, size] of [
         [markedWeek, DESKTOP],
         [markedWeek, SMALL],
