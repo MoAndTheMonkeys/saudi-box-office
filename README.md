@@ -1,58 +1,30 @@
-# Saudi Box Office
+<p align="center"><img src="site/public/apple-touch-icon.png" width="96" alt=""></p>
+<h1 align="center">Saudi Box Office</h1>
+<p align="center"><b>See who took the week.</b><br>
+Which films Saudi Arabia went to see, and what they made. Free, in English and Arabic.</p>
+<p align="center"><a href="https://sbo.moandthemonkeys.com/en/"><b>Open the site</b></a> &nbsp;·&nbsp; <a href="https://sbo.moandthemonkeys.com/ar/">بالعربية</a> &nbsp;·&nbsp; <a href="https://sbo.moandthemonkeys.com/en/faq/#download">Download the data</a> &nbsp;·&nbsp; <a href="docs/DETAILS.md">Full details</a></p>
 
-The code and data behind **[sbo.moandthemonkeys.com](https://sbo.moandthemonkeys.com)**, a free site in Arabic and English that turns the Saudi Film Commission's weekly box office reports into figures and charts you can search, compare and trace back to the report they came from.
+VIDEO
 
-SBO is independent. It is not run or endorsed by the Saudi Film Commission.
+## Highlights
 
-## How a figure gets to the site
+- **The week on one page.** Takings, tickets and the top 10. Saudi films are in green.
+- **A film's whole run.** 7 Dogs: three weeks at number one, and back in the top 10 in week 16.
+- **Films side by side.** By week five of their runs, The Odyssey had passed Spider-Man: Brand New Day.
+- **Back to May 2024.** 358 films from 123 weekly reports.
+- **Read three times.** Three AI models read every report separately, and code compares them.
+- **Doubt is shown.** A number that doesn't add up gets a red mark, with the reason.
 
-1. A timer looks at the Commission's two box office pages every 20 minutes and downloads each new report image.
-2. Two AI models from two companies transcribe the image separately. A third transcribes it without seeing their answers.
-3. Plain code compares the transcriptions, checks the arithmetic within the report and against the weeks before it ([the rules](docs/rules.md)), and flags what does not fit.
-4. A reviewer looks at each flag and records a decision with its reason. What stays in doubt is published with a red mark.
-5. The whole check runs, the site is built and deployed, and the live files are compared with the tested ones.
-
-Every transcription, decision and correction is in `data/`, so anyone can replay a figure: `cd pipeline && uv run python -m sbo reconcile --check` rebuilds every report from them.
-
-| Folder or file | What it holds |
+| The whole market | One film's run |
 |---|---|
-| `pipeline/` | The steps above, in Python: `uv run python -m sbo --help` from this folder |
-| `data/` | The dataset: sources, transcriptions, decisions, and the reports and films the site reads |
-| `site/` | The Astro site and its tests |
-| `ops/` | The timers, their installer and the settings one installation needs |
-| `docs/` | The [rules](docs/rules.md), the [runbook](docs/weekly-run.md) of the unattended run, and the lasting [decisions](docs/adr) |
-| `GLOSSARY.md` | The words the project uses, in both languages |
-| `.claude/skills/verify-sbo/` | A driver that builds the site and opens it in real browsers |
+| ![Weekly takings in Saudi cinemas in 2024, 2025 and 2026, as three lines](docs/images/market.png) | ![7 Dogs week by week: takings, rank, change and tickets](docs/images/run.png) |
 
-## Run it
+## Good to know
 
-You need Python 3.11 or newer, [uv](https://docs.astral.sh/uv/), Node 24, pnpm 12 and Google Chrome, on Linux or macOS.
+- **Top 10 only.** The Saudi Film Commission's reports stop there, and some weeks have no report.
+- **Independent.** The Commission does not run or endorse SBO.
+- **A figure looks wrong?** [Open an issue](https://github.com/MoAndTheMonkeys/saudi-box-office/issues) or write to moandthemonkeys@gmail.com.
 
-```sh
-cd pipeline && uv sync
-cd ../site && pnpm install && pnpm exec playwright install chromium webkit firefox
-cd .. && python3 check.py --fast       # everything but the site's build and browser tests
-python3 check.py                       # everything, as the project's own checks run it
-cd site && pnpm build && node scripts/serve.mjs 4321
-```
+---
 
-No key is needed for any of that. The Commission's report images are not in the repository ([ADR 0003](docs/adr/0003-source-images-stay-private-and-out-of-git.md)), and neither are the posters cut or copied from elsewhere: a site you build shows a title card in place of most posters.
-
-Running the pipeline on new reports needs your own keys and machine: `docs/weekly-run.md`, "Installation".
-
-## Help
-
-- **A figure looks wrong:** open an issue with the week and the film, or write to moandthemonkeys@gmail.com. Every change to a published figure is logged.
-- **A change to the code:** open a pull request. `python3 check.py` must pass. A figure changes only through a decision with its reason, never by editing a file in `data/reports/`.
-- **A security problem:** see [SECURITY.md](SECURITY.md).
-
-## Licence
-
-The code is under the [MIT licence](LICENSE). It does not cover:
-
-- **The figures.** They are the Saudi Film Commission's, transcribed. SBO offers its transcription under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **English titles from [elCinema.com](https://elcinema.com)** (`title_sources` in `data/decisions.json` names each one): non-commercial use only, with full credit to elCinema.com.
-- **The films to come** (`data/upcoming.json`): their dates, running times and ratings are from the public listings of Muvi and Empire cinemas, and are theirs.
-- **TMDB.** `data/` holds links to posters and film numbers from TMDB, under [TMDB's terms](https://www.themoviedb.org/api-terms-of-use). This project uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. The TMDB logo is TMDB's.
-- **The SBO name and logo**, and "Mo and the Monkeys". Please give a site of your own a name of its own.
-- **Film titles, posters and trailers**, which belong to their owners.
+<sub>Made by [Mo and the Monkeys](https://github.com/MoAndTheMonkeys) · [Run it yourself](docs/DETAILS.md#run-it) · [Security](SECURITY.md) · Code: [MIT](LICENSE). Figures and titles: [their own terms](docs/DETAILS.md#licence)<br>Figures to 19 December 2026. Music: Sascha Ende, [ende.app](https://ende.app), CC BY 4.0.</sub>
