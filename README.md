@@ -4,7 +4,7 @@
 What cinemas in Saudi Arabia made, and which films people went to see. Free, in English and Arabic.</p>
 <p align="center"><a href="https://sbo.moandthemonkeys.com/en/"><b>Open the site</b></a> &nbsp;·&nbsp; <a href="https://sbo.moandthemonkeys.com/ar/">بالعربية</a> &nbsp;·&nbsp; <a href="https://sbo.moandthemonkeys.com/en/faq/#download">Download the data</a> &nbsp;·&nbsp; <a href="docs/DETAILS.md">Full details</a></p>
 
-VIDEO
+https://github.com/user-attachments/assets/fd0d5fc8-614a-4ca7-a5ae-a3458825e864
 
 ## Highlights
 
