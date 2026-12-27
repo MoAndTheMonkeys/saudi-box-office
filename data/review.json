@@ -2,6 +2,66 @@
   "held": [],
   "open": [
     {
+      "kind": "value",
+      "message": "published as 25100000; a new reading is in doubt: the reads disagree or cannot be converted",
+      "path": "revenue",
+      "readings": {
+        "50be971dc346.a": "25.1 مليون",
+        "50be971dc346.b": "25.1 مليون",
+        "f42efd6c8b3c.a": "25.6M",
+        "f42efd6c8b3c.b": "25.6M"
+      },
+      "report": "2026-12-26"
+    },
+    {
+      "kind": "value",
+      "message": "published as 523800; a new reading is in doubt: the reads disagree or cannot be converted",
+      "path": "tickets",
+      "readings": {
+        "50be971dc346.a": "523.8 ألف",
+        "50be971dc346.b": "523.8 ألف",
+        "f42efd6c8b3c.a": "536.3K",
+        "f42efd6c8b3c.b": "536.3K"
+      },
+      "report": "2026-12-26"
+    },
+    {
+      "kind": "value",
+      "message": "published as 7800000; a new reading is in doubt: the review was made on other evidence",
+      "path": "entries/1/week_revenue",
+      "readings": {
+        "50be971dc346.a": "7.8 مليون",
+        "50be971dc346.b": "7.8 مليون",
+        "f42efd6c8b3c.a": "8.2M",
+        "f42efd6c8b3c.b": "8.2M"
+      },
+      "report": "2026-12-26"
+    },
+    {
+      "kind": "value",
+      "message": "published as 178800; a new reading is in doubt: the review was made on other evidence",
+      "path": "entries/1/week_tickets",
+      "readings": {
+        "50be971dc346.a": "178.8 ألف",
+        "50be971dc346.b": "178.8 ألف",
+        "f42efd6c8b3c.a": "191.3K",
+        "f42efd6c8b3c.b": "191.3K"
+      },
+      "report": "2026-12-26"
+    },
+    {
+      "kind": "value",
+      "message": "published as 67200000; a new reading is in doubt: the review was made on other evidence",
+      "path": "entries/1/cum_revenue",
+      "readings": {
+        "50be971dc346.a": "67.2 مليون",
+        "50be971dc346.b": "67.2 مليون",
+        "f42efd6c8b3c.a": "67.7M",
+        "f42efd6c8b3c.b": "67.7M"
+      },
+      "report": "2026-12-26"
+    },
+    {
       "kind": "cum_band",
       "message": "5500000 on 2024-05-18 plus 779000 this week, printed total 6000000 (off by -279000)",
       "path": "entries/7/cum_revenue",

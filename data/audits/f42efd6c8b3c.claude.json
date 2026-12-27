@@ -1,0 +1,138 @@
+{
+  "auditor": "claude",
+  "model": "claude-opus-5-6",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "67.7M",
+        "cum_tickets": "1.5M",
+        "rank": 1,
+        "rating": "R15",
+        "title": "The Watchful Eyes",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "8.2M",
+        "week_tickets": "191.3K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "22.4M",
+        "cum_tickets": "410.6K",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "Avengers: Doomsday",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "7.2M",
+        "week_tickets": "133.4K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.2M",
+        "cum_tickets": "61.7K",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "Jumanji: Open World",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.2M",
+        "week_tickets": "61.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.5M",
+        "cum_tickets": "85.3K",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "Dune: Part Three",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.6M",
+        "week_tickets": "40.3K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "2.2M",
+        "cum_tickets": "53.2K",
+        "rank": 5,
+        "rating": "R15",
+        "title": "King",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.2M",
+        "week_tickets": "53.2K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "679.5K",
+        "cum_tickets": "15.9K",
+        "rank": 6,
+        "rating": "PG",
+        "title": "The Angry Birds 3",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "679.5K",
+        "week_tickets": "15.9K"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "39.6M",
+        "cum_tickets": "749.5K",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "Hadoota",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "678.1K",
+        "week_tickets": "15.1K"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "570.9K",
+        "cum_tickets": "16.7K",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Athimanoharam",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "570.9K",
+        "week_tickets": "16.7K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.6M",
+        "cum_tickets": "61.5K",
+        "rank": 9,
+        "rating": "PG12",
+        "title": "Hexed",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "128.1K",
+        "week_tickets": "3.6K"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.4M",
+        "cum_tickets": "81K",
+        "rank": 10,
+        "rating": "PG",
+        "title": "The Cat in the Hat",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "48.1K",
+        "week_tickets": "1.3K"
+      }
+    ],
+    "header": {
+      "date_range": "(20 — 26) 2026",
+      "films_screened": "28",
+      "revenue": "25.6M",
+      "tickets": "536.3K",
+      "unsure": [],
+      "week_label": "Fourth Week of December"
+    }
+  },
+  "source": "f42efd6c8b3cd07473e346504d9133a02ad0c34aef316af24e1b02b9c5062c53",
+  "taken": "2026-12-27"
+}
