@@ -1,7 +1,7 @@
 {
   "complete": true,
-  "crop_sha256": "8906a11675aa588e94ee3d41a89adc5cb85baa7b59fe9c2020fc7d639f733fcb",
-  "crop_version": 1,
+  "crop_sha256": "9c733d47e3cc13feb57e3139c95c189e13a208583b883fddae6f74bd470f6233",
+  "crop_version": 2,
   "model": "claude-opus-5-5",
   "prep": "cards",
   "prompt_version": "v1",
@@ -13,14 +13,8 @@
         "cum_tickets": "1.5 مليون",
         "rank": 1,
         "rating": "R15",
-        "title": "عيون الساهرة",
-        "unsure": [
-          "title",
-          "week_revenue",
-          "week_tickets",
-          "cum_revenue",
-          "cum_tickets"
-        ],
+        "title": "العيون الساهرة",
+        "unsure": [],
         "week_in_release": 4,
         "week_revenue": "7.8 مليون",
         "week_tickets": "178.8 ألف"
@@ -68,13 +62,7 @@
         "rank": 5,
         "rating": "R15",
         "title": "King",
-        "unsure": [
-          "week_in_release",
-          "week_revenue",
-          "week_tickets",
-          "cum_revenue",
-          "cum_tickets"
-        ],
+        "unsure": [],
         "week_in_release": 1,
         "week_revenue": "2.2 مليون",
         "week_tickets": "53.2 ألف"
@@ -86,13 +74,7 @@
         "rank": 6,
         "rating": "PG",
         "title": "The Angry Birds 3",
-        "unsure": [
-          "title",
-          "week_revenue",
-          "week_tickets",
-          "cum_revenue",
-          "cum_tickets"
-        ],
+        "unsure": [],
         "week_in_release": 1,
         "week_revenue": "679.5 ألف",
         "week_tickets": "15.9 ألف"
@@ -128,9 +110,7 @@
         "rank": 9,
         "rating": "PG12",
         "title": "Hexed",
-        "unsure": [
-          "week_revenue"
-        ],
+        "unsure": [],
         "week_in_release": 5,
         "week_revenue": "128.1 ألف",
         "week_tickets": "3.6 ألف"
@@ -142,26 +122,18 @@
         "rank": 10,
         "rating": "PG",
         "title": "The Cat in the Hat",
-        "unsure": [
-          "title",
-          "week_in_release",
-          "week_revenue",
-          "cum_revenue",
-          "cum_tickets"
-        ],
-        "week_in_release": 3,
+        "unsure": [],
+        "week_in_release": 8,
         "week_revenue": "48.1 ألف",
         "week_tickets": "1.3 ألف"
       }
     ],
     "header": {
-      "date_range": "(20 — 26) 2026",
+      "date_range": "20 — 26 ديسمبر 2026",
       "films_screened": "28",
       "revenue": "25.1 مليون",
       "tickets": "523.8 ألف",
-      "unsure": [
-        "date_range"
-      ],
+      "unsure": [],
       "week_label": "الأسبوع الرابع من ديسمبر"
     }
   },

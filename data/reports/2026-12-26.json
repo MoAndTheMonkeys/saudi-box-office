@@ -4,19 +4,7 @@
       "claude"
     ]
   },
-  "checks": [
-    {
-      "message": "read 50be971dc346.a marked ['date_range'] as unsure: 'الأسبوع الرابع من ديسمبر', '(20 — 26) 2026'",
-      "note": "Checked the header on the full Arabic report image: it prints 'الأسبوع الرابع من ديسمبر (20 — 26) 2026', 20 to 26 December 2026, a Sunday-to-Saturday week that follows the report before. Read b and the blind audit read the same dates; read a was unsure of the dash in this week's new layout.",
-      "path": "label",
-      "public": [
-        "The dates match the report: the fourth week of December, 20 to 26 December 2026, the week after the report before. One reading was marked unsure under this week's new layout; it was checked against the full report image.",
-        "التواريخ تطابق التقرير: الأسبوع الرابع من ديسمبر، من 20 إلى 26 ديسمبر 2026، وهو الأسبوع التالي للتقرير السابق. وُضعت علامة شك على إحدى القراءات مع التصميم الجديد لهذا الأسبوع، وتمت مراجعتها على صورة التقرير الكاملة."
-      ],
-      "rule": "dates_unsure",
-      "status": "accepted"
-    }
-  ],
+  "checks": [],
   "end_date": "2026-12-26",
   "entries": [
     {
@@ -30,40 +18,20 @@
       },
       "cum_revenue": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 1 on the full Arabic report image: the card prints 67.2 مليون. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100000,
         "printed": {
           "50be971dc346": "67.2 مليون"
         },
-        "public": [
-          "The total revenue matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "مجموع الإيرادات يطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "67.2 مليون",
-          "50be971dc346.b": "67.2 مليون"
-        },
-        "set": "67.2 مليون",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 67200000
       },
       "cum_tickets": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 1 on the full Arabic report image: the card prints 1.5 مليون. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100000,
         "printed": {
           "50be971dc346": "1.5 مليون"
         },
-        "public": [
-          "The total ticket count matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "مجموع التذاكر يطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "1.5 مليون",
-          "50be971dc346.b": "1.5 مليون"
-        },
-        "set": "1.5 مليون",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 1500000
       },
       "film_id": "the-watchful-eyes",
@@ -79,58 +47,28 @@
       "run_id": "the-watchful-eyes/1",
       "title": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 1 on the full Arabic report image: the card prints العيون الساهرة, the title this film carried in the three reports before. Read a gave عيون الساهرة because this week's new layout left the card's crop clipped through the first letters; read b and the blind audit read the full title.",
         "printed": {
-          "50be971dc346": "عيون الساهرة"
+          "50be971dc346": "العيون الساهرة"
         },
-        "public": [
-          "The report prints the full title العيون الساهرة, as in the film's earlier weeks. One reading missed its first letters because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "يطبع التقرير العنوان كاملًا «العيون الساهرة» كما في أسابيع الفيلم السابقة. إحدى القراءات أسقطت أول حروفه لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "عيون الساهرة",
-          "50be971dc346.b": "العيون الساهرة"
-        },
-        "set": "العيون الساهرة",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": "العيون الساهرة"
       },
       "week_revenue": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 1 on the full Arabic report image: the card prints 7.8 مليون. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100000,
         "printed": {
           "50be971dc346": "7.8 مليون"
         },
-        "public": [
-          "The week's revenue matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "إيرادات الأسبوع تطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعتها على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "7.8 مليون",
-          "50be971dc346.b": "7.8 مليون"
-        },
-        "set": "7.8 مليون",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 7800000
       },
       "week_tickets": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 1 on the full Arabic report image: the card prints 178.8 ألف. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100,
         "printed": {
           "50be971dc346": "178.8 ألف"
         },
-        "public": [
-          "The week's ticket count matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "تذاكر الأسبوع تطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعتها على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "178.8 ألف",
-          "50be971dc346.b": "178.8 ألف"
-        },
-        "set": "178.8 ألف",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 178800
       },
       "weeks_in_release": {
@@ -372,40 +310,20 @@
       },
       "cum_revenue": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 5 on the full Arabic report image: the card prints 2.2 مليون. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100000,
         "printed": {
           "50be971dc346": "2.2 مليون"
         },
-        "public": [
-          "The total revenue matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "مجموع الإيرادات يطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "2.2 مليون",
-          "50be971dc346.b": "2.2 مليون"
-        },
-        "set": "2.2 مليون",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 2200000
       },
       "cum_tickets": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 5 on the full Arabic report image: the card prints 53.2 ألف. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100,
         "printed": {
           "50be971dc346": "53.2 ألف"
         },
-        "public": [
-          "The total ticket count matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "مجموع التذاكر يطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "53.2 ألف",
-          "50be971dc346.b": "53.2 ألف"
-        },
-        "set": "53.2 ألف",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 53200
       },
       "film_id": "king",
@@ -429,58 +347,28 @@
       },
       "week_revenue": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 5 on the full Arabic report image: the card prints 2.2 مليون. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100000,
         "printed": {
           "50be971dc346": "2.2 مليون"
         },
-        "public": [
-          "The week's revenue matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "إيرادات الأسبوع تطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعتها على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "2.2 مليون",
-          "50be971dc346.b": "2.2 مليون"
-        },
-        "set": "2.2 مليون",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 2200000
       },
       "week_tickets": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 5 on the full Arabic report image: the card prints 53.2 ألف. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100,
         "printed": {
           "50be971dc346": "53.2 ألف"
         },
-        "public": [
-          "The week's ticket count matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "تذاكر الأسبوع تطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعتها على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "53.2 ألف",
-          "50be971dc346.b": "53.2 ألف"
-        },
-        "set": "53.2 ألف",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 53200
       },
       "weeks_in_release": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 5 on the full Arabic report image: the card prints 1. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "printed": {
           "50be971dc346": "1"
         },
-        "public": [
-          "The week number matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "رقم الأسبوع يطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "1",
-          "50be971dc346.b": "1"
-        },
-        "set": "1",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 1
       }
     },
@@ -495,40 +383,20 @@
       },
       "cum_revenue": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 6 on the full Arabic report image: the card prints 679.5 ألف. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100,
         "printed": {
           "50be971dc346": "679.5 ألف"
         },
-        "public": [
-          "The total revenue matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "مجموع الإيرادات يطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "679.5 ألف",
-          "50be971dc346.b": "679.5 ألف"
-        },
-        "set": "679.5 ألف",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 679500
       },
       "cum_tickets": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 6 on the full Arabic report image: the card prints 15.9 ألف. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100,
         "printed": {
           "50be971dc346": "15.9 ألف"
         },
-        "public": [
-          "The total ticket count matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "مجموع التذاكر يطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "15.9 ألف",
-          "50be971dc346.b": "15.9 ألف"
-        },
-        "set": "15.9 ألف",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 15900
       },
       "film_id": "the-angry-birds-3",
@@ -544,58 +412,28 @@
       "run_id": "the-angry-birds-3/1",
       "title": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 6 on the full Arabic report image: the card prints The Angry Birds 3. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "printed": {
           "50be971dc346": "The Angry Birds 3"
         },
-        "public": [
-          "The title matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "العنوان يطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "The Angry Birds 3",
-          "50be971dc346.b": "The Angry Birds 3"
-        },
-        "set": "The Angry Birds 3",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": "The Angry Birds 3"
       },
       "week_revenue": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 6 on the full Arabic report image: the card prints 679.5 ألف. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100,
         "printed": {
           "50be971dc346": "679.5 ألف"
         },
-        "public": [
-          "The week's revenue matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "إيرادات الأسبوع تطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعتها على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "679.5 ألف",
-          "50be971dc346.b": "679.5 ألف"
-        },
-        "set": "679.5 ألف",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 679500
       },
       "week_tickets": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 6 on the full Arabic report image: the card prints 15.9 ألف. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100,
         "printed": {
           "50be971dc346": "15.9 ألف"
         },
-        "public": [
-          "The week's ticket count matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "تذاكر الأسبوع تطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعتها على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "15.9 ألف",
-          "50be971dc346.b": "15.9 ألف"
-        },
-        "set": "15.9 ألف",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 15900
       },
       "weeks_in_release": {
@@ -801,21 +639,11 @@
       },
       "week_revenue": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 9 on the full Arabic report image: the card prints 128.1 ألف. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100,
         "printed": {
           "50be971dc346": "128.1 ألف"
         },
-        "public": [
-          "The week's revenue matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "إيرادات الأسبوع تطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعتها على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "128.1 ألف",
-          "50be971dc346.b": "128.1 ألف"
-        },
-        "set": "128.1 ألف",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 128100
       },
       "week_tickets": {
@@ -847,40 +675,20 @@
       },
       "cum_revenue": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 10 on the full Arabic report image: the card prints 3.4 مليون. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100000,
         "printed": {
           "50be971dc346": "3.4 مليون"
         },
-        "public": [
-          "The total revenue matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "مجموع الإيرادات يطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "3.4 مليون",
-          "50be971dc346.b": "3.4 مليون"
-        },
-        "set": "3.4 مليون",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 3400000
       },
       "cum_tickets": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 10 on the full Arabic report image: the card prints 81.0 ألف. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100,
         "printed": {
           "50be971dc346": "81.0 ألف"
         },
-        "public": [
-          "The total ticket count matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "مجموع التذاكر يطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "81.0 ألف",
-          "50be971dc346.b": "81.0 ألف"
-        },
-        "set": "81.0 ألف",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 81000
       },
       "film_id": "the-cat-in-the-hat",
@@ -896,39 +704,19 @@
       "run_id": "the-cat-in-the-hat/1",
       "title": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 10 on the full Arabic report image: the card prints The Cat in the Hat. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "printed": {
           "50be971dc346": "The Cat in the Hat"
         },
-        "public": [
-          "The title matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "العنوان يطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "The Cat in the Hat",
-          "50be971dc346.b": "The Cat in the Hat"
-        },
-        "set": "The Cat in the Hat",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": "The Cat in the Hat"
       },
       "week_revenue": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 10 on the full Arabic report image: the card prints 48.1 ألف. Both reads and the blind audit read the same; read a was unsure because this week's new layout left the card's crop out of line with the card.",
         "precision": 100,
         "printed": {
           "50be971dc346": "48.1 ألف"
         },
-        "public": [
-          "The week's revenue matches the report. One reading was marked unsure because the card's cut-out did not line up with this week's new layout; it was checked against the full report image.",
-          "إيرادات الأسبوع تطابق التقرير. وُضعت علامة شك على إحدى القراءات لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع، وتمت مراجعتها على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "48.1 ألف",
-          "50be971dc346.b": "48.1 ألف"
-        },
-        "set": "48.1 ألف",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 48100
       },
       "week_tickets": {
@@ -942,20 +730,10 @@
       },
       "weeks_in_release": {
         "chosen": "50be971dc346",
-        "note": "Checked rank 10 on the full Arabic report image: the card prints week 8, which follows week 7 in the report before. Read a gave 3 because this week's new layout left the card's crop clipped through the digit; read b and the blind audit read 8.",
         "printed": {
-          "50be971dc346": "3"
+          "50be971dc346": "8"
         },
-        "public": [
-          "The report prints week 8, which follows week 7 in the report before. One reading gave 3 because the card's cut-out did not line up with this week's new layout and clipped the digit; it was checked against the full report image.",
-          "يطبع التقرير الأسبوع 8، وهو يتبع الأسبوع 7 في التقرير السابق. إحدى القراءات أعطت 3 لأن قصاصة البطاقة لم تتطابق مع التصميم الجديد لهذا الأسبوع فقطعت الرقم، وتمت مراجعته على صورة التقرير الكاملة."
-        ],
-        "readings": {
-          "50be971dc346.a": "3",
-          "50be971dc346.b": "8"
-        },
-        "set": "8",
-        "status": "reviewed",
+        "status": "confirmed",
         "value": 8
       }
     }

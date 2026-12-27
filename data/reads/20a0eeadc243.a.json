@@ -1,6 +1,7 @@
 {
   "complete": true,
   "crop_sha256": "55f1049cd2bfe323ce19fe0ab2a5eb16ec76d036c01f3a268cbb2650960358dc",
+  "crop_version": 2,
   "model": "claude-opus-5-5",
   "prep": "cards",
   "prompt_version": "v1",

@@ -1,6 +1,7 @@
 {
   "complete": true,
   "crop_sha256": "0e01d6e60b244875c06b14824b0da37e5cd543a8ee67d3c2adca26f767da1810",
+  "crop_version": 2,
   "model": "gpt-6.2-astra",
   "prep": "strips",
   "prompt_version": "v1",

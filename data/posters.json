@@ -285,10 +285,10 @@
   "athimanoharam": {
     "credit": "Saudi Film Commission weekly report",
     "found": "2026-12-27",
-    "height": 345,
+    "height": 349,
     "source": "printed",
     "url": "/posters/athimanoharam.jpg",
-    "width": 230
+    "width": 284
   },
   "avatar-fire-and-ash": {
     "credit": "TMDB",
@@ -301,7 +301,7 @@
   },
   "avengers-doomsday": {
     "credit": "Saudi Film Commission weekly report",
-    "found": "2026-12-26",
+    "found": "2026-12-27",
     "height": 342,
     "source": "printed",
     "url": "/posters/avengers-doomsday.jpg",
@@ -1464,12 +1464,13 @@
     "width": 480
   },
   "jumanji-open-world": {
-    "credit": "Saudi Film Commission weekly report",
+    "credit": "TMDB",
+    "fit": 0.904,
     "found": "2026-12-27",
-    "height": 342,
-    "source": "printed",
-    "url": "/posters/jumanji-open-world.jpg",
-    "width": 228
+    "height": 513,
+    "source": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w342/agaU42Z2oR6gbUBn1a0lchZVK7w.jpg",
+    "width": 342
   },
   "jurassic-world-rebirth": {
     "credit": "TMDB",
@@ -1545,10 +1546,10 @@
   "king": {
     "credit": "Saudi Film Commission weekly report",
     "found": "2026-12-27",
-    "height": 342,
+    "height": 349,
     "source": "printed",
     "url": "/posters/king.jpg",
-    "width": 228
+    "width": 284
   },
   "kingdom-of-the-planet-of-the-apes": {
     "credit": "TMDB",
@@ -2478,12 +2479,13 @@
     "width": 480
   },
   "the-angry-birds-3": {
-    "credit": "Saudi Film Commission weekly report",
+    "credit": "TMDB",
+    "fit": 0.788,
     "found": "2026-12-27",
-    "height": 345,
-    "source": "printed",
-    "url": "/posters/the-angry-birds-3.jpg",
-    "width": 230
+    "height": 513,
+    "source": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w342/glUHFlBtxboDnKG9pd1E6ww8YX5.jpg",
+    "width": 342
   },
   "the-apprentice-the-trump-story": {
     "credit": "elCinema.com",
