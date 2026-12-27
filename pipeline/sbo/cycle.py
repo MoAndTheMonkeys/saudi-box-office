@@ -111,11 +111,11 @@ def extra(step: str, key: str) -> bool:
 
 
 def posterless() -> str:
-    """The films with no poster, the newest report, and where each design prints its posters: when any of them
-    changes, the finder looks again."""
-    seen = store.reports()
-    films = {e["film_id"] for r in seen.values() for e in r["entries"]} - store.data("posters").keys()
-    return store.sha256(store.dumps([sorted(films), max(seen, default=""), repr(LAYOUTS)]).encode())
+    """The films with no poster and the posters with no film, the newest report, what a person decided on posters, and
+    where each design prints them: when any of these changes, the finder looks again."""
+    seen, chosen = store.reports(), store.data("decisions").get("posters", {})
+    films = {e["film_id"] for r in seen.values() for e in r["entries"]} ^ store.data("posters").keys()
+    return store.sha256(store.dumps([sorted(films), max(seen, default=""), chosen, repr(LAYOUTS)]).encode())
 
 
 def coming_week() -> str:
@@ -149,7 +149,7 @@ def restart() -> None:
     """Begin again with the code just pulled: this process still holds the old, and would write data/ its way. The
     lock is let go with the old process image, and what is pending is on disk."""
     print("cycle: new pipeline code, starting again", flush=True)
-    os.execv(sys.executable, [sys.executable, "-m", "sbo.cycle", *sys.argv[1:]])
+    os.execvp("uv", ["uv", "run", "--frozen", "python", "-m", "sbo.cycle", *sys.argv[1:]])
 
 
 def release(state: dict, force: bool = False) -> None:

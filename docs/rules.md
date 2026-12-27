@@ -30,5 +30,6 @@ Revenue divided by tickets, both for the week or both so far. A pair is screened
 ## Publication
 
 - A report is published when it is complete, each of its images has two reads, and an independent model that made neither has transcribed the image.
-- Reports are published oldest first, and nothing new while a source is held.
-- A published value, its precision, its film and its run change only through an entry under `corrections` in `data/decisions.json`, with the old value, the new one, the date and the reason. `data/corrections.json` is the log the site shows.
+- A published report stands as it was published while a new image of it (another edition, a replaced file, a new cut) lacks a whole read or an audit.
+- Reports are published oldest first, and nothing new while a source is held. An older report that arrives late does not hold back the ones already out.
+- A published value, its precision, its film, its run and the title each edition printed change only through an entry under `corrections` in `data/decisions.json`, with the old value, the new one, the date and the reason. `data/corrections.json` is the log the site shows.

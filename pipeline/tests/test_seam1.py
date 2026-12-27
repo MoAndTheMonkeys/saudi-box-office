@@ -493,6 +493,31 @@ def test_the_title_an_english_edition_printed_stands_when_it_is_read_again():
     assert [(o["kind"], o["path"]) for o in review["open"]] == [("correction", "entries/1/title")]
 
 
+def test_a_new_image_of_the_english_edition_renames_a_film_only_through_a_correction():
+    w = World()
+    w.source(read(WEEK, card(1, "الملك")), day=7)
+    w.source(english(card(1, "King")), day=8)
+    base = w.go(WEEK)[0]
+    new = w.source(english(card(1, "Kong")), day=9)
+
+    def names() -> list[str]:
+        return [f["title_latin"] for f in w.go()[1].values() if f["title_ar"] == "الملك"]
+
+    (o,) = w.go()[2]["open"]
+    assert (names(), o["kind"], o["path"], o["new"]) == (
+        ["King"],
+        "correction",
+        "entries/1/title",
+        {new: "Kong"},
+    )
+    w.decisions = decided("corrections", "entries/1/title", new=o["new"], date="2026-09-10")
+    reports, films, review = w.go()
+    assert review["open"] == [] and "Kong" in str(films)
+    assert [(c["old"]["value"], c["new"]["value"]) for c in w.corrections] == [("King", "Kong")]
+    assert reasons(base, reports, review, w.corrections) == []
+    assert w.go()[0] == reports and w.corrections == []  # once
+
+
 def test_a_published_title_in_doubt_stands_when_a_new_reading_is_in_doubt_too():
     w = World()
     w.source(read(WEEK, card(1, "King")), read(WEEK, card(1, "Kind")))
@@ -503,6 +528,8 @@ def test_a_published_title_in_doubt_stands_when_a_new_reading_is_in_doubt_too():
     reports, films, _ = w.go()
     entry = reports[WEEK]["entries"][0]
     assert entry["title"]["printed"] == first["title"]["printed"] and "Kong" not in str(films)
+    late = w.source(english(card(1, "The King")))
+    assert w.go()[0][WEEK]["entries"][0]["title"]["printed"][late] == "The King"
 
 
 def test_a_correction_can_move_a_published_entry_to_another_film():
@@ -585,6 +612,27 @@ def test_a_published_week_that_waits_for_another_audit_does_not_hold_a_new_one_b
     assert "no independent reader" in reasons({}, reports, review, [])[0]
 
 
+@pytest.mark.parametrize("wants", ["an audit", "a whole read"])
+def test_a_published_week_stands_as_it_was_until_its_new_image_is_read_whole_and_audited(wants):
+    ours = read(WEEK, card(1, "الملك"))
+    w = World()
+    w.source(ours, day=7, audit=read(WEEK, card(1, "الملك", tix=21)))
+    before, films, _ = w.go(WEEK)
+    new = english(card(1, "King"))
+    late = w.source(new, lost(new, 4) if wants == "a whole read" else None, day=8, audit=None)
+    again = w.source(ours, day=9, audit=None)  # and the Arabic image was replaced
+    reports, now, _ = w.go()
+    stood = {k: v for k, v in before[WEEK].items() if k not in ("sources", "audited")}
+    assert {k: reports[WEEK][k] for k in stood} == stood and now == films and "audit" in w.kinds()
+    assert {late, again} < {s["id"] for s in reports[WEEK]["sources"]}
+    assert "no independent reader" in str(report.not_ready(reports[WEEK])) and w.go()[0] == reports
+    for sha in w.man:
+        w.reads[sha, "b"] = w.reads[sha, "a"] | dict(role="b")
+        w.audits[sha] = {"x": w.reads[sha, "a"]["read"]}
+    assert [f["title_latin"] for f in w.go()[1].values() if f["title_ar"] == "الملك"] == ["King"]
+    assert "audit" not in w.kinds()
+
+
 def test_an_older_week_that_arrives_late_is_published_after_the_newer_one_and_holds_nothing_back():
     w = World(read(NEXT))
     base = w.go(NEXT)[0]
@@ -627,3 +675,14 @@ def test_the_command_publishes_what_is_ready_and_a_plain_replay_changes_nothing(
         reconciler.run(check=True) == 1
         and "differ from the replay: ['films.json']" in capsys.readouterr().out
     )
+
+
+def test_a_draft_whose_image_is_held_is_taken_back(monkeypatch, tmp_path):
+    monkeypatch.setattr(store, "DATA", tmp_path)
+    w = World(read(WEEK), read(NEXT))
+    w.write(tmp_path)
+    assert reconciler.run(publish=WEEK) == 0
+    for f in (tmp_path / "reads").glob("*.json"):  # the cutter changed, and `extract` could not cut again
+        store.save(f, store.load(f) | dict(crop_version=0))
+    assert reconciler.run() == reconciler.run(check=True) == 0
+    assert list(store.reports()) == [WEEK]

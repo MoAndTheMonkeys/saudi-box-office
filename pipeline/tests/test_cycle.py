@@ -165,6 +165,15 @@ def test_a_film_whose_poster_cannot_be_found_waits_for_the_next_report(outside):
     assert outside.extras.count("posters") == 1
 
 
+def test_a_poster_a_person_hides_or_whose_film_is_gone_calls_the_finder(outside):
+    store.put("posters", {film: {} for film in store.data("films")})
+    asked = [cycle.posterless()]
+    store.put("decisions", dict(posters={"x": dict(hide=True)}))
+    asked.append(cycle.posterless())
+    store.put("posters", store.data("posters") | {"a film that is gone": {}})
+    assert len({*asked, cycle.posterless()}) == 3
+
+
 def test_an_image_nobody_recognises_is_reviewed_three_times_a_month_whatever_else_is_listed(outside):
     """Listings that alternate do not reset the count."""
     outside.patch.setattr(cycle, "release", lambda *a: None)
@@ -196,7 +205,7 @@ def test_a_new_cutter_calls_the_reviewer_though_the_old_ones_reviews_are_used_up
 def test_new_pipeline_code_starts_the_run_again_and_other_changes_do_not(outside, tmp_path):
     """The process holds the code it was started with, and would write data/ the old way for the rest of the run."""
     started: list = []
-    outside.patch.setattr(cycle.os, "execv", lambda program, args: started.append(args[1:3]))
+    outside.patch.setattr(cycle.os, "execvp", lambda program, args: started.append(args[4:6]))
     theirs = tmp_path / "theirs"
     subprocess.run(["git", "clone", "-q", store.ROOT.parent / "origin", theirs], check=True)
     for name, times in ("README.md", 0), ("pipeline/sbo/new.py", 1):

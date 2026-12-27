@@ -172,3 +172,17 @@ def test_a_stored_poster_no_film_shows_any_more_is_deleted_with_its_small_copy(c
     posters.drop_unused(dict(shown=dict(source="printed"), served=dict(source="tmdb")))
     left = sorted(str(f.relative_to(posters.OUT)) for f in posters.OUT.rglob("*.jpg"))
     assert left == ["s/shown.jpg", "shown.jpg"]
+
+
+def test_a_refresh_keeps_a_poster_when_the_report_image_cannot_be_opened(cache, monkeypatch):
+    kept = dict(source="elcinema", url="/posters/x.jpg")
+    week = dict(entries=[dict(film_id="x", rank=1)], sources=[dict(sha256="cd" * 32, lang="ar")])
+    monkeypatch.setattr(store, "manifest", lambda: {"cd" * 32: dict(ext=".png")})
+    monkeypatch.setattr(store, "reports", lambda: {END: week})
+    monkeypatch.setattr(posters, "printed", lambda *_: None)
+    store.put("films", dict(x={}))
+    store.put("posters", dict(x=kept))
+    posters.OUT.mkdir()
+    Image.new("RGB", (60, 90)).save(posters.OUT / "x.jpg")
+    posters.run(refresh=True)
+    assert store.data("posters") == dict(x=kept) and (posters.OUT / "x.jpg").exists()

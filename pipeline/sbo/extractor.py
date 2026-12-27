@@ -324,15 +324,18 @@ def get_read(sha: str, role: str, crops: dict) -> dict:
     def on_record(**more) -> bool:
         return bool(have) and all(have.get(k) == v for k, v in (basis | more).items())
 
-    left_for_a_person = on_record() and given_up(have) and not have.get("complete")
-    if left_for_a_person or (on_record(model=own) and (whole(have) or given_up(have))):
+    if on_record() and (given_up(have) or (have["model"] == own and whole(have))):
         return still_cut_so(sha, role, have)
 
     def keep(data: dict, served: str, model: str, via: str | None = None) -> dict:
         rec = basis | dict(crop_version=CROP_VERSION, crop_sha256=crop_sha, model=model, served_by=served)
         rec |= dict(read=data, complete=complete(data)) | (dict(via=via) if via else {})
         if whole(have) and on_record() and not rec["complete"]:
-            return still_cut_so(sha, role, have)  # a stand-in's whole read stands until a better one is whole
+            have["runs"] = (
+                have.get("runs", 1) + 1
+            )  # a stand-in's whole read stands until a better one is whole
+            store.save(read_path(sha, role), have)
+            return have
         if (on_record() and not rec["complete"]) if via else on_record(model=own):
             rec["runs"] = have.get("runs", 1) + 1
         store.save(read_path(sha, role), rec)
@@ -376,8 +379,7 @@ def settled(sha: str) -> bool:
         have = store.load(read_path(sha, role))
         if not have or unfinished(have) or (have["source"], have["prompt_version"]) != (sha, PROMPT_VERSION):
             return False
-        left_for_a_person = given_up(have) and not have.get("complete")
-        if have["model"] != own["model"] and not left_for_a_person:
+        if have["model"] != own["model"] and not given_up(have):
             return False
     return True
 

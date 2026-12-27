@@ -74,8 +74,8 @@ def test_a_command_that_writes_into_an_ignored_folder_makes_it_first():
 
 
 def test_a_transcription_with_no_model_is_deleted_or_a_later_morning_takes_it(box):
-    """`take` brings in every file it finds under that morning's model, so the runbook's own command removes one whose
-    model is not known. It is run here as the runbook runs it, from pipeline/."""
+    """With no batch on record `take` brings in every file it finds under that morning's model, so the runbook's own
+    command removes one whose model is not known. It is run here as the runbook runs it, from pipeline/."""
     World(read(WEEK)).write(store.DATA)
     (sid,) = (sha[:12] for sha in store.manifest())
     left = audit.AUDIT / WEEK / sid / "audit-read.claude.json"

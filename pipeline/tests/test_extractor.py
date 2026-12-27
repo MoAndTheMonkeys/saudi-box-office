@@ -155,7 +155,9 @@ def test_a_stand_ins_whole_read_is_not_replaced_by_an_answer_that_is_not_whole(r
     readers.given("one")
     first, _ = readers.ask("b")
     readers.down, readers.answer = set(), lost(GOOD, 4)
-    assert readers.ask("b")[0] == first == store.load(extractor.read_path(SHA, "b"))
+    for runs in range(2, extractor.RUNS + 1):
+        assert readers.ask("b")[0] == first | dict(runs=runs)
+    assert readers.ask("b") == (first | dict(runs=extractor.RUNS), [])  # its own model had its chances
 
 
 def test_on_the_keys_read_b_goes_back_to_its_own_model_once_openai_answers(readers):

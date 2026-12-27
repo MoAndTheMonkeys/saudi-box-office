@@ -332,7 +332,8 @@ def chart_of(end: str, wanted: list[np.ndarray]) -> dict[str, str]:
 
 def run(only: list[str] | None = None, refresh: bool = False) -> int:
     man, films = store.manifest(), store.data("films")
-    have = {k: v for k, v in store.data("posters").items() if k in films}  # a film's id can be gone
+    shown = {k: v for k, v in store.data("posters").items() if k in films}  # a film's id can be gone
+    have = dict(shown)
     if refresh:  # look again: for the films named, or for every film
         have = {k: v for k, v in have.items() if only and k not in only}
         # every TMDB answer is fetched again, so none is older than this refresh (TMDB's six months)
@@ -352,7 +353,9 @@ def run(only: list[str] | None = None, refresh: bool = False) -> int:
             return True
         return have[fid]["source"] != "tmdb" and not (OUT / f"{fid}.jpg").exists()
 
-    todo = [fid for fid in films if fid in seen and lacks(fid) and (not only or fid in only)]
+    manual = store.data("decisions").get("posters", {})  # a person's override or hide always wins
+    wanted = [fid for fid in films if fid in seen and fid not in manual and (not only or fid in only)]
+    todo = [fid for fid in wanted if lacks(fid)]
     refs = {fid: cut for fid in todo if (cut := printed(seen[fid], man)) is not None}
     sigs = {fid: sig(im) for fid, (im, _, _) in refs.items()}
     charts = {
@@ -360,17 +363,16 @@ def run(only: list[str] | None = None, refresh: bool = False) -> int:
         for end in sorted({a["end"] for fid in todo for a in seen[fid]})
     }
     today = dt.date.today().isoformat()
-    manual = store.data("decisions").get("posters", {})  # a person's override or hide always wins
     for fid, m in manual.items():
         if m.get("hide"):
             have.pop(fid, None)
         elif fid in films:
             have[fid] = dict(m, found=have.get(fid, {}).get("found", today))
     for n, fid in enumerate(todo, 1):
-        if fid in manual:
-            continue
         have.pop(fid, None)
-        if (
+        if fid not in refs and fid in shown and not badly_cut(shown[fid], man):
+            have[fid] = shown[fid]  # looked for again, and its report image cannot be opened now
+        elif (
             fid in refs
         ):  # else every image it is in has a layout with no posters measured: it gets a title card
             ref, plate, name = refs[fid]

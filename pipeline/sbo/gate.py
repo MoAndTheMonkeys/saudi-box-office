@@ -7,7 +7,7 @@ import subprocess
 
 from . import store
 from .reconciler import live, move, value_of
-from .report import fields_of, not_ready
+from .report import fields_of, not_ready, unwitnessed
 
 
 def changes(end: str, old: dict, new: dict, log: list[dict]) -> list[str]:
@@ -38,15 +38,15 @@ def reasons(base: dict[str, dict], reports: dict[str, dict], review: dict, log: 
     """Why this state may not be merged. An empty answer is a pass.
 
     A report is complete and audited when it is published (an open flag is allowed), after every older one; and a
-    published value differs from the merged one only where the corrections log says so. A report that was live
-    already is not held against the rest when a new edition or a new cutter makes it wait for another audit, or an
-    older report arrives late: the cycle calls the reviewer for those.
+    published value differs from the merged one only where the corrections log says so. One that was live already
+    stands as it was while a new image of it waits (`reconcile`), and an older report may arrive late: neither holds
+    the others back.
     """
     now_live, was_live = live(reports), live(base)
     why = [
         f"{end} is published and may not be: {said}"
         for end in now_live
-        if (said := not_ready(reports[end], audited=end not in was_live))
+        if (said := not_ready(reports[end])) and (end not in was_live or said != unwitnessed(reports[end]))
     ]
     if review["held"] and set(now_live) - set(was_live):
         said = "source(s) could not be placed in a report week; nothing new is published until they are"

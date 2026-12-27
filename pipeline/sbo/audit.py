@@ -45,6 +45,7 @@ def pack(only: list[str] | None = None) -> list[str]:
     the folder says, a transcription of the old crops is deleted with them."""
     man = store.manifest()
     done = []
+    AUDIT.mkdir(parents=True, exist_ok=True)
     for end, rep in store.reports().items():
         if (only and end not in only) or not rep.get("entries"):
             continue

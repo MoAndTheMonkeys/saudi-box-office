@@ -307,18 +307,22 @@ def fields_of(rep: dict) -> Iterator[tuple[str, dict, str]]:
                 yield f"entries/{e['rank']}/{k}", e, k
 
 
-def not_ready(rep: dict, audited: bool = True) -> str | None:
-    """Why a report cannot be published, or None. An open flag is no reason: the number is published and marked.
-    `audited`: whether an image without an audit is a reason."""
+def unwitnessed(rep: dict) -> str | None:
+    """What a report's images still lack before they may say anything in public, or None."""
+    if any(c["rule"] in BLOCKING for c in rep.get("checks", [])):
+        return "a read of one of its images is missing or incomplete"
+    unaudited = [s["id"] for s in rep["sources"] if s["current"] and not rep.get("audited", {}).get(s["id"])]
+    return f"no independent reader has audited {', '.join(unaudited)}" if unaudited else None
+
+
+def not_ready(rep: dict) -> str | None:
+    """Why a report cannot be published, or None. An open flag is no reason: the number is published and marked."""
     entries = rep.get("entries", [])
     if len(entries) != 10 or not rep.get("month"):
         return "it is not a full report (ten entries and a week label)"
-    if any(c["rule"] in BLOCKING for c in rep.get("checks", [])):
-        return "a read of one of its images is missing or incomplete"
+    if why := unwitnessed(rep):
+        return why
     empty = (h[k].get("value") is None for path, h, k in fields_of(rep) if not path.endswith("/rating"))
     if any(empty) or not all(e.get("film_id") for e in entries):
         return "a value has no reading at all"
-    if not audited:
-        return None
-    unaudited = [s["id"] for s in rep["sources"] if s["current"] and not rep.get("audited", {}).get(s["id"])]
-    return f"no independent reader has audited {', '.join(unaudited)}" if unaudited else None
+    return None
