@@ -110,6 +110,7 @@ def test_a_printed_poster_is_cut_again_when_its_design_is_measured_again(cache, 
     assert not posters.badly_cut(dict(source="printed", cut=cut), man)
     assert posters.badly_cut(dict(source="printed", cut=cut.replace("wide2026", "std")), man)
     wide = posters.LAYOUTS["wide2026"]
+    assert wide.posters
     moved = replace(wide, posters=replace(wide.posters, shape=1.4))
     monkeypatch.setitem(posters.LAYOUTS, "wide2026", moved)
     posters.measured.cache_clear()

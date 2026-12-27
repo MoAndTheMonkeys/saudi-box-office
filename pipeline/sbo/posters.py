@@ -126,12 +126,13 @@ def cut_name(sha: str, layout: str, lang: str, rank: int) -> str:
 
 def badly_cut(poster: dict, man: dict) -> bool:
     """Was a poster on the site cut from a report with other boxes than its image is cut with today?"""
-    if poster["source"] != "printed":
+    if poster["source"] != "printed" or "cut" not in poster:  # a person's own choice names no cut
         return False
     sid, _, _, lang, rank = poster["cut"].split("-")
-    sha = next((s for s in man if s.startswith(sid)), None)
-    known = sha and measured(store.image_path(sha, man[sha]))
-    return bool(known) and cut_name(sha, known[1], lang, int(rank)) != poster["cut"]
+    for sha in (s for s in man if s.startswith(sid)):
+        if known := measured(store.image_path(sha, man[sha])):
+            return cut_name(sha, known[1], lang, int(rank)) != poster["cut"]
+    return False
 
 
 def printed(appearances: list[dict], man: dict) -> tuple[Image.Image, float, str] | None:
@@ -373,8 +374,8 @@ def run(only: list[str] | None = None, refresh: bool = False) -> int:
         if (
             fid in refs
         ):  # else every image it is in has a layout with no posters measured: it gets a title card
-            ref, plate, cut = refs[fid]
-            have[fid] = dict(find(films[fid], ref, seen[fid], charts, plate, cut), found=today)
+            ref, plate, name = refs[fid]
+            have[fid] = dict(find(films[fid], ref, seen[fid], charts, plate, name), found=today)
         if n % 10 == 0 or n == len(todo):
             store.put("posters", have)
             print(f"{n}/{len(todo)} films", flush=True)

@@ -235,8 +235,7 @@ def test_a_stand_ins_read_of_the_same_crops_is_not_bought_again_when_the_cutter_
     readers.given("one", gateway=False)
     first, _ = readers.ask("b")
     readers.env.setattr(extractor, "CROP_VERSION", extractor.CROP_VERSION + 1)
-    again, _ = readers.ask("b")
-    assert again == first | dict(crop_version=extractor.CROP_VERSION) and "runs" not in again
+    assert readers.ask("b") == (first | dict(crop_version=extractor.CROP_VERSION), [])
 
 
 @pytest.fixture
