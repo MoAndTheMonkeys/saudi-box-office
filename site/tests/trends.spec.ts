@@ -1,6 +1,7 @@
 // Trends: the years laid over each other, the countries' shares, and every month.
 import { addDays, count, countryName, day, fig, month, num, pct, weekRange } from "../src/lib/fmt";
 import { read } from "./documents";
+import { faultsOf } from "./layout";
 import { expect, open, test } from "./reader";
 import { byCountry, figure, highest, LANGS, latest, marks, reportOf, reports, silent, total, weeks } from "./truth";
 
@@ -119,4 +120,17 @@ test("the months turn from revenue to tickets, and the details open", async ({ p
     await expect(page.locator("details", { hasText: name }).locator("tbody tr:visible")).toHaveCount(rows);
   }
   await expect(page.getByRole("region", { name: "Every share" })).toHaveAttribute("tabindex", "0"); // the keyboard can push it sideways
+});
+
+test("the months fit the narrowest phones with a mark beside every figure", async ({ page }) => {
+  for (const lang of LANGS) {
+    await open(page, `/${lang}/trends/`);
+    await page.evaluate(() => {
+      for (const figure of document.querySelectorAll(".by td .fig:not(:has(.mark))")) figure.insertAdjacentHTML("beforeend", '<button class="mark red"></button>');
+    });
+    for (const width of [390, 360, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      expect(await faultsOf(page), `${lang} at ${width}`).toEqual([]);
+    }
+  }
 });

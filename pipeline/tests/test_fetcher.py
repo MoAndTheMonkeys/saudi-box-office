@@ -236,3 +236,14 @@ def test_an_image_the_real_server_no_longer_has_is_marked_gone_without_a_downloa
     there = {s["name"]: s["available"] for s in store.manifest().values()}
     assert (there["w30.png"], there["w31.png"], there["w50.png"]) == (False, True, False)
     assert [part for path, part in Commission.asked if path == paths[31]] == [f"bytes=0-{fetcher.PEEK - 1}"]
+
+
+def test_an_address_with_brackets_in_its_name_is_listed_whole_and_a_pages_own_bracket_is_not_part_of_it(site):
+    """Six reports had no link to their source: a name such as "…-EXT-(1).png" was passed over."""
+    media = "https://film.moc.gov.sa/-/media/Files/Tickets/"
+    page = "".join(f'<img src="{u}">' for u in URLS) + f'<img src="{media}W1-(1).png">'
+    page += f"<i style='background:url({media}W2.png)'></i>"
+    for address in fetcher.PAGES.values():
+        site.answers[address] = page.encode()
+    pages, _, _ = fetcher.listed(fetcher._context())
+    assert pages.keys() - set(URLS) == {f"{media}W1-(1).png", f"{media}W2.png"}

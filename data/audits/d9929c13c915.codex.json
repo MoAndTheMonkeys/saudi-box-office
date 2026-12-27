@@ -1,5 +1,6 @@
 {
   "auditor": "codex",
+  "cut": "std-55d763cd",
   "model": "gpt-6.2-sol",
   "read": {
     "entries": [

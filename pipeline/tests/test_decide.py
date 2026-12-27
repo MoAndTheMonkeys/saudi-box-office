@@ -102,9 +102,9 @@ def test_accept_needs_an_open_check_and_a_public_explanation(w, sbo):
         decide.accept(f"{WEEK}/missing_read/x", "checked", "agent", "2026-09-08")
     code, _, err = sbo("decide", "accept", key.format(5), "--reason", "printed that way")
     assert code == 2 and "--public EN AR" in err and not store.data("decisions")
-    assert sbo("decide", "accept", key.format(5), *SEEN, "--by", "Sara")[0] == 0
+    assert sbo("decide", "accept", key.format(5), *SEEN, "--by", "reviewer")[0] == 0
     (d,) = store.data("decisions")["checks"].values()
-    assert (d["by"], d["reason"], d["public"]) == ("Sara", SEEN[1], list(SEEN[3:]))
+    assert (d["by"], d["reason"], d["public"]) == ("reviewer", SEEN[1], list(SEEN[3:]))
     assert replay()[1] == []
 
 

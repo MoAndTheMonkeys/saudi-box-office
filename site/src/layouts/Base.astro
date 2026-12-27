@@ -13,6 +13,8 @@ interface Props { lang: Lang; title: string; description: string; path: string; 
 const { lang, title, description, path, active, card = `/cards/${lang}.png`, noindex = false } = Astro.props;
 const other: Lang = lang === "ar" ? "en" : "ar";
 const site = Astro.site!.href.replace(/\/$/, "");
+// the licence asks that whoever uses the site can get its code: a site running a changed copy names its own address here
+const SOURCE_CODE = "https://github.com/MoAndTheMonkeys/saudi-box-office";
 const name = t(lang, "SBO Saudi Box Office", "SBO شباك التذاكر السعودي");
 const nav = [
   ["", "home", t(lang, "This week", "هذا الأسبوع")],
@@ -72,7 +74,7 @@ const awaited = new Date(Date.parse(`${latest.end_date}T23:59:59+03:00`) + 10 * 
       <slot />
     </main>
     <footer>
-      <p><bdi lang="en">SBO</bdi> {t(lang, "by", "من")} <bdi lang="en">Mo and the Monkeys</bdi> · <a href="mailto:moandthemonkeys@gmail.com"><bdi>moandthemonkeys@gmail.com</bdi></a> · <a href={href(lang, "faq/")}>{t(lang, "FAQ", "الأسئلة الشائعة")}</a></p>
+      <p><bdi lang="en">SBO</bdi> {t(lang, "by", "من")} <bdi lang="en">Mo and the Monkeys</bdi> · <a href="mailto:moandthemonkeys@gmail.com"><bdi>moandthemonkeys@gmail.com</bdi></a> · <a href={href(lang, "faq/")}>{t(lang, "FAQ", "الأسئلة الشائعة")}</a> · <a href={SOURCE_CODE}>{t(lang, "Source code", "الشيفرة المصدرية")}</a></p>
     </footer>
     <Tour lang={lang} />
   </body>

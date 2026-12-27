@@ -127,11 +127,14 @@ const measures = [{ by: "revenue", name: t(lang, "Revenue, SAR", "الإيراد
   .by td div { display: flex; flex-direction: column; justify-content: center; min-block-size: 32px; padding-inline-end: 8px }
   .by thead .n { padding-inline-end: 8px }
   .by:has([value=revenue]:checked) [data-by=tickets], .by:has([value=tickets]:checked) [data-by=revenue] { display: none }
-  @media (max-width: 374px) {
+  /* three years of Arabic figures, each with its mark */
+  @media (max-width: 400px) {
     .by table { font-size: 13px }
-    .by :is(th, td) { padding-inline-start: 6px }
-    .by :is(td div, thead .n) { padding-inline-end: 4px }
+    .by :is(th, td) { padding-inline-start: 4px }
+    .by :is(td div, thead .n) { padding-inline-end: 2px }
+    .by td.n :global(.mark) { margin-inline: 0 2px }
   }
+  @media (max-width: 340px) { :global([dir=rtl]) .by table { font-size: 12px } }
   @media (min-width: 640px) {
     .by td::before { inline-size: calc(var(--v) * .6) }
     .by td div { flex-direction: row-reverse; justify-content: flex-start; align-items: center; gap: 10px }

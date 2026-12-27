@@ -123,7 +123,8 @@ def site_faults(site: dict, public: bool, ends: list[str]) -> Iterator[str]:
 
 
 def expiring(today: dt.date, expiries: list[dict]) -> tuple[list[str], list[str]]:
-    """(renewals due, notes) for the dated things in ops/expiries.json that end soon or have ended."""
+    """(renewals due, notes) for the dated things that end soon or have ended: ops/expiries.json holds those of the
+    project, store/expiries.json those of one installation, such as its keys."""
     due: list[str] = []
     notes: list[str] = []
     for e in expiries:
@@ -235,7 +236,11 @@ def judge(now: dt.datetime) -> int:
         out = [fault for fault in out if "The deploy did not happen" not in fault]
     out += cycle_faults(now, state, site)
     out += coming_faults(now, store.data("upcoming").get("checked"))
-    renew, notes = expiring(now.date(), store.load(store.ROOT / "ops" / "expiries.json"))
+    dated = [
+        *store.load(store.ROOT / "ops" / "expiries.json"),
+        *store.load(store.STORE / "expiries.json", []),
+    ]
+    renew, notes = expiring(now.date(), dated)
     if ends and (quiet := (now.date() - dt.date.fromisoformat(ends[-1])).days) > QUIET_DAYS:
         notes.insert(
             0,

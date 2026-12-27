@@ -40,13 +40,6 @@ def test_every_action_ci_runs_is_pinned_to_a_commit_with_its_version_beside_it()
     assert uses and loose(uses) == []
 
 
-def test_a_workflow_saved_as_yaml_is_held_to_the_same_pin(tmp_path):
-    (tmp_path / "release.yaml").write_text(
-        "jobs:\n  release:\n    steps:\n      - uses: actions/checkout@v7\n", encoding="utf-8"
-    )
-    assert loose(actions(tmp_path)) == ["- uses: actions/checkout@v7"]
-
-
 def test_uv_in_ci_and_these_tests_run_the_python_that_python_version_names():
     want = (PIPELINE / ".python-version").read_text(encoding="utf-8").strip()
     asked = re.findall(

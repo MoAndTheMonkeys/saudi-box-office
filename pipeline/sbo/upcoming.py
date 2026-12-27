@@ -1,9 +1,9 @@
 """Coming soon: the films Saudi cinemas announce, with the dates they give. Release dates are the one thing on the site
 that does not come from the Commission's reports (docs/adr/0006).
 
-A separate collector, which is not part of this repository, reads the cinemas' own lists every night into a SQLite store
-(`cinemas` in the settings). This step opens that store read-only and keeps the films two chains date, Muvi and Empire. TMDB adds a poster only when it
-holds a film of the same title within a year of the date. No model takes part.
+An installation fills a small SQLite store from the cinemas' own public lists (`cinemas` in the settings). This step opens
+it read-only and keeps the films two chains date, Muvi and Empire. TMDB adds a poster only when it holds a film of the
+same title within a year of the date. No model takes part.
 """
 
 from __future__ import annotations

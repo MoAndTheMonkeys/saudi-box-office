@@ -27,7 +27,9 @@ from . import r2, store
 from .web import BROWSER, ask
 
 PAGES = {"ar": "https://film.moc.gov.sa/Box-Office", "en": "https://film.moc.gov.sa/en/Box-Office"}
-IMAGE = r"[^\"'()\s\\?]+\.(?:png|jpe?g|avif|webp)"  # the rest of an image's address in the page's HTML
+# The rest of an image's address in the page's HTML. A name can hold a pair of brackets, "…-EXT-(1).png"; a bracket
+# without its pair is the page's own, as in url(…).
+IMAGE = r"(?:[^\"'()\s\\?]|\([^\"'()\s\\?]*\))+\.(?:png|jpe?g|avif|webp)"
 RECHECK = 12  # each page's newest images are downloaded on every run: the Commission can replace one in place
 FEWEST = 50  # fewer report images than this on a page: it changed shape, not its reports
 PEEK = 32  # bytes asked of an image to learn whether it is there: enough to tell an image from a page

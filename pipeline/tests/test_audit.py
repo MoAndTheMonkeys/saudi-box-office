@@ -6,7 +6,7 @@ import os
 
 import pytest
 from sbo import audit, reconciler, store
-from world import WEEK, World, lost, read
+from world import CUT, WEEK, World, lost, read
 
 FABLE = "claude-fable-5-2"
 WHOLE = read(WEEK)
@@ -32,6 +32,7 @@ def reads_by(sid: str, a: str = "claude-opus-5-5", b: str = FABLE) -> None:
 
 def wrote(sid: str, who: str, rd=WHOLE) -> None:
     store.write(audit.AUDIT / WEEK / sid / f"audit-read.{who}.json", json.dumps(rd).encode())
+    store.write(audit.AUDIT / WEEK / sid / audit.CUT, CUT.encode())
 
 
 def test_a_full_transcription_is_taken_once_with_its_model_and_date(sid):
@@ -59,7 +60,7 @@ RANKS_ONLY = dict(header={}, entries=[dict(rank=i) for i in range(1, 11)])
         (WHOLE, "---", "no model given for the auditor grok"),
         (WHOLE, FABLE, f"{FABLE} made read b of this image"),
         (WHOLE, "Claude Opus 5.5", "Claude Opus 5.5 made read a of this image"),  # as a person writes it
-        # the auditor runs on Pi, whose executedModel carries its route
+        # an auditor's model can be named with its provider's route
         (WHOLE, f"my-provider/{FABLE}", "made read b of this image"),
     ],
 )
@@ -89,9 +90,9 @@ def test_an_image_the_auditors_model_read_is_left_out_of_its_list_and_named_on_t
     assert sbo("audit-todo") == (0, folder + "\n", "")
     # an audit that model made before read B fell to it no longer counts; a third pair of eyes does
     full = next(iter(store.manifest()))
-    store.put(f"audits/{sid}.claude", dict(source=full, auditor="claude", model=FABLE, read=WHOLE))
+    store.put(f"audits/{sid}.claude", dict(source=full, auditor="claude", model=FABLE, cut=CUT, read=WHOLE))
     assert sbo("audit-todo")[1] == folder + "\n"
-    store.put(f"audits/{sid}.grok", dict(source=full, auditor="grok", model="grok-4.7", read=WHOLE))
+    store.put(f"audits/{sid}.grok", dict(source=full, auditor="grok", model="grok-4.7", cut=CUT, read=WHOLE))
     assert sbo("audit-todo")[1].split() == []
     reads_by(sid, b="gpt-6.2-astra")
     assert sbo("audit-todo", "--auditor", "claude", "--model", FABLE)[1:] == ("\n", "")
@@ -113,3 +114,41 @@ def test_an_audit_with_no_model_and_a_second_read_by_the_first_ones_model_are_no
     reads_by(sid, b="Claude Opus 5.5")
     reads = reconciler.reads_on_disk()
     assert (reads[full, "a"]["complete"], reads[full, "b"]["complete"]) == (True, False)
+
+
+def test_an_audit_of_other_crops_than_the_readers_saw_does_not_count_and_is_asked_again(sid):
+    """The cutter learned a new design and the reads were made again, but not the audit of the cards cut through."""
+    full = next(iter(store.manifest()))
+    made = dict(source=full, auditor="claude", model=FABLE, read=WHOLE)
+    for cut in ({}, dict(cut="another design")):
+        store.put(f"audits/{sid}.claude", made | cut)
+        counted, why = reconciler.audits_on_disk(reconciler.reads_on_disk())
+        assert counted == {} and "other crops" in why[0]
+        assert audit.todo()[0] == [f"{audit.AUDIT / WEEK / sid}/"]
+    store.put(f"audits/{sid}.claude", made | dict(cut=CUT))
+    assert audit.todo()[0] == []
+
+
+def test_a_transcription_beside_crops_nobody_knows_the_cut_of_is_refused(sid):
+    wrote(sid, "claude")
+    (audit.AUDIT / WEEK / sid / audit.CUT).unlink()
+    taken, (why,) = audit.take("2026-12-07", {"claude": FABLE})
+    assert taken == 0 and "how its crops were cut" in why
+
+
+def test_a_new_cut_replaces_the_crops_with_what_was_transcribed_from_them(box, monkeypatch):
+    w = World()
+    sid = w.source(WHOLE, audit=None)
+    w.write(store.DATA)
+    reconciler.run()
+    store.write(store.IMAGES / f"{w.sha(sid)}.png", b"")
+
+    def pack(cut: str, card: bytes) -> bool:
+        """Pack crops cut so, with these bytes: is the transcription still there?"""
+        monkeypatch.setattr(audit, "make_crops", lambda _: dict(header=b"h", cards=[card] * 10, cut=cut))
+        audit.pack()
+        return (audit.AUDIT / WEEK / sid / "audit-read.claude.json").exists()
+
+    pack(CUT, b"card")
+    wrote(sid, "claude")
+    assert pack(CUT, b"the same card, written by another Pillow") and not pack("another design", b"card")

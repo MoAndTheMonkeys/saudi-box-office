@@ -5,10 +5,12 @@ from pathlib import Path
 from typing import Any
 
 from sbo import spend, store
+from sbo.extractor import CROP_VERSION
 from sbo.reconciler import reconcile
 from sbo.transcription import complete
 
 WEEK, NEXT = "2026-09-05", "2026-09-12"
+CUT = "std-1"  # how every pretend image is cut
 MONTHS = [
     "يناير",
     "فبراير",
@@ -110,7 +112,8 @@ class World:
         self.man[sha] = dict(ext=".png", bytes=1, name=f"s{len(self.man)}.png", urls=[], pages=[])
         self.man[sha] |= dict(fetched_at=fetched, available=True, last_checked=None)
         for role, rd in (("a", a), ("b", b or a)):
-            self.reads[sha, role] = dict(source=sha, role=role, complete=complete(rd), read=rd)
+            made = dict(source=sha, role=role, crop_version=CROP_VERSION, cut=CUT, read=rd)
+            self.reads[sha, role] = made | dict(complete=complete(rd))
         if audit:
             self.audits[sha] = {"x": a if audit is True else audit}
         return sha[:12]
@@ -143,7 +146,7 @@ class World:
             store.save(data / "reads" / f"{sha[:12]}.{role}.json", rec | made)
         for sha, by in self.audits.items():
             for who, rd in by.items():
-                rec = dict(source=sha, auditor=who, read=rd, model=models[who])
+                rec = dict(source=sha, auditor=who, read=rd, model=models[who], cut=CUT)
                 store.save(data / "audits" / f"{sha[:12]}.{who}.json", rec)
         store.save(data / "decisions.json", self.decisions)
 

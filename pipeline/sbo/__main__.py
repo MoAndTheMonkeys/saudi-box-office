@@ -8,7 +8,7 @@ from typing import Any
 
 def name_and_model(text: str) -> list[str]:
     if "=" not in text:
-        raise argparse.ArgumentTypeError("takes NAME=MODEL, such as claude=claude-fable-5-2")
+        raise argparse.ArgumentTypeError("takes NAME=MODEL, such as claude=claude-opus-5-6")
     return text.split("=", 1)
 
 
@@ -51,7 +51,7 @@ STEPS: dict[str, tuple[str, str, dict[str, dict[str, Any]]]] = {
     ),
     "upcoming": (
         "upcoming.run",
-        "the films Muvi and Empire have dated, from the collector's nightly lists, with TMDB's posters",
+        "the films Muvi and Empire have dated, from the cinemas' own lists, with TMDB's posters",
         {},
     ),
     "audit-pack": (
@@ -65,7 +65,7 @@ STEPS: dict[str, tuple[str, str, dict[str, dict[str, Any]]]] = {
         {
             "--auditor": dict(help="an auditor's name, such as gemini or grok"),
             "--model": dict(
-                help="the auditor's model, such as claude-fable-5-2: an image it made a read of is left out, since "
+                help="the auditor's model, such as claude-opus-5-6: an image it made a read of is left out, since "
                 "audit-take refuses that transcription, and named on stderr"
             ),
         },

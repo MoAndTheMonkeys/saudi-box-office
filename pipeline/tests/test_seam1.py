@@ -139,6 +139,19 @@ def test_a_source_waits_for_its_second_read_and_holds_every_new_week_back():
     assert "one of its two reads" in review["held"][0]["reason"]
 
 
+def test_a_new_week_waits_for_reads_of_todays_crops_and_a_published_one_stands():
+    """`extract` could not cut an image with the new cutter and said so, yet its old read published the week."""
+    w = World(read(WEEK))
+    w.go(WEEK)
+    w.source(read(NEXT))
+    for rec in w.reads.values():
+        rec["crop_version"] = 0
+    reports, _, review = w.go(WEEK, NEXT)
+    assert list(reports) == [WEEK] and reports[WEEK]["state"] == "published"
+    (held,) = review["held"]
+    assert held["candidates"] == [NEXT] and "older cutter" in held["reason"]
+
+
 def test_the_printed_label_sets_the_month_and_is_checked_against_the_days():
     labels = {
         "2026-01-03": "الخامس من ديسمبر",
@@ -455,6 +468,70 @@ def test_a_published_figure_moves_only_through_a_correction_and_each_move_needs_
     assert reasons(reports, base, review, up + down + up) == []
 
 
+def test_a_films_page_keeps_the_published_title_when_a_new_reading_gives_another():
+    w = World(read(WEEK, card(1, "King")))
+    w.go(WEEK)
+    for rec in w.reads.values():
+        rec["read"] = read(WEEK, card(1, "Kong"))
+    reports, films, review = w.go()
+    entry = reports[WEEK]["entries"][0]
+    assert films[entry["film_id"]]["title_latin"] == "King" and "Kong" not in str(films)
+    assert ("correction", "entries/1/title") in [(o["kind"], o["path"][:15]) for o in review["open"]]
+
+
+def test_the_title_an_english_edition_printed_stands_when_it_is_read_again():
+    """The film is named from what both editions print, and only the Arabic title was protected."""
+    w = World(read(WEEK, card(1, "الملك")))
+    w.source(english(card(1, "King")))
+    w.go(WEEK)
+    for (sha, _), rec in w.reads.items():
+        if sha == w.sha("2".zfill(12)):
+            rec["read"] = english(card(1, "Kong"))
+    w.audits = {sha: {"x": w.reads[sha, "a"]["read"]} for sha in w.man}
+    reports, films, review = w.go()
+    assert films[reports[WEEK]["entries"][0]["film_id"]]["title_latin"] == "King" and "Kong" not in str(films)
+    assert [(o["kind"], o["path"]) for o in review["open"]] == [("correction", "entries/1/title")]
+
+
+def test_a_new_image_of_the_english_edition_renames_a_film_only_through_a_correction():
+    w = World()
+    w.source(read(WEEK, card(1, "الملك")), day=7)
+    w.source(english(card(1, "King")), day=8)
+    base = w.go(WEEK)[0]
+    new = w.source(english(card(1, "Kong")), day=9)
+
+    def names() -> list[str]:
+        return [f["title_latin"] for f in w.go()[1].values() if f["title_ar"] == "الملك"]
+
+    (o,) = w.go()[2]["open"]
+    assert (names(), o["kind"], o["path"], o["new"]) == (
+        ["King"],
+        "correction",
+        "entries/1/title",
+        {new: "Kong"},
+    )
+    w.decisions = decided("corrections", "entries/1/title", new=o["new"], date="2026-09-10")
+    reports, films, review = w.go()
+    assert review["open"] == [] and "Kong" in str(films)
+    assert [(c["old"]["value"], c["new"]["value"]) for c in w.corrections] == [("King", "Kong")]
+    assert reasons(base, reports, review, w.corrections) == []
+    assert w.go()[0] == reports and w.corrections == []  # once
+
+
+def test_a_published_title_in_doubt_stands_when_a_new_reading_is_in_doubt_too():
+    w = World()
+    w.source(read(WEEK, card(1, "King")), read(WEEK, card(1, "Kind")))
+    first = w.go(WEEK)[0][WEEK]["entries"][0]
+    assert first["title"]["status"] == "flagged"
+    for (_, role), rec in w.reads.items():
+        rec["read"] = read(WEEK, card(1, "Kong" if role == "a" else "Kings"))
+    reports, films, _ = w.go()
+    entry = reports[WEEK]["entries"][0]
+    assert entry["title"]["printed"] == first["title"]["printed"] and "Kong" not in str(films)
+    late = w.source(english(card(1, "The King")))
+    assert w.go()[0][WEEK]["entries"][0]["title"]["printed"][late] == "The King"
+
+
 def test_a_correction_can_move_a_published_entry_to_another_film():
     w = two_weeks(*BOMB)
     w.decisions = decided("identity", "1", NEXT, choice="new_film")
@@ -491,11 +568,13 @@ def test_a_second_edition_that_confirms_adds_a_source_and_one_that_differs_waits
     assert field(reports)["value"] == 4_400_000 and [o["kind"] for o in review["open"]] == ["value"]
 
 
-def test_a_published_report_whose_images_are_gone_stands_and_a_person_is_told():
+def test_a_published_report_whose_images_are_gone_stands_with_its_films_and_a_person_is_told():
     w = World(read(WEEK))
-    live = w.go(WEEK)[0][WEEK]
+    before, films, _ = w.go(WEEK)
+    live = before[WEEK]
     w.man.clear()
-    reports, _, review = w.go()
+    reports, kept, review = w.go()
+    assert kept == films and reports[WEEK]["entries"] == live["entries"]
     assert (
         reports[WEEK]["revenue"] == live["revenue"] and "no longer be rebuilt" in review["open"][0]["message"]
     )
@@ -507,7 +586,6 @@ def test_the_gate_refuses_what_a_merge_may_not_change():
     assert reasons(base, base, review, []) == reasons({}, base, review, []) == []
     bent = {
         "was published and is no longer": base | {WEEK: base[WEEK] | dict(state="draft")},
-        "is published ahead of the draft 2026-09-05": base | {WEEK: base[WEEK] | dict(state="draft")},
         f"{NEXT} was published and is no longer": {WEEK: base[WEEK]},
         "the published week's month changed": base | {WEEK: base[WEEK] | dict(month="2026-08")},
         "the published week's ordinal changed": base | {WEEK: base[WEEK] | dict(ordinal=5)},
@@ -519,6 +597,51 @@ def test_the_gate_refuses_what_a_merge_may_not_change():
     drafts = {end: r | dict(state="draft") for end, r in base.items()}
     assert "could not be placed" in reasons(drafts, base, held, [])[0]  # publishing them now is new
     assert reasons(base, base, held, []) == []
+    ahead = base | {WEEK: drafts[WEEK]}
+    assert reasons(drafts, ahead, review, []) == [f"{NEXT} is published ahead of the draft {WEEK}"]
+
+
+def test_a_published_week_that_waits_for_another_audit_does_not_hold_a_new_one_back():
+    w = World(read(WEEK))
+    base = w.go(WEEK)[0]
+    w.source(english(), audit=None)  # its English edition came late, and nobody has audited it
+    w.source(read(NEXT))
+    reports, _, review = w.go(WEEK, NEXT)
+    assert [r["state"] for r in reports.values()] == ["published", "published"]
+    assert report.not_ready(reports[WEEK]) and reasons(base, reports, review, []) == []
+    assert "no independent reader" in reasons({}, reports, review, [])[0]
+
+
+@pytest.mark.parametrize("wants", ["an audit", "a whole read"])
+def test_a_published_week_stands_as_it_was_until_its_new_image_is_read_whole_and_audited(wants):
+    ours = read(WEEK, card(1, "الملك"))
+    w = World()
+    w.source(ours, day=7, audit=read(WEEK, card(1, "الملك", tix=21)))
+    before, films, _ = w.go(WEEK)
+    new = english(card(1, "King"))
+    late = w.source(new, lost(new, 4) if wants == "a whole read" else None, day=8, audit=None)
+    again = w.source(ours, day=9, audit=None)  # and the Arabic image was replaced
+    reports, now, _ = w.go()
+    stood = {k: v for k, v in before[WEEK].items() if k not in ("sources", "audited")}
+    assert {k: reports[WEEK][k] for k in stood} == stood and now == films and "audit" in w.kinds()
+    assert {late, again} < {s["id"] for s in reports[WEEK]["sources"]}
+    assert "no independent reader" in str(report.not_ready(reports[WEEK])) and w.go()[0] == reports
+    for sha in w.man:
+        w.reads[sha, "b"] = w.reads[sha, "a"] | dict(role="b")
+        w.audits[sha] = {"x": w.reads[sha, "a"]["read"]}
+    assert [f["title_latin"] for f in w.go()[1].values() if f["title_ar"] == "الملك"] == ["King"]
+    assert "audit" not in w.kinds()
+
+
+def test_an_older_week_that_arrives_late_is_published_after_the_newer_one_and_holds_nothing_back():
+    w = World(read(NEXT))
+    base = w.go(NEXT)[0]
+    w.source(read(WEEK), audit=None)
+    reports, _, review = w.go(WEEK, NEXT)
+    assert [r["state"] for r in reports.values()] == ["draft", "published"]
+    assert reasons(base, reports, review, []) == []
+    w.source(read(GAP))
+    assert w.go(WEEK, NEXT, GAP)[0][GAP]["state"] == "draft"  # a new one still waits for its turn
 
 
 def test_the_command_publishes_what_is_ready_and_a_plain_replay_changes_nothing(
@@ -552,3 +675,14 @@ def test_the_command_publishes_what_is_ready_and_a_plain_replay_changes_nothing(
         reconciler.run(check=True) == 1
         and "differ from the replay: ['films.json']" in capsys.readouterr().out
     )
+
+
+def test_a_draft_whose_image_is_held_is_taken_back(monkeypatch, tmp_path):
+    monkeypatch.setattr(store, "DATA", tmp_path)
+    w = World(read(WEEK), read(NEXT))
+    w.write(tmp_path)
+    assert reconciler.run(publish=WEEK) == 0
+    for f in (tmp_path / "reads").glob("*.json"):  # the cutter changed, and `extract` could not cut again
+        store.save(f, store.load(f) | dict(crop_version=0))
+    assert reconciler.run() == reconciler.run(check=True) == 0
+    assert list(store.reports()) == [WEEK]

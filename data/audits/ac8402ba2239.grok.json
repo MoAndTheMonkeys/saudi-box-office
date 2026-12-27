@@ -1,5 +1,6 @@
 {
   "auditor": "grok",
+  "cut": "tall2024-5725b5bb",
   "model": "grok-4.7",
   "read": {
     "entries": [

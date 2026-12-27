@@ -35,6 +35,7 @@ CROPS = dict(
     header=png(1400, 490),
     cards=[png(560, 2055)] * 10,
     strips=[png(2000, 700), png(2000, 1217), png(2000, 1217)],
+    cut="std-1",
 )
 
 
@@ -141,13 +142,22 @@ def test_with_no_way_left_the_read_fails_and_nothing_is_kept(readers):
     assert readers.calls == [] and not (store.DATA / "reads").exists()
 
 
-def test_a_stand_ins_read_is_paid_for_once_and_replaced_when_the_hub_answers(readers):
+def test_a_stand_ins_read_is_paid_for_once_and_replaced_when_the_gateway_answers(readers):
     readers.given("one")
     first, _ = readers.ask("b")
     assert readers.ask("b") == (first, gateway("b"))  # the gateway is asked again, the key is not
     readers.down = set()
     back, _ = readers.ask("b")
     assert back["model"] == OWN["b"] and "via" not in back
+
+
+def test_a_stand_ins_whole_read_is_not_replaced_by_an_answer_that_is_not_whole(readers):
+    readers.given("one")
+    first, _ = readers.ask("b")
+    readers.down, readers.answer = set(), lost(GOOD, 4)
+    for runs in range(2, extractor.RUNS + 1):
+        assert readers.ask("b")[0] == first | dict(runs=runs)
+    assert readers.ask("b") == (first | dict(runs=extractor.RUNS), [])  # its own model had its chances
 
 
 def test_on_the_keys_read_b_goes_back_to_its_own_model_once_openai_answers(readers):
@@ -214,21 +224,29 @@ def test_an_incomplete_read_is_asked_again_and_left_for_a_person_after_three(rea
     assert (code, out) == (0, "sources 1, needing work 0, failed 0\n") and len(readers.calls) == 6
 
 
-def test_when_the_cutter_changes_only_a_read_whose_crops_came_out_different_is_asked_again(readers, sbo):
-    """The cutter met a design it did not know and cut it on another's columns: read A's cards were cut through, and
-    read B's full-width strips were whole. Once it knows the design, read A alone is paid for again."""
+def test_when_the_cutter_changes_only_an_image_that_is_cut_otherwise_is_read_again(readers, sbo):
+    """Another Pillow writes the same crops with other bytes: nothing is paid for again."""
     store.put("sources", {SHA: dict(name="x.png", ext=".png")})
     store.write(store.IMAGES / f"{SHA}.png", b"")
-    crops = dict(CROPS)
+    crops: dict = dict(CROPS)
     readers.env.setattr(extractor, "make_crops", lambda _: crops)
     readers.given("openai", "one", gateway=False)
     assert sbo("extract")[0] == 0 and len(readers.calls) == 2
-    for cards, asked in (CROPS["cards"], []), ([png(560, 2000)] * 10, [(OWN["a"], "one")]):
+    again = [(OWN["b"], "openai"), (OWN["a"], "one")]
+    for change, asked in (dict(cards=[png(560, 2000)] * 10), []), (dict(cut="another design"), again):
         readers.env.setattr(extractor, "CROP_VERSION", extractor.CROP_VERSION + 1)
-        crops["cards"] = cards
+        crops |= change
         readers.calls.clear()
-        assert sbo("extract")[1] == "sources 1, needing work 1, failed 0\n" and readers.calls == asked
+        assert sbo("extract")[1] == "sources 1, needing work 1, failed 0\n"
+        assert sorted(readers.calls) == sorted(asked)
         assert sbo("extract")[1] == "sources 1, needing work 0, failed 0\n"  # and no source is cut again
+
+
+def test_a_stand_ins_read_of_the_same_crops_is_not_bought_again_when_the_cutter_changes(readers):
+    readers.given("one", gateway=False)
+    first, _ = readers.ask("b")
+    readers.env.setattr(extractor, "CROP_VERSION", extractor.CROP_VERSION + 1)
+    assert readers.ask("b") == (first | dict(crop_version=extractor.CROP_VERSION), [])
 
 
 @pytest.fixture

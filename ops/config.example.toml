@@ -13,7 +13,7 @@ reviewers = [["claudeAgent", "claude-opus-5-6"], ["codex", "gpt-6.3-astra"]]
 auditors = [["claudeAgent", "claude-opus-5-6"], ["codex", "gpt-6.3-astra"]]
 
 # The SQLite store with the cinemas' own lists of films to come (docs/adr/0006).
-cinemas = "~/cinemas/collector.sqlite"
+cinemas = "~/cinemas/lists.sqlite"
 
 # Each key by the name the pipeline knows, and the item the secrets program finds it under. Never a key itself.
 [keys]

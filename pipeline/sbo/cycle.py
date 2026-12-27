@@ -8,11 +8,13 @@ import fcntl
 import json
 import os
 import subprocess
+import sys
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 
-from . import delivery, fetcher, reconciler, settings, store, watch
+from . import delivery, extractor, fetcher, reconciler, settings, store, watch
+from .layout import LAYOUTS
 from .report import not_ready
 from .store import git
 
@@ -72,6 +74,7 @@ def waiting() -> bool:
         unknown()
         or store.data("review").get("held")
         or store.manifest().keys() - covered
+        or any(map(extractor.unfinished, reconciler.reads_on_disk().values()))
         or any(r["state"] != "published" or not_ready(r) for r in reports)
     )
 
@@ -108,10 +111,11 @@ def extra(step: str, key: str) -> bool:
 
 
 def posterless() -> str:
-    """The films with no poster, and the newest report: when either changes, the finder looks again."""
-    seen = store.reports()
-    films = {e["film_id"] for r in seen.values() for e in r["entries"]} - store.data("posters").keys()
-    return store.sha256(store.dumps([sorted(films), max(seen, default="")]).encode())
+    """The films with no poster and the posters with no film, the newest report, what a person decided on posters, and
+    where each design prints them: when any of these changes, the finder looks again."""
+    seen, chosen = store.reports(), store.data("decisions").get("posters", {})
+    films = {e["film_id"] for r in seen.values() for e in r["entries"]} ^ store.data("posters").keys()
+    return store.sha256(store.dumps([sorted(films), max(seen, default=""), chosen, repr(LAYOUTS)]).encode())
 
 
 def coming_week() -> str:
@@ -135,7 +139,17 @@ def outside_data() -> str:
 def sync() -> None:
     if git("branch", "--show-current") != "main" or outside_data():
         raise RuntimeError("Expected main with only report data changing")
+    before = git("rev-parse", "HEAD")
     git("pull", "--rebase", "--autostash", "origin", "main")
+    if git("diff", "--name-only", before, "HEAD", "--", "pipeline"):
+        restart()
+
+
+def restart() -> None:
+    """Begin again with the code just pulled: this process still holds the old, and would write data/ its way. The
+    lock is let go with the old process image, and what is pending is on disk."""
+    print("cycle: new pipeline code, starting again", flush=True)
+    os.execvp("uv", ["uv", "run", "--frozen", "python", "-m", "sbo.cycle", *sys.argv[1:]])
 
 
 def release(state: dict, force: bool = False) -> None:
@@ -204,8 +218,10 @@ def broken_site(state: dict) -> bool:
 
 def reviewed(state: dict, thread: str, month: str) -> bool:
     """Have the evidence reviewed, unless this same set already had its TRIES reviews this month."""
-    # every set of the month is remembered, including old links that disappear and return
-    key = store.sha256(store.dumps([sorted(store.manifest()), unknown()]).encode())
+    # every set of the month is remembered, including old links that disappear and return. A new cutter is new
+    # evidence: an image it was made for may have had its reviews while its design was unknown
+    evidence = [sorted(store.manifest()), unknown(), extractor.CROP_VERSION]
+    key = store.sha256(store.dumps(evidence).encode())
     if state.get("month") != month:
         state.update(month=month, reviews={})
     attempts = state["reviews"]

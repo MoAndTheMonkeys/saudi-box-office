@@ -3,6 +3,7 @@ name = "sbo-pipeline"
 version = "0.1.0"
 description = "Saudi Box Office: from the Commission's weekly report images to checked report files"
 requires-python = ">=3.12"
+license = "AGPL-3.0-only"
 dependencies = ["pillow>=11", "pillow-avif-plugin", "numpy", "anthropic", "openai"]
 
 [dependency-groups]

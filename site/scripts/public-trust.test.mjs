@@ -189,7 +189,7 @@ test("the public report keeps the evidence and reasons without raw audit or read
   }
 });
 
-test("localized pages credit the publisher in the footer and leave poster credits to the FAQ", () => {
+test("localized pages credit the publisher and link the source code in the footer, and leave poster credits to the FAQ", () => {
   for (const file of pages.filter((p) => p !== "index.html")) {
     const html = read(file),
       lang = file.split("/")[0];
@@ -197,6 +197,7 @@ test("localized pages credit the publisher in the footer and leave poster credit
     assert.ok(footer, file);
     assert.match(footer, /Mo and the Monkeys/, file);
     assert.ok(footer.includes('href="mailto:moandthemonkeys@gmail.com"'), file);
+    assert.ok(footer.includes('href="https://github.com/MoAndTheMonkeys/saudi-box-office"'), file); // the AGPL asks for it
     assert.ok(footer.includes(`href="/${lang}/faq/"`), file);
     assert.doesNotMatch(footer, /TMDB|elCinema|السينما\.كوم|Commission|هيئة الأفلام|open source|مفتوح المصدر/i, file);
   }

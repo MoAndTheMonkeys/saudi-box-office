@@ -16,12 +16,14 @@ import datetime as dt
 import re
 from collections import Counter
 from collections.abc import Collection
+from copy import deepcopy
 from typing import Any
 
 from . import prices, store
+from .extractor import ROLES, old_cut
 from .figures import FIRST_WEEK_END, label_month
 from .films import assign
-from .report import build_report, fields_of, not_ready, source_week
+from .report import build_report, fields_of, not_ready, source_week, unwitnessed
 from .transcription import complete
 
 
@@ -80,8 +82,10 @@ def protect(end: str, old: dict, new: dict, decided: dict) -> tuple[list[dict], 
             continue
         doubted, old_value, new_value = now["status"] == "flagged", value_of(before), value_of(now)
         if doubted and before["status"] == "flagged":  # not verified then nor now: its flag is raised below
-            kept = {k: before[k] for k in ("value", "precision") if k in before}
-            holder[key] = {k: v for k, v in now.items() if k not in ("value", "precision")} | kept
+            ours = ("value", "precision", "chosen")
+            holder[key] = {k: v for k, v in now.items() if k not in ours}
+            holder[key] |= {k: before[k] for k in ours if k in before}
+            holder[key]["printed"] = now["printed"] | before["printed"]
         elif doubted:
             holder[key] = before
             said = f"published as {old_value['value']}; a new reading is in doubt: {now['note']}"
@@ -102,7 +106,58 @@ def protect(end: str, old: dict, new: dict, decided: dict) -> tuple[list[dict], 
                 "value, the date and the reason"
             )
             flags.append(flag(end, path, "correction", said, new=new_value))
+    for e in new["entries"]:
+        more, moved = protect_titles(end, old, new, e, decided)
+        flags += more
+        moves += moved
     return flags, moves
+
+
+def protect_titles(
+    end: str, old: dict, new: dict, entry: dict, decided: dict
+) -> tuple[list[dict], list[dict]]:
+    """Put back what an edition's title was published as, where a new reading or a new image of that edition gives
+    another: the film is named from what every edition prints, not from the chosen one alone."""
+    path, title = f"entries/{entry['rank']}/title", entry["title"]
+    before = next((e["title"] for e in old["entries"] if e["rank"] == entry["rank"]), title)
+    lang = {s["id"]: s["lang"] for s in [*old["sources"], *new["sources"]]}
+    was = {lang[s]: text for s, text in sorted(before["printed"].items())}
+    known = {(lang[s], text) for s, text in before["printed"].items()}
+    # the chosen edition's title is the field's own value, which `protect` has just settled
+    other = {
+        s: text
+        for s, text in title["printed"].items()
+        if s != title["chosen"] and lang[s] in was and (lang[s], text) not in known
+    }
+    if not other:
+        return [], []
+    published = {s: was[lang[s]] for s in other}
+    d = decided.get(f"{end}/{path}")
+    if d and d.get("new") == other:
+        change = {
+            side: dict(
+                value=" / ".join(printed.values()), precision=None, printed=printed, chosen=min(printed)
+            )
+            for side, printed in (("old", published), ("new", other))
+        }
+        return [], [dict(report=end, path=path, date=d["date"], reason=d["reason"]) | change]
+    entry["title"] = title | dict(printed=title["printed"] | published)
+    said = (
+        f"published as printed in {published}; the sources now give {other}. It changes only through an entry under "
+        '"corrections" in data/decisions.json: these new titles as "new", the date and the reason'
+    )
+    return [flag(end, path, "correction", said, new=other)], []
+
+
+def standing(old: dict, new: dict | None) -> dict:
+    """A published report as it was published, while a new image of it lacks a whole read or an audit: every figure,
+    title and mark. Only its list of images is new, so that the missing audit is asked for."""
+    if new is None:
+        return dict(old)
+    audited = {
+        s: who for s, who in new["audited"].items() if {f"{s}.{r}" for r in ROLES} <= set(new["reads"])
+    }
+    return old | dict(sources=new["sources"], audited=audited)
 
 
 def reconcile(
@@ -129,6 +184,9 @@ def reconcile(
         if "held" in w:
             candidates = w.get("candidates", [])
             held.append(dict(source=sha[:12], name=man[sha]["name"], reason=w["held"], candidates=candidates))
+        elif w["end"] not in published and any(old_cut(reads.get((sha, r), {})) for r in ROLES):
+            said = "a read was made of crops an older cutter gave; `extract` has not renewed it"
+            held.append(dict(source=sha[:12], name=man[sha]["name"], reason=said, candidates=[w["end"]]))
         else:
             weeks.setdefault(w["end"], {}).setdefault(w["lang"], []).append(sha)
     reports = {
@@ -136,26 +194,36 @@ def reconcile(
         for end, eds in sorted(weeks.items())
     }
     corrected = decisions.get("corrections", {})
+    # a published report speaks through images that were read whole and audited: until then it stands as it was
+    stands = {
+        end: standing(old, reports.get(end))
+        for end, old in published.items()
+        if end not in reports or unwitnessed(reports[end])
+    }
+    gone = stands.keys() - reports.keys()
     # a published entry keeps its film and run, unless a correction names that run: then identity is decided again
     pinned = {
         f"{end}/{e['rank']}": (e["film_id"], e["run_id"])
         for end, old in published.items()
         for e in old.get("entries", [])
-        if corrected.get(f"{end}/entries/{e['rank']}/film", {}).get("old") != e["run_id"]
+        if end in stands or corrected.get(f"{end}/entries/{e['rank']}/film", {}).get("old") != e["run_id"]
     }
+    # before the films are named, so that a film's public title comes from what is published too
+    kept = {
+        end: protect(end, old, reports[end], corrected) for end, old in published.items() if end not in stands
+    }
+    # one that stands still names its films; what is asked of it then was asked before
+    reports |= {end: deepcopy(rep) | dict(checks=[]) for end, rep in stands.items()}
     films = assign(reports, decisions, registry, pinned)
     unsettled_identities(published, reports, pinned, decisions.get("identity", {}))
     corrections = film_corrections(published, reports, corrected)
     flags: list[dict] = []
-    for end, old in published.items():
-        if end in reports and len(reports[end]["entries"]) == 10:
-            more, moves = protect(end, old, reports[end], corrected)
-            flags += more
-            corrections += moves
-        else:  # the published report stands, and a person is told
-            reports[end] = dict(old)
-            said = "the published report can no longer be rebuilt from its sources"
-            flags.append(flag(end, "", "correction", said))
+    for more, moves in kept.values():
+        flags += more
+        corrections += moves
+    reports |= stands
+    said = "the published report can no longer be rebuilt from its sources"
+    flags += [flag(end, "", "correction", said) for end in sorted(gone)]
     disputed = prices.contradicted(reports)
     waiting: list[dict] = []
     in_order = not held  # reports publish oldest first, and nothing new while a source is held
@@ -164,13 +232,14 @@ def reconcile(
             f = holder[key]
             if f["status"] == "flagged":
                 flags.append(flag(end, path, "value", f["note"], readings=f["readings"]))
-        waiting += prices.review(rep, flags, decisions, reads, audits, disputed)
+        if end not in stands or end in gone:
+            waiting += prices.review(rep, flags, decisions, reads, audits, disputed)
         flags += [
             flag(end, c["path"], c["rule"], c["message"]) for c in rep["checks"] if c["status"] == "flagged"
         ]
         live = end in published or (end in publish and in_order and not_ready(rep) is None)
         rep["state"] = "published" if live else "draft"
-        in_order = live and not held
+        in_order = in_order and live
     review = dict(held=held, open=flags) | (dict(price_review=waiting) if waiting else {})
     return dict(sorted(reports.items())), films, review, corrections
 
@@ -260,6 +329,8 @@ def audits_on_disk(reads: dict) -> tuple[dict[str, dict], list[str]]:
             not_counted.append(f"{f.name}, incomplete audit or missing model")
         elif role := made_a_read(model, [r for (s, _), r in reads.items() if s == sha]):
             not_counted.append(f"{f.name}, by {model}, which made read {role} of that image")
+        elif not rec.get("cut") or rec["cut"] != reads.get((sha, "a"), {}).get("cut"):
+            not_counted.append(f"{f.name}, made of other crops than read a")
         else:
             audits.setdefault(sha, {})[rec["auditor"]] = rec["read"]
     return audits, not_counted
@@ -310,7 +381,10 @@ def run(check: bool = False, publish: str | None = None) -> int:
         for name, obj in files.items()
         if (store.differs if check else store.save)(store.in_data(name), obj)
     ]
+    # a draft whose image is held now, or belongs to another week: a published report always stands
     stale = [f.name for f in sorted((store.DATA / "reports").glob("*.json")) if f.stem not in reports]
+    for name in [] if check else stale:
+        (store.DATA / "reports" / name).unlink()
 
     flagged = {o["report"] for o in review["open"]}
     waits = {end: why for end, r in reports.items() if (why := not_ready(r))}
@@ -330,7 +404,7 @@ def run(check: bool = False, publish: str | None = None) -> int:
         f"with an English edition {sum('en' in w.get('editions', []) for w in weeks)}"
     )
     if not check:
-        print(f"wrote {len(changed)} files" + (f"; stale report files: {stale}" if stale else ""))
+        print(f"wrote {len(changed)} files" + (f"; drafts taken back: {stale}" if stale else ""))
     elif changed or stale:
         print(f"the files in git differ from the replay: {changed[:10]} {stale[:10]}")
         return 1

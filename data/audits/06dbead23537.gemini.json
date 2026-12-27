@@ -1,5 +1,6 @@
 {
   "auditor": "gemini",
+  "cut": "std-55d763cd",
   "model": "gemini-4-neon",
   "read": {
     "entries": [
