@@ -27,6 +27,7 @@ from pathlib import Path
 from PIL import Image
 
 from . import spend, store
+from .layout import COL_HALF, LAYOUTS, geometry
 from .transcription import DATES, FIGS, HEAD, complete
 
 with contextlib.suppress(ImportError):  # one held image is an AVIF, which this teaches PIL to open
@@ -41,30 +42,13 @@ FALLBACK = {"a": "claude-opus-5-5", "b": "claude-fable-5-2"}  # the model when o
 KEYS = ("SBO_ANTHROPIC_KEY_1", "SBO_ANTHROPIC_KEY_2")
 OPENAI_KEY = "SBO_OPENAI_KEY"
 READS = "SBO_READS"  # "keys": the gateway is not asked
-CROP_VERSION = 1  # raise it when the crop boxes or the scaling change, so cached reads are asked again
+# Raise it when a layout is added, or the crop boxes or the scaling change: every source is then cut again, a read
+# whose crops come out the same stands, and any other is asked again. 2: the layout wide2026.
+CROP_VERSION = 2
 GATEWAY_TRIES = 3
 RUNS = (
     3  # an incomplete read is asked again on later runs until it was made this often, then left for a person
 )
-
-# Each known layout: its height / width, and its crop boxes as (top, bottom) fractions of the height. The columns are
-# the same in every layout.
-LAYOUTS = {
-    "tall2024": dict(shape=(1.96, 2.00), header=(0.110, 0.260), row1=(0.390, 0.655), row2=(0.655, 0.915)),
-    "std": dict(shape=(2.10, 2.13), header=(0.090, 0.255), row1=(0.358, 0.645), row2=(0.645, 0.915)),
-    "long2024": dict(shape=(2.18, 2.22), header=(0.090, 0.250), row1=(0.358, 0.628), row2=(0.628, 0.900)),
-}
-COL_CENTRES = (0.178, 0.339, 0.499, 0.659, 0.820)
-COL_HALF = 0.083
-
-
-def geometry(size: tuple[int, int]) -> str:
-    """The layout of an image by its shape. An unknown shape is held, never cut with another layout's boxes."""
-    ratio = size[1] / size[0]
-    for name, layout in LAYOUTS.items():
-        if layout["shape"][0] <= ratio <= layout["shape"][1]:
-            return name
-    raise ValueError(f"unknown layout: {size[0]}x{size[1]} px, height/width {ratio:.3f}")
 
 
 def _png(im: Image.Image) -> bytes:
@@ -77,10 +61,10 @@ def make_crops(data: bytes) -> dict:
     """{'header': png, 'cards': [10 png], 'strips': [header, row1, row2]} from one source image."""
     im = Image.open(io.BytesIO(data)).convert("RGB")
     w, h = im.size
-    layout = LAYOUTS[geometry(im.size)]
+    layout = LAYOUTS[geometry(im)]
     bands = {
-        name: im.crop((0, round(h * layout[name][0]), w, round(h * layout[name][1])))
-        for name in ("header", "row1", "row2")
+        name: im.crop((0, round(h * top), w, round(h * bottom)))
+        for name, (top, bottom) in (("header", layout.header), ("row1", layout.row1), ("row2", layout.row2))
     }
 
     def scaled(part: Image.Image, width: int, how: Image.Resampling) -> bytes:
@@ -89,7 +73,7 @@ def make_crops(data: bytes) -> dict:
     cards = [
         row.crop((round(w * (c - COL_HALF)), 0, round(w * (c + COL_HALF)), row.height))
         for row in (bands["row1"], bands["row2"])
-        for c in COL_CENTRES
+        for c in layout.columns
     ]
     return dict(
         header=scaled(bands["header"], 1400, Image.Resampling.LANCZOS),
@@ -296,6 +280,14 @@ def ways_on_keys(role: str) -> list[Way]:
     return ways + [(read_claude, FALLBACK[role], key, "anthropic-api") for key in keys]
 
 
+def still_cut_so(sha: str, role: str, have: dict) -> dict:
+    """A read on record, made of the crops this cutter gives: it says so, and the next run does not cut its source."""
+    if have.get("crop_version", 1) != CROP_VERSION:
+        have["crop_version"] = CROP_VERSION
+        store.save(read_path(sha, role), have)
+    return have
+
+
 def get_read(sha: str, role: str, crops: dict) -> dict:
     """The read on record, when it was made of these crops by the best way there is; else a new one, kept."""
     own, prep = ROLES[role]["model"], ROLES[role]["prep"]
@@ -309,7 +301,7 @@ def get_read(sha: str, role: str, crops: dict) -> dict:
 
     left_for_a_person = on_record() and given_up(have) and not have.get("complete")
     if left_for_a_person or (on_record(model=own) and (whole(have) or given_up(have))):
-        return have
+        return still_cut_so(sha, role, have)
 
     def keep(data: dict, served: str, model: str, via: str | None = None) -> dict:
         rec = basis | dict(crop_version=CROP_VERSION, model=model, served_by=served, read=data)

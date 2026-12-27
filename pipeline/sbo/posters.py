@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import datetime as dt
 import difflib
+import functools
 import html
 import io
 import json
@@ -33,8 +34,8 @@ import numpy as np
 from PIL import Image
 
 from . import store
-from .extractor import geometry
 from .figures import another_number, clean, norm_title
+from .layout import LAYOUTS, Posters, geometry
 from .web import BROWSER, ask
 
 CACHE = store.STORE / "posters"
@@ -44,9 +45,6 @@ ARAB = {
     *("SA", "AE", "KW", "BH", "QA", "OM", "YE", "IQ", "JO", "LB", "SY", "PS"),
     *("EG", "SD", "LY", "TN", "DZ", "MA"),
 }
-# where the printed poster sits in the standard layout, as fractions of the image (measured on Nov W3 2026)
-CENTRES = (0.1782, 0.3384, 0.4986, 0.6595, 0.8200)
-ROWS = ((0.3989, 0.4738), (0.6694, 0.7449))
 SITE_WIDTH = 480  # the largest box on the site is 240 px wide
 SMALL_WIDTH = 184  # the lists show a poster under 100 px wide; TMDB's own small size is w185
 # In a trial the best fit between two unrelated posters was 0.65. The backfill then showed six unrelated elCinema
@@ -108,33 +106,44 @@ def cached(name: str, fetch: Callable[[], bytes], max_days: float = float("inf")
     return data
 
 
-def printed(appearances: list[dict], man: dict) -> Image.Image | None:
-    """The film's poster cut from the widest standard-layout report image it appears in."""
-    best: tuple[int, Path, dict] | None = None
+@functools.cache
+def measured(path: Path) -> tuple[int, str, Posters] | None:
+    """An image's width, its layout and where that prints its posters, when somebody has measured them."""
+    try:
+        with Image.open(path) as im:
+            name = geometry(im)
+            spot = LAYOUTS[name].posters
+            return (im.width, name, spot) if spot else None
+    except (OSError, ValueError):
+        return None
+
+
+def printed(appearances: list[dict], man: dict) -> tuple[Image.Image, float] | None:
+    """The film's poster cut from the widest report image it appears in whose layout has its posters measured, and
+    the share of its height that the report's rating plate covers at the bottom."""
+    best: tuple[int, str, Posters, Path, dict] | None = None
     for a in appearances:
         path = store.image_path(a["sha"], man[a["sha"]])
-        try:
-            with Image.open(path) as probe:
-                if geometry(probe.size) == "std" and (best is None or probe.width > best[0]):
-                    best = (probe.width, path, a)
-        except (OSError, ValueError):
-            continue
+        if (known := measured(path)) and (best is None or known[0] > best[0]):
+            best = (*known, path, a)
     if best is None:
         return None
-    _, path, a = best
-    # named by the card it was cut from: a film's id can still change before launch
-    f = CACHE / "printed" / f"{a['sha'][:12]}-{a['lang']}-{a['rank']}.jpg"
+    _, name, spot, path, a = best
+    # named by the card it was cut from: a film's id can still change before launch. And by the layout it was cut
+    # with, so a cut made before a design was measured is never taken for the poster
+    f = CACHE / "printed" / f"{a['sha'][:12]}-{name}-{a['lang']}-{a['rank']}.jpg"
     if not f.exists():
         with Image.open(path) as whole:
             im = whole.convert("RGB")
         row, col = divmod(a["rank"] - 1, 5)
         if a["lang"] == "ar":  # the Arabic edition runs right to left: rank 1 is the rightmost card
             col = 4 - col
-        (top, bottom), centre = (im.height * y for y in ROWS[row]), im.width * CENTRES[col]
-        half = (bottom - top) / 1.5 / 2
+        (top, bottom), centre = (im.height * y for y in spot.rows[row]), im.width * spot.centres[col]
+        half = (bottom - top) / spot.shape / 2
         box = (round(centre - half), round(top), round(centre + half), round(bottom))
         saved(im.crop(box), f, 90)
-    return picture(f)
+    ref = picture(f)
+    return (ref, spot.plate) if ref else None
 
 
 # elCinema (non-commercial reuse with credit). It is asked slowly.
@@ -246,8 +255,15 @@ def shown(film: dict, im: Image.Image, quality: int, source: str, credit: str, *
     return dict(source=source, url=url, width=im.width, height=im.height, credit=credit) | more
 
 
-def find(film: dict, ref: Image.Image, appearances: list[dict], charts: dict[str, dict[str, str]]) -> dict:
-    """The poster to show for a film whose printed one is `ref`. `charts` holds each week's works on elCinema."""
+def find(
+    film: dict,
+    ref: Image.Image,
+    appearances: list[dict],
+    charts: dict[str, dict[str, str]],
+    plate: float = 0.0,
+) -> dict:
+    """The poster to show for a film whose printed one is `ref`. `charts` holds each week's works on elCinema.
+    The printed one is shown without the `plate` share at its foot, where the report's rating plate covers it."""
     wanted = sig(ref)
     fits: dict[str, float] = {}
     for end in sorted({a["end"] for a in appearances}):
@@ -272,7 +288,8 @@ def find(film: dict, ref: Image.Image, appearances: list[dict], charts: dict[str
         if score >= TMDB_MIN:
             url = f"https://image.tmdb.org/t/p/w342{file}"
             return dict(source="tmdb", url=url, width=342, height=513, credit="TMDB", fit=round(score, 3))
-    return shown(film, ref, 90, "printed", "Saudi Film Commission weekly report")
+    bare = ref.crop((0, 0, ref.width, round(ref.height * (1 - plate))))
+    return shown(film, bare, 90, "printed", "Saudi Film Commission weekly report")
 
 
 def chart_of(end: str, wanted: list[np.ndarray]) -> dict[str, str]:
@@ -316,8 +333,8 @@ def run(only: list[str] | None = None, refresh: bool = False) -> int:
         return fid not in have or (have[fid]["source"] != "tmdb" and not (OUT / f"{fid}.jpg").exists())
 
     todo = [fid for fid in films if fid in seen and lacks(fid) and (not only or fid in only)]
-    refs = {fid: im for fid in todo if (im := printed(seen[fid], man)) is not None}
-    sigs = {fid: sig(im) for fid, im in refs.items()}
+    refs = {fid: cut for fid in todo if (cut := printed(seen[fid], man)) is not None}
+    sigs = {fid: sig(im) for fid, (im, _) in refs.items()}
     charts = {
         end: chart_of(end, [sigs[k] for k in in_week[end] if k in sigs])
         for end in sorted({a["end"] for fid in todo for a in seen[fid]})
@@ -334,8 +351,11 @@ def run(only: list[str] | None = None, refresh: bool = False) -> int:
         if fid in manual:
             continue
         have.pop(fid, None)
-        if fid in refs:  # else it is only in the three odd 2024 layouts: the site shows its title card
-            have[fid] = dict(find(films[fid], refs[fid], seen[fid], charts), found=today)
+        if (
+            fid in refs
+        ):  # else every image it is in has a layout with no posters measured: it gets a title card
+            ref, plate = refs[fid]
+            have[fid] = dict(find(films[fid], ref, seen[fid], charts, plate), found=today)
         if n % 10 == 0 or n == len(todo):
             store.put("posters", have)
             print(f"{n}/{len(todo)} films", flush=True)
