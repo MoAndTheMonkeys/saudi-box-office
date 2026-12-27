@@ -81,6 +81,73 @@
       "reason": "Checked rank 7 on the Arabic report. The card shows SAR 365,700 and 16,500 tickets. The weekly market averaged SAR 29.59 per ticket and multiple films showed similar low averages."
     }
   },
+  "corrections": {
+    "2026-12-26/entries/1/cum_revenue": {
+      "by": "agent",
+      "date": "2026-12-28",
+      "new": {
+        "precision": 100000,
+        "value": 67700000
+      },
+      "old": {
+        "precision": 100000,
+        "value": 67200000
+      },
+      "reason": "The Commission reissued the Arabic report for this week. The first Arabic image printed The Watchful Eyes' total revenue as 67.2 million; the reissue prints 67.7 million, as the English edition does. Every other film's figures are the same in all three images."
+    },
+    "2026-12-26/entries/1/week_revenue": {
+      "by": "agent",
+      "date": "2026-12-28",
+      "new": {
+        "precision": 100000,
+        "value": 8200000
+      },
+      "old": {
+        "precision": 100000,
+        "value": 7800000
+      },
+      "reason": "The Commission reissued the Arabic report for this week. The first Arabic image printed The Watchful Eyes' revenue for the week as 7.8 million; the reissue prints 8.2 million, as the English edition does. Every other film's figures are the same in all three images."
+    },
+    "2026-12-26/entries/1/week_tickets": {
+      "by": "agent",
+      "date": "2026-12-28",
+      "new": {
+        "precision": 100,
+        "value": 191300
+      },
+      "old": {
+        "precision": 100,
+        "value": 178800
+      },
+      "reason": "The Commission reissued the Arabic report for this week. The first Arabic image printed The Watchful Eyes' tickets for the week as 178.8 thousand; the reissue prints 191.3 thousand, as the English edition does. Every other film's figures are the same in all three images."
+    },
+    "2026-12-26/revenue": {
+      "by": "agent",
+      "date": "2026-12-28",
+      "new": {
+        "precision": 100000,
+        "value": 25600000
+      },
+      "old": {
+        "precision": 100000,
+        "value": 25100000
+      },
+      "reason": "The Commission reissued the Arabic report for this week. The first Arabic image printed the market revenue as 25.1 million; the reissue prints 25.6 million, as the English edition does. Every other film's figures are the same in all three images."
+    },
+    "2026-12-26/tickets": {
+      "by": "agent",
+      "date": "2026-12-28",
+      "new": {
+        "precision": 100,
+        "value": 536300
+      },
+      "old": {
+        "precision": 100,
+        "value": 523800
+      },
+      "reason": "The Commission reissued the Arabic report for this week. The first Arabic image printed the market's tickets as 523.8 thousand; the reissue prints 536.3 thousand, as the English edition does. Every other film's figures are the same in all three images."
+    }
+  },
   "fields": {
     "2024-06-01/entries/2/weeks_in_release": {
       "by": "agent",

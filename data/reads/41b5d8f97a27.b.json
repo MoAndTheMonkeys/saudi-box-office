@@ -1,0 +1,144 @@
+{
+  "complete": true,
+  "crop_sha256": "7c61b677d53d327a22ee5288dc455251eeb1ff6925486146d8414be849b8f749",
+  "crop_version": 2,
+  "model": "gpt-6.2-astra",
+  "prep": "strips",
+  "prompt_version": "v1",
+  "read": {
+    "entries": [
+      {
+        "country": "SA",
+        "cum_revenue": "67.7 مليون",
+        "cum_tickets": "1.5 مليون",
+        "rank": 1,
+        "rating": "R15",
+        "title": "العيون الساهرة",
+        "unsure": [],
+        "week_in_release": 4,
+        "week_revenue": "8.2 مليون",
+        "week_tickets": "191.3 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "22.4 مليون",
+        "cum_tickets": "410.6 ألف",
+        "rank": 2,
+        "rating": "PG15",
+        "title": "Avengers: Doomsday",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "7.2 مليون",
+        "week_tickets": "133.4 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.2 مليون",
+        "cum_tickets": "61.7 ألف",
+        "rank": 3,
+        "rating": "PG15",
+        "title": "Jumanji: Open World",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "3.2 مليون",
+        "week_tickets": "61.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "5.5 مليون",
+        "cum_tickets": "85.3 ألف",
+        "rank": 4,
+        "rating": "PG15",
+        "title": "Dune: Part Three",
+        "unsure": [],
+        "week_in_release": 2,
+        "week_revenue": "2.6 مليون",
+        "week_tickets": "40.3 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "2.2 مليون",
+        "cum_tickets": "53.2 ألف",
+        "rank": 5,
+        "rating": "R15",
+        "title": "King",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "2.2 مليون",
+        "week_tickets": "53.2 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "679.5 ألف",
+        "cum_tickets": "15.9 ألف",
+        "rank": 6,
+        "rating": "PG",
+        "title": "The Angry Birds 3",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "679.5 ألف",
+        "week_tickets": "15.9 ألف"
+      },
+      {
+        "country": "EG",
+        "cum_revenue": "39.6 مليون",
+        "cum_tickets": "749.5 ألف",
+        "rank": 7,
+        "rating": "PG15",
+        "title": "حدوتة",
+        "unsure": [],
+        "week_in_release": 7,
+        "week_revenue": "678.1 ألف",
+        "week_tickets": "15.1 ألف"
+      },
+      {
+        "country": "IN",
+        "cum_revenue": "570.9 ألف",
+        "cum_tickets": "16.7 ألف",
+        "rank": 8,
+        "rating": "R18",
+        "title": "Athimanoharam",
+        "unsure": [],
+        "week_in_release": 1,
+        "week_revenue": "570.9 ألف",
+        "week_tickets": "16.7 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "2.6 مليون",
+        "cum_tickets": "61.5 ألف",
+        "rank": 9,
+        "rating": "PG12",
+        "title": "Hexed",
+        "unsure": [],
+        "week_in_release": 5,
+        "week_revenue": "128.1 ألف",
+        "week_tickets": "3.6 ألف"
+      },
+      {
+        "country": "US",
+        "cum_revenue": "3.4 مليون",
+        "cum_tickets": "81.0 ألف",
+        "rank": 10,
+        "rating": "PG",
+        "title": "The Cat in the Hat",
+        "unsure": [],
+        "week_in_release": 8,
+        "week_revenue": "48.1 ألف",
+        "week_tickets": "1.3 ألف"
+      }
+    ],
+    "header": {
+      "date_range": "(20 – 26) 2026",
+      "films_screened": "28",
+      "revenue": "25.6 مليون",
+      "tickets": "536.3 ألف",
+      "unsure": [],
+      "week_label": "الأسبوع الرابع من ديسمبر"
+    }
+  },
+  "role": "b",
+  "served_by": "gpt-6.2-astra",
+  "source": "41b5d8f97a271931a07ff93df5470237680843dd9456da0936529d264e692e98",
+  "via": "openai-api"
+}
