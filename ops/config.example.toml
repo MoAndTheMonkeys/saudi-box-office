@@ -6,11 +6,11 @@
 secrets = ["~/bin/with-secrets", "run"]
 
 # The T3 Code threads that may review: [provider instance, model]. The model must have made neither read (docs/adr/0005).
-reviewers = [["pi", "my-provider/claude-fable-5-2"]]
+reviewers = [["claudeAgent", "claude-opus-5-6"], ["codex", "gpt-6.3-astra"]]
 
-# The blind auditor, as the reviewer starts it: [provider instance, model]. The next one is for when the credit of the
-# one before it is out.
-auditors = [["pi", "my-provider/claude-fable-5-2"]]
+# The blind auditor, as the reviewer starts it: [provider instance, model]. The next one is for when the one
+# before it cannot start or its allowance has run out.
+auditors = [["claudeAgent", "claude-opus-5-6"], ["codex", "gpt-6.3-astra"]]
 
 # The SQLite store with the cinemas' own lists of films to come (docs/adr/0006).
 cinemas = "~/cinemas/collector.sqlite"

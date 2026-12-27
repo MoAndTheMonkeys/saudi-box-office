@@ -45,12 +45,12 @@ The reads go to the project's own keys, not to a gateway: read A by Claude Opus 
 ## 3. Audit, blind
 
 ```
-mkdir -p ../store/audit && uv run python -m sbo audit-todo --model claude-fable-5-2 > ../store/audit/todo.txt
+mkdir -p ../store/audit && uv run python -m sbo audit-todo --model claude-opus-5-6 > ../store/audit/todo.txt
 ```
 
-The list holds the images no auditor has transcribed, less those Claude Fable 5.2, the auditor's model, made a read of: for each of those it prints a line `left out:` on the screen instead, and its week takes the path below. If the list is not empty, start one delegate with `delegate_task` and the brief below, with two words filled in: NAME, the auditor's name, and AUDIT_FOLDER, the absolute path of `store/audit/` (`realpath ../store/audit` prints it). The auditor is:
+The list holds the images no auditor has transcribed, less those Claude Opus 5.6, the auditor's model, made a read of: for each of those it prints a line `left out:` on the screen instead, and its week takes the path below. If the list is not empty, start one delegate with `delegate_task` and the brief below, with two words filled in: NAME, the auditor's name, and AUDIT_FOLDER, the absolute path of `store/audit/` (`realpath ../store/audit` prints it). The auditor is:
 
-- `claude`: the first provider instance and model under `auditors` in `~/.config/sbo/config.toml` (Claude Fable 5.2), thinking high. When it answers "credit balance is too low", use the next one there.
+- `claude`: the first provider instance and model under `auditors` in `~/.config/sbo/config.toml` (Claude Opus 5.6), effort high. When it cannot start or its allowance has run out, use the next one there and give `audit-todo` that model.
 
 Never audit with a model that made one of the two reads (Claude Opus 5.5 and GPT 6.2 Astra): the auditor has to be a third pair of eyes. One auditor is enough to publish. If the auditor is unavailable, return the reason. The service goes through step 6 as written and leaves unaudited weeks in draft.
 
@@ -68,7 +68,7 @@ uv run python -m sbo audit-take --model claude=<its executedModel>
 uv run python -m sbo reconcile
 ```
 
-`audit-take` refuses a transcription by a model that made either read of that image (`data/reads/` records the model asked and the model that served it), and neither `reconcile` (`not counted:`) nor `audit-todo` counts an audit by one. That happens after a day the OpenAI call failed and read B fell to Claude Fable 5.2 on an Anthropic key, the auditor's own model. `audit-todo --model` leaves such an image out and says so (`left out:`), so no allowance goes on a transcription that would be refused; a refusal all the same means the model that served the delegate made one of that image's reads. Either way the image's week waits until read B is made again by GPT 6.2 Astra, which `extract` asks first on every eligible attempt. The week stays a draft, so later cycles call the reviewer for it again, up to the limit under "The alarm". Return the reason and let the service continue through step 6 as written.
+`audit-take` refuses a transcription by a model that made either read of that image (`data/reads/` records the model asked and the model that served it), and neither `reconcile` (`not counted:`) nor `audit-todo` counts an audit by one. That can happen only when `auditors` names a model that also reads: on a day the OpenAI call fails, read B falls to Claude Fable 5.2 on an Anthropic key, so Fable is never the auditor. `audit-todo --model` leaves such an image out and says so (`left out:`), so no allowance goes on a transcription that would be refused; a refusal all the same means the model that served the delegate made one of that image's reads. Either way the image's week waits until read B is made again by GPT 6.2 Astra, which `extract` asks first on every eligible attempt. The week stays a draft, so later cycles call the reviewer for it again, up to the limit under "The alarm". Return the reason and let the service continue through step 6 as written.
 
 ## 4. Settle the new flags
 
@@ -110,7 +110,7 @@ The Linux watch runs every ten minutes. A pending release is labelled pending, w
 ## Installation
 
 1. Copy `ops/config.example.toml` to `~/.config/sbo/config.toml`, mode 600, and fill it in.
-2. Set `SBO_REVIEW_THREAD=<thread id>` in `~/.config/sbo/reviewer`, mode 600: a T3 Code thread on a provider instance and model that `reviewers` names. To move it to another, name that one there and run `t3 thread configure <thread id> --provider <instance> --model <model> --option thinking=high`.
+2. Set `SBO_REVIEW_THREAD=<thread id>` in `~/.config/sbo/reviewer`, mode 600: a T3 Code thread on a provider instance and model that `reviewers` names. To move it to another, name that one there and run `t3 thread configure <thread id> --provider <instance> --model <model> --option effort=high` (`reasoningEffort=high` for Codex, `thinking=high` for Pi).
 3. Run `bash ops/install.sh` from the repo root.
 
 The checkout is production: it stays on `main` with no code changed in it, and work happens in another one. A merge to `main` is picked up by the timer, and a changed site is tested, built and deployed. So a merge to `main` runs on that machine with its keys: read every line of a pull request first, above all in `.github/`, `check.py` and `check.toml`, which it can change to pass its own check. Never check out or run a stranger's branch on that machine: GitHub runs its checks. The first successful release writes `store/cycle.json` and the public receipt. Tests use a temporary checkout, a local origin and a simulated reviewer and deployment.
