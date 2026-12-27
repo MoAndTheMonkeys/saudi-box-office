@@ -2,6 +2,7 @@
   "complete": true,
   "crop_sha256": "cdc26d8a38d3cc6576789f3abfab9ede8d7f542b1618d961eb03ec412a3aa507",
   "crop_version": 2,
+  "cut": "std-55d763cd",
   "model": "claude-opus-5-5",
   "prep": "cards",
   "prompt_version": "v1",

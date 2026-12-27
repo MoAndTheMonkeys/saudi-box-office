@@ -184,14 +184,30 @@ def test_a_new_cutter_calls_the_reviewer_though_the_old_ones_reviews_are_used_up
     """A design nobody knew used up its reviews within the hour; the change that measures it has to end the wait."""
     outside.patch.setattr(cycle, "release", lambda *a: None)
     outside.finds = False
+    store.put("fetch", dict(unrecognised={"url": {}}))
     for _ in range(5):
-        store.put("fetch", dict(unrecognised={"url": {}}))
         cycle.run("test")
     assert outside.calls.count("review") == 3
-    store.put("fetch", {})
     outside.patch.setattr(extractor, "CROP_VERSION", extractor.CROP_VERSION + 1)
     cycle.run("test")
     assert outside.calls.count("review") == 4
+
+
+def test_new_pipeline_code_starts_the_run_again_and_other_changes_do_not(outside, tmp_path):
+    """The process holds the code it was started with, and would write data/ the old way for the rest of the run."""
+    started: list = []
+    outside.patch.setattr(cycle.os, "execv", lambda program, args: started.append(args[1:3]))
+    theirs = tmp_path / "theirs"
+    subprocess.run(["git", "clone", "-q", store.ROOT.parent / "origin", theirs], check=True)
+    for name, times in ("README.md", 0), ("pipeline/sbo/new.py", 1):
+        store.write(theirs / name, b"")
+        who = ["-c", "user.name=Test", "-c", "user.email=test@localhost"]
+        for command in (["add", "."], [*who, "commit", "-qm", name], ["push", "-q"]):
+            subprocess.run(["git", *command], cwd=theirs, check=True)
+        cycle.sync()
+        assert started == [["-m", "sbo.cycle"]] * times
+        cycle.sync()  # nothing newer
+        assert len(started) == times
 
 
 @pytest.mark.parametrize("site", [dict(status=200, mismatch="bad CSV"), dict(status=404)])

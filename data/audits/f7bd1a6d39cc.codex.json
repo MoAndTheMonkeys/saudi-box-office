@@ -1,6 +1,6 @@
 {
   "auditor": "codex",
-  "crop_sha256": "50d2773af571c49b781d83408ac39df869d5b040397fa8d32feed41ed74601fe",
+  "cut": "std-55d763cd",
   "model": "gpt-6.2-sol",
   "read": {
     "entries": [

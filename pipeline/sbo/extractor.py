@@ -43,7 +43,7 @@ KEYS = ("SBO_ANTHROPIC_KEY_1", "SBO_ANTHROPIC_KEY_2")
 OPENAI_KEY = "SBO_OPENAI_KEY"
 READS = "SBO_READS"  # "keys": the gateway is not asked
 # Raise it when a layout is added, or the crop boxes or the scaling change: every source is then cut again, a read
-# whose crops come out the same stands, and any other is asked again. 2: the layout wide2026.
+# whose image is cut as before (`cut`) stands, and any other is asked again. 2: the layout wide2026.
 CROP_VERSION = 2
 GATEWAY_TRIES = 3
 RUNS = (
@@ -57,18 +57,32 @@ def _png(im: Image.Image) -> bytes:
     return b.getvalue()
 
 
+# How each kind of crop is scaled: its width in pixels, and the filter
+SCALED = dict(header=(1400, "LANCZOS"), cards=(560, "LANCZOS"), strips=(2000, "BICUBIC"))
+
+
+def cut_of(name: str) -> str:
+    """How an image in this layout is cut: the layout, and a hash of its boxes and of the scaling. Two crops of one
+    image with the same cut show the same things. Their bytes can still differ, since another Pillow writes others."""
+    lay = LAYOUTS[name]
+    how = (lay.header, lay.row1, lay.row2, lay.columns, COL_HALF, SCALED)
+    return f"{name}-{store.sha256(repr(how).encode())[:8]}"
+
+
 def make_crops(data: bytes) -> dict:
-    """{'header': png, 'cards': [10 png], 'strips': [header, row1, row2]} from one source image."""
+    """{'header': png, 'cards': [10 png], 'strips': [header, row1, row2], 'cut': how} from one source image."""
     im = Image.open(io.BytesIO(data)).convert("RGB")
     w, h = im.size
-    layout = LAYOUTS[geometry(im)]
+    name = geometry(im)
+    layout = LAYOUTS[name]
     bands = {
-        name: im.crop((0, round(h * top), w, round(h * bottom)))
-        for name, (top, bottom) in (("header", layout.header), ("row1", layout.row1), ("row2", layout.row2))
+        band: im.crop((0, round(h * top), w, round(h * bottom)))
+        for band, (top, bottom) in (("header", layout.header), ("row1", layout.row1), ("row2", layout.row2))
     }
 
-    def scaled(part: Image.Image, width: int, how: Image.Resampling) -> bytes:
-        return _png(part.resize((width, round(part.height * width / part.width)), how))
+    def scaled(part: Image.Image, kind: str) -> bytes:
+        width, how = SCALED[kind]
+        return _png(part.resize((width, round(part.height * width / part.width)), Image.Resampling[how]))
 
     cards = [
         row.crop((round(w * (c - COL_HALF)), 0, round(w * (c + COL_HALF)), row.height))
@@ -76,9 +90,10 @@ def make_crops(data: bytes) -> dict:
         for c in layout.columns
     ]
     return dict(
-        header=scaled(bands["header"], 1400, Image.Resampling.LANCZOS),
-        cards=[scaled(c, 560, Image.Resampling.LANCZOS) for c in cards],
-        strips=[scaled(b, 2000, Image.Resampling.BICUBIC) for b in bands.values()],
+        header=scaled(bands["header"], "header"),
+        cards=[scaled(c, "cards") for c in cards],
+        strips=[scaled(b, "strips") for b in bands.values()],
+        cut=cut_of(name),
     )
 
 
@@ -280,6 +295,11 @@ def ways_on_keys(role: str) -> list[Way]:
     return ways + [(read_claude, FALLBACK[role], key, "anthropic-api") for key in keys]
 
 
+def unfinished(have: dict) -> bool:
+    """Has `extract` something to do for this read: cut its image again, or ask for what the reader left out?"""
+    return old_cut(have) or not (whole(have) or given_up(have))
+
+
 def old_cut(have: dict) -> bool:
     """Was this read made before the cutter last changed, and not compared with the new crops since?"""
     return bool(have) and have.get("crop_version", 1) != CROP_VERSION
@@ -298,7 +318,7 @@ def get_read(sha: str, role: str, crops: dict) -> dict:
     own, prep = ROLES[role]["model"], ROLES[role]["prep"]
     imgs = images_for(prep, crops)
     crop_sha = store.sha256(b"".join(data for _, data in imgs))
-    basis: dict = dict(source=sha, role=role, prep=prep, prompt_version=PROMPT_VERSION, crop_sha256=crop_sha)
+    basis: dict = dict(source=sha, role=role, prep=prep, prompt_version=PROMPT_VERSION, cut=crops["cut"])
     have: dict = store.load(read_path(sha, role), {})
 
     def on_record(**more) -> bool:
@@ -309,10 +329,10 @@ def get_read(sha: str, role: str, crops: dict) -> dict:
         return still_cut_so(sha, role, have)
 
     def keep(data: dict, served: str, model: str, via: str | None = None) -> dict:
-        rec = basis | dict(crop_version=CROP_VERSION, model=model, served_by=served, read=data)
-        rec["complete"] = complete(data)
-        if via:
-            rec["via"] = via
+        rec = basis | dict(crop_version=CROP_VERSION, crop_sha256=crop_sha, model=model, served_by=served)
+        rec |= dict(read=data, complete=complete(data)) | (dict(via=via) if via else {})
+        if whole(have) and on_record() and not rec["complete"]:
+            return still_cut_so(sha, role, have)  # a stand-in's whole read stands until a better one is whole
         if (on_record() and not rec["complete"]) if via else on_record(model=own):
             rec["runs"] = have.get("runs", 1) + 1
         store.save(read_path(sha, role), rec)
@@ -354,11 +374,9 @@ def settled(sha: str) -> bool:
     """Do both reads stand, so that a run has nothing to ask? The crops are not cut to find out."""
     for role, own in ROLES.items():
         have = store.load(read_path(sha, role))
-        if not have or not (whole(have) or given_up(have)):
+        if not have or unfinished(have) or (have["source"], have["prompt_version"]) != (sha, PROMPT_VERSION):
             return False
         left_for_a_person = given_up(have) and not have.get("complete")
-        if (have["source"], have["prompt_version"]) != (sha, PROMPT_VERSION) or old_cut(have):
-            return False
         if have["model"] != own["model"] and not left_for_a_person:
             return False
     return True

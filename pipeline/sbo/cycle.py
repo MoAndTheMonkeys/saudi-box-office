@@ -8,6 +8,7 @@ import fcntl
 import json
 import os
 import subprocess
+import sys
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -73,7 +74,7 @@ def waiting() -> bool:
         unknown()
         or store.data("review").get("held")
         or store.manifest().keys() - covered
-        or any(map(extractor.old_cut, reconciler.reads_on_disk().values()))
+        or any(map(extractor.unfinished, reconciler.reads_on_disk().values()))
         or any(r["state"] != "published" or not_ready(r) for r in reports)
     )
 
@@ -138,7 +139,17 @@ def outside_data() -> str:
 def sync() -> None:
     if git("branch", "--show-current") != "main" or outside_data():
         raise RuntimeError("Expected main with only report data changing")
+    before = git("rev-parse", "HEAD")
     git("pull", "--rebase", "--autostash", "origin", "main")
+    if git("diff", "--name-only", before, "HEAD", "--", "pipeline"):
+        restart()
+
+
+def restart() -> None:
+    """Begin again with the code just pulled: this process still holds the old, and would write data/ its way. The
+    lock is let go with the old process image, and what is pending is on disk."""
+    print("cycle: new pipeline code, starting again", flush=True)
+    os.execv(sys.executable, [sys.executable, "-m", "sbo.cycle", *sys.argv[1:]])
 
 
 def release(state: dict, force: bool = False) -> None:

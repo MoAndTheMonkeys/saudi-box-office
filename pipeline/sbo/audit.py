@@ -20,6 +20,7 @@ from .reconciler import audits_on_disk, made_a_read, model_key, reads_on_disk
 from .transcription import complete
 
 AUDIT = store.STORE / "audit"
+CUT = "cut.txt"  # in each source's folder: how its crops were cut
 HOW = (
     INSTRUCTIONS
     + """
@@ -34,17 +35,14 @@ Write your transcription as JSON, in this exact shape, with every figure as the 
 NEITHER = "an auditor must have made neither"
 
 
-def seen(folder: Path) -> str | None:
-    """One hash of the crops in a source's folder, the `crop_sha256` of a read made of the same ones."""
-    names = ["header.png", *(f"card-{i:02d}.png" for i in range(1, 11))]
-    if not all((folder / n).exists() for n in names):
-        return None
-    return store.sha256(b"".join((folder / n).read_bytes() for n in names))
+def cut_in(folder: Path) -> str | None:
+    """How the crops in a source's folder were cut, the `cut` of a read made of the same ones."""
+    return (folder / CUT).read_text(encoding="utf-8") if (folder / CUT).exists() else None
 
 
 def pack(only: list[str] | None = None) -> list[str]:
-    """Cut the crops of every source, or of the week-ending dates in `only`. Where today's cutter gives others than
-    the folder holds, a transcription of the old ones is deleted with them."""
+    """Cut the crops of every source, or of the week-ending dates in `only`. Where today's cutter cuts otherwise than
+    the folder says, a transcription of the old crops is deleted with them."""
     man = store.manifest()
     done = []
     for end, rep in store.reports().items():
@@ -53,14 +51,14 @@ def pack(only: list[str] | None = None) -> list[str]:
         for s in rep["sources"]:
             out = AUDIT / end / s["id"]
             crops = make_crops(store.image_path(s["sha256"], man[s["sha256"]]).read_bytes())
-            before = seen(out)
+            if cut_in(out) != crops["cut"]:
+                for old in out.glob("audit-read.*.json"):
+                    old.unlink()
             out.mkdir(parents=True, exist_ok=True)
             (out / "header.png").write_bytes(crops["header"])
             for i, c in enumerate(crops["cards"], 1):
                 (out / f"card-{i:02d}.png").write_bytes(c)
-            if seen(out) != before:
-                for old in out.glob("audit-read.*.json"):
-                    old.unlink()
+            (out / CUT).write_text(crops["cut"], encoding="utf-8")
             done.append(str(out))
     (AUDIT / "HOW.txt").write_text(HOW, encoding="utf-8")
     return done
@@ -102,21 +100,23 @@ def take(today: str, models: dict[str, str]) -> tuple[int, list[str]]:
         if rd is None or sid not in full:
             refused.append(f"{got}: incomplete transcription or unknown source")
             continue
-        old, crops = store.data(f"audits/{sid}.{who}"), seen(got.parent)
+        old, cut = store.data(f"audits/{sid}.{who}"), cut_in(got.parent)
         if (
             old
             and old["read"] == rd
-            and old.get("crop_sha256") == crops
+            and old.get("cut") == cut
             and model_key(old.get("model"))
             and not _read_by(old["model"], full[sid])
         ):
             continue
-        if not model_key(model):
+        if not cut:
+            refused.append(f"{got}: its folder does not say how its crops were cut; run `audit-todo` first")
+        elif not model_key(model):
             refused.append(f"{got}: no model given for the auditor {who} (--model {who}=<model>)")
         elif role := _read_by(model, full[sid]):
             refused.append(f"{got}: {model} made read {role} of this image; {NEITHER}")
         else:
-            rec = dict(source=full[sid], crop_sha256=crops, auditor=who, model=model, taken=today, read=rd)
+            rec = dict(source=full[sid], cut=cut, auditor=who, model=model, taken=today, read=rd)
             wrote += store.put(f"audits/{sid}.{who}", rec)
     return wrote, refused
 

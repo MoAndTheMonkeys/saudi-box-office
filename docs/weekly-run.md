@@ -20,7 +20,7 @@ Use `uv run python -m sbo watch` before a manual diagnosis. The service alone do
 | `committed on this box and not pushed` | Step 1 then test again before pushing. |
 | `open to everyone` | Step 1, report immediately if private access is required. |
 | `does not answer`, `instead of the sign-in wall`, `visitors do not get the pages`, `The deploy did not happen` | Step 1 and verify public content, redeploy the checked candidate on mismatch. |
-| `lists of films to come` | Step 1 as usual: reports do not wait for this. `journalctl --user -u sbo-cycle` has the reason beside `upcoming failed`; most often the collector that fills `cinemas` in the settings has stopped reading Muvi or Empire. Name it in step 7. |
+| `lists of films to come` | Step 1 as usual: reports do not wait for this. `journalctl --user -u sbo-cycle` has the reason beside `upcoming failed`; most often whatever fills the `cinemas` database of the settings has stopped reading Muvi or Empire. Name it in step 7. |
 
 ## 1. Fetch
 
@@ -68,7 +68,7 @@ uv run python -m sbo audit-take --model claude=<its executedModel>
 uv run python -m sbo reconcile
 ```
 
-An audit counts only for the crops it was made of. When the cutter changes and an image's crops come out different, `not counted: … made of other crops than read a` says so, `audit-todo` lists the image again, and its week, published or not, needs the new audit before the next release.
+An audit counts only for the crops it was made of. When the cutter changes and an image is cut otherwise, `not counted: … made of other crops than read a` says so and `audit-todo` lists the image again. A new week needs that audit before it is published. A published one stands as it is and holds nothing else back, and the service calls the reviewer for it.
 
 `audit-take` refuses a transcription by a model that made either read of that image (`data/reads/` records the model asked and the model that served it), and neither `reconcile` (`not counted:`) nor `audit-todo` counts an audit by one. That can happen only when `auditors` names a model that also reads: on a day the OpenAI call fails, read B falls to Claude Fable 5.2 on an Anthropic key, so Fable is never the auditor. `audit-todo --model` leaves such an image out and says so (`left out:`), so no allowance goes on a transcription that would be refused; a refusal all the same means the model that served the delegate made one of that image's reads. Either way the image's week waits until read B is made again by GPT 6.2 Astra, which `extract` asks first on every eligible attempt. The week stays a draft, so later cycles call the reviewer for it again, up to the limit under "The alarm". Return the reason and let the service continue through step 6 as written.
 
@@ -107,12 +107,13 @@ One short message in plain words: the week published, the market figure, each nu
 
 ## The alarm
 
-The Linux watch runs every ten minutes. A pending release is labelled pending, with its stage. It raises a fault after one hour, or if the listings have not been checked within an hour. The box's monitoring alarms on the failed user unit. A 16-day gap in the Commission’s reports remains a note. Renewals appear in the watch and the separate reminder task. Check `journalctl --user -u sbo-cycle -u sbo-watch` for details. A stopped agent gets at most three review attempts per set of source hashes and unrecognised links per UTC month. A killed paid read leaves a reservation in the ledger until it is reconciled with provider usage.
+The Linux watch runs every ten minutes. A pending release is labelled pending, with its stage. It raises a fault after one hour, or if the listings have not been checked within an hour. The box's monitoring alarms on the failed user unit. A 16-day gap in the Commission’s reports remains a note. Renewals appear in the watch and the separate reminder task. Check `journalctl --user -u sbo-cycle -u sbo-watch` for details. A stopped agent gets at most three review attempts per UTC month for one set of source hashes, unrecognised links and `CROP_VERSION`. A killed paid read leaves a reservation in the ledger until it is reconciled with provider usage.
 
 ## Installation
 
 1. Copy `ops/config.example.toml` to `~/.config/sbo/config.toml`, mode 600, and fill it in.
 2. Set `SBO_REVIEW_THREAD=<thread id>` in `~/.config/sbo/reviewer`, mode 600: a T3 Code thread on a provider instance and model that `reviewers` names. To move it to another, name that one there and run `t3 thread configure <thread id> --provider <instance> --model <model> --option effort=high` (`reasoningEffort=high` for Codex, `thinking=high` for Pi).
 3. Run `bash ops/install.sh` from the repo root.
+4. Put the end dates of your own keys in `store/expiries.json`, written as `ops/expiries.json` is. The watch reminds you of both; a missing file reminds you of nothing.
 
 The checkout is production: it stays on `main` with no code changed in it, and work happens in another one. A merge to `main` is picked up by the timer, and a changed site is tested, built and deployed. So a merge to `main` runs on that machine with its keys: read every line of a pull request first, above all in `.github/`, `check.py` and `check.toml`, which it can change to pass its own check. Never check out or run a stranger's branch on that machine: GitHub runs its checks. The first successful release writes `store/cycle.json` and the public receipt. Tests use a temporary checkout, a local origin and a simulated reviewer and deployment.

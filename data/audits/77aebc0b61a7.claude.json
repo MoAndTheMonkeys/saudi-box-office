@@ -1,6 +1,6 @@
 {
   "auditor": "claude",
-  "crop_sha256": "f6adc93e7c346b7c00d7cf75623f3624be5e0b79df8589162fc7784544119c1f",
+  "cut": "std-55d763cd",
   "model": "claude-fable-5-2",
   "read": {
     "entries": [

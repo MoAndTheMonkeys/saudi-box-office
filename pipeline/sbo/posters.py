@@ -364,7 +364,6 @@ def run(only: list[str] | None = None, refresh: bool = False) -> int:
     for fid, m in manual.items():
         if m.get("hide"):
             have.pop(fid, None)
-            (OUT / f"{fid}.jpg").unlink(missing_ok=True)
         elif fid in films:
             have[fid] = dict(m, found=have.get(fid, {}).get("found", today))
     for n, fid in enumerate(todo, 1):
@@ -380,9 +379,18 @@ def run(only: list[str] | None = None, refresh: bool = False) -> int:
             store.put("posters", have)
             print(f"{n}/{len(todo)} films", flush=True)
     store.put("posters", have)
+    drop_unused(have)
     by = Counter(have.get(fid, {}).get("source", "title card") for fid in films)
     print(f"films {len(films)}: {dict(by)}; small copies made now: {small_copies()}")
     return 0
+
+
+def drop_unused(have: dict) -> None:
+    """Delete each stored poster that no film shows: its film is hidden or gone, or TMDB now serves its poster."""
+    ours = {fid for fid, p in have.items() if p["source"] != "tmdb"}
+    for f in [*OUT.glob("*.jpg"), *(OUT / "s").glob("*.jpg")]:
+        if f.stem not in ours:
+            f.unlink()
 
 
 def small_copies() -> int:

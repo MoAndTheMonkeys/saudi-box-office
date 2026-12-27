@@ -1,6 +1,6 @@
 {
   "auditor": "gemini",
-  "crop_sha256": "c2426d6b3f5693a517d1ce7147f991485597e58a001fbb1aa0bddc39ec917774",
+  "cut": "std-55d763cd",
   "model": "gemini-4-neon",
   "read": {
     "entries": [

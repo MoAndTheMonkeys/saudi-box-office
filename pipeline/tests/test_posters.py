@@ -164,3 +164,11 @@ def test_a_title_names_the_film_when_it_is_the_same_or_near_and_carries_no_other
 )
 def test_a_weeks_charts_cross_the_turn_of_the_year(end, weeks):
     assert posters.chart_weeks(end) == weeks
+
+
+def test_a_stored_poster_no_film_shows_any_more_is_deleted_with_its_small_copy(cache):
+    for name in ("shown", "s/shown", "served", "s/served", "gone"):
+        store.write(posters.OUT / f"{name}.jpg", b"")
+    posters.drop_unused(dict(shown=dict(source="printed"), served=dict(source="tmdb")))
+    left = sorted(str(f.relative_to(posters.OUT)) for f in posters.OUT.rglob("*.jpg"))
+    assert left == ["s/shown.jpg", "shown.jpg"]

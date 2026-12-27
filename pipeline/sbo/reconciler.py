@@ -16,6 +16,7 @@ import datetime as dt
 import re
 from collections import Counter
 from collections.abc import Collection
+from copy import deepcopy
 from typing import Any
 
 from . import prices, store
@@ -81,8 +82,9 @@ def protect(end: str, old: dict, new: dict, decided: dict) -> tuple[list[dict], 
             continue
         doubted, old_value, new_value = now["status"] == "flagged", value_of(before), value_of(now)
         if doubted and before["status"] == "flagged":  # not verified then nor now: its flag is raised below
-            kept = {k: before[k] for k in ("value", "precision") if k in before}
-            holder[key] = {k: v for k, v in now.items() if k not in ("value", "precision")} | kept
+            ours = ("value", "precision", "printed", "chosen")
+            holder[key] = {k: v for k, v in now.items() if k not in ours}
+            holder[key] |= {k: before[k] for k in ours if k in before}
         elif doubted:
             holder[key] = before
             said = f"published as {old_value['value']}; a new reading is in doubt: {now['note']}"
@@ -103,6 +105,15 @@ def protect(end: str, old: dict, new: dict, decided: dict) -> tuple[list[dict], 
                 "value, the date and the reason"
             )
             flags.append(flag(end, path, "correction", said, new=new_value))
+        elif (
+            key == "title"
+        ):  # the film is named from what every edition prints, not from the chosen one alone
+            was_printed, printed = before.get("printed", {}), now.get("printed", {})
+            if other := {s: t for s, t in was_printed.items() if printed.get(s, t) != t}:
+                read_now = {s: printed[s] for s in other}
+                holder[key] = now | dict(printed=printed | other)
+                said = f"published as printed in {other}; the sources now give {read_now}"
+                flags.append(flag(end, path, "correction", said, new=read_now))
     return flags, moves
 
 
@@ -150,6 +161,8 @@ def reconcile(
     # before the films are named, so that a film's public title comes from what is published too
     rebuilt = [end for end in published if end in reports and len(reports[end]["entries"]) == 10]
     kept = {end: protect(end, published[end], reports[end], corrected) for end in rebuilt}
+    # a published report that can no longer be rebuilt keeps its films; what was asked of it then is not asked again
+    reports |= {end: deepcopy(old) | dict(checks=[]) for end, old in published.items() if end not in kept}
     films = assign(reports, decisions, registry, pinned)
     unsettled_identities(published, reports, pinned, decisions.get("identity", {}))
     corrections = film_corrections(published, reports, corrected)
@@ -177,7 +190,7 @@ def reconcile(
         ]
         live = end in published or (end in publish and in_order and not_ready(rep) is None)
         rep["state"] = "published" if live else "draft"
-        in_order = live and not held
+        in_order = in_order and live
     review = dict(held=held, open=flags) | (dict(price_review=waiting) if waiting else {})
     return dict(sorted(reports.items())), films, review, corrections
 
@@ -267,7 +280,7 @@ def audits_on_disk(reads: dict) -> tuple[dict[str, dict], list[str]]:
             not_counted.append(f"{f.name}, incomplete audit or missing model")
         elif role := made_a_read(model, [r for (s, _), r in reads.items() if s == sha]):
             not_counted.append(f"{f.name}, by {model}, which made read {role} of that image")
-        elif rec.get("crop_sha256") != reads.get((sha, "a"), {}).get("crop_sha256"):
+        elif not rec.get("cut") or rec["cut"] != reads.get((sha, "a"), {}).get("cut"):
             not_counted.append(f"{f.name}, made of other crops than read a")
         else:
             audits.setdefault(sha, {})[rec["auditor"]] = rec["read"]
