@@ -4,7 +4,9 @@ caching. Nothing reaches elCinema or TMDB: every poster is a blank picture, with
 import os
 import time
 
+import numpy as np
 import pytest
+from design import STD, WIDE, colour, report
 from PIL import Image
 from sbo import posters, store
 from sbo.figures import norm_title
@@ -79,6 +81,26 @@ def test_an_elcinema_poster_is_shown_only_when_its_fit_or_its_title_makes_it_the
     page = "https://elcinema.com/work/77/" if shown == "elcinema" else None
     assert (got["source"], got.get("page")) == (shown, page)
     assert (posters.OUT / "the-film.jpg").exists() and got["url"] == "/posters/the-film.jpg"
+
+
+@pytest.mark.parametrize("columns, plate", [(STD, 0.0), (WIDE, 0.07)], ids=["std", "wide2026"])
+@pytest.mark.parametrize("lang, rank", [("ar", 1), ("ar", 5), ("ar", 6), ("en", 5), ("en", 10)])
+def test_a_poster_is_cut_where_its_reports_design_prints_it(cache, columns, plate, lang, rank):
+    """Cut where an older design has its posters, a new film's poster in an outer column came out as half a poster
+    beside half a card's frame, and that was the picture the site showed."""
+    store.write(store.IMAGES / f"{'cd' * 32}.png", report(columns, lang))
+    card = dict(end=END, rank=rank, sha="cd" * 32, lang=lang)
+    ref, covered = posters.printed([card], {"cd" * 32: dict(ext=".png")}) or pytest.fail("no poster was cut")
+    middle = ref.crop(
+        (round(ref.width * 0.1), round(ref.height * 0.1), round(ref.width * 0.9), round(ref.height * 0.9))
+    )
+    assert np.abs(np.asarray(middle, dtype=int) - colour(rank)).max() <= 4 and covered == plate
+
+
+def test_a_printed_poster_is_shown_without_the_foot_that_the_rating_plate_covers(cache, monkeypatch):
+    monkeypatch.delenv("TMDB_KEY")
+    got = posters.find(FILM, Image.new("RGB", (60, 100)), [WEEK], {END: {}}, plate=0.07)
+    assert (got["source"], got["width"], got["height"]) == ("printed", 60, 93)
 
 
 @pytest.mark.parametrize(

@@ -214,6 +214,23 @@ def test_an_incomplete_read_is_asked_again_and_left_for_a_person_after_three(rea
     assert (code, out) == (0, "sources 1, needing work 0, failed 0\n") and len(readers.calls) == 6
 
 
+def test_when_the_cutter_changes_only_a_read_whose_crops_came_out_different_is_asked_again(readers, sbo):
+    """The cutter met a design it did not know and cut it on another's columns: read A's cards were cut through, and
+    read B's full-width strips were whole. Once it knows the design, read A alone is paid for again."""
+    store.put("sources", {SHA: dict(name="x.png", ext=".png")})
+    store.write(store.IMAGES / f"{SHA}.png", b"")
+    crops = dict(CROPS)
+    readers.env.setattr(extractor, "make_crops", lambda _: crops)
+    readers.given("openai", "one", gateway=False)
+    assert sbo("extract")[0] == 0 and len(readers.calls) == 2
+    for cards, asked in (CROPS["cards"], []), ([png(560, 2000)] * 10, [(OWN["a"], "one")]):
+        readers.env.setattr(extractor, "CROP_VERSION", extractor.CROP_VERSION + 1)
+        crops["cards"] = cards
+        readers.calls.clear()
+        assert sbo("extract")[1] == "sources 1, needing work 1, failed 0\n" and readers.calls == asked
+        assert sbo("extract")[1] == "sources 1, needing work 0, failed 0\n"  # and no source is cut again
+
+
 @pytest.fixture
 def library(monkeypatch):
     """Both providers' libraries: what each client was built with, what it was asked, and the answer either gives."""
