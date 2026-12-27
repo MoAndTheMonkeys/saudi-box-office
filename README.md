@@ -9,9 +9,9 @@ https://github.com/user-attachments/assets/fd0d5fc8-614a-4ca7-a5ae-a3458825e864
 ## Highlights
 
 - **The week on one page.** What cinemas made, how many tickets they sold, and the top 10 films.
-- **One film's whole run.** The Odyssey: four weeks at number one, SAR 80.3M so far.
+- **One film's whole run.** The Odyssey: four weeks at number one, SAR 80.3M by December 2026.
 - **Films side by side.** Compare them at the same week of their runs, so an old film and a new one are fair.
-- **Back to May 2024.** 358 films from 123 weekly reports, and each year against the last.
+- **Back to May 2024.** More than 350 films from over 120 weekly reports, and each year against the last.
 - **Read three times.** Three AI models read every report separately, and code compares them.
 - **Doubt is shown.** A number that doesn't add up gets a red mark, with the reason.
 
@@ -27,4 +27,4 @@ https://github.com/user-attachments/assets/fd0d5fc8-614a-4ca7-a5ae-a3458825e864
 
 ---
 
-<sub>Made by [Mo and the Monkeys](https://github.com/MoAndTheMonkeys) · [Run it yourself](docs/DETAILS.md#run-it) · [Security](SECURITY.md) · Code: [MIT](LICENSE). Figures and titles: [their own terms](docs/DETAILS.md#licence)<br>Figures to 19 December 2026. Music: Sascha Ende, [ende.app](https://ende.app), CC BY 4.0.</sub>
+<sub>Made by [Mo and the Monkeys](https://github.com/MoAndTheMonkeys) · [Run it yourself](docs/DETAILS.md#run-it) · [Security](SECURITY.md) · Code: [MIT](LICENSE). Figures and titles: [their own terms](docs/DETAILS.md#licence)<br>Pictures and video from December 2026. Music: Sascha Ende, [ende.app](https://ende.app), CC BY 4.0.</sub>
