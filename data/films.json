@@ -935,6 +935,31 @@
     "title_ar": "عاشق",
     "title_latin": "Ashiq"
   },
+  "athimanoharam": {
+    "aliases": [
+      "Athimanoharam"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "athimanoharam",
+    "keys": [
+      "athimanoharam"
+    ],
+    "runs": [
+      {
+        "first": "2026-12-26",
+        "id": "athimanoharam/1",
+        "last": "2026-12-26",
+        "weeks": [
+          "2026-12-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Athimanoharam"
+  },
   "avatar-fire-and-ash": {
     "aliases": [
       "Avatar: Fire And Ash"
@@ -981,9 +1006,10 @@
       {
         "first": "2026-12-19",
         "id": "avengers-doomsday/1",
-        "last": "2026-12-19",
+        "last": "2026-12-26",
         "weeks": [
-          "2026-12-19"
+          "2026-12-19",
+          "2026-12-26"
         ]
       }
     ],
@@ -2365,9 +2391,10 @@
       {
         "first": "2026-12-19",
         "id": "dune-part-three/1",
-        "last": "2026-12-19",
+        "last": "2026-12-26",
         "weeks": [
-          "2026-12-19"
+          "2026-12-19",
+          "2026-12-26"
         ]
       }
     ],
@@ -3852,14 +3879,15 @@
       {
         "first": "2026-11-14",
         "id": "hadoota/1",
-        "last": "2026-12-19",
+        "last": "2026-12-26",
         "weeks": [
           "2026-11-14",
           "2026-11-21",
           "2026-11-28",
           "2026-12-05",
           "2026-12-12",
-          "2026-12-19"
+          "2026-12-19",
+          "2026-12-26"
         ]
       }
     ],
@@ -4016,12 +4044,13 @@
       {
         "first": "2026-11-28",
         "id": "hexed/1",
-        "last": "2026-12-19",
+        "last": "2026-12-26",
         "weeks": [
           "2026-11-28",
           "2026-12-05",
           "2026-12-12",
-          "2026-12-19"
+          "2026-12-19",
+          "2026-12-26"
         ]
       }
     ],
@@ -4552,6 +4581,31 @@
     "title_ar": null,
     "title_latin": "Jujutsu Kaisen: Execution"
   },
+  "jumanji-open-world": {
+    "aliases": [
+      "Jumanji: Open World"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "jumanji-open-world",
+    "keys": [
+      "jumanjiopenworld"
+    ],
+    "runs": [
+      {
+        "first": "2026-12-26",
+        "id": "jumanji-open-world/1",
+        "last": "2026-12-26",
+        "weeks": [
+          "2026-12-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "Jumanji: Open World"
+  },
   "jurassic-world-rebirth": {
     "aliases": [
       "Jurassic World Rebirth"
@@ -4763,6 +4817,31 @@
     ],
     "title_ar": "خلي بالك من نفسك",
     "title_latin": "Khally Balak Min Nafsak"
+  },
+  "king": {
+    "aliases": [
+      "King"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "country": "IN",
+    "id": "king",
+    "keys": [
+      "king"
+    ],
+    "runs": [
+      {
+        "first": "2026-12-26",
+        "id": "king/1",
+        "last": "2026-12-26",
+        "weeks": [
+          "2026-12-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "King"
   },
   "kingdom-of-the-planet-of-the-apes": {
     "aliases": [
@@ -7694,6 +7773,31 @@
     "title_ar": null,
     "title_latin": "The Amateur"
   },
+  "the-angry-birds-3": {
+    "aliases": [
+      "The Angry Birds 3"
+    ],
+    "countries": [
+      "US"
+    ],
+    "country": "US",
+    "id": "the-angry-birds-3",
+    "keys": [
+      "theangrybirds3"
+    ],
+    "runs": [
+      {
+        "first": "2026-12-26",
+        "id": "the-angry-birds-3/1",
+        "last": "2026-12-26",
+        "weeks": [
+          "2026-12-26"
+        ]
+      }
+    ],
+    "title_ar": null,
+    "title_latin": "The Angry Birds 3"
+  },
   "the-apprentice-the-trump-story": {
     "aliases": [
       "The Apprentice: The Trump Story"
@@ -7865,13 +7969,14 @@
       {
         "first": "2026-11-07",
         "id": "the-cat-in-the-hat/1",
-        "last": "2026-12-19",
+        "last": "2026-12-26",
         "weeks": [
           "2026-11-07",
           "2026-11-14",
           "2026-11-21",
           "2026-11-28",
-          "2026-12-19"
+          "2026-12-19",
+          "2026-12-26"
         ]
       }
     ],
@@ -8792,11 +8897,12 @@
       {
         "first": "2026-12-05",
         "id": "the-watchful-eyes/1",
-        "last": "2026-12-19",
+        "last": "2026-12-26",
         "weeks": [
           "2026-12-05",
           "2026-12-12",
-          "2026-12-19"
+          "2026-12-19",
+          "2026-12-26"
         ]
       }
     ],

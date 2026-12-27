@@ -282,6 +282,14 @@
     "url": "/posters/ashiq.jpg",
     "width": 115
   },
+  "athimanoharam": {
+    "credit": "Saudi Film Commission weekly report",
+    "found": "2026-12-27",
+    "height": 345,
+    "source": "printed",
+    "url": "/posters/athimanoharam.jpg",
+    "width": 230
+  },
   "avatar-fire-and-ash": {
     "credit": "TMDB",
     "fit": 0.789,
@@ -1455,6 +1463,14 @@
     "url": "/posters/jujutsu-kaisen-execution.jpg",
     "width": 480
   },
+  "jumanji-open-world": {
+    "credit": "Saudi Film Commission weekly report",
+    "found": "2026-12-27",
+    "height": 342,
+    "source": "printed",
+    "url": "/posters/jumanji-open-world.jpg",
+    "width": 228
+  },
   "jurassic-world-rebirth": {
     "credit": "TMDB",
     "fit": 0.723,
@@ -1525,6 +1541,14 @@
     "source": "elcinema",
     "url": "/posters/khally-balak-min-nafsak.jpg",
     "width": 480
+  },
+  "king": {
+    "credit": "Saudi Film Commission weekly report",
+    "found": "2026-12-27",
+    "height": 342,
+    "source": "printed",
+    "url": "/posters/king.jpg",
+    "width": 228
   },
   "kingdom-of-the-planet-of-the-apes": {
     "credit": "TMDB",
@@ -2452,6 +2476,14 @@
     "source": "elcinema",
     "url": "/posters/the-amateur.jpg",
     "width": 480
+  },
+  "the-angry-birds-3": {
+    "credit": "Saudi Film Commission weekly report",
+    "found": "2026-12-27",
+    "height": 345,
+    "source": "printed",
+    "url": "/posters/the-angry-birds-3.jpg",
+    "width": 230
   },
   "the-apprentice-the-trump-story": {
     "credit": "elCinema.com",

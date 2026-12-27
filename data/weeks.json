@@ -1625,5 +1625,17 @@
     "report": true,
     "start": "2026-12-13",
     "state": "published"
+  },
+  {
+    "editions": [
+      "ar"
+    ],
+    "end_date": "2026-12-26",
+    "month": "2026-12",
+    "online": true,
+    "ordinal": 4,
+    "report": true,
+    "start": "2026-12-20",
+    "state": "published"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "films": [
     {
       "arabic": false,
@@ -51,23 +51,6 @@
       "title_latin": "Asareeri",
       "tmdb": 1544033,
       "trailer": "https://www.youtube.com/watch?v=c55ZgaREpE8"
-    },
-    {
-      "arabic": false,
-      "country": "US",
-      "dates": {
-        "empire": "2027-01-07",
-        "muvi": "2027-01-07"
-      },
-      "id": "artificial",
-      "language": "english",
-      "poster": "https://image.tmdb.org/t/p/w342/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg",
-      "rating": "R15",
-      "runtime": 140,
-      "title_ar": "ارتيفيشيال",
-      "title_latin": "Artificial",
-      "tmdb": 1492198,
-      "trailer": "https://www.youtube.com/watch?v=rDZplZFnbOk"
     },
     {
       "arabic": true,
@@ -172,6 +155,22 @@
     },
     {
       "arabic": false,
+      "country": "US",
+      "dates": {
+        "empire": "2027-01-07"
+      },
+      "id": "artificial",
+      "language": null,
+      "poster": "https://image.tmdb.org/t/p/w342/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg",
+      "rating": null,
+      "runtime": null,
+      "title_ar": "أرتيفيشال",
+      "title_latin": "Artificial",
+      "tmdb": 1492198,
+      "trailer": "https://www.youtube.com/watch?v=3Dj9_AKNECM"
+    },
+    {
+      "arabic": false,
       "country": "IN",
       "dates": {
         "empire": "2027-01-08",
@@ -186,6 +185,38 @@
       "title_latin": "Golmaal 5",
       "tmdb": 1214368,
       "trailer": "https://www.youtube.com/watch?v=lb8FebGKTIg"
+    },
+    {
+      "arabic": false,
+      "country": "IN",
+      "dates": {
+        "empire": "2027-01-08"
+      },
+      "id": "happiloop",
+      "language": "malayalam",
+      "poster": null,
+      "rating": null,
+      "runtime": 135,
+      "title_ar": "هابي لوب",
+      "title_latin": "Happiloop",
+      "tmdb": 1691340,
+      "trailer": null
+    },
+    {
+      "arabic": false,
+      "country": "IN",
+      "dates": {
+        "empire": "2027-01-12"
+      },
+      "id": "january-12-vidudala",
+      "language": "telugu",
+      "poster": null,
+      "rating": null,
+      "runtime": 160,
+      "title_ar": "جانواري ١٢ فيدودالا",
+      "title_latin": "January 12 Vidudala",
+      "tmdb": 1632665,
+      "trailer": null
     },
     {
       "arabic": false,
