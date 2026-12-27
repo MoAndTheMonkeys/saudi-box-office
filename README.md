@@ -27,4 +27,4 @@ https://github.com/user-attachments/assets/fd0d5fc8-614a-4ca7-a5ae-a3458825e864
 
 ---
 
-<sub>Made by [Mo and the Monkeys](https://github.com/MoAndTheMonkeys) · [Run it yourself](docs/DETAILS.md#run-it) · [Security](SECURITY.md) · Code: [MIT](LICENSE). Figures and titles: [their own terms](docs/DETAILS.md#licence)<br>Pictures and video from December 2026. Music: Sascha Ende, [ende.app](https://ende.app), CC BY 4.0.</sub>
+<sub>Made by [Mo and the Monkeys](https://github.com/MoAndTheMonkeys) · [Run it yourself](docs/DETAILS.md#run-it) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md)<br>Copyright (c) 2026 Mo Hilaly. The code is under the [GNU AGPL 3.0](LICENSE). That covers our code only: the Film Commission's figures, the film titles and the posters belong to others, [under their own terms](docs/DETAILS.md#licence).<br>Pictures and video from December 2026. Music: Sascha Ende, [ende.app](https://ende.app), CC BY 4.0.</sub>

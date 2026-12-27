@@ -7,7 +7,7 @@ SBO is independent. It is not run or endorsed by the Saudi Film Commission.
 ## How a figure gets to the site
 
 1. A timer looks at the Commission's two box office pages every 20 minutes and downloads each new report image.
-2. Two AI models from two companies transcribe the image separately. A third transcribes it without seeing their answers.
+2. Two AI models, normally from two companies, transcribe the image separately. A third transcribes it without seeing their answers.
 3. Plain code compares the transcriptions, checks the arithmetic within the report and against the weeks before it ([the rules](rules.md)), and flags what does not fit.
 4. A reviewer looks at each flag and records a decision with its reason. What stays in doubt is published with a red mark.
 5. The whole check runs, the site is built and deployed, and the live files are compared with the tested ones.
@@ -43,12 +43,12 @@ Running the pipeline on new reports needs your own keys and machine: `docs/weekl
 ## Help
 
 - **A figure looks wrong:** open an issue with the week and the film, or write to moandthemonkeys@gmail.com. Every change to a published figure is logged.
-- **A change to the code:** open a pull request. `python3 check.py` must pass. A figure changes only through a decision with its reason, never by editing a file in `data/reports/`.
+- **A change to the code:** see [CONTRIBUTING.md](../CONTRIBUTING.md).
 - **A security problem:** see [SECURITY.md](../SECURITY.md).
 
 ## Licence
 
-The code is under the [MIT licence](../LICENSE). It does not cover:
+The code is under the [GNU Affero General Public License, version 3](../LICENSE). You may use, change and sell it. If you share a changed version, or run one as an online service, you publish your changes under the same licence. It does not cover:
 
 - **The figures.** They are the Saudi Film Commission's, transcribed. SBO offers its transcription under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **English titles from [elCinema.com](https://elcinema.com)** (`title_sources` in `data/decisions.json` names each one): non-commercial use only, with full credit to elCinema.com.
@@ -56,3 +56,4 @@ The code is under the [MIT licence](../LICENSE). It does not cover:
 - **TMDB.** `data/` holds links to posters and film numbers from TMDB, under [TMDB's terms](https://www.themoviedb.org/api-terms-of-use). This project uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. The TMDB logo is TMDB's.
 - **The SBO name and logo**, and "Mo and the Monkeys". Please give a site of your own a name of its own.
 - **Film titles, posters and trailers**, which belong to their owners.
+- **The site's font and flags.** [IBM Plex](https://github.com/IBM/plex) is under the SIL Open Font License 1.1, and [flag-icons](https://github.com/lipis/flag-icons) under the MIT licence.
