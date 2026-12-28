@@ -30,7 +30,7 @@ const about = (f: Coming) => [f.runtime && t(lang, `${f.runtime} min`, `${f.runt
 <Base lang={lang} path="coming/" active="coming" title={title}
   description={t(lang, `Which films open against each other in Saudi cinemas, week by week: ${films(coming.length)} with a date.`, `أي الأفلام تتنافس في السينما السعودية أسبوعًا بأسبوع: ${films(coming.length)} لها موعد.`)}>
   <h1>{title}</h1>
-  {coming.length === 0 ? <p class="note">{t(lang, "The cinemas' lists hold no film with a date at the moment. New dates appear here within a day of being announced.", "لا فيلم له موعد في قوائم دور السينما حاليًا. تظهر المواعيد الجديدة هنا خلال يوم من إعلانها.")}</p> : <>
+  {coming.length === 0 ? <p class="note">{t(lang, `No film has a date in the cinemas' lists${checked && `, read on ${day(checked, lang)}`}. They are read again every week.`, `لا فيلم له موعد في قوائم دور السينما${checked && ` بتاريخ ${day(checked, lang)}`}. وتُراجع القوائم كل أسبوع.`)}</p> : <>
   <p class="note">{t(lang, `Which films open against each other. ${films(coming.length)} dated by ${dated}, read on ${day(checked, lang)}. Films shown only by other cinemas are missing, and dates can move.`, `أي الأفلام تُفتتح في الأسبوع نفسه. ${films(coming.length)} بمواعيد من ${dated}، بتاريخ ${day(checked, lang)}. لا يشمل ما تعرضه دور السينما الأخرى وحدها، وقد تتغيّر المواعيد.`)}</p>
 
   <Facts items={facts} />

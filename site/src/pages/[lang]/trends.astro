@@ -44,7 +44,7 @@ const months = Array.from({ length: 12 }, (_, i) => ({
 const roof = 1e7 * Math.ceil(Math.max(...months.flatMap((m) => m.cells.map((c) => c.mean ?? 0))) / 1e7);
 const typical = months.map(({ name, all }) => { const sure = all.filter((c) => c.mean !== null && !c.thin); return { name, value: sure.length ? sure.reduce((a, c) => a + c.mean!, 0) / sure.length : null }; });
 const known = typical.filter((m) => m.value !== null).sort((a, b) => b.value! - a.value!), unknown = typical.filter((m) => m.value === null);
-const season = t(lang, `${known[0].name} and ${known[1].name} are the busiest months, ${known.at(-1)!.name} the quietest`, `${known[0].name} و${known[1].name} أكثر الشهور ازدحامًا، و${known.at(-1)!.name} أهدؤها`);
+const season = t(lang, `${known[0].name} and ${known[1].name} earn the most a week, ${known.at(-1)!.name} the least`, `${known[0].name} و${known[1].name} الأعلى إيرادًا في الأسبوع، و${known.at(-1)!.name} الأقل`);
 const weeksOf = (held: number, slots: number) => t(lang, `${held} of ${count(slots, "week", lang)}`, `${held} من ${count(slots, "week", lang)}`);
 const short = (value: number) => num(value, lang, 1e5);
 
@@ -55,7 +55,7 @@ const rest = (keys: string[]) => keys.filter((code) => code !== "NA" && !main.in
 const thin = now.months.map((key, i) => now.held[i] * 2 < monthSlots(key));
 const rows = [...main.map((code) => ({ code, codes: [code], before: [code] })), { code: null, codes: rest(now.keys), before: rest(then.keys) }, { code: "NA", codes: ["NA"], before: ["NA"] }].map(({ code, codes, before }) => {
   const by = now.rows.map((row, i) => (now.held[i] ? part([row], codes) : null)), top = Math.max(...by.map((v, i) => (thin[i] ? 0 : v ?? 0)));
-  return { code, fill: code === "NA" ? "var(--grey)" : code ? countryColor(code) : OTHER_COLOR, now: part(now.rows, codes), before: part(then.rows, before), by, peak: by.findIndex((v, i) => !thin[i] && v === top) };
+  return { code, fill: code === "NA" ? "var(--grey)" : code ? countryColor(code) : OTHER_COLOR, now: part(now.rows, codes), before: part(then.rows, before), by, peak: top ? by.findIndex((v, i) => !thin[i] && v === top) : -1 };
 });
 const points = (value: number) => pct(value > 0 && value < 0.5 ? "<1" : Math.round(value), lang);
 const [saudi, before] = [now, then].map(({ rows }) => Math.round(part(rows, ["SA"])));
@@ -83,6 +83,7 @@ const monthName = (key: string) => `${month(+key.slice(5), lang, true)} ${key.sl
             && <i class:list={{ thin: c.thin }} style={`--v:${(c.mean / roof).toFixed(4)};--c:var(--${c.line})`} title={`${name} ${c.year}: ${short(c.mean)} · ${weeksOf(c.held.length, c.slots)}`}></i>)}</div><small><span class="name">{name}</span><span class="number">{i + 1}</span></small></li>
         ))}</ol>
       </div>
+      {years.length < labelled.length && <p class="note">{t(lang, `The heading averages every year since ${labelled.at(-1)}; the earlier ones are in the table below.`, `يحسب العنوان متوسط كل السنوات منذ ${labelled.at(-1)}، والأقدم منها في الجدول أدناه.`)}</p>}
       {unknown.length > 0 && <p class="note">{t(lang, `Too few reports to judge: ${unknown.map((m) => m.name).join(", ")}.`, `تقارير لا تكفي للحكم: ${unknown.map((m) => m.name).join("، ")}.`)}</p>}
     </section>
 
@@ -107,9 +108,9 @@ const monthName = (key: string) => `${month(+key.slice(5), lang, true)} ${key.sl
   <details>
     <summary>{t(lang, "All monthly figures", "كل الأرقام الشهرية")}</summary>
     <div class="scroll" tabindex="0" role="region" aria-label={t(lang, "All monthly figures", "كل الأرقام الشهرية")}><table>
-      <thead><tr><th>{t(lang, "Total, SAR", "الإجمالي، ريال")}</th>{years.map((year) => <th class="n">{year}</th>)}</tr></thead>
-      <tbody>{months.map(({ name, cells }) => (
-        <tr><th scope="row">{name}</th>{cells.map(({ held, slots, all, mean }) => <td class="n">{mean !== null ? <><span class="fig"><a href={href(lang, `week/${held.at(-1)!.end_date}/`)}>{short(all.value)}</a>{held.map((r) => <Marks lang={lang} end={r.end_date} path="revenue" />)}</span>
+      <thead><tr><th>{t(lang, "Total, SAR", "الإجمالي، ريال")}</th>{labelled.map((year) => <th class="n">{year}</th>)}</tr></thead>
+      <tbody>{months.map(({ name, all: every }) => (
+        <tr><th scope="row">{name}</th>{every.map(({ held, slots, all, mean }) => <td class="n">{mean !== null ? <><span class="fig"><a href={href(lang, `week/${held.at(-1)!.end_date}/`)}>{short(all.value)}</a>{held.map((r) => <Marks lang={lang} end={r.end_date} path="revenue" />)}</span>
           <small>{t(lang, `${short(mean)} a week`, `${short(mean)} في الأسبوع`)}{held.length < slots && ` · ${weeksOf(held.length, slots)}`}</small></> : slots ? "–" : ""}</td>)}</tr>
       ))}</tbody>
     </table></div>

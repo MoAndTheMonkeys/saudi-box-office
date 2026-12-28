@@ -50,10 +50,10 @@ export function shareData(end: string, lastMonth = byEnd.get(end)!.month): Share
   return { months, keys, rows, held: months.map((mo) => inWin.filter((r) => r.month === mo).length) };
 }
 
-/** The same shares over the 12 months before those, their last month whole: a label month can end a week later than it did a year on. */
+/** The same shares over the 12 whole months before those, so that every report counts in one of the two. */
 export const shareBefore = (end: string) => {
   const { month } = byEnd.get(end)!;
-  return shareData(addDays(end, -357), `${+month.slice(0, 4) - 1}${month.slice(4)}`);
+  return shareData(end, `${+month.slice(0, 4) - 1}${month.slice(4)}`);
 };
 /** Some countries' part of all cinema revenue, in per cent. */
 export const partOf = (rows: Share["rows"], codes: string[]) => {

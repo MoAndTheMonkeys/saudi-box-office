@@ -19,8 +19,8 @@ export const orLater = (film: Coming) => { const last = Object.values(film.dates
 /** The Saturday that ends the box office week a date falls in: films of one week are rivals in one report. */
 const weekEnd = (iso: string) => addDays(iso, 6 - new Date(`${iso}T12:00:00Z`).getUTCDay());
 /** The week the calendar opens on. The cinemas' lists drop a film on the day it opens, and films open on Thursday: from
- *  then on the running week would look empty when it is full, so the calendar moves to the next. */
-const first = checked && weekEnd(addDays(checked, 3));
+ *  then on the running week would look empty when it is full, so the calendar moves to the next once no film is left to open. */
+const first = checked && weekEnd(list.films.some((film) => weekEnd(opens(film)) === weekEnd(checked)) ? checked : addDays(checked, 3));
 export const coming = list.films.filter((film) => weekEnd(opens(film)) >= first);
 const byWeek = Map.groupBy(coming, (film) => weekEnd(opens(film)));
 const HORIZON = 12; // weeks after this one: further ahead the cinemas have dated almost nothing

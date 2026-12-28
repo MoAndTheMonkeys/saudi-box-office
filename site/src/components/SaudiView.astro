@@ -44,8 +44,8 @@ const dots = films.map((f) => {
   const key = addDays(first.end, -7 * ((first.entry.weeks_in_release.value ?? 1) - 1) - 2).slice(0, 7);
   return { id: f.id, name: filmTitle(f, lang), year: key.slice(0, 4), month: +key.slice(5), total: total.value, text: num(total.value, lang, total.precision) + (total.floor ? "+" : "") };
 }).sort((a, b) => b.total - a.total);
-/** How many higher films of the same month a dot would lie on: it stands that many steps aside. */
-const aside = (i: number) => dots.slice(0, i).filter((d) => d.month === dots[i].month && d.total - dots[i].total < top * 0.05).length;
+/** Dots of one month that would lie on each other stand side by side about its middle: how many steps this one is from it. */
+const aside = (i: number) => dots.reduce((sum, d, k) => sum + (k !== i && d.month === dots[i].month && Math.abs(d.total - dots[i].total) < top * 0.05 ? Math.sign(i - k) / 2 : 0), 0);
 const LINES: Record<string, string> = Object.fromEntries([...new Set(dots.map((d) => d.year))].sort().reverse().map((y, i) => [y, `var(--${["market", "last", "earlier"][i] ?? "grey"})`]));
 const top = 2e7 * Math.ceil(dots[0].total / 2e7), GOOD = 1e7, good = dots.filter((d) => d.total >= GOOD), spread = new Set(good.map((d) => d.month)).size;
 const perMonth = Array.from({ length: 12 }, (_, i) => dots.filter((d) => d.month === i + 1).length);
@@ -71,7 +71,7 @@ const facts = [
       <div class="plot" role="img" aria-label={years.map((y) => `${y.year}: ${whole(y.share)}`).join(t(lang, ", ", "، "))}>
         {[roof, roof / 2, 0].map((line) => <small class="line" style={`--y:${line / roof}`}>{line}</small>)}
         <ol style={`--n:${months.length}`}>{months.map((m) => <li title={`${month(+m.key.slice(5), lang)} ${m.key.slice(0, 4)}: ${m.share === null ? t(lang, "no report", "لا تقرير") : whole(m.share)}`}><i class:list={{ thin: m.thin }} style={`--v:${((m.share ?? 4) / roof).toFixed(4)}`}></i></li>)}</ol>
-        {years.map((y) => { if (!y.best?.share) return null; const x = (months.indexOf(y.best) + 0.5) / months.length; return <span class:list={["tag", { minor: y.best.share < Math.max(...years.map((other) => other.best?.share ?? 0)) }]} style={`--x:${x.toFixed(4)};--y:${(y.best.share / roof).toFixed(4)}`}><b>{whole(y.best.share)}</b> <bdi>{biggest(y.best.held)?.name}</bdi></span>; })}
+        {years.map((y) => { if (!y.best?.share) return null; const x = (months.indexOf(y.best) + 0.5) / months.length; return <span class:list={["tag", { minor: y.best.share < Math.max(...years.map((other) => other.best?.share ?? 0)) }]} style={`--x:${x.toFixed(4)};--y:${(y.best.share / roof).toFixed(4)}`}><b>{whole(y.best.share)}</b> {month(+y.best.key.slice(5), lang, true)} <bdi>{biggest(y.best.held)?.name}</bdi></span>; })}
         <ul style={`grid-template-columns:${years.map((y) => `minmax(0, ${y.months.length}fr)`).join(" ")}`}>{years.map((y) => <li class:list={{ young: y.months.length < 3 }}><b>{y.year}</b>{y.months.length > 2 && <> <small>{whole(y.share)}</small></>}</li>)}</ul>
       </div>
     </div>

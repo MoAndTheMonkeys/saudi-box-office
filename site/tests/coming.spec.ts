@@ -9,8 +9,9 @@ import { figure, highest, LANGS, listed, reportOf, upcoming } from "./truth";
 const opens = (film: Coming) => Object.values(film.dates).sort()[0];
 /** The Saturday a box office week ends on. */
 const saturday = (iso: string) => addDays(iso, 6 - new Date(`${iso}T00:00:00Z`).getUTCDay());
-/** The calendar opens on the week whose Thursday is still to come, for the lists drop a film on the day it opens. */
-const start = saturday(addDays(listed, 3)),
+/** The calendar opens on the running week while a film is still to open in it, or its Thursday is still to come: the
+ *  lists drop a film on the day it opens. */
+const start = saturday(upcoming.some((film) => saturday(opens(film)) === saturday(listed)) ? listed : addDays(listed, 3)),
   ahead = upcoming.filter((film) => saturday(opens(film)) >= start);
 
 for (const lang of LANGS)
@@ -51,7 +52,7 @@ test("the menu leads to the calendar, and its busiest week is named at the top",
   await open(page, "/en/");
   await page.locator(".nav").getByRole("link", { name: "Calendar" }).click();
   await expect(page).toHaveURL("/en/coming/");
-  if (!ahead.length) return expect(page.locator("main")).toContainText("no film with a date");
+  if (!ahead.length) return expect(page.locator("main")).toContainText("No film has a date");
   const busiest = highest(await page.locator(".weeks > li").all().then((all) => Promise.all(all.map(async (li) => ({ n: await li.locator(".film").count(), name: await li.locator("h2").innerText() })))), ({ n }) => n);
   await expect(page.locator(".facts")).toContainText(busiest.name);
 });

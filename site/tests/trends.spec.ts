@@ -87,12 +87,12 @@ for (const lang of LANGS)
       .sort((a, b) => b.mean - a.mean);
     expect(got.busy).toBe(
       say(
-        `${typical[0].name} and ${typical[1].name} are the busiest months, ${typical.at(-1)!.name} the quietest`,
-        `${typical[0].name} و${typical[1].name} أكثر الشهور ازدحامًا، و${typical.at(-1)!.name} أهدؤها`,
+        `${typical[0].name} and ${typical[1].name} earn the most a week, ${typical.at(-1)!.name} the least`,
+        `${typical[0].name} و${typical[1].name} الأعلى إيرادًا في الأسبوع، و${typical.at(-1)!.name} الأقل`,
       ),
     );
     expect(got.table).toEqual(
-      months.map((cells, i) => [
+      every.map((cells, i) => [
         month(i + 1, lang),
         ...cells.map((cell) =>
           cell.held.length
@@ -129,7 +129,7 @@ for (const lang of LANGS)
           now: whole(part(now, codes)),
           before: say(`${was} a year before`, `${was} قبل عام`),
           months: now.months.map(({ key }, i) => `${month(+key.slice(5), lang, true)} ${key.slice(0, 4)}: ${by[i] === null ? "–" : whole(by[i])}`),
-          peak: [whole(Math.max(...by.map((v, i) => (thin[i] ? 0 : (v ?? 0)))))],
+          peak: [Math.max(...by.map((v, i) => (thin[i] ? 0 : (v ?? 0))))].filter(Boolean).map(whole),
           thin,
         };
       }),

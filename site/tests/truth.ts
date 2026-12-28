@@ -123,9 +123,9 @@ export function byCountry(end: string, month = reportOf.get(end)!.month) {
   return { months, all, codes: ["SA", ...others, "XX", "NA"], everything: total(months.map((m) => m.whole)) };
 }
 
-/** What byCountry takes for the 12 months before the newest: up to the same report week a year earlier, its month whole. */
+/** What byCountry takes for the 12 whole months before the newest 12. */
 export const yearBefore = (): [end: string, month: string] => [
-  reports.findLast((r) => r.end_date <= addDays(latest.end_date, -357))!.end_date,
+  latest.end_date,
   `${+latest.month.slice(0, 4) - 1}${latest.month.slice(4)}`,
 ];
 
