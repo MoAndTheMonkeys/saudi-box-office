@@ -18,6 +18,7 @@ select = [
     "ERA",              # commented-out code
     "C901", "PLR0915",  # a function too tangled or too long to review
     "T10",              # a debugger left in
+    "TID251",           # banned APIs below
 ]
 ignore = ["E501"]       # the formatter owns line length
 
@@ -33,3 +34,8 @@ max-statements = 80
 # Debt: files written before these rules. Delete a line when its file is clean; add none.
 [lint.per-file-ignores]
 "pipeline/sbo/extractor.py" = ["BLE001"]
+
+# Revisit once the minimum Pillow version includes the fix for GHSA-rr9w-vmjp-9cg9.
+[lint.flake8-tidy-imports.banned-api]
+"PIL.ImageMath".msg = "Use NumPy for pixel arithmetic. Pillow ImageMath can crash on signed integer division or modulo."
+"PIL._imagingmath".msg = "Use NumPy for pixel arithmetic instead of Pillow's native ImageMath operations."
