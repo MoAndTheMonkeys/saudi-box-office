@@ -68,14 +68,6 @@ export const niceTop = (v: number) => {
   const step = 10 ** Math.floor(Math.log10(v));
   return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((k) => k * step).find((x) => x >= v * 1.08) ?? v * 1.2;
 };
-/** Label heights moved apart until neighbours are `gap` px from each other, none under `bottom`, in the order given. */
-export function apart(ys: number[], gap: number, bottom: number): number[] {
-  const order = ys.map((_, i) => i).sort((a, b) => ys[a] - ys[b]), out = [...ys];
-  order.forEach((i, n) => { if (n) out[i] = Math.max(out[i], out[order[n - 1]] + gap); });
-  order.reverse().forEach((i, n) => { out[i] = Math.min(out[i], n ? out[order[n - 1]] - gap : bottom); });
-  return out;
-}
-
 /** The shape of a run in a table's row: no axes, its last point marked. */
 export function spark(values: (number | null)[], lang: Lang, w: number, h: number, cls = "") {
   const top = Math.max(...values.map((v) => v ?? 0)) || 1, x = linear([0, values.length - 1], [3, w - 3]), y = linear([0, top], [h - 3, 3]);

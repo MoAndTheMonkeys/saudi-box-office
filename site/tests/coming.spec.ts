@@ -9,6 +9,9 @@ import { figure, highest, LANGS, listed, reportOf, upcoming } from "./truth";
 const opens = (film: Coming) => Object.values(film.dates).sort()[0];
 /** The Saturday a box office week ends on. */
 const saturday = (iso: string) => addDays(iso, 6 - new Date(`${iso}T00:00:00Z`).getUTCDay());
+/** The calendar opens on the week whose Thursday is still to come, for the lists drop a film on the day it opens. */
+const start = saturday(addDays(listed, 3)),
+  ahead = upcoming.filter((film) => saturday(opens(film)) >= start);
 
 for (const lang of LANGS)
   test(`${lang} › every announced film stands once, in the week it opens, beside that week a year before`, async ({ page }) => {
@@ -23,9 +26,9 @@ for (const lang of LANGS)
     }));
     const name = (film: Coming) => (lang === "ar" && film.arabic && film.title_ar) || film.title_latin,
       ends = got.weeks.map(({ end }) => end),
-      on = (end: string) => upcoming.filter((film) => saturday(opens(film)) === end);
-    // from the week whose Thursday is still to come, for the lists drop a film on the day it opens
-    expect(ends[0]).toBe([1, 2, 3, 4, 5, 6, 7].map((n) => addDays(listed, n + 2)).find((day) => saturday(day) === day));
+      on = (end: string) => ahead.filter((film) => saturday(opens(film)) === end);
+    if (!ahead.length) return expect(got.weeks).toEqual([]);
+    expect(ends[0]).toBe(start);
     // week after week, the empty ones too
     expect(ends).toEqual(ends.map((_, i) => addDays(ends[0], 7 * i)));
     const most = Math.max(...ends.map((end) => on(end).length));
@@ -37,17 +40,18 @@ for (const lang of LANGS)
         busy: on(end).length === most && most > 0,
       });
     }
-    const further = upcoming.filter((film) => saturday(opens(film)) > ends.at(-1)!);
+    const further = ahead.filter((film) => saturday(opens(film)) > ends.at(-1)!);
     for (const film of further) {
       expect(got.later).toContain(name(film));
     }
-    expect(got.weeks.flatMap(({ films }) => films).length + further.length).toBe(upcoming.filter((film) => saturday(opens(film)) >= ends[0]).length);
+    expect(got.weeks.flatMap(({ films }) => films).length + further.length).toBe(ahead.length);
   });
 
 test("the menu leads to the calendar, and its busiest week is named at the top", ALL, async ({ page }) => {
   await open(page, "/en/");
   await page.locator(".nav").getByRole("link", { name: "Calendar" }).click();
   await expect(page).toHaveURL("/en/coming/");
+  if (!ahead.length) return expect(page.locator("main")).toContainText("no film with a date");
   const busiest = highest(await page.locator(".weeks > li").all().then((all) => Promise.all(all.map(async (li) => ({ n: await li.locator(".film").count(), name: await li.locator("h2").innerText() })))), ({ n }) => n);
   await expect(page.locator(".facts")).toContainText(busiest.name);
 });

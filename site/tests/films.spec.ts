@@ -2,7 +2,7 @@
 import { addDays, count, countryName, day, month, num, pct, rough } from "../src/lib/fmt";
 import { read } from "./documents";
 import { DESKTOP, expect, FIREFOX, open, PHONE, SAFARI, test, type Page } from "./reader";
-import { at, countryOf, isFloor, LANGS, latest, marked, marks, newest, reports, runs, shape, slots, title, total, weeks, type Row, type Run } from "./truth";
+import { at, byCountry, countryOf, isFloor, LANGS, latest, marked, marks, newest, reports, runs, shape, slots, title, total, weeks, yearBefore, type Row, type Run } from "./truth";
 
 const shapes = new Map(runs.map((run) => [run, shape(run)]));
 const ranked = newest.toSorted((a, b) => shapes.get(b)!.total - shapes.get(a)!.total);
@@ -240,10 +240,11 @@ for (const lang of LANGS)
         shares = keys.map((key) => (held(key).length ? share(held(key)) : null)),
         roof = 20 * Math.ceil(Math.max(...shares.map((v) => v ?? 0)) / 20);
       const years = [...new Set(keys.map((key) => key.slice(0, 4)))],
-        year = years.at(-1)!;
-      expect(got.says).toContain(whole(share(held(year))));
-      expect(got.says).toContain(whole(share(held(years.at(-2)!))));
-      expect(got.years).toEqual(years.map((y) => `${y} ${whole(share(held(y)))}`));
+        monthsOf = (y: string) => keys.filter((key) => key.startsWith(y)).length;
+      const now = byCountry(latest.end_date),
+        then = byCountry(...yearBefore());
+      for (const { all, everything } of [now, then]) expect(got.says).toContain(whole((100 * all("SA")) / everything));
+      expect(got.years).toEqual(years.map((y) => (monthsOf(y) > 2 ? `${y} ${whole(share(held(y)))}` : y)));
       expect(got.months).toEqual(
         keys.map((key, i) => [
           `${month(+key.slice(5), lang)} ${key.slice(0, 4)}: ${shares[i] === null ? say("no report", "لا تقرير") : whole(shares[i])}`,
@@ -255,11 +256,8 @@ for (const lang of LANGS)
       expect(got.facts[1]).toBe(
         `${say(`${with_} of ${reports.length}`, `${with_} من ${reports.length}`)} ${say(`number 1 in ${reports.filter((r) => r.entries[0].country.value === "SA").length}`, `في المركز الأول ${reports.filter((r) => r.entries[0].country.value === "SA").length} مرة`)}`,
       );
-      // a film opened in the month of its first week, counted back from the week its first report prints
-      const opened = saudis.map(({ rows }) => {
-        const end = addDays(rows[0].end, 7 * (1 - rows[0].entry.weeks_in_release.value!));
-        return weeks.find((w) => w.end_date === end)?.month ?? addDays(end, -3).slice(0, 7);
-      });
+      // a film opened on the Thursday of its first week, counted back from the week its first report prints
+      const opened = saudis.map(({ rows }) => addDays(rows[0].end, 7 * (1 - rows[0].entry.weeks_in_release.value!) - 2).slice(0, 7));
       const made = saudis.map((run) => shapes.get(run)!.total),
         top = 2e7 * Math.ceil(made[0] / 2e7),
         good = opened.filter((_, i) => made[i] >= 1e7);

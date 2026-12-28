@@ -21,15 +21,16 @@ const dated = (Object.keys(CHAINS) as Chain[]).filter((chain) => coming.some((f)
 const crowded = calendar.reduce((a, b) => (b.films.length > a.films.length ? b : a), calendar[0]), clear = calendar.find((w) => !w.films.length);
 const saudi = coming.find((f) => f.country === "SA"), beside = saudi && calendar.find((w) => w.films.includes(saudi));
 const facts = [
-  crowded && { name: t(lang, "Most crowded week", "أكثر الأسابيع ازدحامًا"), value: short(crowded.end), note: t(lang, `${films(crowded.films.length)} open`, `${films(crowded.films.length)}`) },
+  crowded?.films.length ? { name: t(lang, "Most crowded week", "أكثر الأسابيع ازدحامًا"), value: short(crowded.end), note: t(lang, `${films(crowded.films.length)} open`, `${films(crowded.films.length)}`) } : undefined,
   clear && { name: t(lang, "First week with no date yet", "أول أسبوع بلا مواعيد بعد"), value: short(clear.end), note: season(clear.end, lang) ?? t(lang, "No film announced", "لم يُعلن أي فيلم") },
-  saudi && { name: t(lang, "Next Saudi film", "الفيلم السعودي القادم"), value: comingTitle(saudi, lang), note: `${day(opens(saudi), lang)}${beside ? comma + (beside.films.length > 1 ? t(lang, `against ${beside.films.length - 1} others`, `أمام ${films(beside.films.length - 1)}`) : t(lang, "alone in its week", "وحده في أسبوعه")) : ""}` },
+  saudi && { name: t(lang, "Next Saudi film", "الفيلم السعودي القادم"), value: comingTitle(saudi, lang), note: `${day(opens(saudi), lang)}${beside ? comma + (beside.films.length > 1 ? t(lang, `against ${beside.films.length === 2 ? "1 other" : `${beside.films.length - 1} others`}`, `أمام ${films(beside.films.length - 1)}`) : t(lang, "alone in its week", "وحده في أسبوعه")) : ""}` },
 ].filter((x) => x !== undefined);
 const about = (f: Coming) => [f.runtime && t(lang, `${f.runtime} min`, `${f.runtime} دقيقة`), f.rating].filter(Boolean).join(" · ");
 ---
 <Base lang={lang} path="coming/" active="coming" title={title}
   description={t(lang, `Which films open against each other in Saudi cinemas, week by week: ${films(coming.length)} with a date.`, `أي الأفلام تتنافس في السينما السعودية أسبوعًا بأسبوع: ${films(coming.length)} لها موعد.`)}>
   <h1>{title}</h1>
+  {coming.length === 0 ? <p class="note">{t(lang, "The cinemas' lists hold no film with a date at the moment. New dates appear here within a day of being announced.", "لا فيلم له موعد في قوائم دور السينما حاليًا. تظهر المواعيد الجديدة هنا خلال يوم من إعلانها.")}</p> : <>
   <p class="note">{t(lang, `Which films open against each other. ${films(coming.length)} dated by ${dated}, read on ${day(checked, lang)}. Films shown only by other cinemas are missing, and dates can move.`, `أي الأفلام تُفتتح في الأسبوع نفسه. ${films(coming.length)} بمواعيد من ${dated}، بتاريخ ${day(checked, lang)}. لا يشمل ما تعرضه دور السينما الأخرى وحدها، وقد تتغيّر المواعيد.`)}</p>
 
   <Facts items={facts} />
@@ -55,6 +56,7 @@ const about = (f: Coming) => [f.runtime && t(lang, `${f.runtime} min`, `${f.runt
   </ol>
   {later.length > 0 && <p class="note">{t(lang, "Later: ", "لاحقًا: ")}{later.map((f, i) => <>{i > 0 && comma}<bdi>{comingTitle(f, lang)}</bdi> ({day(opens(f), lang, true)})</>)}</p>}
   <p class="note">{t(lang, "A film links to its trailer. Films open on Thursday as a rule, and a box office week runs from Sunday to Saturday. Ramadan and Eid are the calculated dates of the Umm al-Qura calendar and can move by a day.", "يقود اسم الفيلم إلى إعلانه. تُفتتح الأفلام عادةً يوم الخميس، وأسبوع شباك التذاكر من الأحد إلى السبت. رمضان والعيد بحساب تقويم أم القرى، وقد يتغيّر الموعد يومًا.")}</p>
+  </>}
 </Base>
 <style>
   h1 + .note { margin-block: 4px 16px; max-inline-size: 90ch }

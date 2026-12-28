@@ -118,7 +118,7 @@
   #slider { position: absolute; inset: 0; inline-size: 100%; margin: 0; opacity: 0; pointer-events: none }
   .chart .ln.c0 { stroke-width: 3 }
   .chart .read { stroke: var(--mut); stroke-dasharray: 3 4 }
-  .chart .name { fill: var(--c); font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round }
+  .chart .name { fill: color-mix(in oklab, var(--c), var(--fg) 35%); font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round }
   .chart .at { stroke: var(--bg); stroke-width: 2.5 }
   .chart .doubt { --c: var(--bg); stroke: var(--red); stroke-width: 2.5 }
 

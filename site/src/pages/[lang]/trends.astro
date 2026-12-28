@@ -8,8 +8,8 @@ import Marks from "../../components/Marks.astro";
 import Base from "../../layouts/Base.astro";
 import { countryColor, OTHER_COLOR } from "../../lib/colors";
 import { latest, monthSlots, reports } from "../../lib/data";
-import { addDays, CHANGE_WORD, change, count, day, fig, LANGS, month, num, over, pct, sar, share, sum, t, type Bounds, type Fig, type Lang } from "../../lib/fmt";
-import { shareData, yearLines, yearOnYear } from "../../lib/market";
+import { CHANGE_WORD, change, count, day, fig, LANGS, month, num, over, pct, sar, sum, t, type Bounds, type Fig, type Lang } from "../../lib/fmt";
+import { partOf, shareBefore, shareData, yearOnYear } from "../../lib/market";
 import { href } from "../../lib/ui";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang, end = latest.end_date;
@@ -31,43 +31,41 @@ const facts = [
   { name: t(lang, "Average ticket price", "متوسط سعر التذكرة"), value: signed(dearer), note: against(t(lang, `SAR ${riyals(price[0])}`, `${riyals(price[0])} ريال`), riyals(price[1])) },
 ];
 
-/* ---- when do people go? A month is read by its average week: months hold four weeks or five, and some lack reports. */
-const years = yearLines(end).map(({ year }) => year), LINES = ["market", "last", "earlier"];
+/* ---- when do people go? A month is read by its average week: months hold four weeks or five, and some lack
+   reports. The years are those the reports are labelled with: the week to 2 January is December's last. Three are drawn, all are averaged. */
+const labelled = [...new Set(reports.map((r) => r.month.slice(0, 4)))].reverse(), years = labelled.slice(0, 3), LINES = ["market", "last", "earlier"];
 const months = Array.from({ length: 12 }, (_, i) => ({
   name: month(i + 1, lang), short: month(i + 1, lang, true),
-  cells: years.map((year) => {
+  all: labelled.map((year) => {
     const key = `${year}-${String(i + 1).padStart(2, "0")}`, held = reports.filter((r) => r.month === key), slots = monthSlots(key), all = sum(held.map((r) => fig(r.revenue)));
     return { year, held, slots, all, mean: held.length ? all.value / held.length : null, thin: held.length * 2 < slots };
   }),
-}));
+})).map((m) => ({ ...m, cells: m.all.slice(0, years.length) }));
 const roof = 1e7 * Math.ceil(Math.max(...months.flatMap((m) => m.cells.map((c) => c.mean ?? 0))) / 1e7);
-const typical = months.map(({ name, cells }) => { const sure = cells.filter((c) => c.mean !== null && !c.thin); return { name, value: sure.length ? sure.reduce((a, c) => a + c.mean!, 0) / sure.length : null }; });
+const typical = months.map(({ name, all }) => { const sure = all.filter((c) => c.mean !== null && !c.thin); return { name, value: sure.length ? sure.reduce((a, c) => a + c.mean!, 0) / sure.length : null }; });
 const known = typical.filter((m) => m.value !== null).sort((a, b) => b.value! - a.value!), unknown = typical.filter((m) => m.value === null);
 const season = t(lang, `${known[0].name} and ${known[1].name} are the busiest months, ${known.at(-1)!.name} the quietest`, `${known[0].name} و${known[1].name} أكثر الشهور ازدحامًا، و${known.at(-1)!.name} أهدؤها`);
 const weeksOf = (held: number, slots: number) => t(lang, `${held} of ${count(slots, "week", lang)}`, `${held} من ${count(slots, "week", lang)}`);
 const short = (value: number) => num(value, lang, 1e5);
 
 /* ---- whose films earn the money? */
-const back = (key: string) => `${+key.slice(0, 4) - 1}${key.slice(4)}`;
-const now = shareData(end), then = shareData(addDays(end, -357), back(latest.month)); // its last month whole: a label month can end a week later than it did a year on
-const whole = (rows: Record<string, number>[], codes?: string[]) => rows.reduce((a, row) => a + Object.entries(row).reduce((b, [code, value]) => (!codes || codes.includes(code) ? b + value : b), 0), 0);
-const part = (rows: Record<string, number>[], codes: string[]) => (100 * whole(rows, codes)) / whole(rows);
+const now = shareData(end), then = shareBefore(end), part = partOf;
 const main = now.keys.filter((code) => code !== "XX" && code !== "NA" && part(now.rows, [code]) >= 1).sort((a, b) => part(now.rows, [b]) - part(now.rows, [a]));
 const rest = (keys: string[]) => keys.filter((code) => code !== "NA" && !main.includes(code));
+const thin = now.months.map((key, i) => now.held[i] * 2 < monthSlots(key));
 const rows = [...main.map((code) => ({ code, codes: [code], before: [code] })), { code: null, codes: rest(now.keys), before: rest(then.keys) }, { code: "NA", codes: ["NA"], before: ["NA"] }].map(({ code, codes, before }) => {
-  const by = now.rows.map((row, i) => (now.held[i] ? part([row], codes) : null)), top = Math.max(...by.map((v) => v ?? 0));
-  return { code, fill: code === "NA" ? "var(--grey)" : code ? countryColor(code) : OTHER_COLOR, now: part(now.rows, codes), before: part(then.rows, before), by, peak: by.indexOf(top) };
+  const by = now.rows.map((row, i) => (now.held[i] ? part([row], codes) : null)), top = Math.max(...by.map((v, i) => (thin[i] ? 0 : v ?? 0)));
+  return { code, fill: code === "NA" ? "var(--grey)" : code ? countryColor(code) : OTHER_COLOR, now: part(now.rows, codes), before: part(then.rows, before), by, peak: by.findIndex((v, i) => !thin[i] && v === top) };
 });
 const points = (value: number) => pct(value > 0 && value < 0.5 ? "<1" : Math.round(value), lang);
-const exact = (data: typeof now, own: boolean): Fig => ({ value: data.rows.reduce((a, row) => a + (own ? row.SA : whole([row]) - row.SA), 0), precision: 0 });
-const saudi = share(exact(now, true), exact(now, false)).pct!, before = share(exact(then, true), exact(then, false)).pct!;
+const [saudi, before] = [now, then].map(({ rows }) => Math.round(part(rows, ["SA"])));
 const turn = saudi === before ? t(lang, `the same as a year before`, `كما في العام السابق`) : saudi > before ? t(lang, `up from ${before}%`, `صعودًا من ${pct(before, lang)}`) : t(lang, `down from ${before}%`, `نزولًا من ${pct(before, lang)}`);
 const monthName = (key: string) => `${month(+key.slice(5), lang, true)} ${key.slice(0, 4)}`;
 ---
 <Base lang={lang} path="trends/" active="trends" title={t(lang, "Trends", "الاتجاهات")}
   description={t(lang, "Whether the Saudi box office is growing, which months are busiest, and which countries' films earn the most.", "هل ينمو شباك التذاكر السعودي، وأي الشهور أكثر ازدحامًا، وأي الدول تحصد أفلامها أكثر.")}>
   <h1>{headline}</h1>
-  <p class="note basis">{t(lang, `The same ${count(paired, "week", lang)} in both years, up to ${day(end, lang, true)}. A week with no report in either year is left out.`, `المقارنة بين ${count(paired, "week", lang)} متقابلة من العامين، حتى ${day(end, lang, true)}. لا يُحسب أسبوع بلا تقرير في أي من العامين.`)}</p>
+  <p class="note basis">{t(lang, `The same ${count(paired, "week", lang)} in both years, up to ${day(end, lang, true)}. A week with no report in either year is left out.`, `المقارنة بين الأسابيع نفسها من العامين (${count(paired, "week", lang)})، حتى ${day(end, lang, true)}. لا يُحسب أسبوع بلا تقرير في أي من العامين.`)}</p>
   <Facts items={facts} />
 
   <div class="two">
@@ -89,7 +87,7 @@ const monthName = (key: string) => `${month(+key.slice(5), lang, true)} ${key.sl
     </section>
 
     <section aria-labelledby="whose">
-      <h2 id="whose">{t(lang, `Saudi films took at least ${saudi}% of cinema revenue, ${turn}`, `حصدت الأفلام السعودية ${pct(saudi, lang)} على الأقل من إيرادات السينما، ${turn}`)}</h2>
+      <h2 id="whose">{t(lang, `Saudi films in the top 10 took ${saudi}% of cinema revenue, ${turn}`, `حصدت الأفلام السعودية ضمن أعلى 10 نسبة ${pct(saudi, lang)} من إيرادات السينما، ${turn}`)}</h2>
       <p class="unit">{t(lang, `Each country's share of all cinema revenue, last 12 months`, "حصة كل دولة من كل إيرادات السينما، آخر 12 شهرًا")}</p>
       <p class="note">{t(lang, `Reports give a country only for the top 10, the ten films that earned the most each week. The rest is the last row.`, `لا تذكر التقارير الدولة إلا لأعلى 10، وهي الأفلام العشرة الأعلى إيرادًا كل أسبوع. والباقي في الصف الأخير.`)}</p>
       <ul class="lands">
@@ -97,12 +95,12 @@ const monthName = (key: string) => `${month(+key.slice(5), lang, true)} ${key.sl
           <li style={`--c:${row.fill}`}>
             <span class="land">{row.code === "NA" ? t(lang, "Outside top 10", "خارج أعلى 10") : row.code ? <Country code={row.code} lang={lang} /> : t(lang, "Other countries", "دول أخرى")}<b>{points(row.now)}</b><small>{t(lang, `${points(row.before)} a year before`, `${points(row.before)} قبل عام`)}</small></span>
             <ol aria-hidden="true">{row.by.map((value, i) => <li title={`${monthName(now.months[i])}: ${value === null ? "–" : points(value)}`}>
-              {i === row.peak && <small>{points(value!)}</small>}<i class:list={{ thin: value === null }} style={`--v:${((value ?? 4) / 100).toFixed(3)}`}></i></li>)}</ol>
+              {i === row.peak && <small>{points(value!)}</small>}<i class:list={{ thin: thin[i] }} style={`--v:${((value ?? 4) / 100).toFixed(3)}`}></i></li>)}</ol>
           </li>
         ))}
         <li class="axis" aria-hidden="true"><span></span><ol>{now.months.map((key) => <li><small>{lang === "ar" ? +key.slice(5) : month(+key.slice(5), lang)[0]}</small></li>)}</ol></li>
       </ul>
-      <p class="note">{t(lang, `Columns: each month's share, on a scale of 0 to 100%; the highest month carries its figure. Country: the flag the report prints beside the film.`, `الأعمدة: حصة كل شهر على مقياس من 0 إلى ${pct(100, lang)}، والرقم على أعلى شهر. الدولة: العلم المطبوع في التقرير بجانب الفيلم.`)}</p>
+      <p class="note">{t(lang, `Columns: each month's share, on a scale of 0 to 100%; the highest month carries its figure. Dashed: under half of the month's weeks reported. Country: the flag the report prints beside the film.`, `الأعمدة: حصة كل شهر على مقياس من 0 إلى ${pct(100, lang)}، والرقم على أعلى شهر. المتقطع: أقل من نصف أسابيع الشهر له تقارير. الدولة: العلم المطبوع في التقرير بجانب الفيلم.`)}</p>
     </section>
   </div>
 
@@ -139,7 +137,7 @@ const monthName = (key: string) => `${month(+key.slice(5), lang, true)} ${key.sl
   .lands ol { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px }
   .lands ol li { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-block-size: 58px }
   .lands ol i { inline-size: 100%; block-size: calc(var(--v) * 44px); min-block-size: 1px; border-radius: 2px 2px 0 0; background: var(--c) }
-  .lands ol i.thin { background: none; border: 1.5px dashed var(--mut); border-block-end: 0 }
+  .lands ol i.thin { background: none; border: 1.5px dashed var(--c); border-block-end: 0 }
   .lands ol small { color: var(--fg); font-size: var(--tiny); line-height: 14px; white-space: nowrap }
   .lands .axis { padding-block: 0 6px; border: 0 }
   .lands .axis li { min-block-size: 0 }

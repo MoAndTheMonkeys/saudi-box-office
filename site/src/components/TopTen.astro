@@ -109,7 +109,7 @@ const MOVED = { new: t(lang, "New", "جديد"), back: t(lang, "Back", "عاد")
     .rank, th { grid-row: 1/3 }
     .film { gap: 9px }
     .about { font-size: var(--tiny) }
-    .name bdi { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden }
+    .name bdi { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere }
     .main { grid-column: 3; align-self: end; font-size: 16px }
     .change { grid-area: 2/3; align-self: start; font-size: var(--label) }
     tr:not(:has(.change *)) .main { grid-row: 1/3; align-self: center }

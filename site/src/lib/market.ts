@@ -3,17 +3,6 @@ import { COUNTRY_COLOR } from "./colors";
 import { byEnd, neighbour, reports, runOf, type Entry, type Report, type RunRow } from "./data";
 import { addDays, fig, share, sum } from "./fmt";
 
-export type YearLine = { year: string; weeks: { end: string; report: Report | null }[] };
-/** The newest `n` years side by side, newest first: every week of the year of `end`, and the week each earlier year has in
- *  its place, 364 days before (as `sameWeek` pairs them). A year with no report is left out. */
-export function yearLines(end: string, n = 3): YearLine[] {
-  const year = end.slice(0, 4), ends: string[] = [];
-  for (let e = end; e.startsWith(year); e = addDays(e, -7)) ends.unshift(e);
-  for (let e = addDays(end, 7); e.startsWith(year); e = addDays(e, 7)) ends.push(e);
-  return Array.from({ length: n }, (_, back) => ({ year: String(+year - back), weeks: ends.map((e) => addDays(e, -364 * back)).map((e) => ({ end: e, report: byEnd.get(e) ?? null })) }))
-    .filter((line) => line.weeks.some((w) => w.report));
-}
-
 /** The last 52 report weeks against the 52 before them, week for week 364 days apart. A week that either year has no report
  *  for is left out of both, so a gap in the reports cannot look like growth or a fall. */
 export function yearOnYear(end: string) {
@@ -60,6 +49,17 @@ export function shareData(end: string, lastMonth = byEnd.get(end)!.month): Share
   });
   return { months, keys, rows, held: months.map((mo) => inWin.filter((r) => r.month === mo).length) };
 }
+
+/** The same shares over the 12 months before those, their last month whole: a label month can end a week later than it did a year on. */
+export const shareBefore = (end: string) => {
+  const { month } = byEnd.get(end)!;
+  return shareData(addDays(end, -357), `${+month.slice(0, 4) - 1}${month.slice(4)}`);
+};
+/** Some countries' part of all cinema revenue, in per cent. */
+export const partOf = (rows: Share["rows"], codes: string[]) => {
+  const add = (keep: (code: string) => boolean) => rows.reduce((a, row) => a + Object.entries(row).reduce((b, [code, value]) => (keep(code) ? b + value : b), 0), 0);
+  return (100 * add((code) => codes.includes(code))) / add(() => true);
+};
 
 /** The part of the market's revenue that Saudi films in the top 10 took, over some reports: a Saudi film outside it goes uncounted. */
 export function saudiShare(...of: Report[]) {

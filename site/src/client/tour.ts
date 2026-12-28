@@ -89,7 +89,7 @@ function resume() {
 next.addEventListener("click", () => {
   if (step === steps.length - 1) return end();
   if (steps[step].dataset.press === undefined) return show(step + 1);
-  if (!target) return;
+  if (!target) return here === "films/" ? go("films/") : undefined; // a search left no film to tick: the list opens again, whole
   const control = target;
   spot.classList.add("pressed"); // the press is seen before it acts
   next.disabled = true;
@@ -100,10 +100,14 @@ back.addEventListener("click", () => {
   const to = step - 1, { page } = steps[to].dataset;
   if (page === here) return show(to);
   keep(to);
-  const ours = new URLSearchParams(location.search), films = new URLSearchParams();
-  for (const name of ["f", "vs"]) if (page === "films/" && ours.has(name)) films.set(name, ours.get(name)!); // the films stay ticked
-  location.href = `${root}${page}${films.size ? `?${films}` : ""}`;
+  go(page!);
 });
+/** Opens a page of the tour. On Films the films stay ticked. */
+function go(page: string) {
+  const ours = new URLSearchParams(location.search), films = new URLSearchParams();
+  for (const name of ["f", "vs"]) if (page === "films/" && ours.has(name)) films.set(name, ours.get(name)!);
+  location.href = `${root}${page}${films.size ? `?${films}` : ""}`;
+}
 tour.querySelector("[data-skip]")!.addEventListener("click", end);
 document.addEventListener("keydown", (event) => { if (event.key === "Escape" && step >= 0) end(); });
 
@@ -121,7 +125,10 @@ new ResizeObserver(place).observe(document.body);
 addEventListener("pageshow", ({ persisted }) => { if (persisted) resume(); });
 
 const replay = document.querySelector<HTMLElement>("[data-replay]");
-if (replay) replay.onclick = () => { keep(0); location.href = root; };
+if (replay) {
+  replay.onclick = () => { keep(0); location.href = root; };
+  try { sessionStorage.getItem(KEY); } catch { replay.hidden = true; } // no step can be kept from page to page
+}
 
 document.addEventListener("DOMContentLoaded", () => { // every other script of the page has run
   // Where a visit cannot be remembered no tour opens by itself, or every visit would open one.

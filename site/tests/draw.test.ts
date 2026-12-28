@@ -1,7 +1,7 @@
 // What the pages and the browser modules draw with, on states the real data is not in: node --test tests/draw.test.ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { apart, Plot, runsOf } from "../src/lib/charts.ts";
+import { Plot, runsOf } from "../src/lib/charts.ts";
 import { deltaHtml, markHtml } from "../src/lib/markup.ts";
 
 test("a missing week is dashed across, and a week with no neighbour is a dot", () => {
@@ -17,11 +17,6 @@ test("Arabic mirrors every shape and swaps a label's anchor", () => {
   assert.match(drawn, /<rect x="70.0"[^>]*style="--c:#338ced"/); // a colour set as an attribute would lose to the styles
   assert.match(drawn, /<text x="90.0"[^>]*text-anchor="end"/);
   assert.match(drawn, /role="img" aria-label="سوق"/);
-});
-
-test("labels move apart, stay in order and end above the bottom", () => {
-  assert.deepEqual(apart([50, 52, 10], 14, 100), [50, 64, 10]);
-  assert.deepEqual(apart([98, 99], 14, 100), [86, 100]);
 });
 
 test("a mark and a change write a printed text as text, never as markup", () => {

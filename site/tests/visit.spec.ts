@@ -243,12 +243,15 @@ test("where nothing can be stored the site still works, and no tour follows the 
     errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.addInitScript(() => {
-    Object.defineProperty(window, "localStorage", {
-      get() {
-        throw new DOMException("denied", "SecurityError");
-      },
-    });
+    for (const store of ["localStorage", "sessionStorage"])
+      Object.defineProperty(window, store, {
+        get() {
+          throw new DOMException("denied", "SecurityError");
+        },
+      });
   });
+  await page.goto("/en/faq/");
+  await expect(page.getByRole("button", { name: "Take the tour" })).toBeHidden(); // it could not go past its first page
   await page.goto("/");
   await expect(page).toHaveURL("/en/");
   await expect(page.getByRole("dialog")).toBeHidden();
