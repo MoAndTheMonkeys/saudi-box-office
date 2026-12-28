@@ -14,6 +14,17 @@ export function yearLines(end: string, n = 3): YearLine[] {
     .filter((line) => line.weeks.some((w) => w.report));
 }
 
+/** The last 52 report weeks against the 52 before them, week for week 364 days apart. A week that either year has no report
+ *  for is left out of both, so a gap in the reports cannot look like growth or a fall. */
+export function yearOnYear(end: string) {
+  const pairs = Array.from({ length: 52 }, (_, i) => addDays(end, -7 * i)).flatMap((e) => {
+    const now = byEnd.get(e), before = byEnd.get(addDays(e, -364));
+    return now && before ? [{ now, before }] : [];
+  });
+  const of = (year: "now" | "before", by: "revenue" | "tickets") => sum(pairs.map((pair) => fig(pair[year][by])));
+  return { weeks: pairs.length, revenue: [of("now", "revenue"), of("before", "revenue")], tickets: [of("now", "tickets"), of("before", "tickets")] } as const;
+}
+
 export type YearRow = { year: string; end: string; report: Report | null };
 /** The same report week in every year held: this week, then 364 days back for each earlier year, newest first. A year
  *  is counted from the report's own: 364 days before 30 December is 1 January of the same calendar year. */
@@ -24,9 +35,9 @@ export function sameWeek(end: string): YearRow[] {
 }
 
 export type Share = { months: string[]; keys: string[]; rows: Record<string, number>[]; held: number[] };
-/** Top-10 revenue by printed country for the 12 label months ending with the month of `end`. */
-export function shareData(end: string): Share {
-  const lastMonth = byEnd.get(end)!.month;
+/** Market revenue by country for the 12 label months ending with `lastMonth`, the month of `end` by default. Reports print a
+ *  country for the top 10 alone: "XX" is its smaller countries together, "NA" every film outside it, whose country nobody gives. */
+export function shareData(end: string, lastMonth = byEnd.get(end)!.month): Share {
   const months: string[] = [];
   let [y, m] = lastMonth.split("-").map(Number);
   for (let i = 0; i < 12; i++) {
@@ -38,19 +49,22 @@ export function shareData(end: string): Share {
   for (const r of inWin) for (const e of r.entries) totals[e.country.value ?? "??"] = (totals[e.country.value ?? "??"] ?? 0) + e.week_revenue.value!;
   // every country with its own colour gets its own band, largest first; the rest are "Other"
   const others = Object.keys(totals).filter((k) => k !== "SA" && k in COUNTRY_COLOR).sort((a, b) => totals[b] - totals[a]);
-  const keys = ["SA", ...others, "XX"];
+  const keys = ["SA", ...others, "XX", "NA"];
   const rows = months.map((mo) => {
     const row: Record<string, number> = Object.fromEntries(keys.map((k) => [k, 0]));
-    for (const r of inWin.filter((r) => r.month === mo)) for (const e of r.entries) row[keys.includes(e.country.value ?? "") ? e.country.value! : "XX"] += e.week_revenue.value!;
+    for (const r of inWin.filter((r) => r.month === mo)) {
+      row.NA += r.revenue.value!;
+      for (const e of r.entries) { row[keys.includes(e.country.value ?? "") ? e.country.value! : "XX"] += e.week_revenue.value!; row.NA -= e.week_revenue.value!; }
+    }
     return row;
   });
   return { months, keys, rows, held: months.map((mo) => inWin.filter((r) => r.month === mo).length) };
 }
 
-/** The Saudi films' part of a report's top-10 revenue. */
-export function saudiShare(r: Report) {
-  const revenue = (saudi: boolean) => sum(r.entries.filter((e) => (e.country.value === "SA") === saudi).map((e) => fig(e.week_revenue)));
-  return share(revenue(true), revenue(false));
+/** The part of the market's revenue that Saudi films in the top 10 took, over some reports: a Saudi film outside it goes uncounted. */
+export function saudiShare(...of: Report[]) {
+  const own = sum(of.flatMap((r) => r.entries.filter((e) => e.country.value === "SA").map((e) => fig(e.week_revenue)))), all = sum(of.map((r) => fig(r.revenue)));
+  return share(own, { value: all.value - own.value, precision: all.precision + own.precision });
 }
 
 /** How an entry moved against the week before: a new film, one that came back, or places gained and lost. */

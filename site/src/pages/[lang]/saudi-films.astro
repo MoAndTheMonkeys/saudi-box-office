@@ -1,6 +1,6 @@
 ---
 import FilmList from "../../components/FilmList.astro";
-import SaudiYears from "../../components/SaudiYears.astro";
+import SaudiView from "../../components/SaudiView.astro";
 import Base from "../../layouts/Base.astro";
 import { films } from "../../lib/data";
 import { LANGS, t, type Lang } from "../../lib/fmt";
@@ -10,5 +10,5 @@ const saudi = films.filter((f) => f.country === "SA");
 ---
 <Base lang={lang} path="saudi-films/" active="saudi" title={title}
   description={t(lang, `Every Saudi film seen in the weekly top 10 (${saudi.length}), with its total so far.`, `كل فيلم سعودي ظهر في أعلى 10 أسبوعيًا (${saudi.length}) مع إجمالي إيراداته حتى الآن.`)}>
-  <FilmList lang={lang} films={saudi} title={title} saudi><SaudiYears lang={lang} films={saudi} /></FilmList>
+  <FilmList lang={lang} films={saudi} title={title} saudi><SaudiView lang={lang} films={saudi} /></FilmList>
 </Base>

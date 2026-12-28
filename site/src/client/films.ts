@@ -48,7 +48,6 @@ function filter() {
   more.querySelector("span")!.textContent = String(shown);
   more.hidden = shown <= SHOWN || "open" in table.dataset;
   clear.hidden = !words && !now.checked && !chosen.length;
-  for (const link of root.querySelectorAll<HTMLElement>("a[data-year]")) link.ariaCurrent = String(link.dataset.year === field("year")!.value);
 }
 
 const CROSS = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="m1 1 8 8M9 1 1 9"/></svg>';
@@ -151,14 +150,6 @@ more.addEventListener("click", () => {
   table.dataset.open = "";
   more.hidden = true;
   next.querySelector("a")!.focus({ preventScroll: true });
-  save();
-});
-root.addEventListener("click", (event) => {
-  const year = (event.target as Element).closest<HTMLElement>("a[data-year]")?.dataset.year, select = field("year")!;
-  if (!year) return;
-  event.preventDefault();
-  select.value = select.value === year ? "" : year;
-  filter();
   save();
 });
 

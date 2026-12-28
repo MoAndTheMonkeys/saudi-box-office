@@ -1,143 +1,154 @@
 ---
-// When people go, and whose films they see: the years laid over each other, the countries' shares of the last 12 months,
-// and every month of every year. Time runs down in every table, as the lines run along the year.
-import Figure from "../../components/Figure.astro";
+// Three answers from every report held: whether the market grows, when people go, and whose films earn the money. Each
+// heading is the answer in words; the drawing under it is the evidence.
+import Country from "../../components/Country.astro";
+import Facts from "../../components/Facts.astro";
+import Key from "../../components/Key.astro";
 import Marks from "../../components/Marks.astro";
-import Split from "../../components/Split.astro";
-import Years from "../../components/Years.astro";
 import Base from "../../layouts/Base.astro";
-import { countryColor } from "../../lib/colors";
-import { latest, monthSlots, reports, weekStatus } from "../../lib/data";
-import { count, countryName, day, fig, LANGS, month, noReport, num, pct, sum, t, type Lang } from "../../lib/fmt";
-import { shareData, yearLines } from "../../lib/market";
+import { countryColor, OTHER_COLOR } from "../../lib/colors";
+import { latest, monthSlots, reports } from "../../lib/data";
+import { addDays, CHANGE_WORD, change, count, day, fig, LANGS, month, num, over, pct, sar, share, sum, t, type Bounds, type Fig, type Lang } from "../../lib/fmt";
+import { shareData, yearLines, yearOnYear } from "../../lib/market";
 import { href } from "../../lib/ui";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
-const lang = Astro.params.lang as Lang;
-const week = (end: string) => href(lang, `week/${end}/`);
-const years = yearLines(latest.end_date);
+const lang = Astro.params.lang as Lang, end = latest.end_date;
+const against = (now: string, before: string) => t(lang, `${now}, against ${before}`, `${now} مقابل ${before}`);
 
-const share = shareData(latest.end_date);
-const country = (code: string) => (code === "XX" ? t(lang, "Other", "دول أخرى") : countryName(code, lang));
-const parts = (row: Record<string, number>) => share.keys.map((code) => ({ name: country(code), figure: { value: row[code], precision: 0 }, fill: code === "XX" ? undefined : countryColor(code), quiet: code === "XX" }));
-const monthName = (key: string) => `${month(Number(key.slice(5)), lang, true)} ${key.slice(0, 4)}`;
-const part = (value: number, row: Record<string, number>) => {
-  const whole = Math.round((100 * value) / Object.values(row).reduce((a, b) => a + b, 0));
-  return pct(value && !whole ? "<1" : whole, lang);
-};
-const total = Object.fromEntries(share.keys.map((code) => [code, share.rows.reduce((a, row) => a + row[code], 0)]));
+/* ---- is it growing? */
+const { weeks: paired, revenue, tickets } = yearOnYear(end), price = [over(revenue[0], tickets[0]), over(revenue[1], tickets[1])] as const;
+const moved = ([now, before]: readonly [Fig | Bounds, Fig | Bounds]) => change(now, before);
+const signed = (c: ReturnType<typeof change>) => (c.pct === null || c.kind === "flat" ? CHANGE_WORD[c.kind][lang === "ar" ? 1 : 0] : `${c.kind === "up" ? "▲" : "▼"} ${pct(c.pct, lang)}`);
+const grown = moved(revenue), people = moved(tickets), dearer = moved(price);
+const why = grown.kind === "up" && people.kind === "up" && (people.pct ?? 0) > 2 * (dearer.kind === "up" ? dearer.pct ?? 0 : 0) ? t(lang, ", mostly because more tickets were sold", "، ومعظم الزيادة من بيع تذاكر أكثر") : "";
+const headline = grown.pct && grown.kind === "up" ? t(lang, `Cinemas in Saudi Arabia earned ${grown.pct}% more than a year before${why}`, `إيرادات السينما في السعودية أعلى بنسبة ${pct(grown.pct, lang)} من العام السابق${why}`)
+  : grown.pct && grown.kind === "down" ? t(lang, `Cinemas in Saudi Arabia earned ${grown.pct}% less than a year before`, `إيرادات السينما في السعودية أقل بنسبة ${pct(grown.pct, lang)} من العام السابق`)
+  : t(lang, "Cinemas in Saudi Arabia earned about the same as a year before", "إيرادات السينما في السعودية قريبة من العام السابق");
+const money = (f: Fig) => sar(f.value, lang, 1e5), riyals = ({ value }: Bounds) => value.toFixed(1);
+const facts = [
+  { name: t(lang, "Revenue", "الإيرادات"), value: signed(grown), note: against(money(revenue[0]), money(revenue[1])) },
+  { name: t(lang, "Tickets sold", "التذاكر المبيعة"), value: signed(people), note: against(num(tickets[0].value, lang, 1e5), num(tickets[1].value, lang, 1e5)) },
+  { name: t(lang, "Average ticket price", "متوسط سعر التذكرة"), value: signed(dearer), note: against(t(lang, `SAR ${riyals(price[0])}`, `${riyals(price[0])} ريال`), riyals(price[1])) },
+];
 
-/** A month's reports added up. A label month is the weeks the Commission printed under it (docs/adr/0002). */
-const monthOf = (key: string) => {
-  const held = reports.filter((r) => r.month === key), slots = monthSlots(key);
-  return { held, open: held.at(-1)?.end_date, weeks: held.length < slots && t(lang, `${held.length} of ${count(slots, "week", lang)}`, `${held.length} من ${count(slots, "week", lang)}`) };
-};
-const months = Array.from({ length: 12 }, (_, i) => ({ name: month(i + 1, lang, true), cells: years.map(({ year }) => monthOf(`${year}-${String(i + 1).padStart(2, "0")}`)) }));
-const measures = [{ by: "revenue", name: t(lang, "Revenue, SAR", "الإيراد، ريال") }, { by: "tickets", name: t(lang, "Tickets", "التذاكر") }] as const;
+/* ---- when do people go? A month is read by its average week: months hold four weeks or five, and some lack reports. */
+const years = yearLines(end).map(({ year }) => year), LINES = ["market", "last", "earlier"];
+const months = Array.from({ length: 12 }, (_, i) => ({
+  name: month(i + 1, lang), short: month(i + 1, lang, true),
+  cells: years.map((year) => {
+    const key = `${year}-${String(i + 1).padStart(2, "0")}`, held = reports.filter((r) => r.month === key), slots = monthSlots(key), all = sum(held.map((r) => fig(r.revenue)));
+    return { year, held, slots, all, mean: held.length ? all.value / held.length : null, thin: held.length * 2 < slots };
+  }),
+}));
+const roof = 1e7 * Math.ceil(Math.max(...months.flatMap((m) => m.cells.map((c) => c.mean ?? 0))) / 1e7);
+const typical = months.map(({ name, cells }) => { const sure = cells.filter((c) => c.mean !== null && !c.thin); return { name, value: sure.length ? sure.reduce((a, c) => a + c.mean!, 0) / sure.length : null }; });
+const known = typical.filter((m) => m.value !== null).sort((a, b) => b.value! - a.value!), unknown = typical.filter((m) => m.value === null);
+const season = t(lang, `${known[0].name} and ${known[1].name} are the busiest months, ${known.at(-1)!.name} the quietest`, `${known[0].name} و${known[1].name} أكثر الشهور ازدحامًا، و${known.at(-1)!.name} أهدؤها`);
+const weeksOf = (held: number, slots: number) => t(lang, `${held} of ${count(slots, "week", lang)}`, `${held} من ${count(slots, "week", lang)}`);
+const short = (value: number) => num(value, lang, 1e5);
+
+/* ---- whose films earn the money? */
+const back = (key: string) => `${+key.slice(0, 4) - 1}${key.slice(4)}`;
+const now = shareData(end), then = shareData(addDays(end, -357), back(latest.month)); // its last month whole: a label month can end a week later than it did a year on
+const whole = (rows: Record<string, number>[], codes?: string[]) => rows.reduce((a, row) => a + Object.entries(row).reduce((b, [code, value]) => (!codes || codes.includes(code) ? b + value : b), 0), 0);
+const part = (rows: Record<string, number>[], codes: string[]) => (100 * whole(rows, codes)) / whole(rows);
+const main = now.keys.filter((code) => code !== "XX" && code !== "NA" && part(now.rows, [code]) >= 1).sort((a, b) => part(now.rows, [b]) - part(now.rows, [a]));
+const rest = (keys: string[]) => keys.filter((code) => code !== "NA" && !main.includes(code));
+const rows = [...main.map((code) => ({ code, codes: [code], before: [code] })), { code: null, codes: rest(now.keys), before: rest(then.keys) }, { code: "NA", codes: ["NA"], before: ["NA"] }].map(({ code, codes, before }) => {
+  const by = now.rows.map((row, i) => (now.held[i] ? part([row], codes) : null)), top = Math.max(...by.map((v) => v ?? 0));
+  return { code, fill: code === "NA" ? "var(--grey)" : code ? countryColor(code) : OTHER_COLOR, now: part(now.rows, codes), before: part(then.rows, before), by, peak: by.indexOf(top) };
+});
+const points = (value: number) => pct(value > 0 && value < 0.5 ? "<1" : Math.round(value), lang);
+const exact = (data: typeof now, own: boolean): Fig => ({ value: data.rows.reduce((a, row) => a + (own ? row.SA : whole([row]) - row.SA), 0), precision: 0 });
+const saudi = share(exact(now, true), exact(now, false)).pct!, before = share(exact(then, true), exact(then, false)).pct!;
+const turn = saudi === before ? t(lang, `the same as a year before`, `كما في العام السابق`) : saudi > before ? t(lang, `up from ${before}%`, `صعودًا من ${pct(before, lang)}`) : t(lang, `down from ${before}%`, `نزولًا من ${pct(before, lang)}`);
+const monthName = (key: string) => `${month(+key.slice(5), lang, true)} ${key.slice(0, 4)}`;
 ---
 <Base lang={lang} path="trends/" active="trends" title={t(lang, "Trends", "الاتجاهات")}
-  description={t(lang, "When people in Saudi Arabia go to the cinema: weekly market revenue, year over year, and which countries' films earn the most.", "متى يذهب الناس إلى السينما في السعودية: إيرادات السوق الأسبوعية سنةً فوق سنة، وأي الدول تحصد أفلامها أكثر.")}>
-  <h1>{t(lang, "Trends", "الاتجاهات")}</h1>
-  <section class="market" aria-label={t(lang, "Market revenue, week by week", "إيرادات السوق أسبوعًا بأسبوع")}>
-    <h2>{t(lang, "Market revenue, week by week", "إيرادات السوق أسبوعًا بأسبوع")} <small>{t(lang, "SAR millions", "مليون ريال")}</small></h2>
-    <Years lang={lang} years={years} />
-    <details>
-      <summary>{t(lang, "Every week", "كل الأسابيع")}</summary>
-      <div class="scroll"><table>
-        <thead><tr><th>{t(lang, "Week to", "الأسبوع حتى")}</th>{years.map(({ year }) => <th class="n">{year}</th>)}</tr></thead>
-        <tbody>{years[0].weeks.map(({ end }, i) => (
-          <tr><th scope="row">{day(end, lang)}</th>{years.map(({ weeks }) => {
-            const { end, report } = weeks[i], status = end > latest.end_date ? "before" : weekStatus(end);
-            return <td class="n">{report ? <Figure lang={lang} end={end} path="revenue" href={week(end)} /> : status === "none" ? "–" : status === "checking" && noReport(status, lang)}</td>;
-          })}</tr>
-        ))}</tbody>
-      </table></div>
-      <p class="note">{t(lang, "The weeks of a row are 364 days apart.", "أسابيع الصف الواحد يفصل بينها 364 يومًا.")} – {noReport("none", lang)}</p>
-    </details>
-  </section>
+  description={t(lang, "Whether the Saudi box office is growing, which months are busiest, and which countries' films earn the most.", "هل ينمو شباك التذاكر السعودي، وأي الشهور أكثر ازدحامًا، وأي الدول تحصد أفلامها أكثر.")}>
+  <h1>{headline}</h1>
+  <p class="note basis">{t(lang, `The same ${count(paired, "week", lang)} in both years, up to ${day(end, lang, true)}. A week with no report in either year is left out.`, `المقارنة بين ${count(paired, "week", lang)} متقابلة من العامين، حتى ${day(end, lang, true)}. لا يُحسب أسبوع بلا تقرير في أي من العامين.`)}</p>
+  <Facts items={facts} />
 
-  <section class="countries" aria-label={t(lang, "Top 10 by country, 12 months", "أعلى 10 حسب الدولة، 12 شهرًا")}>
-    <h2>{t(lang, "Top 10 by country, 12 months", "أعلى 10 حسب الدولة، 12 شهرًا")} <small>{t(lang, "share of each month's top 10 revenue, %", "الحصة من إيرادات أعلى 10 في كل شهر، %")}</small></h2>
-    <ul class="key">{parts(total).map(({ name, fill, figure }) => <li><i style={fill && `background:${fill}`}></i>{name} <b>{part(figure.value, total)}</b></li>)}</ul>
-    <ol class="months">
-      {share.months.map((key, i) => {
-        const { open } = monthOf(key);
-        return <li><a href={open && week(open)}>{monthName(key)}</a>{open ? <Split lang={lang} label={monthName(key)} parts={parts(share.rows[i])} /> : "–"}</li>;
-      })}
-    </ol>
-    <details>
-      <summary>{t(lang, "Every share", "كل الحصص")}</summary>
-      <div class="scroll" tabindex="0" role="region" aria-label={t(lang, "Every share", "كل الحصص")}><table>
-        <thead><tr><th><span class="vh">{t(lang, "Month", "الشهر")}</span></th>{share.keys.map((code) => <th class="n">{country(code)}</th>)}</tr></thead>
-        <tbody>{share.months.map((key, i) => (
-          <tr><th scope="row">{monthName(key)}</th>{share.keys.map((code) => <td class="n">{share.held[i] ? part(share.rows[i][code], share.rows[i]) : "–"}</td>)}</tr>
-        ))}</tbody>
-      </table></div>
-    </details>
-  </section>
+  <div class="two">
+    <section aria-labelledby="when">
+      <h2 id="when">{season}</h2>
+      <p class="unit">{t(lang, "Average weekly revenue in each month, SAR millions", "متوسط الإيراد الأسبوعي في كل شهر، مليون ريال")}</p>
+      <Key items={[
+        ...years.map((year, i): { shape: "bar"; color: string; text: string } => ({ shape: "bar", color: `var(--${LINES[i]})`, text: year })).reverse(),
+        { shape: "stub", color: "var(--mut)", text: t(lang, "Under half of the month's weeks reported", "أقل من نصف أسابيع الشهر له تقارير") },
+      ]} />
+      <div class="chart" role="img" aria-label={`${season}. ${t(lang, "Every figure is in the table below.", "كل الأرقام في الجدول أدناه.")}`}>
+        {[roof, roof / 2, 0].map((line) => <small class="line" style={`--y:${line / roof}`}>{line / 1e6}</small>)}
+        <ol>{months.map(({ short: name, cells }, i) => (
+          <li><div>{cells.map((cell, line) => ({ ...cell, line: LINES[line] })).reverse().map((c) => c.mean !== null
+            && <i class:list={{ thin: c.thin }} style={`--v:${(c.mean / roof).toFixed(4)};--c:var(--${c.line})`} title={`${name} ${c.year}: ${short(c.mean)} · ${weeksOf(c.held.length, c.slots)}`}></i>)}</div><small><span class="name">{name}</span><span class="number">{i + 1}</span></small></li>
+        ))}</ol>
+      </div>
+      {unknown.length > 0 && <p class="note">{t(lang, `Too few reports to judge: ${unknown.map((m) => m.name).join(", ")}.`, `تقارير لا تكفي للحكم: ${unknown.map((m) => m.name).join("، ")}.`)}</p>}
+    </section>
 
-  <section class="by" aria-label={t(lang, "Month by month", "شهرًا بشهر")}>
-    <div class="head"><h2>{t(lang, "Month by month", "شهرًا بشهر")}</h2>
-      <div class="seg" role="radiogroup" aria-label={t(lang, "Measure", "المقياس")}>
-        {measures.map(({ by, name }, i) => <label><input type="radio" name="by" value={by} checked={i === 0} />{name}</label>)}
-      </div></div>
-    <p class="note">{t(lang, "The longer the bar behind a figure, the bigger the month.", "كلما طال الشريط خلف الرقم كان الشهر أكبر.")}</p>
-    {measures.map(({ by, name }) => {
-      const top = Math.max(...months.flatMap((m) => m.cells.map((c) => sum(c.held.map((r) => fig(r[by]))).value)));
-      return (
-        <table data-by={by} aria-label={name}>
-          <thead><tr><th><span class="vh">{t(lang, "Month", "الشهر")}</span></th>{years.map(({ year }) => <th class="n">{year}</th>)}</tr></thead>
-          <tbody>{months.map(({ name, cells }) => (
-            <tr><th scope="row">{name}</th>{cells.map(({ held, open, weeks }) => {
-              const { value } = sum(held.map((r) => fig(r[by])));
-              return (
-                <td class="n" style={`--v:${((100 * value) / top).toFixed(1)}%`}>
-                  <div>{open ? <span class="fig"><a href={week(open)}>{num(value, lang, Math.max(...held.map((r) => fig(r[by]).precision)))}</a>{held.map((r) => <Marks lang={lang} end={r.end_date} path={by} />)}</span> : weeks && "–"}
-                  {weeks && <small>{weeks}</small>}</div>
-                </td>
-              );
-            })}</tr>
-          ))}</tbody>
-        </table>
-      );
-    })}
-  </section>
+    <section aria-labelledby="whose">
+      <h2 id="whose">{t(lang, `Saudi films took at least ${saudi}% of cinema revenue, ${turn}`, `حصدت الأفلام السعودية ${pct(saudi, lang)} على الأقل من إيرادات السينما، ${turn}`)}</h2>
+      <p class="unit">{t(lang, `Each country's share of all cinema revenue, last 12 months`, "حصة كل دولة من كل إيرادات السينما، آخر 12 شهرًا")}</p>
+      <p class="note">{t(lang, `Reports give a country only for the top 10, the ten films that earned the most each week. The rest is the last row.`, `لا تذكر التقارير الدولة إلا لأعلى 10، وهي الأفلام العشرة الأعلى إيرادًا كل أسبوع. والباقي في الصف الأخير.`)}</p>
+      <ul class="lands">
+        {rows.map((row) => (
+          <li style={`--c:${row.fill}`}>
+            <span class="land">{row.code === "NA" ? t(lang, "Outside top 10", "خارج أعلى 10") : row.code ? <Country code={row.code} lang={lang} /> : t(lang, "Other countries", "دول أخرى")}<b>{points(row.now)}</b><small>{t(lang, `${points(row.before)} a year before`, `${points(row.before)} قبل عام`)}</small></span>
+            <ol aria-hidden="true">{row.by.map((value, i) => <li title={`${monthName(now.months[i])}: ${value === null ? "–" : points(value)}`}>
+              {i === row.peak && <small>{points(value!)}</small>}<i class:list={{ thin: value === null }} style={`--v:${((value ?? 4) / 100).toFixed(3)}`}></i></li>)}</ol>
+          </li>
+        ))}
+        <li class="axis" aria-hidden="true"><span></span><ol>{now.months.map((key) => <li><small>{lang === "ar" ? +key.slice(5) : month(+key.slice(5), lang)[0]}</small></li>)}</ol></li>
+      </ul>
+      <p class="note">{t(lang, `Columns: each month's share, on a scale of 0 to 100%; the highest month carries its figure. Country: the flag the report prints beside the film.`, `الأعمدة: حصة كل شهر على مقياس من 0 إلى 100%، والرقم على أعلى شهر. الدولة: العلم المطبوع في التقرير بجانب الفيلم.`)}</p>
+    </section>
+  </div>
+
+  <details>
+    <summary>{t(lang, "All monthly figures", "كل الأرقام الشهرية")}</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label={t(lang, "All monthly figures", "كل الأرقام الشهرية")}><table>
+      <thead><tr><th>{t(lang, "Total, SAR", "الإجمالي، ريال")}</th>{years.map((year) => <th class="n">{year}</th>)}</tr></thead>
+      <tbody>{months.map(({ name, cells }) => (
+        <tr><th scope="row">{name}</th>{cells.map(({ held, slots, all, mean }) => <td class="n">{mean !== null ? <><span class="fig"><a href={href(lang, `week/${held.at(-1)!.end_date}/`)}>{short(all.value)}</a>{held.map((r) => <Marks lang={lang} end={r.end_date} path="revenue" />)}</span>
+          <small>{t(lang, `${short(mean)} a week`, `${short(mean)} في الأسبوع`)}{held.length < slots && ` · ${weeksOf(held.length, slots)}`}</small></> : slots ? "–" : ""}</td>)}</tr>
+      ))}</tbody>
+    </table></div>
+  </details>
 </Base>
 <style>
-  section:first-of-type { margin-block-start: 16px }
-  h2 { margin-block-end: 12px }
-  /* a line of its own, so a wide stand-in type cannot wrap it and move the page when the site's type arrives */
-  @media (max-width: 639px) { .market h2 small { display: block } }
-  .head h2 { margin: 0 }
-  details { margin-block-start: 12px }
-  summary { inline-size: fit-content; padding-block: 4px; color: var(--mut); font-size: 14px; cursor: pointer }
-  summary:hover { color: var(--fg) }
-  details :is(th, td) { padding-block: 5px; white-space: nowrap }
-  .months { display: grid; gap: 4px; margin-block-start: 12px; font-size: 14px }
-  .months li { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center }
-  .months a:hover { text-decoration: underline; text-underline-offset: 3px }
-  .key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px }
-  .key i { display: inline-block; inline-size: 10px; block-size: 10px; margin-inline-end: 6px; border-radius: 2px; background: var(--other) }
-  /* a month's bar is one line high: it holds its shares, and the key names the countries */
-  .months :global(.split) { block-size: 26px }
-  .months :global(.split .words) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%) }
-  @container (min-width: 26px) { .months :global(.split .short) { display: block; margin-inline: -8px; text-align: center } }
-  .by :is(th, td) { padding-block: 3px }
-  .by td { position: relative; z-index: 0; inline-size: 31% }
-  /* the bar grows from the figure's edge, so the longest months reach furthest */
-  .by td::before { content: ""; position: absolute; z-index: -1; inset-block: 3px; inset-inline-end: 0; inline-size: calc(var(--v) * .95); border-radius: 2px; background: color-mix(in oklab, var(--market), var(--bg) 62%) }
-  .by td div { display: flex; flex-direction: column; justify-content: center; min-block-size: 32px; padding-inline-end: 8px }
-  .by thead .n { padding-inline-end: 8px }
-  .by:has([value=revenue]:checked) [data-by=tickets], .by:has([value=tickets]:checked) [data-by=revenue] { display: none }
-  /* three years of Arabic figures, each with its mark */
-  @media (max-width: 400px) {
-    .by table { font-size: 13px }
-    .by :is(th, td) { padding-inline-start: 4px }
-    .by :is(td div, thead .n) { padding-inline-end: 2px }
-    .by td.n :global(.mark) { margin-inline: 0 2px }
-  }
-  @media (max-width: 340px) { :global([dir=rtl]) .by table { font-size: 12px } }
-  @media (min-width: 640px) {
-    .by td::before { inline-size: calc(var(--v) * .6) }
-    .by td div { flex-direction: row-reverse; justify-content: flex-start; align-items: center; gap: 10px }
-  }
+  h1 { text-wrap: balance }
+  .basis { margin-block: 4px 12px }
+  .two { display: grid; gap: 28px 40px }
+  .two section { margin: 0; min-inline-size: 0 }
+  h2 { font-size: 18px; line-height: 1.3 }
+  .unit { margin-block: 2px 8px; font-size: 14px }
+  .chart { --h: 200px; position: relative; margin-block: 14px 8px; padding-inline-start: 26px }
+  .chart ol { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)) }
+  .chart li > div { display: flex; align-items: flex-end; justify-content: center; gap: 1px; block-size: var(--h); padding-inline: 2px }
+  .chart li > small { display: block; margin-block-start: 5px; text-align: center; white-space: nowrap }
+  .chart i { flex: 0 1 11px; block-size: calc(var(--v) * 100%); border-start-start-radius: 2px; border-start-end-radius: 2px; background: var(--c) }
+  .chart i.thin { background: none; border: 1.5px dashed var(--c); border-block-end: 0 }
+  .line { position: absolute; inset-inline: 0; inset-block-start: calc((1 - var(--y)) * var(--h)); border-block-start: 1px solid var(--line); line-height: 1.3 }
+  .lands > li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px; align-items: end; padding-block: 4px; border-block-start: 1px solid var(--line) }
+  .land { font-size: 14px }
+  .land b { display: block; font-size: 22px; line-height: 1.15; color: var(--c) }
+  .land small { display: block }
+  .lands > li:nth-last-child(-n + 3) .land b { color: var(--fg) }
+  .lands ol { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px }
+  .lands ol li { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-block-size: 58px }
+  .lands ol i { inline-size: 100%; block-size: calc(var(--v) * 44px); min-block-size: 1px; border-radius: 2px 2px 0 0; background: var(--c) }
+  .lands ol i.thin { background: none; border: 1.5px dashed var(--mut); border-block-end: 0 }
+  .lands ol small { color: var(--fg); font-size: var(--tiny); line-height: 14px; white-space: nowrap }
+  .lands .axis { padding-block: 0 6px; border: 0 }
+  .lands .axis li { min-block-size: 0 }
+  .lands .axis small { color: var(--mut) }
+  .number { display: none }
+  /* twelve Arabic month names need more than a phone has */
+  @media (max-width: 767px) { :global([dir=rtl]) .chart { & .name { display: none } & .number { display: inline } } }
+  details { margin-block-start: 16px }
+  summary { inline-size: fit-content; padding-block: 4px; font-size: 16px; font-weight: 600; cursor: pointer }
+  td small { display: block; white-space: nowrap }
+  @media (min-width: 1000px) { .two { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) } .chart { --h: 340px } }
 </style>

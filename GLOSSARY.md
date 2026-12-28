@@ -61,7 +61,7 @@ The whole Saudi box office in a report week, as printed in the report's header: 
 _Avoid_: total (without scope), industry
 
 **Top 10** (أعلى 10):
-The ten entries of a report. Every per-film figure and every country share describes the top 10, never the market. Only a film's share of a week's market revenue sets the two together.
+The ten entries of a report. Every per-film figure and every printed country describes the top 10 only. A share, of a film or a country, is of the market's revenue; a country's is a floor, because the films outside the top 10 have no country.
 _Avoid_: market share, chart
 
 **Total so far** (الإجمالي حتى الآن):

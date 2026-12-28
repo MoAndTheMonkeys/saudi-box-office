@@ -2,6 +2,7 @@
 // The release calendar: which films open against each other, week by week, and what the market made in the same week a
 // year before. It is for whoever is choosing a date, so the weeks with no film stand in it too.
 import Country from "../../components/Country.astro";
+import Facts from "../../components/Facts.astro";
 import Figure from "../../components/Figure.astro";
 import Key from "../../components/Key.astro";
 import Base from "../../layouts/Base.astro";
@@ -31,7 +32,7 @@ const about = (f: Coming) => [f.runtime && t(lang, `${f.runtime} min`, `${f.runt
   <h1>{title}</h1>
   <p class="note">{t(lang, `Which films open against each other. ${films(coming.length)} dated by ${dated}, read on ${day(checked, lang)}. Films shown only by other cinemas are missing, and dates can move.`, `أي الأفلام تُفتتح في الأسبوع نفسه. ${films(coming.length)} بمواعيد من ${dated}، بتاريخ ${day(checked, lang)}. لا يشمل ما تعرضه دور السينما الأخرى وحدها، وقد تتغيّر المواعيد.`)}</p>
 
-  <dl class="facts">{facts.map(({ name, value, note }) => <div><dt>{name}</dt><dd><b><bdi>{value}</bdi></b> <span>{note}</span></dd></div>)}</dl>
+  <Facts items={facts} />
 
   <p class="playing"><b>{t(lang, "Already playing", "يُعرض الآن")}</b> {latest.entries.slice(0, 3).map((e) => <span><a href={href(lang, `film/${e.film_id}/`)}><bdi>{filmTitle(film(e.film_id), lang)}</bdi></a> <Figure lang={lang} end={latest.end_date} path={at(e, "week_revenue")} money /></span>)}<small>{t(lang, `week to ${day(latest.end_date, lang)}`, `الأسبوع حتى ${day(latest.end_date, lang)}`)}</small></p>
 
@@ -57,11 +58,6 @@ const about = (f: Coming) => [f.runtime && t(lang, `${f.runtime} min`, `${f.runt
 </Base>
 <style>
   h1 + .note { margin-block: 4px 16px; max-inline-size: 90ch }
-  .facts { display: grid; gap: 10px; margin-block-end: 14px }
-  .facts div { padding: 10px 14px; border-radius: 10px; background: var(--lift) }
-  dt { font-size: 14px; font-weight: 600 }
-  dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 14px; color: var(--mut) }
-  dd b { font-size: 20px; color: var(--fg) }
   .playing { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; margin-block-end: 14px; font-size: 14px }
   .weeks { margin-block: 8px 16px }
   .weeks > li { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 8px 16px; padding-block: 12px; border-block-start: 1px solid var(--line) }
@@ -84,7 +80,6 @@ const about = (f: Coming) => [f.runtime && t(lang, `${f.runtime} min`, `${f.runt
   .was i { flex: none; block-size: 10px; border-radius: 2px; inline-size: calc(var(--v) * (100% - 58px)); background: var(--last) }
   .was:dir(rtl) i { inline-size: calc(var(--v) * (100% - 88px)) }
   @media (min-width: 768px) {
-    .facts { grid-template-columns: repeat(3, minmax(0, 1fr)) }
     .weeks > li { grid-template-columns: 130px minmax(0, 1fr) 190px; align-items: center; padding-block: 8px }
     .when { display: block }
     .weeks ul { grid-column: 2; grid-row: 1; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) }
