@@ -16,44 +16,81 @@ for (const lang of LANGS)
   test.describe(lang, () => {
     const say = (en: string, ar: string) => (lang === "ar" ? ar : en);
 
+    /** Waits for a step on its page, and checks that its card stands whole on the screen and off the control it lights. */
+    const stands = async (page: Page, step: number) => {
+      const tour = page.getByRole("dialog"),
+        spot = page.locator("#tour .spot");
+      await expect(tour.getByRole("progressbar")).toHaveJSProperty("value", step);
+      await expect(spot).toBeVisible();
+      await expect(async () => {
+        const [card, lit] = [(await tour.boundingBox())!, (await spot.boundingBox())!];
+        expect(inside(page, card), `step ${step} fits the screen`).toBe(true);
+        expect(card.x < lit.x + lit.width && lit.x < card.x + card.width && card.y < lit.y + lit.height && lit.y < card.y + card.height, `step ${step} covers its control`).toBe(false);
+      }).toPass();
+    };
+    const pages = ["", "", "", "films/", "films/", "films/", "compare/", "compare/"];
+
     test.describe("a first visit", () => {
       test.use({ storageState: NEW_READER });
       for (const size of [DESKTOP, SMALL])
-        test(`opens the tour once, in four steps, at ${size.width} px`, ALL, async ({ page }) => {
+        test(`is led over the real pages by Next, once, at ${size.width} px`, ALL, async ({ page }) => {
           await page.setViewportSize(size);
           await open(page, `/${lang}/`);
           const tour = page.getByRole("dialog"),
-            next = tour.locator("[data-next]"),
-            headings = new Set<string>();
-          for (let step = 1; step <= 4; step++) {
-            await expect(tour.getByRole("progressbar")).toHaveJSProperty("value", step);
-            headings.add(await tour.getByRole("heading").innerText());
-            expect(inside(page, (await tour.boundingBox())!), `step ${step} fits the screen`).toBe(true);
-            await expect(next).toBeInViewport({ ratio: 0.99 });
-            expect(await faultsOf(page), `step ${step}`).toEqual([]);
-            await expect(next).toHaveText(step < 4 ? say("Next", "التالي") : say("Finish", "إنهاء"), { useInnerText: true });
-            if (step === 3) {
-              await tour.getByRole("button", { name: say("Back", "السابق") }).click();
-              await expect(tour.getByRole("progressbar")).toHaveJSProperty("value", 2);
-              await next.click();
-            }
+            next = tour.locator("[data-next]");
+          for (const [i, path] of pages.entries()) {
+            await stands(page, i + 1);
+            expect(new URL(page.url()).pathname).toBe(`/${lang}/${path}`);
+            await expect(next).toHaveText(i < 7 ? say("Next", "التالي") : say("Finish", "إنهاء"), { useInnerText: true });
             await next.click();
           }
-          expect(headings.size).toBe(4);
           await expect(tour).toBeHidden();
-          await page.reload();
+          await expect(page.locator("#films li")).toHaveCount(2);
+          await open(page, `/${lang}/`);
           await expect(tour).toBeHidden();
         });
+      test("to another page than the week's opens no tour", async ({ page }) => {
+        await open(page, `/${lang}/trends/`);
+        await expect(page.getByRole("dialog")).toBeHidden();
+      });
     });
 
-    test("the tour opens again from the FAQ, and Escape closes it", async ({ page }) => {
-      await open(page, `/${lang}/faq/`);
-      const again = page.getByRole("button", { name: say("Take the tour", "جولة في الموقع") });
-      await again.click();
-      await expect(page.getByRole("dialog")).toBeVisible();
+    test("the tour from the FAQ follows the reader's own presses, goes back step by step and can be skipped", ALL, async ({ page }) => {
+      const tour = page.getByRole("dialog"),
+        box = page.locator("tbody tr:visible .pick label");
+      const start = async () => {
+        await open(page, `/${lang}/faq/`);
+        await page.getByRole("button", { name: say("Take the tour", "ابدأ الجولة") }).click();
+        await stands(page, 1);
+      };
+      await start();
+      for (const step of [2, 3]) {
+        await tour.locator("[data-next]").click();
+        await stands(page, step);
+      }
+      await page.locator('.nav a[href$="/films/"]').click();
+      await stands(page, 4);
+      await box.nth(1).click();
+      await stands(page, 5);
+      await box.nth(3).click();
+      await stands(page, 6);
+      await page.locator(".tray .btn").click();
+      await stands(page, 7);
+      for (const step of [6, 5, 4, 3, 2, 1]) {
+        await tour.getByRole("button", { name: say("Back", "السابق") }).click();
+        await stands(page, step);
+        if (step > 3) await expect(page.locator(".pick :checked")).toHaveCount(step - 4);
+      }
+      await tour.getByRole("button", { name: say("Skip tour", "تخطّي الجولة") }).click();
+      await expect(tour).toBeHidden();
+      await start();
       await page.keyboard.press("Escape");
-      await expect(page.getByRole("dialog")).toBeHidden();
-      await expect(again).toBeFocused();
+      await expect(tour).toBeHidden();
+      await start();
+      await open(page, `/${lang}/trends/`); // a reader who goes elsewhere has left it
+      await expect(tour).toBeHidden();
+      await open(page, `/${lang}/`);
+      await expect(tour).toBeHidden();
     });
 
     test("each mark, and each change without a percentage, opens its reason, whole, inside the screen", ALL, async ({ page }) => {
@@ -107,11 +144,14 @@ for (const lang of LANGS)
         "g-data",
         "g-marks",
         "g-metrics",
-        "g-compare",
         "g-reuse",
         "g-week",
         "blue-tick",
         "split-bar",
+        "g-compare",
+        "by-country",
+        "down",
+        "how-compare",
       ];
       await page.route("**/*.woff2", async (route) => {
         await new Promise((done) => setTimeout(done, 300));

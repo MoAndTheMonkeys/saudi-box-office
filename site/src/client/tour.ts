@@ -1,28 +1,131 @@
-// The tour (Tour.astro): it opens on a first visit and from the FAQ's button. Scripts off, it stays closed.
+// The guided tour (Tour.astro) over the real pages. Its step is kept for this tab, so it goes on after a page change. It
+// starts by itself on a first visit to the week page, and from the FAQ. A reader who walks off to another page has left it.
 import { act } from "./act";
 
-const tour = document.querySelector<HTMLDialogElement>("#tour")!;
-const steps = [...tour.querySelectorAll("section")], progress = tour.querySelector("progress")!;
-const back = tour.querySelector<HTMLElement>("[data-back]")!, next = tour.querySelector<HTMLElement>("[data-next]")!;
+const KEY = "sbo-tour-step";
+const tour = document.querySelector<HTMLElement>("#tour")!, card = tour.querySelector<HTMLElement>(".card")!, spot = tour.querySelector<HTMLElement>(".spot")!;
+const steps = [...tour.querySelectorAll("section")], progress = tour.querySelector("progress")!, at = tour.querySelector("[data-at]")!;
+const back = tour.querySelector<HTMLButtonElement>("[data-back]")!, next = tour.querySelector<HTMLButtonElement>("[data-next]")!;
+const [, root, here] = /^(\/\w+\/)(.*)$/.exec(location.pathname) ?? ["", "/", "?"];
+const picks = steps.findIndex((step) => step.dataset.page === "films/"); // the first of the three steps on Films
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+let step = -1, target: HTMLElement | null = null, waiting = 0;
 
-function show(step: number) {
-  steps.forEach((section, i) => { section.hidden = i !== step; });
-  progress.value = step + 1;
-  back.hidden = !step;
-  [...next.children].forEach((word, i) => { (word as HTMLElement).hidden = (step === steps.length - 1) !== !!i; });
-  back.onclick = () => { show(step - 1); if (step === 1) next.focus(); };
-  next.onclick = () => (step === steps.length - 1 ? tour.close() : show(step + 1));
+const kept = () => { try { return Number(sessionStorage.getItem(KEY) ?? -1); } catch { return -1; } };
+const keep = (n: number) => { try { if (n < 0) sessionStorage.removeItem(KEY); else sessionStorage.setItem(KEY, String(n)); } catch { /* storage is off: the tour ends with the page */ } };
+const visible = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)].find((el) => el.getClientRects().length) ?? null;
+
+/** The step this page is at: on Films by the films ticked, elsewhere the one kept or, after the browser's own Back, the nearest before it. */
+function whereIs(n: number) {
+  if (here === "films/" && n >= picks) return picks + Math.min(2, document.querySelectorAll(".pick :checked").length);
+  while (n >= 0 && steps[n].dataset.page !== here) n--;
+  return n;
 }
-tour.addEventListener("close", () => act("tour", progress.value === steps.length ? "finished" : `left at step ${progress.value}`));
-function start() { show(0); tour.showModal(); }
+
+/** Puts the light on the target and the card beside it: under it, over it, or in the corner it leaves free. */
+function place() {
+  if (step < 0) return;
+  const box = target?.getBoundingClientRect(), { offsetWidth: w, offsetHeight: h } = card, gap = 14, rtl = document.dir === "rtl";
+  spot.hidden = !box;
+  let x = (innerWidth - w) / 2, y = innerHeight - h - 12;
+  if (box) {
+    Object.assign(spot.style, { left: `${box.left - 5}px`, top: `${box.top - 5}px`, width: `${box.width + 10}px`, height: `${box.height + 10}px` });
+    x = rtl ? box.right - w : box.left;
+    if (box.bottom + gap + h < innerHeight) y = box.bottom + gap;
+    else if (box.top - gap - h > 0) y = box.top - gap - h;
+    else y = box.top > innerHeight / 2 ? 12 : y;
+  }
+  card.style.left = `${Math.max(12, Math.min(x, innerWidth - w - 12))}px`;
+  card.style.top = `${y}px`;
+}
+
+function show(n: number) {
+  clearTimeout(waiting);
+  step = n;
+  keep(n);
+  const own = steps[n], press = own.dataset.press !== undefined;
+  steps.forEach((one, i) => { one.hidden = i !== n; });
+  progress.value = n + 1;
+  at.textContent = String(n + 1);
+  back.hidden = !n;
+  [...next.children].forEach((word, i) => { (word as HTMLElement).hidden = (n === steps.length - 1) !== !!i; });
+  spot.className = `${spot.className.replace(/ ?press(ed)?/g, "")}${press ? " press" : ""}`;
+  if (!tour.matches(":popover-open")) tour.showPopover();
+  const seek = (tries: number) => { // Compare draws its answer after its data has come
+    target = visible(own.dataset.target!);
+    if (!target && tries) waiting = window.setTimeout(seek, 100, tries - 1);
+    if (target) {
+      const { top, bottom } = target.getBoundingClientRect();
+      if (top < 0 || bottom > innerHeight) target.scrollIntoView({ block: "center" });
+    }
+    place();
+  };
+  seek(80);
+  next.focus({ preventScroll: true });
+}
+function end() {
+  const last = step;
+  step = -1;
+  clearTimeout(waiting);
+  keep(-1);
+  if (tour.matches(":popover-open")) tour.hidePopover();
+  act("tour", last === steps.length - 1 ? "finished" : `left at step ${last + 1}`);
+}
+function resume() {
+  const was = kept();
+  if (was < 0) return;
+  const now = whereIs(was);
+  if (now < 0) { step = was; end(); } else show(now);
+}
+
+next.addEventListener("click", () => {
+  if (step === steps.length - 1) return end();
+  if (steps[step].dataset.press === undefined) return show(step + 1);
+  if (!target) return;
+  const control = target;
+  spot.classList.add("pressed"); // the press is seen before it acts
+  next.disabled = true;
+  setTimeout(() => { next.disabled = false; control.click(); }, still.matches ? 0 : 450);
+});
+back.addEventListener("click", () => {
+  if (step > picks && here === "films/") return document.querySelector<HTMLElement>(".tray li:last-child button")!.click(); // the last tick comes off
+  const to = step - 1, { page } = steps[to].dataset;
+  if (page === here) return show(to);
+  keep(to);
+  const ours = new URLSearchParams(location.search), films = new URLSearchParams();
+  for (const name of ["f", "vs"]) if (page === "films/" && ours.has(name)) films.set(name, ours.get(name)!); // the films stay ticked
+  location.href = `${root}${page}${films.size ? `?${films}` : ""}`;
+});
+tour.querySelector("[data-skip]")!.addEventListener("click", end);
+document.addEventListener("keydown", (event) => { if (event.key === "Escape" && step >= 0) end(); });
+
+// The reader presses the real control: a link carries the tour to its page, a tick moves it on where it stands.
+document.addEventListener("click", (event) => {
+  if (step < 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (target instanceof HTMLAnchorElement && target.contains(event.target as Node)) keep(step + 1);
+  else if (here === "films/" && !card.contains(event.target as Node)) setTimeout(follow);
+});
+document.addEventListener("change", () => setTimeout(follow));
+function follow() {
+  if (step < 0 || here !== "films/") return;
+  const now = whereIs(step);
+  if (now !== step) show(now); else { target = visible(steps[step].dataset.target!); place(); }
+}
+addEventListener("scroll", place, { passive: true });
+addEventListener("resize", place);
+new ResizeObserver(place).observe(document.body);
+addEventListener("pageshow", ({ persisted }) => { if (persisted) resume(); });
 
 const replay = document.querySelector<HTMLElement>("[data-replay]");
-if (replay) { replay.hidden = false; replay.onclick = start; }
+if (replay) {
+  replay.hidden = false;
+  replay.onclick = () => { keep(0); location.href = root; };
+}
 
-// Where a visit cannot be remembered no tour opens by itself, or every page would open one.
-try {
-  if (!localStorage.getItem("sbo-tour")) {
-    localStorage.setItem("sbo-tour", "seen");
-    start();
-  }
-} catch { /* storage is off */ }
+document.addEventListener("DOMContentLoaded", () => { // every other script of the page has run
+  // Where a visit cannot be remembered no tour opens by itself, or every visit would open one.
+  try {
+    if (!here && kept() < 0 && !localStorage.getItem("sbo-tour")) { localStorage.setItem("sbo-tour", "seen"); keep(0); }
+  } catch { /* storage is off */ }
+  resume();
+});

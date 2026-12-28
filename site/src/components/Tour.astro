@@ -1,70 +1,59 @@
 ---
-// The first visit's tour: four steps in a cinema ticket, each with the picture its page shows. The browser's
-// own dialog keeps the focus inside, closes on Escape and gives the focus back; client/tour.ts turns the steps.
-import Delta from "./Delta.astro";
-import Figure from "./Figure.astro";
-import Logo from "./Logo.astro";
-import Split from "./Split.astro";
-import { at, film, filmTitle, latest, neighbour } from "../lib/data";
-import { fig, t, type Lang } from "../lib/fmt";
-import { filmParts } from "../lib/market";
-import { marked, pace } from "../lib/pictures";
-import { boxId } from "../lib/ui";
+// The guided tour: a small card that walks the reader over the real pages and lights the control each step is about.
+// The page under it stays live: the reader presses the control, or Next presses it for them. client/tour.ts moves it.
+import { t, type Lang } from "../lib/fmt";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const end = latest.end_date, first = latest.entries[0], before = neighbour(end, -7).report?.entries.find((e) => e.run_id === first.run_id);
-const marks = marked(lang, () => boxId(Astro.locals));
+/** `page`: the address after the language. `target`: what to light. `press`: a control that Next presses. The three steps
+ *  on Films are told apart by how many films are ticked (client/tour.ts), so they stand together and in this order. */
+const steps: { page: string; target: string; press?: boolean; title: string; text: string }[] = [
+  { page: "", target: ".market .hero", title: t(lang, "Start with the week", "ابدأ بالأسبوع"), text: t(lang, "What all cinemas in Saudi Arabia earned last week, and how that compares with the week before.", "ما حققته كل دور السينما في السعودية الأسبوع الماضي، مقارنةً بالأسبوع الذي قبله.") },
+  { page: "", target: ".top table tbody tr", title: t(lang, "Then its top 10 films", "ثم أفلام أعلى 10"), text: t(lang, "Each film's week, change and total. Any film opens its whole run.", "أسبوع كل فيلم وتغيّره وإجماليه. ويفتح كل فيلم مسيرة عرضه كاملة.") },
+  { page: "", target: '.nav a[href$="/films/"]', press: true, title: t(lang, "Now compare two films", "والآن قارن فيلمين"), text: t(lang, "Press Films. Every film since 2024 is there.", "اضغط «الأفلام». فيها كل فيلم منذ 2024.") },
+  { page: "films/", target: "tbody tr:not([hidden]) .pick label:has(:not(:checked))", press: true, title: t(lang, "Tick a film", "حدّد فيلمًا"), text: t(lang, "Tick the box beside any film.", "حدّد المربع بجانب أي فيلم.") },
+  { page: "films/", target: "tbody tr:not([hidden]) .pick label:has(:not(:checked))", press: true, title: t(lang, "Tick one to put against it", "حدّد فيلمًا أمامه"), text: t(lang, "Two films are enough. You can tick up to five.", "يكفي فيلمان، ويمكنك تحديد خمسة.") },
+  { page: "films/", target: ".tray .btn", press: true, title: t(lang, "Press Compare", "اضغط «قارن»"), text: t(lang, "Your ticked films wait in this bar.", "الأفلام التي حدّدتها في هذا الشريط.") },
+  { page: "compare/", target: "#sentence", title: t(lang, "The answer comes first", "الجواب أولًا"), text: t(lang, "Who is ahead at the same week of each film's run. The key numbers and the chart are below.", "من المتقدّم في الأسبوع نفسه من عرض كل فيلم. والأرقام الرئيسية والرسم في الأسفل.") },
+  { page: "compare/", target: ".nav", title: t(lang, "More to explore", "المزيد"), text: t(lang, "Saudi films, the release calendar and trends are up here. The FAQ explains every mark and word.", "الأفلام السعودية ومواعيد الإصدار والاتجاهات هنا. وتشرح الأسئلة الشائعة كل علامة وكلمة.") },
+];
+const yours = t(lang, "Press it yourself, or Next does it for you.", "اضغط بنفسك، أو يضغط زر «التالي» عنك.");
 ---
-<dialog id="tour" aria-label={t(lang, "SBO tour", "جولة في الموقع")} data-nosnippet>
-  <form method="dialog">
-    <header><Logo /><progress max="4" value="1" aria-label={t(lang, "Tour step", "خطوة الجولة")}></progress><button data-skip>{t(lang, "Skip", "تخطّي")}</button></header>
+<div id="tour" popover="manual" data-nosnippet>
+  <div class="spot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v15l4-4 3 6 3-1.500-3-6h6z" /></svg></div>
+  <div class="card" role="dialog" aria-label={t(lang, "Guided tour", "جولة إرشادية")}>
+    <header><progress max={steps.length} value="1" aria-label={t(lang, "Tour step", "خطوة الجولة")}></progress><small><bdi><span data-at>1</span> / {steps.length}</bdi></small><button type="button" data-skip>{t(lang, "Skip tour", "تخطّي الجولة")}</button></header>
     <div aria-live="polite">
-      <section>
-        <div class="shown"><Split lang={lang} label={t(lang, "Share of market revenue, by film", "حصة كل فيلم من إيرادات السوق")} parts={filmParts(latest, lang)} whole={fig(latest.revenue)} /></div>
-        <h2>{t(lang, "Who took the week", "من تصدّر الأسبوع؟")}</h2>
-        <p>{t(lang, "Free weekly figures from the Saudi Film Commission’s reports. The bar is the week’s revenue, cut into its films. Green is Saudi.", "أرقام أسبوعية مجانية من تقارير هيئة الأفلام السعودية. الشريط هو إيراد الأسبوع مقسّمًا على أفلامه، والأخضر سعودي.")}</p>
-      </section>
-      <section hidden>
-        <div class="shown row"><b>1</b><bdi>{filmTitle(film(first.film_id), lang)}</bdi><b><Figure lang={lang} end={end} path={at(first, "week_revenue")} /></b>{before && <Delta lang={lang} now={fig(first.week_revenue)} before={fig(before.week_revenue)} />}</div>
-        <h2>{t(lang, "The top 10", "أعلى 10")}</h2>
-        <p>{t(lang, "Each film with its week, its change on the week before and its total. Open one to see its whole run.", "كل فيلم بإيراد أسبوعه وتغيّره عن الأسبوع السابق وإجماليه. افتح أي فيلم لترى مسيرة عرضه كاملة.")}</p>
-      </section>
-      <section hidden>
-        <div class="shown row" set:html={marks.red + marks.amber + marks.grey} />
-        <h2>{t(lang, "What the dots mean", "ماذا تعني النقاط؟")}</h2>
-        <p>{t(lang, "Red: in doubt. Amber: a misprint, corrected. Grey: checked and settled. Tap one to see why.", "الحمراء رقم محل شك، والصفراء خطأ مطبعي صُحّح، والرمادية رقم رُوجع وحُسم. اضغط على أي نقطة لمعرفة السبب.")}</p>
-      </section>
-      <section hidden>
-        <div class="shown" set:html={pace(lang, 380, 90)} />
-        <h2>{t(lang, "Compare films", "قارن الأفلام")}</h2>
-        <p>{t(lang, "Set a film against up to four others at the same week of their runs.", "ضع فيلمًا أمام أربعة أفلام أخرى في الأسبوع نفسه من عرضها.")}</p>
-        <p>{lang === "ar" ? <>لتغيير اللغة، اضغط على <bdi lang="en">English</bdi> أعلى الصفحة.</> : <>Switch languages with <bdi lang="ar">العربية</bdi> at the top.</>}</p>
-      </section>
+      {steps.map(({ page, target, press, title, text }) => (
+        <section hidden data-page={page} data-target={target} data-press={press ? "" : undefined}><h2>{title}</h2><p>{text}</p>{press && <p class="yours">{yours}</p>}</section>
+      ))}
     </div>
-    <footer><button type="button" data-back hidden>{t(lang, "Back", "السابق")}</button><button type="button" class="btn" data-next autofocus><span>{t(lang, "Next", "التالي")}</span><span hidden>{t(lang, "Finish", "إنهاء")}</span></button></footer>
-  </form>
-</dialog>
+    <footer><button type="button" data-back>{t(lang, "Back", "السابق")}</button><button type="button" class="btn" data-next><span>{t(lang, "Next", "التالي")}</span><span hidden>{t(lang, "Finish", "إنهاء")}</span></button></footer>
+  </div>
+</div>
 <style>
-  dialog { inline-size: min(440px, 100% - 24px); max-block-size: calc(100dvh - 24px); margin-block-end: 12px; padding: 0; border: 1px solid #354556; border-radius: 16px; background: var(--lift); color: var(--fg) }
-  dialog::backdrop { background: rgb(2 6 11/.72) }
-  :global(html:has(#tour[open])) { overflow: hidden }
-  :is(header, footer) { display: flex; align-items: center; gap: 16px; padding: 8px 20px }
-  header { justify-content: space-between }
-  header :global(.logo) { block-size: 20px }
-  progress { appearance: none; inline-size: 88px; block-size: 4px; border: 0; border-radius: 2px; overflow: hidden; background: var(--grey); color: var(--accent) }
+  /* it covers the screen and catches nothing: only the card takes a press */
+  #tour { position: fixed; inset: 0; inline-size: auto; block-size: auto; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: var(--fg); pointer-events: none }
+  .spot { position: fixed; border: 2px solid var(--market); border-radius: 10px; box-shadow: 0 0 0 100vmax rgb(2 6 11/.62) }
+  .spot[hidden] { display: none }
+  .spot svg { display: none; position: absolute; inset-block-start: 55%; inset-inline-start: 50%; inline-size: 26px; fill: var(--fg); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: round }
+  .spot.press svg { display: block; animation: tap 1.4s ease-in-out infinite }
+  .spot.pressed { background: color-mix(in oklab, var(--market), transparent 55%) }
+  @keyframes tap { 50% { translate: 0 7px } }
+  .card { position: fixed; inline-size: min(340px, 100vw - 24px); padding: 12px 16px 14px; border: 1px solid var(--market); border-radius: 14px; background: var(--lift); box-shadow: 0 10px 40px rgb(0 0 0/.5); pointer-events: auto }
+  header, footer { display: flex; align-items: center; gap: 10px; padding: 0; border: 0 }
+  header button { margin-inline-start: auto; min-block-size: 32px; color: var(--mut); font-size: 14px; text-decoration: underline; text-underline-offset: 3px }
+  header button:hover { color: var(--fg) }
+  progress { appearance: none; inline-size: 72px; block-size: 4px; border: 0; border-radius: 2px; overflow: hidden; background: var(--grey); color: var(--market) }
   progress::-webkit-progress-bar { background: var(--grey) }
-  progress::-webkit-progress-value { background: var(--accent) }
-  progress::-moz-progress-bar { background: var(--accent) }
-  footer { border-block-start: 2px dashed var(--grey); padding-block: 14px } /* the ticket's perforation */
-  :is(header, footer) button { min-block-size: 44px }
-  .btn { flex: 1; justify-content: center; font-size: 16px }
-  section { margin: 0; padding: 4px 20px 20px }
-  .shown { display: grid; align-content: center; block-size: 112px; padding-inline: 16px; border-radius: 8px; background: var(--bg) }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px }
-  .row bdi { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-  h2 { font-size: var(--lead); margin-block: 16px 6px }
-  p { font-size: 16px; text-wrap: pretty }
-  p + p { margin-block-start: 4px }
-  @media (min-width: 640px) { dialog { margin-block-end: auto } }
-  @media print { dialog { display: none } }
+  progress::-webkit-progress-value { background: var(--market) }
+  progress::-moz-progress-bar { background: var(--market) }
+  section { margin: 6px 0 12px }
+  h2 { font-size: 19px; margin-block-end: 4px }
+  p { font-size: 15px }
+  .yours { margin-block-start: 6px; color: var(--last); font-size: 14px }
+  footer button { min-block-size: 40px }
+  footer [data-back] { padding-inline: 14px; border: 1px solid var(--grey); border-radius: 8px; font-size: 15px; font-weight: 600 }
+  footer .btn { flex: 1; justify-content: center; font-size: 15px }
+  @media (prefers-reduced-motion: reduce) { .spot.press svg { animation: none } }
+  @media print { #tour { display: none } }
 </style>

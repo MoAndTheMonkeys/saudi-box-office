@@ -1,32 +1,126 @@
 ---
-// What a word, a mark or a picture on the site means: one line each, with the picture the pages show. The ids are the
+// How to use the site: what to do with it, then what each chart, mark and word means, with the picture the pages show. The ids are the
 // addresses the pages and readers' links point to.
-import Source from "../../components/Source.astro";
-import Split from "../../components/Split.astro";
 import Term from "../../components/Term.astro";
 import Base from "../../layouts/Base.astro";
 import { corrections, films, latest, reports, weeks } from "../../lib/data";
 import { LICENCE_URL } from "../../lib/downloads";
-import { count, fig, LANGS, num, pct, t, weekRange, type Lang } from "../../lib/fmt";
-import { filmParts } from "../../lib/market";
-import { bars, marked, pace } from "../../lib/pictures";
-import { boxId } from "../../lib/ui";
+import { count, LANGS, num, pct, t, weekRange, type Lang } from "../../lib/fmt";
+import { bars, marked, pace, ring, ticked, weeksAhead, years } from "../../lib/pictures";
+import { boxId, href } from "../../lib/ui";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const say = (en: string, ar: string) => t(lang, en, ar);
 const marks = marked(lang, () => boxId(Astro.locals));
 const none = weeks.filter((w) => w.status === "none").length;
+const parts = [["g-how", say("What you can do", "ماذا يمكنك أن تفعل")], ["g-week", say("Charts", "الرسوم")], ["g-marks", say("Marks", "العلامات")], ["g-metrics", say("Film words", "كلمات الأفلام")], ["g-data", say("The data", "البيانات")], ["g-reuse", say("Use & credits", "الاستخدام والاعتماد")]];
+const path = [say("Films", "الأفلام"), say("Tick two", "حدّد فيلمين"), say("Compare", "قارن")];
 const RUN = [38, 100, 65, 44, 30]; // a sample run, week by week
 ---
 <Base lang={lang} path="faq/" active="faq" title={say("FAQ", "الأسئلة الشائعة")}
   description={say("Short visual guide to SBO's figures, marks, metrics, downloads and credits.", "دليل مرئي مختصر لأرقام SBO وعلاماته ومقاييسه والبيانات والاعتماد.")}>
-  <div class="head"><h1>{say("FAQ", "الأسئلة الشائعة")}</h1><button type="button" class="btn" hidden data-replay>{say("Take the tour", "جولة في الموقع")}</button></div>
+  <h1>{say("How to use SBO", "كيف تستخدم SBO")}</h1>
+  <div class="tour">
+    <div><h2>{say("Learn it by doing it", "تعلّم بالتجربة")}</h2>
+      <p>{say("A one-minute tour on the real pages. It shows each click, and you can go back or skip at any time.", "جولة في دقيقة على الصفحات نفسها، تريك كل ضغطة، ويمكنك الرجوع أو التخطي متى شئت.")}</p>
+      <ol>{path.map((word, i) => <li><b>{i + 1}</b>{word}</li>)}</ol></div>
+    <button type="button" class="btn" hidden data-replay>{say("Take the tour", "ابدأ الجولة")}</button>
+  </div>
+  <nav class="jump" aria-label={say("On this page", "في هذه الصفحة")}>{parts.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}</nav>
 
-  <section id="g-data">
-    <h2>{say("The data", "البيانات")}</h2>
+  <section id="g-how">
+    <h2>{say("What you can do", "ماذا يمكنك أن تفعل")}</h2>
+    <dl>
+      <Term id="how-compare" term={say("Compare films", "قارن الأفلام")} to={{ href: href(lang, "films/"), name: say("Open Films", "افتح الأفلام") }}>
+        <Fragment slot="picture" set:html={ticked(lang)} />
+        {say("Films, tick two to five, then Compare.", "الأفلام، ثم حدّد من فيلمين إلى خمسة، ثم «قارن».")}
+      </Term>
+      <Term id="how-calendar" term={say("See who opens against you", "اعرف من ينافسك")} to={{ href: href(lang, "coming/"), name: say("Open the calendar", "افتح التقويم") }}>
+        <Fragment slot="picture" set:html={weeksAhead(lang)} />
+        {say("The calendar puts films that open in the same week side by side.", "يضع التقويم الأفلام التي تُفتتح في الأسبوع نفسه جنبًا إلى جنب.")}
+      </Term>
+      <Term id="how-trends" term={say("Find the busy months", "اعرف الشهور المزدحمة")} to={{ href: href(lang, "trends/"), name: say("Open Trends", "افتح الاتجاهات") }}>
+        <Fragment slot="picture" set:html={years(lang)} />
+        {say("Trends shows growth, seasons and each country's share.", "تعرض الاتجاهات النمو والمواسم وحصة كل دولة.")}
+      </Term>
+      <Term id="how-saudi" term={say("Follow Saudi films", "تابع الأفلام السعودية")} to={{ href: href(lang, "saudi-films/"), name: say("Open Saudi films", "افتح الأفلام السعودية") }}>
+        <Fragment slot="picture" set:html={bars(lang, [27, 40, 12, 34, 20, 90], { fill: "var(--accent)" })} />
+        {say("Their share of the market month by month, and every film.", "حصتها من السوق شهرًا بشهر، وكل فيلم منها.")}
+      </Term>
+    </dl>
+  </section>
+
+  <section id="g-week">
+    <h2>{say("Read the charts", "اقرأ الرسوم")}</h2>
+    <dl>
+      <Term id="blue-tick" term={say("Gold line on a bar", "الخط الذهبي على العمود")}>
+        <Fragment slot="picture" set:html={bars(lang, [52, 60, 48, 70, 88, 64], { lit: 5, before: [60, 50, 56, 58, 62, 40] })} />
+        {say("The same week a year before. A bar above its line is a better week than last year's.", "الأسبوع نفسه قبل عام. العمود الأعلى من خطه أسبوع أفضل من العام الماضي.")}
+      </Term>
+      <Term id="missing" term={say("Dashed outline", "الإطار المتقطع")}>
+        <Fragment slot="picture" set:html={bars(lang, [62, 74, 58, null, null, 80, 66])} />
+        {say(`No report for that week. We never guess it. ${none === 1 ? "1 week is" : `${none} weeks are`} missing so far.`, `لا تقرير لذلك الأسبوع، ولا نقدّره أبدًا. الناقص حتى الآن: ${count(none, "week", lang)}.`)}
+      </Term>
+      <Term id="by-country" old="split-bar" term={say("Ring of countries", "حلقة الدول")}>
+        <Fragment slot="picture" set:html={ring()} />
+        {say("Each country's share of all cinema revenue. Reports give a country only for the top 10, so the rest is grey.", "حصة كل دولة من كل إيرادات السينما. لا تذكر التقارير الدولة إلا لأعلى 10، والباقي بالرمادي.")}
+      </Term>
+      <Term id="same-week" old="g-compare" term={say("Same week of run", "الأسبوع نفسه من العرض")}>
+        <Fragment slot="picture" set:html={pace(lang)} />
+        {say("Compare sets week 3 of one film beside week 3 of another, whatever the dates. New and old films meet fairly.", "تضع المقارنة الأسبوع الثالث من فيلم أمام الأسبوع الثالث من آخر، أيًّا كانت التواريخ، فتكون المقارنة عادلة.")}
+      </Term>
+    </dl>
+  </section>
+
+  <section id="g-marks" class="five">
+    <h2>{say("Read the marks", "اقرأ العلامات")}</h2>
+    <dl>
+      <Term id="red-mark" term={say("Red dot", "النقطة الحمراء")}>
+        <Fragment slot="picture" set:html={marks.red} />
+        {say("In doubt. Two readings or totals disagree, or a ticket price looks odd. Tap it to see why.", "رقم محل شك: قراءتان أو إجماليان لا يتفقان، أو سعر تذكرة غير معتاد. اضغط لمعرفة السبب.")}
+      </Term>
+      <Term id="amber-mark" term={say("Amber dot", "النقطة الصفراء")}>
+        <Fragment slot="picture" set:html={marks.amber} />
+        {say("A misprint, corrected. The figure that fits is shown. Tap it to see what was printed.", "خطأ مطبعي صُحّح. يظهر الرقم المتسق، واضغط لترى المطبوع.")}
+      </Term>
+      <Term id="grey-ring" term={say("Grey ring", "الحلقة الرمادية")}>
+        <Fragment slot="picture" set:html={marks.grey} />
+        {say("Checked and settled. Tap it to read the decision.", "رُوجع وحُسم. اضغط لقراءة القرار.")}
+      </Term>
+      <Term id="plus" term={say("+ (at least)", "+ (على الأقل)")}>
+        <bdi slot="picture" dir="ltr">8+</bdi>
+        {say("At least this much. The film left the top 10 or a week has no report, so the true figure may be higher.", "«على الأقل»: لأسبوع من العرض لا تقرير أو خرج الفيلم من أعلى 10، فقد يكون الرقم الحقيقي أعلى.")}
+      </Term>
+      <Term id="down" term={say("Down or up, no figure", "صعود أو نزول بلا رقم")}>
+        <Fragment slot="picture" set:html={marks.down} />
+        {say("The change is real, but the printed figures are too rounded to give a sure percentage.", "التغيّر حقيقي، لكن تقريب الأرقام المطبوعة لا يسمح بنسبة مؤكدة.")}
+      </Term>
+    </dl>
+  </section>
+
+  <section id="g-metrics" class="three">
+    <h2>{say("Film words", "كلمات الأفلام")}</h2>
+    <dl>
+      <Term id="first-full-week" term={say("First full week", "أول أسبوع كامل")}>
+        <Fragment slot="picture" set:html={bars(lang, RUN, { lit: 1, numbered: true })} />
+        {say("Week 2 of a run. Films open on Thursday and reports end on Saturday, so week 1 is often only three days.", "الأسبوع الثاني من العرض؛ فالأسبوع الأول كثيرًا ما يكون أيامًا قليلة فقط (تبدأ العروض الخميس وينتهي أسبوع التقرير السبت).")}
+      </Term>
+      <Term id="hold" term={say("Hold", "الصمود")}>
+        <Fragment slot="picture" set:html={bars(lang, RUN, { lit: 2, numbered: true, figure: pct(RUN[2], lang) })} />
+        {say("How much a film kept: week 3's revenue as a share of week 2's.", "إيراد الأسبوع الثالث نسبةً إلى الثاني: كم احتفظ الفيلم بجمهوره.")}
+      </Term>
+      <Term id="top-pct" term={say(`Top ${pct("N", lang)}`, `أعلى ${pct("N", lang)}`)}>
+        <Fragment slot="picture" set:html={bars(lang, [100, 72, 58, 48, 40, 34, 29, 25, 21, 18, 15, 13], { lit: 0 })} />
+        {say(`How rare a figure is. Top ${pct(5, lang)}: only about 5 in 100 film runs did better.`, `موقع الرقم بين كل عروض الأفلام هنا: «أعلى ${pct(5, lang)}» تعني أن نحو 5 من كل 100 أعلى منه.`)}
+      </Term>
+    </dl>
+  </section>
+
+  <section id="g-data" class="two">
+    <h2>{say("Where the figures come from", "من أين تأتي الأرقام")}</h2>
     <dl>
       <Term id="source" term={say("Source & updates", "المصدر والتحديث")}>
-        <Source slot="picture" lang={lang} report={latest} id={latest.revenue.chosen} />
+        <b slot="picture">{num(reports.length, lang, 0)} <small>{say("reports", "تقريرًا")}</small></b>
         {say(`Saudi Film Commission weekly reports: ${count(reports.length, "report", lang)} and ${count(films.length, "film", lang)}, ${weekRange(reports[0].end_date, lang)} to ${weekRange(latest.end_date, lang)}. Checked every 20 minutes; a new week appears within a day.`,
           `من التقارير الأسبوعية لهيئة الأفلام: ${count(reports.length, "report", lang)} و${count(films.length, "film", lang)}، من ${weekRange(reports[0].end_date, lang)} إلى ${weekRange(latest.end_date, lang)}. يُفحص كل 20 دقيقة، ويظهر الأسبوع الجديد خلال يوم.`)}
       </Term>
@@ -34,80 +128,11 @@ const RUN = [38, 100, 65, 44, 30]; // a sample run, week by week
         <span slot="picture" aria-hidden="true">18.2 = 18.2 = 18.2</span>
         {say("Two AI models read each report, a third reads it blind, and every doubt gets a recorded decision.", "يقرأ كل تقرير نموذجان للذكاء الاصطناعي، ويقرؤه ثالث دون أن يرى قراءتيهما، ولكل شك قرار مسجّل.")}
       </Term>
-      <Term id="missing" term={say("Missing weeks & top 10", "الأسابيع الناقصة وأعلى 10")}>
-        <Fragment slot="picture" set:html={bars(lang, [62, 74, 58, null, null, 80, 66])} />
-        {say(`${none === 1 ? "1 week has" : `${none} weeks have`} no report and are never estimated; only the top 10 is published.`, `${count(none, "week", lang)} بلا تقرير ولا تُقدَّر أبدًا؛ ولا يُنشر إلا أعلى 10.`)}
-      </Term>
     </dl>
   </section>
 
-  <section id="g-week">
-    <h2>{say("Week page", "صفحة الأسبوع")}</h2>
-    <dl>
-      <Term id="blue-tick" term={say("Gold line on a bar", "الخط الذهبي على العمود")}>
-        <Fragment slot="picture" set:html={bars(lang, [52, 60, 48, 70, 88, 64], { lit: 5, before: [60, 50, 56, 58, 62, 40] })} />
-        {say("Each bar is a week's market revenue. The gold line is the same week a year before.", "كل عمود إيراد السوق في أسبوع، والخط الذهبي هو الأسبوع نفسه قبل عام.")}
-      </Term>
-      <Term id="split-bar" term={say("The bar of films", "شريط الأفلام")}>
-        <Split slot="picture" lang={lang} label={say("Share of market revenue, by film", "حصة كل فيلم من إيرادات السوق")} parts={filmParts(latest, lang)} whole={fig(latest.revenue)} />
-        {say("The week's market revenue, cut into its films in rank order. Green is Saudi; the last part is every film outside the top 10.", "إيراد السوق في الأسبوع مقسّمًا على أفلامه بترتيب المراكز. الأخضر سعودي، والجزء الأخير لكل الأفلام خارج أعلى 10.")}
-      </Term>
-    </dl>
-  </section>
-
-  <section id="g-marks">
-    <h2>{say("Marks", "العلامات")}</h2>
-    <dl>
-      <Term id="red-mark" term={say("Red dot", "النقطة الحمراء")}>
-        <Fragment slot="picture" set:html={marks.red} />
-        {say("Tap for details about an uncertain reading, conflicting totals or an unusual average ticket price.", "اضغط لمعرفة سبب التنبيه عن قراءة غير مؤكدة أو إجماليات متعارضة أو متوسط سعر تذكرة غير معتاد.")}
-      </Term>
-      <Term id="amber-mark" term={say("Amber dot", "النقطة الصفراء")}>
-        <Fragment slot="picture" set:html={marks.amber} />
-        {say("The Commission printed a wrong unit or week number. The figure that fits is shown; tap to see the print.", "طبعت الهيئة وحدةً أو رقم أسبوع خطأ. يظهر الرقم المتسق، ويظهر المطبوع عند الضغط.")}
-      </Term>
-      <Term id="grey-ring" term={say("Grey ring", "الحلقة الرمادية")}>
-        <Fragment slot="picture" set:html={marks.grey} />
-        {say("Checked against the report and settled by a recorded decision. Tap to read why.", "رُوجع بالرجوع إلى التقرير الأصلي وحُسم بقرار مسجّل. اضغط لقراءة السبب.")}
-      </Term>
-      <Term id="plus" term={say("+ (at least)", "+ (على الأقل)")}>
-        <bdi slot="picture" dir="ltr">8+</bdi>
-        {say("At least: a week of the run has no report or the film left the top 10, so the true figure may be higher.", "«على الأقل»: لأسبوع من العرض لا تقرير أو خرج الفيلم من أعلى 10، فقد يكون الرقم الحقيقي أعلى.")}
-      </Term>
-    </dl>
-  </section>
-
-  <section id="g-metrics">
-    <h2>{say("Film metrics", "مقاييس الأفلام")}</h2>
-    <dl>
-      <Term id="first-full-week" term={say("First full week", "أول أسبوع كامل")}>
-        <Fragment slot="picture" set:html={bars(lang, RUN, { lit: 1, numbered: true })} />
-        {say("A film's week 2; week 1 is often only a few days (films open Thursday, reports end Saturday).", "الأسبوع الثاني من العرض؛ فالأسبوع الأول كثيرًا ما يكون أيامًا قليلة فقط (تبدأ العروض الخميس وينتهي أسبوع التقرير السبت).")}
-      </Term>
-      <Term id="hold" term={say("Hold", "الصمود")}>
-        <Fragment slot="picture" set:html={bars(lang, RUN, { lit: 2, numbered: true, figure: pct(RUN[2], lang) })} />
-        {say("Week 3's revenue as a share of week 2's: how much of its audience a film kept.", "إيراد الأسبوع الثالث نسبةً إلى الثاني: كم احتفظ الفيلم بجمهوره.")}
-      </Term>
-      <Term id="top-pct" term={say(`Top ${pct("N", lang)}`, `أعلى ${pct("N", lang)}`)}>
-        <Fragment slot="picture" set:html={bars(lang, [100, 72, 58, 48, 40, 34, 29, 25, 21, 18, 15, 13], { lit: 0 })} />
-        {say(`Where a figure stands among every film run here: Top ${pct(5, lang)} means about 5 in 100 are higher.`, `موقع الرقم بين كل عروض الأفلام هنا: «أعلى ${pct(5, lang)}» تعني أن نحو 5 من كل 100 أعلى منه.`)}
-      </Term>
-    </dl>
-  </section>
-
-  <section id="g-compare">
-    <h2>{say("Compare", "المقارنة")}</h2>
-    <dl>
-      <Term id="same-week" term={say("Same week of run", "الأسبوع نفسه من العرض")}>
-        <Fragment slot="picture" set:html={pace(lang)} />
-        {say("Compare reads every film at the same week of its own run, whatever the dates: week 3 of one film beside week 3 of another. A film three weeks old is set against the others' first three weeks, never against a run that has gone on for months.",
-          "تقرأ المقارنة كل فيلم في الأسبوع نفسه من عرضه، أيًّا كانت التواريخ: الأسبوع الثالث من فيلم بجانب الأسبوع الثالث من آخر. الفيلم الذي مضى على عرضه ثلاثة أسابيع يُقارَن بالأسابيع الثلاثة الأولى للأفلام الأخرى، لا بعرض استمر شهورًا.")}
-      </Term>
-    </dl>
-  </section>
-
-  <section id="g-reuse">
-    <h2>{say("Reuse & credits", "الاستخدام والاعتماد")}</h2>
+  <section id="g-reuse" class="two">
+    <h2>{say("Use & credits", "الاستخدام والاعتماد")}</h2>
     <dl>
       <Term id="download" term={say("Use the data", "استخدام البيانات")}>
         <span slot="picture" lang="en">CSV, JSON</span>
@@ -130,16 +155,29 @@ const RUN = [38, 100, 65, 44, 30]; // a sample run, week by week
   </section>
 </Base>
 <style>
-  section { margin-block-start: 28px }
-  h2 { margin-block-end: 8px }
-  section :global(.src) { display: inline-block; padding-block: 3px; color: var(--mut); font-weight: 400; text-decoration: underline; text-underline-offset: 3px }
+  .tour { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-block: 12px 14px; padding: 18px 20px; border: 1px solid var(--market); border-radius: 14px; background: color-mix(in oklab, var(--market), var(--bg) 82%) }
+  .tour h2 { font-size: var(--lead); margin-block-end: 4px }
+  .tour ol { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-block-start: 10px; font-weight: 600 }
+  .tour li { display: flex; align-items: center; gap: 7px }
+  .tour li b { display: grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--market); color: var(--bg); font-size: 13px }
+  .tour .btn { min-block-size: 46px; padding-inline: 24px; font-size: 16px }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px }
+  .jump a { padding: 5px 12px; border: 1px solid var(--grey); border-radius: 99px; font-size: 14px }
+  .jump a:hover { border-color: var(--fg); background: var(--lift) }
+  section { margin-block-start: 26px; scroll-margin-block-start: 12px }
+  h2 { margin-block-end: 10px; font-size: 19px }
+  dl { display: grid; gap: 10px }
+  @media (min-width: 640px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px } }
+  @media (min-width: 1000px) {
+    dl { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+    .five dl { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+    .three dl { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+    .two dl { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  }
   .files { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-block-start: 4px }
   .files a { padding-block: 2px }
   del { color: var(--mut); font-weight: 400 }
+  :global(.chart .check) { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linecap: round }
+  :global(.chart .main) { --c: var(--fg) }
   :global(.none) { fill: none; stroke: var(--grey); stroke-width: 1.5; stroke-dasharray: 3 2 }
-  @media (min-width: 1000px) {
-    section { display: grid; grid-template-columns: 170px minmax(0, 1fr); border-block-start: 1px solid var(--line); margin-block-start: 0; padding-block: 4px }
-    h2 { padding-block-start: 14px }
-    section :global(dl > :first-child) { border: 0 }
-  }
 </style>
