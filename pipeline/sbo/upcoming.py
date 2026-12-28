@@ -2,7 +2,7 @@
 that does not come from the Commission's reports (docs/adr/0006).
 
 An installation fills a small SQLite store from the cinemas' own public lists (`cinemas` in the settings). This step opens
-it read-only and keeps the films two chains date, Muvi and Empire. TMDB adds a poster only when it holds a film of the
+it read-only and keeps the films three chains date, Muvi, VOX and Empire. TMDB adds a poster only when it holds a film of the
 same title within a year of the date. No model takes part.
 """
 
@@ -22,8 +22,9 @@ from . import settings, store
 from .figures import another_number, is_arabic, norm_title, slugify
 from .posters import ARAB, tmdb
 
-CHAINS = ("muvi", "empire")  # the chains whose lists give dates
+CHAINS = ("muvi", "vox", "empire")  # the chains whose lists give dates
 FRESH = 2  # days a TMDB answer is kept here: a film gains its poster late
+LIST_HOURS = 25  # a list is read once a day; ticket reads touch single films in between
 STALE_DAYS = 3  # a list not read for this long says nothing about what is coming
 SAME_TITLE, SAME_DAYS = (
     0.85,
@@ -66,12 +67,15 @@ def announced(today: dt.date, path: Path) -> list[dict]:
         db.row_factory = sqlite3.Row
         out = []
         for chain in CHAINS:
-            last = db.execute("SELECT max(last_seen) FROM film WHERE chain = ?", (chain,)).fetchone()[0]
+            last = db.execute(
+                "SELECT max(last_seen) FROM film WHERE chain = ? AND release_date > ?", (chain, str(today))
+            ).fetchone()[0]
             if not last or (today - dt.date.fromisoformat(last[:10])).days > STALE_DAYS:
                 raise RuntimeError(f"{chain}: its list was last read {last or 'never'}")
+            listed = dt.datetime.fromisoformat(last) - dt.timedelta(hours=LIST_HOURS)
             rows = db.execute(
-                "SELECT * FROM film WHERE chain = ? AND substr(last_seen, 1, 10) = ? AND release_date > ?",
-                (chain, last[:10], str(today)),
+                "SELECT * FROM film WHERE chain = ? AND last_seen >= ? AND release_date > ?",
+                (chain, f"{listed:%Y-%m-%dT%H:%M:%SZ}", str(today)),
             )
             for row in rows:
                 if not re.fullmatch(r"\d{4}-\d\d-\d\d", row["release_date"]):
@@ -81,7 +85,9 @@ def announced(today: dt.date, path: Path) -> list[dict]:
                 trailers = [more.get("trailerUrl")] + [
                     t.get("mt_link") for t in more.get("trailer_array") or []
                 ]
-                rating = row["rating"] if row["rating"] and "TBC" not in row["rating"] else None
+                rating = (
+                    None if re.search("TB?C", row["rating"] or "") else row["rating"] or None
+                )  # "18TBC", "18TC"
                 out.append(
                     dict(
                         chain=chain,
@@ -99,6 +105,8 @@ def announced(today: dt.date, path: Path) -> list[dict]:
 
 def one_film(a: dict, b: dict) -> bool:
     apart = abs((dt.date.fromisoformat(a["date"]) - dt.date.fromisoformat(b["date"])).days)
+    if apart <= SAME_DAYS and a["title_ar"] and a["title_ar"] == b["title_ar"]:
+        return True  # VOX spells فاطمة "Fatmia"
     near = difflib.SequenceMatcher(None, norm_title(a["title"]), norm_title(b["title"])).ratio()
     return apart <= SAME_DAYS and near >= SAME_TITLE and not another_number([a["title"]], b["title"])
 
@@ -154,10 +162,12 @@ def film_of(rows: list[dict]) -> dict:
         return next((r[name] for r in rows if r[name]), None)
 
     title = more.get("title") if more and not is_arabic(more["title"]) else None
-    named = title if title and norm_title(title) == norm_title(rows[0]["title"]) else cased(rows[0]["title"])
+    if not title or norm_title(title) != norm_title(rows[0]["title"]):
+        # VOX writes titles in small letters, so its capitals are the title's own: "BTS WORLD TOUR"
+        title = rows[0]["title"] if rows[0]["chain"] == "vox" else cased(rows[0]["title"])
     return dict(
-        id=slugify(named),
-        title_latin=named,
+        id=slugify(title),
+        title_latin=title,
         title_ar=first("title_ar"),
         language=first("language"),
         arabic=more.get("country") in ARAB or first("language") in ARABIC,
@@ -180,8 +190,6 @@ def run() -> int:
     if not films:
         raise RuntimeError("no cinema announces a film: the lists were not read right")
     store.put("upcoming", dict(checked=str(today), films=films))
-    both = sum(len(f["dates"]) == len(CHAINS) for f in films)
-    print(
-        f"coming soon: {len(films)} films, {both} on both chains, {sum(bool(f['poster']) for f in films)} with a poster"
-    )
+    each = ", ".join(f"{sum(chain in f['dates'] for f in films)} on {chain}" for chain in CHAINS)
+    print(f"coming soon: {len(films)} films ({each}), {sum(bool(f['poster']) for f in films)} with a poster")
     return 0

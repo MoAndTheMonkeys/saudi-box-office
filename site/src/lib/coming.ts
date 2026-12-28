@@ -3,7 +3,7 @@
 import { latest, read } from "./data";
 import { addDays, t, type Lang } from "./fmt";
 
-export const CHAINS = { muvi: ["Muvi", "موفي"], empire: ["Empire", "إمباير"] } as const;
+export const CHAINS = { muvi: ["Muvi", "موفي"], vox: ["VOX", "ڤوكس"], empire: ["Empire", "إمباير"] } as const;
 export type Chain = keyof typeof CHAINS;
 export type Coming = {
   id: string; title_latin: string; title_ar: string | null; arabic: boolean; country: string | null; runtime: number | null; rating: string | null;

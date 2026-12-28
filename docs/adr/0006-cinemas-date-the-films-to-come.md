@@ -2,7 +2,7 @@
 
 The Commission's reports say nothing about a film before it opens. The release calendar, which replaced the Coming soon section on 28 December 2026, shows which films open against each other, and the unattended run refreshes it. So the site has one kind of fact that no report prints: the date a cinema has announced for a film, with the runtime, rating and trailer it gives.
 
-The dates are those of Muvi and Empire, the two chains whose own lists carry dates. `sbo upcoming` takes them from a small database that the installation fills from those two public lists (`cinemas` in the settings) and writes `data/upcoming.json`. Where the two chains disagree, both dates are shown. A poster is TMDB's, taken only for a film of the same title within a year of the date.
+The dates are those of Muvi, VOX and Empire, the three chains whose own lists carry dates (VOX since 28 December 2026). `sbo upcoming` takes them from a small database that the installation fills from those public lists (`cinemas` in the settings) and writes `data/upcoming.json`. Where the chains disagree, the first and the last date are shown. A poster is TMDB's, taken only for a film of the same title within a year of the date.
 
 ADR 0001 stands for every figure: revenue, tickets, ranks and totals come from the Commission's reports and nothing else.
 

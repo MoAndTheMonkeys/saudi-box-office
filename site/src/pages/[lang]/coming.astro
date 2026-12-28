@@ -16,7 +16,7 @@ const films = (n: number) => count(n, "film", lang), comma = t(lang, ", ", "، "
 const short = (end: string) => weekRange(end, lang).slice(0, -5);
 const before = (end: string) => addDays(end, -364), top = Math.max(1, ...calendar.map(({ end }) => byEnd.get(before(end))?.revenue.value ?? 0));
 const part = (r: Report) => ((r.revenue.value ?? 0) / top).toFixed(3);
-const dated = (Object.keys(CHAINS) as Chain[]).filter((chain) => coming.some((f) => f.dates[chain])).map((chain) => CHAINS[chain][lang === "ar" ? 1 : 0]).join(t(lang, " and ", " و"));
+const dated = new Intl.ListFormat(t(lang, "en-GB", "ar")).format((Object.keys(CHAINS) as Chain[]).filter((chain) => coming.some((f) => f.dates[chain])).map((chain) => CHAINS[chain][lang === "ar" ? 1 : 0]));
 
 const crowded = calendar.reduce((a, b) => (b.films.length > a.films.length ? b : a), calendar[0]), clear = calendar.find((w) => !w.films.length);
 const saudi = coming.find((f) => f.country === "SA"), beside = saudi && calendar.find((w) => w.films.includes(saudi));
