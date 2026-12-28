@@ -69,7 +69,13 @@ jobs:
       - name: The three browsers the site's tests open
         if: matrix.browsers
         working-directory: site
-        run: pnpm exec playwright install --with-deps chromium webkit firefox
+        # It takes under 2 minutes, but twice on 28 December 2026 it froze without a word until the job's own limit.
+        run: |
+          for try in 1 2 3; do
+            timeout --kill-after=10 240 pnpm exec playwright install --with-deps chromium webkit firefox && exit 0
+            echo "::warning::the browsers were not installed on try $try"
+          done
+          exit 1
       - name: The share cards already drawn (each kept under the hash of its page, so only a changed card is drawn again)
         if: matrix.browsers
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
