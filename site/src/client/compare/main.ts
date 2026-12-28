@@ -1,10 +1,10 @@
 // Compare: the films and the week a reader chose, kept in the address, and the race, chart and tables drawn from them.
 import { rowAt, sharedWeek, span, unpack, type Bench, type Packed } from "./run.ts";
 import { add, figureOf, judge, listLink, MOST, readView, remove, writeView, type View } from "./view.ts";
-import { paceChart, weekScale } from "./pace.ts";
+import { lineNames, paceChart, weekScale } from "./pace.ts";
 import { picker } from "./picker.ts";
 import { rows, sentence } from "./race.ts";
-import { everyWeek, keyNumbers } from "./tables.ts";
+import { everyWeek, keyNumbers, report } from "./tables.ts";
 import { dates, lang, poster, say, title } from "./words.ts";
 import { act } from "../act.ts";
 
@@ -28,7 +28,8 @@ function start(bench: Bench) {
   function drawChart() {
     if (!view.films.length) return;
     const label = `${runs().map(title).join(say(", ", "، "))}: ${get("pace").textContent}`;
-    chart.innerHTML = paceChart(runs(), runs().map(title), week, figureOf(view), chart.clientWidth, lang, label, say("Week", "الأسبوع"));
+    get("names").innerHTML = lineNames(runs().map(title), chart.clientWidth);
+    chart.innerHTML = paceChart(runs(), runs().map(title), week, figureOf(view), chart.clientWidth, lang, label, say("Week", "الأسبوع"), chart.clientWidth < 520 ? 200 : 230);
   }
   /** What changes with the week. */
   function drawWeek() {
@@ -54,6 +55,7 @@ function start(bench: Bench) {
     example.hidden = false;
     example.querySelector(".pair")!.innerHTML = pair.map(poster).join("");
     example.querySelector(".says")!.innerHTML = sentence(pair, at, "cum_revenue");
+    example.querySelector(".names")!.innerHTML = lineNames(pair.map(title), plot.clientWidth);
     plot.innerHTML = paceChart(pair, pair.map(title), at, "cum_revenue", plot.clientWidth, lang, pair.map(title).join(say(", ", "، ")), say("Week", "الأسبوع"), 190);
   }
   function draw() {
@@ -75,6 +77,7 @@ function start(bench: Bench) {
     comparison.classList.toggle("alone", view.films.length === 1);
     get("unit").textContent = view.tickets ? say("Tickets", "التذاكر") : say("SAR", "ريال");
     get("leader").textContent = `◆ ${say(`highest of the ${view.films.length}`, `الأعلى بين ${view.films.length}`)}`;
+    get("kpis").innerHTML = report(bench, runs());
     get("keys").innerHTML = keyNumbers(bench, runs());
     drawWeek();
   }

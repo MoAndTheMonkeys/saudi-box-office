@@ -19,6 +19,7 @@ export function picker(root: HTMLElement, bench: Bench, pick: (id: string) => vo
   const all = [...bench.runs.values()].map((run) => ({ run, key: fold(`${run.en ?? ""} ${run.ar ?? ""}`) }));
   const latest = all.map(({ run }) => run).filter((run) => showing(bench, run)).sort((a, b) => a.last.rank - b.last.rank);
   const biggest = all.map(({ run }) => run).sort(byTotal);
+  const lead = latest.find((run) => run.rows.length > 2) ?? biggest[1];
   let chosen: Run[] = [];
 
   const list = (runs: Run[]) => `<ul>${runs.map((run) => `<li><button type="button" value="${esc(run.id)}"${chosen.includes(run) ? " disabled" : ""}>${poster(run)}<span>${name(run)}<small>${
@@ -51,8 +52,8 @@ export function picker(root: HTMLElement, bench: Bench, pick: (id: string) => vo
     if (button) pick(button.value);
   });
   return {
-    /** The example a new reader sees: the week's first film against the biggest film there is beside it. */
-    example: [latest[0], biggest.find((run) => run !== latest[0])!],
+    /** The example a new reader sees: the first film of the week with a run to show, against the biggest film beside it. */
+    example: [lead, biggest.find((run) => run !== lead)!],
     /** Starts again beside the films already chosen, the judged one first. */
     open(films: Run[]) {
       chosen = films;

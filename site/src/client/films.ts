@@ -9,7 +9,7 @@ const lang = document.documentElement.lang as Lang;
 const root = document.querySelector<HTMLElement>("[data-films]")!;
 const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
 const form = find<HTMLFormElement>("form"), table = find<HTMLTableElement>("table"), body = table.tBodies[0];
-const tray = find(".tray"), more = find("[data-all]"), turn = find("[data-turn]"), clear = find("[type=reset]");
+const tray = find(".tray"), limit = tray.querySelector<HTMLElement>("small")!, upTo = limit.textContent, more = find("[data-all]"), turn = find("[data-turn]"), clear = find("[type=reset]");
 const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement & HTMLSelectElement | null;
 const search = field("find")!, sort = field("sort")!, now = field("now")!;
 const filters = ["year", "country", "rating"].map(field).filter((select) => select !== null);
@@ -58,6 +58,7 @@ function choose() {
     box.disabled = !box.checked && picked.length === MOST;
   }
   tray.hidden = !picked.length;
+  limit.textContent = picked.length === 1 ? limit.dataset.more! : upTo;
   tray.querySelector("ul")!.replaceChildren(...picked.map((run) => {
     const item = document.createElement("li"), button = document.createElement("button"), name = document.createElement("bdi");
     name.textContent = byRun.get(run)!.name;

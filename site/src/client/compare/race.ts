@@ -54,16 +54,13 @@ export function rows(bench: Bench, runs: Run[], week: number, of: Figure): strin
   return runs.map((run, i) => {
     const row = at[i], length = row ? Math.max(1, (100 * row[of].value) / top) : 0, from = lengths.get(run.id) ?? length;
     lengths.set(run.id, length);
-    // beside a total, that week on its own: a lead built early can be shrinking
-    const alone = of === "cum_revenue" ? "week_revenue" : of === "cum_tickets" ? "week_tickets" : null;
-    const that = row && alone ? `<b>${amount(row[alone], alone)}${marks([[row, [alone]]])} ${say("that week", "ذلك الأسبوع")}</b> · ` : "";
     return `<li class="c${i}" data-film="${esc(run.id)}">${poster(run)}
       <div class="who"><a href="/${lang}/film/${esc(run.film)}/">${name(run)}</a>${i
         ? `<button type="button" data-judge aria-label="${esc(`${say("Make this the main film", "اجعله الفيلم الرئيسي")}: ${title(run)}`)}">${say("Make this the main film", "اجعله الفيلم الرئيسي")}</button>`
         : `<small>${runs.length > 1 ? say("Main film", "الفيلم الرئيسي") : ""}</small>`}</div>
       <div class="bar">${row ? `<i style="--v:${length.toFixed(1)};--from:${from.toFixed(1)}"></i>` : ""}<span class="value">${row ? amount(row[of], of) + placed(row, of) : "–"}</span><span class="change">${
         i && row && judged ? delta(change(row[of], judged[of])) : ""}</span></div>
-      <p>${that}${after(bench, run, week, of)}</p>
+      <p>${after(bench, run, week, of)}</p>
       <button type="button" class="out" data-remove aria-label="${esc(`${say("Remove", "إزالة")}: ${title(run)}`)}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8"/></svg></button></li>`;
   }).join("");
 }

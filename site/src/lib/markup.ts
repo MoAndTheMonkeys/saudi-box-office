@@ -21,6 +21,7 @@ const MOVED = { up: ["up", "ارتفاع"], down: ["down", "انخفاض"] }, ST
  *  `between` two films it is higher or lower, not up or down. */
 export function deltaHtml(c: Change, lang: Lang, id: string, label = "", between = false) {
   const side = lang === "ar" ? 1 : 0, words = label && ` <small>${esc(label)}</small>`, moved = c.kind === "up" || c.kind === "down" ? (between ? STANDS : MOVED)[c.kind][side] : "", why = changeWhy(c, lang);
+  const head = why && between && moved ? why.head.replace(CHANGE_WORD[c.kind][side], moved[0].toUpperCase() + moved.slice(1)) : why?.head ?? "";
   if (!why) return `<span class="dlt ${c.kind}">${arrow(CHANGE_WORD[c.kind][side])}${pct(c.pct!, lang)}${words}</span>`;
-  return `<button type="button" class="dlt ${c.kind}" popovertarget="${id}" aria-label="${esc(`${why.head} ${label}`.trim())}"><i>${moved ? `${ARROW} ${moved}` : "≈"}</i>${words}</button>${box(id, "grey", why.head, [why.text])}`;
+  return `<button type="button" class="dlt ${c.kind}" popovertarget="${id}" aria-label="${esc(`${head} ${label}`.trim())}"><i>${moved ? `${ARROW} ${moved}` : "≈"}</i>${words}</button>${box(id, "grey", head, [why.text])}`;
 }

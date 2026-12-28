@@ -2,9 +2,14 @@
 // name lies clear of every other line, and nearer to its own.
 import { linear, niceTop, Plot, type Point } from "../../lib/charts.ts";
 import { num, type Lang } from "../../lib/fmt.ts";
+import { esc } from "../../lib/markup.ts";
 import { rowAt, span, type Figure, type Run } from "./run.ts";
 
 const TOP = 14, FOOT = 26, LETTER = 6.9, LINE = 14; // px: the room over and under the plot, a name's letter and its height
+/** Under this width the lines leave no room for names, and `lineNames` stands over the drawing in their place. */
+const NARROW = 520;
+export const lineNames = (names: string[], width: number) =>
+  width >= NARROW ? "" : names.map((text, i) => `<span class="c${i}"><i></i><bdi>${esc(text)}</bdi></span>`).join("");
 type Box = { x: number; y: number; w: number };
 
 /** The place of each week across a drawing `width` px wide, from left to right. */
@@ -27,7 +32,7 @@ function* places(points: Point[], w: number): Generator<Box> {
   for (const [px, py] of [...points].reverse()) for (const dy of [-LINE - 7, 7, -LINE - 20]) for (const dx of [-w / 2, 8, -w - 8]) yield { x: px + dx, y: py + dy, w };
 }
 
-export function paceChart(runs: Run[], names: string[], week: number, of: Figure, width: number, lang: Lang, label: string, weekWord: string, height = width < 520 ? 240 : 340): string {
+export function paceChart(runs: Run[], names: string[], week: number, of: Figure, width: number, lang: Lang, label: string, weekWord: string, height = width < NARROW ? 240 : 340): string {
   const floor = height - FOOT, weeks = span(runs), x = weekScale(width, runs, lang);
   const top = niceTop(Math.max(...runs.flatMap((run) => run.rows.map((row) => row[of].value)))), y = linear([0, top], [floor, TOP]);
   const plot = new Plot(width, height, lang), start = x(1) - 8;
@@ -55,7 +60,7 @@ export function paceChart(runs: Run[], names: string[], week: number, of: Figure
   }
 
   const taken: Box[] = [];
-  lines.forEach((line, i) => {
+  if (width >= NARROW) lines.forEach((line, i) => {
     const text = names[i].length > 24 ? `${names[i].slice(0, 23).trim()}…` : names[i], w = text.length * LETTER;
     for (const box of places(line, w)) {
       if (box.x < start || box.x + w > width || box.y < 0 || box.y + LINE > floor - 2) continue;

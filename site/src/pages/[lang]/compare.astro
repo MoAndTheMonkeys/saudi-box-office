@@ -30,7 +30,7 @@ const steps = [["-1", say("Earlier week", "أسبوع سابق"), "M9 2 4 7l5 5"
       <section id="example" hidden aria-label={say("An example", "مثال")}>
         <div class="told"><small class="tag">{say("Example", "مثال")}</small><div class="pair"></div><p class="says"></p>
           <button type="button" class="btn">{say("Open this comparison", "افتح هذه المقارنة")}</button></div>
-        <div class="drawn"><p class="note"><b>{say("Total revenue so far, SAR", "إجمالي الإيرادات حتى الآن، ريال")}</b> {say("W1 is a film's first week", "1 هو أول أسبوع للفيلم")}</p><div class="plot"></div></div>
+        <div class="drawn"><p class="note"><b>{say("Total revenue so far, SAR", "إجمالي الإيرادات حتى الآن، ريال")}</b> {say("W1 is a film's first week", "1 هو أول أسبوع للفيلم")}</p><p class="names"></p><div class="plot"></div></div>
       </section>
     </div>
     <noscript>
@@ -40,40 +40,44 @@ const steps = [["-1", say("Earlier week", "أسبوع سابق"), "M9 2 4 7l5 5"
     <p class="note" id="waiting" role="status" data-failed={say("The comparison could not load. Reload the page.", "تعذّر تحميل المقارنة. أعد تحميل الصفحة.")}>{say("Loading the films", "جارٍ تحميل الأفلام")}</p>
 
     <div id="comparison" hidden>
-      <section class="race" aria-label={say("Films compared", "الأفلام المقارَنة")}>
-        <div class="controls">
-          {switches.map(({ name, label, choices }) => (
-            <div class="seg" role="radiogroup" aria-label={label}>{choices.map(([value, text]) => <label><input type="radio" name={name} value={value} />{text}</label>)}</div>
-          ))}
-          <p class="note step">{say("Each film at the same week of its run:", "كل فيلم في الأسبوع نفسه من عرضه:")}
-            <span>{steps.map(([by, label, arrow]) => <button type="button" data-step={by} aria-label={label}><svg viewBox="0 0 14 14" aria-hidden="true"><path d={arrow} /></svg></button>)}<output id="week"></output></span></p>
-        </div>
-        <p id="sentence" aria-live="polite"></p>
-        <p class="note" id="measured"></p>
-        <ol id="films"></ol>
-        <button type="button" id="add"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 7v12M7 13h12" /></svg><span>{say("Add a film", "أضف فيلمًا")} <small>{say(`any of ${every}`, `أي فيلم من ${every}`)}</small></span></button>
-        <p class="foot note"><span><b>SBO</b> {say("Saudi Film Commission weekly reports", "التقارير الأسبوعية لهيئة الأفلام")}</span><output id="shared"></output>
-          <button type="button" class="btn" id="share"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 9V1.5M4 4l3-3 3 3M2 8v4.5h10V8" /></svg>{say("Share", "مشاركة")}</button></p>
-      </section>
-      <section>
-        <div class="head"><h2><span id="pace"></span> <small id="unit"></small></h2><p class="note" id="basis"></p></div>
-        <Key items={[
-          { shape: "line", color: "var(--fg)", text: say("A film, in the colour of its bar", "فيلم، بلون شريطه") },
-          { shape: "dash", color: "var(--fg)", text: say("Week with no report or outside the top 10", "أسبوع بلا تقرير أو خارج أعلى 10") },
-          { shape: "at", color: "var(--mut)", text: say("The week compared: drag it to move", "الأسبوع المقارَن: اسحبه لتغييره") },
-        ]} />
+      <div class="controls">
+        {switches.map(({ name, label, choices }) => (
+          <div class="seg" role="radiogroup" aria-label={label}>{choices.map(([value, text]) => <label><input type="radio" name={name} value={value} />{text}</label>)}</div>
+        ))}
+        <p class="note step">{say("Same week of each run:", "الأسبوع نفسه من كل عرض:")}
+          <span>{steps.map(([by, label, arrow]) => <button type="button" data-step={by} aria-label={label}><svg viewBox="0 0 14 14" aria-hidden="true"><path d={arrow} /></svg></button>)}<output id="week"></output></span></p>
+        <button type="button" class="btn" id="share"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 9V1.5M4 4l3-3 3 3M2 8v4.5h10V8" /></svg>{say("Share", "مشاركة")}</button>
+        <output id="shared" class="note"></output>
+      </div>
+      <p id="sentence" aria-live="polite"></p>
+      <div class="report">
+        <section class="race" aria-label={say("Films compared", "الأفلام المقارَنة")}>
+          <p class="note" id="measured"></p>
+          <ol id="films"></ol>
+          <button type="button" id="add"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 7v12M7 13h12" /></svg><span>{say("Add a film", "أضف فيلمًا")} <small>{say(`any of ${every}`, `أي فيلم من ${every}`)}</small></span></button>
+        </section>
+        <section aria-label={say("Key numbers", "الأرقام الرئيسية")}>
+          <p class="note">{say("Key numbers: the films in the same order and colours", "الأرقام الرئيسية: الأفلام بالترتيب والألوان نفسها")}</p>
+          <div id="kpis"></div>
+        </section>
+      </div>
+      <section class="pace">
+        <div class="head"><h2><span id="pace"></span> <small id="unit"></small></h2>
+          <Key items={[
+            { shape: "dash", color: "var(--fg)", text: say("Week with no report or outside the top 10", "أسبوع بلا تقرير أو خارج أعلى 10") },
+            { shape: "at", color: "var(--mut)", text: say("The week compared: drag it to move", "الأسبوع المقارَن: اسحبه لتغييره") },
+          ]} />
+          <p class="note" id="basis"></p></div>
+        <p class="names" id="names"></p>
         <div class="slide"><div id="chart"></div><input type="range" id="slider" min="1" aria-label={say("Week of run", "أسبوع العرض")} /></div>
       </section>
-      <section>
-        <div class="head"><h2>{say("Key numbers", "الأرقام الرئيسية")}</h2><p class="note" id="leader"></p></div>
-        <div class="scroll" id="keys"></div>
-      </section>
-      <section>
+      <section class="full">
+        <details><summary>{say("All figures, with their reports", "كل الأرقام مع تقاريرها")}</summary><p class="note" id="leader"></p><div class="scroll" id="keys"></div></details>
         <details><summary>{say("Every week, as reported", "كل أسبوع كما نُشر")}</summary><div class="scroll" id="weeks"></div></details>
       </section>
       <p class="note">{say(
-        "The top 10 only, rounded as printed. A dashed line is a week with no report or outside the top 10. A plus is a floor: the film left the top 10, or a week of its run has no report.",
-        "أعلى 10 فقط، مقرَّبة كما طُبعت. الخط المتقطع أسبوع بلا تقرير أو خارج أعلى 10. علامة + حدّ أدنى: خرج الفيلم من أعلى 10، أو أن أسبوعًا من عرضه بلا تقرير.")}
+        "Saudi Film Commission weekly reports: the top 10 only, rounded as printed. A dashed line is a week with no report or outside the top 10. A plus is a floor: the film left the top 10, or a week of its run has no report.",
+        "التقارير الأسبوعية لهيئة الأفلام: أعلى 10 فقط، مقرَّبة كما طُبعت. الخط المتقطع أسبوع بلا تقرير أو خارج أعلى 10. علامة + حدّ أدنى: خرج الفيلم من أعلى 10، أو أن أسبوعًا من عرضه بلا تقرير.")}
         {" "}{say("What the words mean:", "ماذا تعني الكلمات:")} {terms.map(([id, word], i) => <>{i > 0 && say(", ", "، ")}<a href={href(lang, `faq/#${id}`)}>{word}</a></>)}.</p>
     </div>
 
