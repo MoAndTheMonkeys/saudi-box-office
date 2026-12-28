@@ -44,6 +44,7 @@ document.addEventListener("change", ({ target }) => {
 // A film that has opened since the page was built is no longer coming. The dates are Riyadh's.
 const today = new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10);
 for (const film of document.querySelectorAll<HTMLElement>("[data-opens]")) film.hidden = film.dataset.opens! <= today;
+for (const week of document.querySelectorAll<HTMLElement>("[data-ends]")) week.hidden = week.dataset.ends! < today;
 
 // A page built weeks ago says that the next report is awaited, by the reader's own clock.
 const awaited = document.querySelector<HTMLElement>("[data-awaited]");
