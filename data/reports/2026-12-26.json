@@ -1,6 +1,6 @@
 {
   "audited": {
-    "41b5d8f97a27": [
+    "75cd01ae6205": [
       "claude"
     ],
     "f42efd6c8b3c": [
@@ -12,29 +12,29 @@
   "entries": [
     {
       "country": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "SA",
+          "75cd01ae6205": "SA",
           "f42efd6c8b3c": "SA"
         },
         "status": "confirmed",
         "value": "SA"
       },
       "cum_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "67.7 مليون",
+          "75cd01ae6205": "67.7 مليون",
           "f42efd6c8b3c": "67.7M"
         },
         "status": "confirmed",
         "value": 67700000
       },
       "cum_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "1.5 مليون",
+          "75cd01ae6205": "1.5 مليون",
           "f42efd6c8b3c": "1.5M"
         },
         "status": "confirmed",
@@ -43,9 +43,9 @@
       "film_id": "the-watchful-eyes",
       "rank": 1,
       "rating": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "R15",
+          "75cd01ae6205": "R15",
           "f42efd6c8b3c": "R15"
         },
         "status": "confirmed",
@@ -53,38 +53,38 @@
       },
       "run_id": "the-watchful-eyes/1",
       "title": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "العيون الساهرة",
+          "75cd01ae6205": "العيون الساهرة",
           "f42efd6c8b3c": "The Watchful Eyes"
         },
         "status": "confirmed",
         "value": "العيون الساهرة"
       },
       "week_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "8.2 مليون",
+          "75cd01ae6205": "8.2 مليون",
           "f42efd6c8b3c": "8.2M"
         },
         "status": "confirmed",
         "value": 8200000
       },
       "week_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "191.3 ألف",
+          "75cd01ae6205": "191.3 ألف",
           "f42efd6c8b3c": "191.3K"
         },
         "status": "confirmed",
         "value": 191300
       },
       "weeks_in_release": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "4",
+          "75cd01ae6205": "4",
           "f42efd6c8b3c": "4"
         },
         "status": "confirmed",
@@ -93,29 +93,29 @@
     },
     {
       "country": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "US",
+          "75cd01ae6205": "US",
           "f42efd6c8b3c": "US"
         },
         "status": "confirmed",
         "value": "US"
       },
       "cum_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "22.4 مليون",
+          "75cd01ae6205": "22.4 مليون",
           "f42efd6c8b3c": "22.4M"
         },
         "status": "confirmed",
         "value": 22400000
       },
       "cum_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "410.6 ألف",
+          "75cd01ae6205": "410.6 ألف",
           "f42efd6c8b3c": "410.6K"
         },
         "status": "confirmed",
@@ -124,9 +124,9 @@
       "film_id": "avengers-doomsday",
       "rank": 2,
       "rating": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "PG15",
+          "75cd01ae6205": "PG15",
           "f42efd6c8b3c": "PG15"
         },
         "status": "confirmed",
@@ -134,38 +134,38 @@
       },
       "run_id": "avengers-doomsday/1",
       "title": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "Avengers: Doomsday",
+          "75cd01ae6205": "Avengers: Doomsday",
           "f42efd6c8b3c": "Avengers: Doomsday"
         },
         "status": "confirmed",
         "value": "Avengers: Doomsday"
       },
       "week_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "7.2 مليون",
+          "75cd01ae6205": "7.2 مليون",
           "f42efd6c8b3c": "7.2M"
         },
         "status": "confirmed",
         "value": 7200000
       },
       "week_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "133.4 ألف",
+          "75cd01ae6205": "133.4 ألف",
           "f42efd6c8b3c": "133.4K"
         },
         "status": "confirmed",
         "value": 133400
       },
       "weeks_in_release": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "2",
+          "75cd01ae6205": "2",
           "f42efd6c8b3c": "2"
         },
         "status": "confirmed",
@@ -174,29 +174,29 @@
     },
     {
       "country": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "US",
+          "75cd01ae6205": "US",
           "f42efd6c8b3c": "US"
         },
         "status": "confirmed",
         "value": "US"
       },
       "cum_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "3.2 مليون",
+          "75cd01ae6205": "3.2 مليون",
           "f42efd6c8b3c": "3.2M"
         },
         "status": "confirmed",
         "value": 3200000
       },
       "cum_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "61.7 ألف",
+          "75cd01ae6205": "61.7 ألف",
           "f42efd6c8b3c": "61.7K"
         },
         "status": "confirmed",
@@ -205,9 +205,9 @@
       "film_id": "jumanji-open-world",
       "rank": 3,
       "rating": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "PG15",
+          "75cd01ae6205": "PG15",
           "f42efd6c8b3c": "PG15"
         },
         "status": "confirmed",
@@ -215,38 +215,38 @@
       },
       "run_id": "jumanji-open-world/1",
       "title": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "Jumanji: Open World",
+          "75cd01ae6205": "Jumanji: Open World",
           "f42efd6c8b3c": "Jumanji: Open World"
         },
         "status": "confirmed",
         "value": "Jumanji: Open World"
       },
       "week_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "3.2 مليون",
+          "75cd01ae6205": "3.2 مليون",
           "f42efd6c8b3c": "3.2M"
         },
         "status": "confirmed",
         "value": 3200000
       },
       "week_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "61.7 ألف",
+          "75cd01ae6205": "61.7 ألف",
           "f42efd6c8b3c": "61.7K"
         },
         "status": "confirmed",
         "value": 61700
       },
       "weeks_in_release": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "1",
+          "75cd01ae6205": "1",
           "f42efd6c8b3c": "1"
         },
         "status": "confirmed",
@@ -255,29 +255,29 @@
     },
     {
       "country": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "US",
+          "75cd01ae6205": "US",
           "f42efd6c8b3c": "US"
         },
         "status": "confirmed",
         "value": "US"
       },
       "cum_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "5.5 مليون",
+          "75cd01ae6205": "5.5 مليون",
           "f42efd6c8b3c": "5.5M"
         },
         "status": "confirmed",
         "value": 5500000
       },
       "cum_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "85.3 ألف",
+          "75cd01ae6205": "85.3 ألف",
           "f42efd6c8b3c": "85.3K"
         },
         "status": "confirmed",
@@ -286,9 +286,9 @@
       "film_id": "dune-part-three",
       "rank": 4,
       "rating": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "PG15",
+          "75cd01ae6205": "PG15",
           "f42efd6c8b3c": "PG15"
         },
         "status": "confirmed",
@@ -296,38 +296,38 @@
       },
       "run_id": "dune-part-three/1",
       "title": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "Dune: Part Three",
+          "75cd01ae6205": "Dune: Part Three",
           "f42efd6c8b3c": "Dune: Part Three"
         },
         "status": "confirmed",
         "value": "Dune: Part Three"
       },
       "week_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "2.6 مليون",
+          "75cd01ae6205": "2.6 مليون",
           "f42efd6c8b3c": "2.6M"
         },
         "status": "confirmed",
         "value": 2600000
       },
       "week_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "40.3 ألف",
+          "75cd01ae6205": "40.3 ألف",
           "f42efd6c8b3c": "40.3K"
         },
         "status": "confirmed",
         "value": 40300
       },
       "weeks_in_release": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "2",
+          "75cd01ae6205": "2",
           "f42efd6c8b3c": "2"
         },
         "status": "confirmed",
@@ -336,29 +336,29 @@
     },
     {
       "country": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "IN",
+          "75cd01ae6205": "IN",
           "f42efd6c8b3c": "IN"
         },
         "status": "confirmed",
         "value": "IN"
       },
       "cum_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "2.2 مليون",
+          "75cd01ae6205": "2.2 مليون",
           "f42efd6c8b3c": "2.2M"
         },
         "status": "confirmed",
         "value": 2200000
       },
       "cum_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "53.2 ألف",
+          "75cd01ae6205": "53.2 ألف",
           "f42efd6c8b3c": "53.2K"
         },
         "status": "confirmed",
@@ -367,9 +367,9 @@
       "film_id": "king",
       "rank": 5,
       "rating": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "R15",
+          "75cd01ae6205": "R15",
           "f42efd6c8b3c": "R15"
         },
         "status": "confirmed",
@@ -377,38 +377,38 @@
       },
       "run_id": "king/1",
       "title": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "King",
+          "75cd01ae6205": "King",
           "f42efd6c8b3c": "King"
         },
         "status": "confirmed",
         "value": "King"
       },
       "week_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "2.2 مليون",
+          "75cd01ae6205": "2.2 مليون",
           "f42efd6c8b3c": "2.2M"
         },
         "status": "confirmed",
         "value": 2200000
       },
       "week_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "53.2 ألف",
+          "75cd01ae6205": "53.2 ألف",
           "f42efd6c8b3c": "53.2K"
         },
         "status": "confirmed",
         "value": 53200
       },
       "weeks_in_release": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "1",
+          "75cd01ae6205": "1",
           "f42efd6c8b3c": "1"
         },
         "status": "confirmed",
@@ -417,29 +417,29 @@
     },
     {
       "country": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "US",
+          "75cd01ae6205": "US",
           "f42efd6c8b3c": "US"
         },
         "status": "confirmed",
         "value": "US"
       },
       "cum_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "679.5 ألف",
+          "75cd01ae6205": "679.5 ألف",
           "f42efd6c8b3c": "679.5K"
         },
         "status": "confirmed",
         "value": 679500
       },
       "cum_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "15.9 ألف",
+          "75cd01ae6205": "15.9 ألف",
           "f42efd6c8b3c": "15.9K"
         },
         "status": "confirmed",
@@ -448,9 +448,9 @@
       "film_id": "the-angry-birds-3",
       "rank": 6,
       "rating": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "PG",
+          "75cd01ae6205": "PG",
           "f42efd6c8b3c": "PG"
         },
         "status": "confirmed",
@@ -458,38 +458,38 @@
       },
       "run_id": "the-angry-birds-3/1",
       "title": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "The Angry Birds 3",
+          "75cd01ae6205": "The Angry Birds 3",
           "f42efd6c8b3c": "The Angry Birds 3"
         },
         "status": "confirmed",
         "value": "The Angry Birds 3"
       },
       "week_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "679.5 ألف",
+          "75cd01ae6205": "679.5 ألف",
           "f42efd6c8b3c": "679.5K"
         },
         "status": "confirmed",
         "value": 679500
       },
       "week_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "15.9 ألف",
+          "75cd01ae6205": "15.9 ألف",
           "f42efd6c8b3c": "15.9K"
         },
         "status": "confirmed",
         "value": 15900
       },
       "weeks_in_release": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "1",
+          "75cd01ae6205": "1",
           "f42efd6c8b3c": "1"
         },
         "status": "confirmed",
@@ -498,29 +498,29 @@
     },
     {
       "country": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "EG",
+          "75cd01ae6205": "EG",
           "f42efd6c8b3c": "EG"
         },
         "status": "confirmed",
         "value": "EG"
       },
       "cum_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "39.6 مليون",
+          "75cd01ae6205": "39.6 مليون",
           "f42efd6c8b3c": "39.6M"
         },
         "status": "confirmed",
         "value": 39600000
       },
       "cum_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "749.5 ألف",
+          "75cd01ae6205": "749.5 ألف",
           "f42efd6c8b3c": "749.5K"
         },
         "status": "confirmed",
@@ -529,9 +529,9 @@
       "film_id": "hadoota",
       "rank": 7,
       "rating": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "PG15",
+          "75cd01ae6205": "PG15",
           "f42efd6c8b3c": "PG15"
         },
         "status": "confirmed",
@@ -539,38 +539,38 @@
       },
       "run_id": "hadoota/1",
       "title": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "حدوتة",
+          "75cd01ae6205": "حدوتة",
           "f42efd6c8b3c": "Hadoota"
         },
         "status": "confirmed",
         "value": "حدوتة"
       },
       "week_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "678.1 ألف",
+          "75cd01ae6205": "678.1 ألف",
           "f42efd6c8b3c": "678.1K"
         },
         "status": "confirmed",
         "value": 678100
       },
       "week_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "15.1 ألف",
+          "75cd01ae6205": "15.1 ألف",
           "f42efd6c8b3c": "15.1K"
         },
         "status": "confirmed",
         "value": 15100
       },
       "weeks_in_release": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "7",
+          "75cd01ae6205": "7",
           "f42efd6c8b3c": "7"
         },
         "status": "confirmed",
@@ -579,29 +579,29 @@
     },
     {
       "country": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "IN",
+          "75cd01ae6205": "IN",
           "f42efd6c8b3c": "IN"
         },
         "status": "confirmed",
         "value": "IN"
       },
       "cum_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "570.9 ألف",
+          "75cd01ae6205": "570.9 ألف",
           "f42efd6c8b3c": "570.9K"
         },
         "status": "confirmed",
         "value": 570900
       },
       "cum_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "16.7 ألف",
+          "75cd01ae6205": "16.7 ألف",
           "f42efd6c8b3c": "16.7K"
         },
         "status": "confirmed",
@@ -610,9 +610,9 @@
       "film_id": "athimanoharam",
       "rank": 8,
       "rating": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "R18",
+          "75cd01ae6205": "R18",
           "f42efd6c8b3c": "R18"
         },
         "status": "confirmed",
@@ -620,38 +620,38 @@
       },
       "run_id": "athimanoharam/1",
       "title": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "Athimanoharam",
+          "75cd01ae6205": "Athimanoharam",
           "f42efd6c8b3c": "Athimanoharam"
         },
         "status": "confirmed",
         "value": "Athimanoharam"
       },
       "week_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "570.9 ألف",
+          "75cd01ae6205": "570.9 ألف",
           "f42efd6c8b3c": "570.9K"
         },
         "status": "confirmed",
         "value": 570900
       },
       "week_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "16.7 ألف",
+          "75cd01ae6205": "16.7 ألف",
           "f42efd6c8b3c": "16.7K"
         },
         "status": "confirmed",
         "value": 16700
       },
       "weeks_in_release": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "1",
+          "75cd01ae6205": "1",
           "f42efd6c8b3c": "1"
         },
         "status": "confirmed",
@@ -660,29 +660,29 @@
     },
     {
       "country": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "US",
+          "75cd01ae6205": "US",
           "f42efd6c8b3c": "US"
         },
         "status": "confirmed",
         "value": "US"
       },
       "cum_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "2.6 مليون",
+          "75cd01ae6205": "2.6 مليون",
           "f42efd6c8b3c": "2.6M"
         },
         "status": "confirmed",
         "value": 2600000
       },
       "cum_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "61.5 ألف",
+          "75cd01ae6205": "61.5 ألف",
           "f42efd6c8b3c": "61.5K"
         },
         "status": "confirmed",
@@ -691,9 +691,9 @@
       "film_id": "hexed",
       "rank": 9,
       "rating": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "PG12",
+          "75cd01ae6205": "PG12",
           "f42efd6c8b3c": "PG12"
         },
         "status": "confirmed",
@@ -701,38 +701,38 @@
       },
       "run_id": "hexed/1",
       "title": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "Hexed",
+          "75cd01ae6205": "Hexed",
           "f42efd6c8b3c": "Hexed"
         },
         "status": "confirmed",
         "value": "Hexed"
       },
       "week_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "128.1 ألف",
+          "75cd01ae6205": "128.1 ألف",
           "f42efd6c8b3c": "128.1K"
         },
         "status": "confirmed",
         "value": 128100
       },
       "week_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "3.6 ألف",
+          "75cd01ae6205": "3.6 ألف",
           "f42efd6c8b3c": "3.6K"
         },
         "status": "confirmed",
         "value": 3600
       },
       "weeks_in_release": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "5",
+          "75cd01ae6205": "5",
           "f42efd6c8b3c": "5"
         },
         "status": "confirmed",
@@ -741,29 +741,29 @@
     },
     {
       "country": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "US",
+          "75cd01ae6205": "US",
           "f42efd6c8b3c": "US"
         },
         "status": "confirmed",
         "value": "US"
       },
       "cum_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100000,
         "printed": {
-          "41b5d8f97a27": "3.4 مليون",
+          "75cd01ae6205": "3.4 مليون",
           "f42efd6c8b3c": "3.4M"
         },
         "status": "confirmed",
         "value": 3400000
       },
       "cum_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "81.0 ألف",
+          "75cd01ae6205": "81.0 ألف",
           "f42efd6c8b3c": "81K"
         },
         "status": "confirmed",
@@ -772,9 +772,9 @@
       "film_id": "the-cat-in-the-hat",
       "rank": 10,
       "rating": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "PG",
+          "75cd01ae6205": "PG",
           "f42efd6c8b3c": "PG"
         },
         "status": "confirmed",
@@ -782,38 +782,38 @@
       },
       "run_id": "the-cat-in-the-hat/1",
       "title": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "The Cat in the Hat",
+          "75cd01ae6205": "The Cat in the Hat",
           "f42efd6c8b3c": "The Cat in the Hat"
         },
         "status": "confirmed",
         "value": "The Cat in the Hat"
       },
       "week_revenue": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "48.1 ألف",
+          "75cd01ae6205": "48.1 ألف",
           "f42efd6c8b3c": "48.1K"
         },
         "status": "confirmed",
         "value": 48100
       },
       "week_tickets": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "precision": 100,
         "printed": {
-          "41b5d8f97a27": "1.3 ألف",
+          "75cd01ae6205": "1.3 ألف",
           "f42efd6c8b3c": "1.3K"
         },
         "status": "confirmed",
         "value": 1300
       },
       "weeks_in_release": {
-        "chosen": "41b5d8f97a27",
+        "chosen": "75cd01ae6205",
         "printed": {
-          "41b5d8f97a27": "8",
+          "75cd01ae6205": "8",
           "f42efd6c8b3c": "8"
         },
         "status": "confirmed",
@@ -822,9 +822,9 @@
     }
   ],
   "films_screened": {
-    "chosen": "41b5d8f97a27",
+    "chosen": "75cd01ae6205",
     "printed": {
-      "41b5d8f97a27": "28",
+      "75cd01ae6205": "28",
       "f42efd6c8b3c": "28"
     },
     "status": "confirmed",
@@ -835,16 +835,16 @@
   "month": "2026-12",
   "ordinal": 4,
   "reads": [
-    "41b5d8f97a27.a",
-    "41b5d8f97a27.b",
+    "75cd01ae6205.a",
+    "75cd01ae6205.b",
     "f42efd6c8b3c.a",
     "f42efd6c8b3c.b"
   ],
   "revenue": {
-    "chosen": "41b5d8f97a27",
+    "chosen": "75cd01ae6205",
     "precision": 100000,
     "printed": {
-      "41b5d8f97a27": "25.6 مليون",
+      "75cd01ae6205": "25.6 مليون",
       "f42efd6c8b3c": "25.6M"
     },
     "status": "confirmed",
@@ -859,11 +859,18 @@
       "sha256": "50be971dc346728af7135ffc95a6585bdc26eb262f92d67361b3748677899cac"
     },
     {
-      "current": true,
+      "current": false,
       "id": "41b5d8f97a27",
       "lang": "ar",
       "revision": 2,
       "sha256": "41b5d8f97a271931a07ff93df5470237680843dd9456da0936529d264e692e98"
+    },
+    {
+      "current": true,
+      "id": "75cd01ae6205",
+      "lang": "ar",
+      "revision": 3,
+      "sha256": "75cd01ae620574c04fb97c2a26c2c2bd0eb6a4ca4e90b5d730ac71b5e17a004e"
     },
     {
       "current": true,
@@ -876,10 +883,10 @@
   "start": "2026-12-20",
   "state": "published",
   "tickets": {
-    "chosen": "41b5d8f97a27",
+    "chosen": "75cd01ae6205",
     "precision": 100,
     "printed": {
-      "41b5d8f97a27": "536.3 ألف",
+      "75cd01ae6205": "536.3 ألف",
       "f42efd6c8b3c": "536.3K"
     },
     "status": "confirmed",
