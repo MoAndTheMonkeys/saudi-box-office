@@ -1,7 +1,10 @@
+/* Where the system's own type is DejaVu, as on many Linux machines, it is far wider than the site's: until the site's type has
+   come it is drawn narrower, so lines break where they will stay. */
+@font-face { font-family: "Stand-in"; src: local("DejaVu Sans"); size-adjust: 88% }
 /* What every page shares. It sits in a layer, so a page's own styles always win over it. */
 @layer base {
   :root {
-    --sans: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --sans: "IBM Plex Sans", "IBM Plex Sans Arabic", "Stand-in", system-ui, sans-serif;
     /* the three sizes of figure, then labels */
     --hero: clamp(44px, 28px + 4vw, 64px); --lead: 22px; --fig: 15px; --label: 13px; --tiny: 12px;
     --gutter: 16px; --wide: 1200px;
@@ -94,7 +97,12 @@
   .lang { padding-block: 8px; color: var(--mut); font-size: 14px }
   .lang:hover { color: var(--fg) }
   footer { padding-block: 16px 28px; border-block-start: 1px solid var(--line); color: var(--mut); font-size: var(--label) }
-  @media (max-width: 639px) { .nav a[href$="/faq/"] { display: none } } /* the footer holds it */
+  @media (max-width: 639px) {
+    .nav a[href$="/faq/"] { display: none } /* the footer holds it */
+    /* the name gives way, so a wide stand-in type never pushes the language to a line of its own */
+    .brand { flex: 1 1 0; min-inline-size: 0 }
+    .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  }
   @media (min-width: 640px) {
     .topbar { column-gap: 28px }
     .brand { block-size: 52px }
