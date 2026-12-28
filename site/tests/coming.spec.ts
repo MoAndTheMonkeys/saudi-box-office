@@ -4,7 +4,7 @@ import { addDays } from "../src/lib/fmt";
 import type { Coming } from "../src/lib/coming";
 import { read } from "./documents";
 import { ALL, expect, open, test } from "./reader";
-import { figure, highest, LANGS, reportOf, upcoming } from "./truth";
+import { figure, highest, LANGS, listed, reportOf, upcoming } from "./truth";
 
 const opens = (film: Coming) => Object.values(film.dates).sort()[0];
 /** The Saturday a box office week ends on. */
@@ -24,6 +24,8 @@ for (const lang of LANGS)
     const name = (film: Coming) => (lang === "ar" && film.arabic && film.title_ar) || film.title_latin,
       ends = got.weeks.map(({ end }) => end),
       on = (end: string) => upcoming.filter((film) => saturday(opens(film)) === end);
+    // from the week whose Thursday is still to come, for the lists drop a film on the day it opens
+    expect(ends[0]).toBe([1, 2, 3, 4, 5, 6, 7].map((n) => addDays(listed, n + 2)).find((day) => saturday(day) === day));
     // week after week, the empty ones too
     expect(ends).toEqual(ends.map((_, i) => addDays(ends[0], 7 * i)));
     const most = Math.max(...ends.map((end) => on(end).length));
@@ -35,12 +37,11 @@ for (const lang of LANGS)
         busy: on(end).length === most && most > 0,
       });
     }
-    const further = upcoming.filter((film) => !ends.includes(saturday(opens(film))));
+    const further = upcoming.filter((film) => saturday(opens(film)) > ends.at(-1)!);
     for (const film of further) {
-      expect(saturday(opens(film)) > ends.at(-1)!, film.id).toBe(true);
       expect(got.later).toContain(name(film));
     }
-    expect(got.weeks.flatMap(({ films }) => films).length + further.length).toBe(upcoming.length);
+    expect(got.weeks.flatMap(({ films }) => films).length + further.length).toBe(upcoming.filter((film) => saturday(opens(film)) >= ends[0]).length);
   });
 
 test("the menu leads to the calendar, and its busiest week is named at the top", ALL, async ({ page }) => {

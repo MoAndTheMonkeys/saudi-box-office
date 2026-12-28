@@ -24,7 +24,7 @@ function whereIs(n: number) {
   return n;
 }
 
-/** Puts the light on the target and the card beside it: under it, over it, or in the corner it leaves free. */
+/** Puts the light on the target and the card near it: under it, over it, or in the corner it leaves free. */
 function place() {
   if (step < 0) return;
   const box = target?.getBoundingClientRect(), { offsetWidth: w, offsetHeight: h } = card, gap = 14, rtl = document.dir === "rtl";
@@ -36,6 +36,12 @@ function place() {
     if (box.bottom + gap + h < innerHeight) y = box.bottom + gap;
     else if (box.top - gap - h > 0) y = box.top - gap - h;
     else y = box.top > innerHeight / 2 ? 12 : y;
+    // a box to tick is one of a column, any of which the reader may choose: the card stands beside it, or at a phone's foot
+    if (target!.closest(".pick")) {
+      const side = rtl ? box.left - gap - w : box.right + gap, foot = (visible(".tray")?.getBoundingClientRect().top ?? innerHeight) - h - 12;
+      if (side > 12 && side + w < innerWidth - 12) [x, y] = [side, Math.min(box.top, innerHeight - h - 12)];
+      else if (foot > box.bottom + gap) y = foot;
+    }
   }
   card.style.left = `${Math.max(12, Math.min(x, innerWidth - w - 12))}px`;
   card.style.top = `${y}px`;

@@ -22,7 +22,7 @@ export const reports = fs
   .map((name) => file<Report>(`reports/${name}`))
   .filter((r) => r.state === "published");
 /** The films the cinemas have announced. */
-export const upcoming = file<{ films: Coming[] }>("upcoming.json").films;
+export const { films: upcoming, checked: listed } = file<{ checked: string; films: Coming[] }>("upcoming.json");
 export const first = reports[0],
   latest = reports.at(-1)!;
 export const reportOf = new Map(reports.map((r) => [r.end_date, r]));

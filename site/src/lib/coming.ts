@@ -1,4 +1,4 @@
-// Coming soon (docs/adr/0006): the films Saudi cinemas announce, by the first date a cinema gives. The dates are the
+// The release calendar (docs/adr/0006): the films Saudi cinemas announce, by the first date a cinema gives. The dates are the
 // cinemas' own and can move; they are the one thing on the site that no Commission report prints.
 import { read } from "./data";
 import { addDays, t, type Lang } from "./fmt";
@@ -16,14 +16,17 @@ export const opens = (film: Coming) => Object.values(film.dates).sort()[0];
 export const comingTitle = (film: Coming, lang: Lang) => (lang === "ar" && film.arabic && film.title_ar) || film.title_latin;
 /** The last date any cinema gives, when they do not agree. */
 export const orLater = (film: Coming) => { const last = Object.values(film.dates).sort().at(-1)!; return last === opens(film) ? null : last; };
-export const coming = list.films;
 /** The Saturday that ends the box office week a date falls in: films of one week are rivals in one report. */
 const weekEnd = (iso: string) => addDays(iso, 6 - new Date(`${iso}T12:00:00Z`).getUTCDay());
+/** The week the calendar opens on. The cinemas' lists drop a film on the day it opens, and films open on Thursday: from
+ *  then on the running week would look empty when it is full, so the calendar moves to the next. */
+const first = checked && weekEnd(addDays(checked, 3));
+export const coming = list.films.filter((film) => weekEnd(opens(film)) >= first);
 const byWeek = Map.groupBy(coming, (film) => weekEnd(opens(film)));
 const HORIZON = 12; // weeks after this one: further ahead the cinemas have dated almost nothing
 export type Ahead = { end: string; films: Coming[] };
-const first = checked && weekEnd(checked), last = [...byWeek.keys()].filter((end) => end <= addDays(first, 7 * HORIZON)).at(-1) ?? first;
-/** Every box office week from this one to the last dated within the horizon, the empty ones too. */
+const last = [...byWeek.keys()].filter((end) => end <= addDays(first, 7 * HORIZON)).at(-1) ?? first;
+/** Every box office week from the first to the last dated within the horizon, the empty ones too. */
 export const calendar: Ahead[] = [];
 for (let end = first; end && end <= last; end = addDays(end, 7)) calendar.push({ end, films: byWeek.get(end) ?? [] });
 export const later = coming.filter((film) => weekEnd(opens(film)) > last);
