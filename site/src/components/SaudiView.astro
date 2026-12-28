@@ -104,7 +104,7 @@ const facts = [
   .plot i.thin { background: none; border: 1.5px dashed var(--mut); border-block-end: 0 }
   .line { position: absolute; inset-inline: 0; inset-block-start: calc((1 - var(--y)) * var(--h)); border-block-start: 1px solid var(--line); line-height: 1.3 }
   /* a name stands over its point and leans inwards, so none leaves the drawing */
-  .tag { position: absolute; inset-inline-start: calc(26px + var(--x) * (100% - 26px)); inset-block-start: calc((1 - var(--y)) * var(--h) - 20px); translate: calc(var(--x) * -100%) 0; font-size: var(--tiny); line-height: 16px; white-space: nowrap; pointer-events: none }
+  .tag { z-index: 1; padding-inline: 2px; background: var(--bg); position: absolute; inset-inline-start: calc(26px + var(--x) * (100% - 26px)); inset-block-start: calc((1 - var(--y)) * var(--h) - 20px); translate: calc(var(--x) * -100%) 0; font-size: var(--tiny); line-height: 16px; white-space: nowrap; pointer-events: none }
   .tag:dir(rtl) { translate: calc(var(--x) * 100%) 0 }
   .plot ul { display: grid; gap: 2px; margin-block-start: 4px }
   .plot ul li { white-space: nowrap; padding-block-start: 3px; border-block-start: 2px solid var(--grey); text-align: center; font-size: 14px }

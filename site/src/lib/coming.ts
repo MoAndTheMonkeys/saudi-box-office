@@ -1,6 +1,6 @@
 // The release calendar (docs/adr/0006): the films Saudi cinemas announce, by the first date a cinema gives. The dates are the
 // cinemas' own and can move; they are the one thing on the site that no Commission report prints.
-import { read } from "./data";
+import { latest, read } from "./data";
 import { addDays, t, type Lang } from "./fmt";
 
 export const CHAINS = { muvi: ["Muvi", "موفي"], empire: ["Empire", "إمباير"] } as const;
@@ -18,10 +18,14 @@ export const comingTitle = (film: Coming, lang: Lang) => (lang === "ar" && film.
 export const orLater = (film: Coming) => { const last = Object.values(film.dates).sort().at(-1)!; return last === opens(film) ? null : last; };
 /** The Saturday that ends the box office week a date falls in: films of one week are rivals in one report. */
 const weekEnd = (iso: string) => addDays(iso, 6 - new Date(`${iso}T12:00:00Z`).getUTCDay());
-/** The week the calendar opens on. The cinemas' lists drop a film on the day it opens, and films open on Thursday: from
- *  then on the running week would look empty when it is full, so the calendar moves to the next once no film is left to open. */
-const first = checked && weekEnd(list.films.some((film) => weekEnd(opens(film)) === weekEnd(checked)) ? checked : addDays(checked, 3));
-export const coming = list.films.filter((film) => weekEnd(opens(film)) >= first);
+/** The last day whose films have opened for certain: the day the lists were read or, when they could not be read since, the
+ *  end of the newest report. */
+const passed = checked > latest.end_date ? checked : latest.end_date, running = weekEnd(passed), thursday = addDays(running, -2);
+export const coming = list.films.filter((film) => opens(film) > passed);
+/** The running week once its Thursday, when films open, has passed: only the films still to open are left in it. */
+export const begun = passed >= thursday ? running : null;
+/** The calendar opens on the running week, or on the next when nothing is left to open in a week that has begun. */
+const first = begun && !coming.some((film) => weekEnd(opens(film)) === running) ? addDays(running, 7) : running;
 const byWeek = Map.groupBy(coming, (film) => weekEnd(opens(film)));
 const HORIZON = 12; // weeks after this one: further ahead the cinemas have dated almost nothing
 export type Ahead = { end: string; films: Coming[] };

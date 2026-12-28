@@ -105,6 +105,7 @@
   .kpi i { flex: none; block-size: 10px; min-inline-size: 2px; inline-size: calc(var(--v) * (100% - 66px)); border-radius: 2px; background: var(--c) }
   &:dir(rtl) .kpi i { inline-size: calc(var(--v) * (100% - 88px)) }
   .kpi .mark { margin-inline: 0 }
+  #picker .mark { display: inline-block }
   .pace { margin-block-start: 24px }
   .pace .head { justify-content: flex-start; margin-block-end: 6px }
   .pace #basis { margin-inline-start: auto }

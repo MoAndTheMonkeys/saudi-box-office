@@ -10,4 +10,4 @@ We rejected TMDB's own Saudi dates: on 26 December 2026 it held 5 films to come 
 
 ## Consequences
 
-A cinema can move or drop a date, so the page says when the lists were read, and a film leaves the lists on the day it opens. From Thursday, when films open, the calendar therefore starts at the next week. When a list cannot be read, the last one stays and the reports go on being published.
+A cinema can move or drop a date, so the page says when the lists were read, and a film leaves the lists on the day it opens. From Thursday, when films open, the calendar therefore says how many films are still to open in the running week, and starts at the next week once none is. When a list cannot be read, the last one stays and the reports go on being published; a film dated before the end of the newest report is then left out.

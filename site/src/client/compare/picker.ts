@@ -3,6 +3,7 @@
 import { count } from "../../lib/fmt.ts";
 import { esc } from "../../lib/markup.ts";
 import { fold } from "../../lib/search.ts";
+import { redMark } from "../../lib/why.ts";
 import { rowAt, showing, type Bench, type Run } from "./run.ts";
 import { amount, country, lang, name, plus, poster, say } from "./words.ts";
 
@@ -22,7 +23,9 @@ export function picker(root: HTMLElement, bench: Bench, pick: (id: string) => vo
   let chosen: Run[] = [];
 
   const list = (runs: Run[]) => `<ul>${runs.map((run) => `<li><button type="button" value="${esc(run.id)}"${chosen.includes(run) ? " disabled" : ""}>${poster(run)}<span>${name(run)}<small>${
-    run.country ? `${country(run.country)}<i> · </i>` : ""}${run.rows[0].end.slice(0, 4)} · <span class="sum">${amount(run.last.cum_revenue, "cum_revenue")}${showing(bench, run) ? "" : plus}</span></small></span></button></li>`).join("")}</ul>`;
+    run.country ? `${country(run.country)}<i> · </i>` : ""}${run.rows[0].end.slice(0, 4)} · <span class="sum">${amount(run.last.cum_revenue, "cum_revenue")}${showing(bench, run) ? "" : plus}</span>${doubt(run)}</small></span></button></li>`).join("")}</ul>`;
+  /** The red mark of a total in doubt. It stands in a button, so it opens nothing: the comparison it leads to says why. */
+  const doubt = ({ last }: Run) => { const open = last.marks.cum_revenue?.open; return open?.length ? `<span class="mark red" role="img" aria-label="${esc(redMark("", open, lang).head)}"></span>` : ""; };
   function draw() {
     const words = fold(search.value), free = (runs: Run[]) => runs.filter((run) => !chosen.includes(run));
     if (!words) {

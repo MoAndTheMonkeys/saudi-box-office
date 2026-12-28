@@ -6,7 +6,7 @@ import Facts from "../../components/Facts.astro";
 import Figure from "../../components/Figure.astro";
 import Key from "../../components/Key.astro";
 import Base from "../../layouts/Base.astro";
-import { calendar, CHAINS, checked, coming, comingTitle, later, opens, orLater, season, type Chain, type Coming } from "../../lib/coming";
+import { begun, calendar, CHAINS, checked, coming, comingTitle, later, opens, orLater, season, type Chain, type Coming } from "../../lib/coming";
 import { at, byEnd, film, filmTitle, latest, type Report } from "../../lib/data";
 import { addDays, count, day, knownCountry, LANGS, t, weekRange, type Lang } from "../../lib/fmt";
 import { href } from "../../lib/ui";
@@ -23,7 +23,7 @@ const saudi = coming.find((f) => f.country === "SA"), beside = saudi && calendar
 const facts = [
   crowded?.films.length ? { name: t(lang, "Most crowded week", "أكثر الأسابيع ازدحامًا"), value: short(crowded.end), note: t(lang, `${films(crowded.films.length)} open`, `${films(crowded.films.length)}`) } : undefined,
   clear && { name: t(lang, "First week with no date yet", "أول أسبوع بلا مواعيد بعد"), value: short(clear.end), note: season(clear.end, lang) ?? t(lang, "No film announced", "لم يُعلن أي فيلم") },
-  saudi && { name: t(lang, "Next Saudi film", "الفيلم السعودي القادم"), value: comingTitle(saudi, lang), note: `${day(opens(saudi), lang)}${beside ? comma + (beside.films.length > 1 ? t(lang, `against ${beside.films.length === 2 ? "1 other" : `${beside.films.length - 1} others`}`, `أمام ${films(beside.films.length - 1)}`) : t(lang, "alone in its week", "وحده في أسبوعه")) : ""}` },
+  saudi && { name: t(lang, "Next Saudi film", "الفيلم السعودي القادم"), value: comingTitle(saudi, lang), note: `${day(opens(saudi), lang)}${beside && beside.end !== begun ? comma + (beside.films.length > 1 ? t(lang, `against ${beside.films.length === 2 ? "1 other" : `${beside.films.length - 1} others`}`, `أمام ${films(beside.films.length - 1)}`) : t(lang, "alone in its week", "وحده في أسبوعه")) : ""}` },
 ].filter((x) => x !== undefined);
 const about = (f: Coming) => [f.runtime && t(lang, `${f.runtime} min`, `${f.runtime} دقيقة`), f.rating].filter(Boolean).join(" · ");
 ---
@@ -44,7 +44,7 @@ const about = (f: Coming) => [f.runtime && t(lang, `${f.runtime} min`, `${f.runt
   <ol class="weeks">
     {calendar.map(({ end, films: open }) => { const was = byEnd.get(before(end)), time = season(end, lang); return (
       <li class:list={{ busy: open.length > 0 && open.length === crowded.films.length }} data-ends={end}>
-        <div class="when"><h2><bdi>{short(end)}</bdi></h2><small>{open.length > 0 && films(open.length)}{time && <b>{time}</b>}</small></div>
+        <div class="when"><h2><bdi>{short(end)}</bdi></h2><small>{open.length > 0 && (end === begun ? t(lang, `${films(open.length)} still to open`, `لم يُفتتح بعد: ${films(open.length)}`) : films(open.length))}{time && <b>{time}</b>}</small></div>
         <ul class:list={{ none: !open.length }}>{open.map((f) => { const other = orLater(f), Tag = f.trailer ? "a" : "div"; return (
           <li class:list={["film", { sa: f.country === "SA" }]} data-opens={opens(f)}><Tag href={f.trailer ?? undefined} rel={f.trailer ? "noopener" : undefined} data-trailer={f.trailer ? f.id : undefined}>
             <span class="pbox">{f.poster && <img src={f.poster} alt="" width="342" height="513" loading="lazy" decoding="async" />}</span>

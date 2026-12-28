@@ -4,15 +4,18 @@ import { addDays } from "../src/lib/fmt";
 import type { Coming } from "../src/lib/coming";
 import { read } from "./documents";
 import { ALL, expect, open, test } from "./reader";
-import { figure, highest, LANGS, listed, reportOf, upcoming } from "./truth";
+import { figure, highest, LANGS, latest, listed, reportOf, upcoming } from "./truth";
 
 const opens = (film: Coming) => Object.values(film.dates).sort()[0];
 /** The Saturday a box office week ends on. */
 const saturday = (iso: string) => addDays(iso, 6 - new Date(`${iso}T00:00:00Z`).getUTCDay());
-/** The calendar opens on the running week while a film is still to open in it, or its Thursday is still to come: the
- *  lists drop a film on the day it opens. */
-const start = saturday(upcoming.some((film) => saturday(opens(film)) === saturday(listed)) ? listed : addDays(listed, 3)),
-  ahead = upcoming.filter((film) => saturday(opens(film)) >= start);
+/** What has opened: up to the day the lists were read, or the end of the newest report when that is later. */
+const passed = [listed, latest.end_date].sort()[1],
+  ahead = upcoming.filter((film) => opens(film) > passed),
+  running = saturday(passed),
+  begun = passed >= addDays(running, -2); // films open on Thursday
+/** The running week, or the next once that week has begun and no film is left to open in it. */
+const start = begun && !ahead.some((film) => saturday(opens(film)) === running) ? addDays(running, 7) : running;
 
 for (const lang of LANGS)
   test(`${lang} › every announced film stands once, in the week it opens, beside that week a year before`, async ({ page }) => {
@@ -22,6 +25,7 @@ for (const lang of LANGS)
         films: each(li, ".film", (film) => [seen(film.querySelector("bdi")), film.getAttribute("data-opens")!]),
         before: fig(li.querySelector(".was .fig")),
         busy: li.classList.contains("busy"),
+        left: /still to open|لم يُفتتح بعد/.test(li.querySelector(".when")!.textContent!),
       })),
       later: seen([...doc.querySelectorAll("p.note")].find((p) => p.querySelector("bdi"))),
     }));
@@ -39,6 +43,7 @@ for (const lang of LANGS)
         films: on(end).map((film) => [name(film), opens(film)]),
         before: reportOf.has(before) ? figure([before, "revenue"], lang) : null,
         busy: on(end).length === most && most > 0,
+        left: begun && end === running,
       });
     }
     const further = ahead.filter((film) => saturday(opens(film)) > ends.at(-1)!);

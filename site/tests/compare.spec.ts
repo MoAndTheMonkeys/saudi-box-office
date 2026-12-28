@@ -417,6 +417,14 @@ test("the judged film and the line-up change, and the keyboard is never lost", S
   await expect(page).toHaveURL("/ar/compare/");
 });
 
+test("the picker marks a total in doubt", async ({ page }) => {
+  const run = runs.find((run) => marks([at(run.last, "cum_revenue")], "en").some((mark) => mark.startsWith("red")));
+  test.skip(!run, "no film's last total is in doubt");
+  await compare(page, "en", "");
+  await page.locator("#picker input").fill(title(run!.film, "en"));
+  await expect(page.locator(`#picker button[value="${run!.id}"]`).getByRole("img", { name: /add up|price|verified/ })).toBeVisible();
+});
+
 test("five films at most, and none twice", async ({ page }) => {
   await compare(page, "en", query([...over_.slice(0, 6), over_[0]]));
   expect(await films(page)).toEqual(over_.slice(0, 5).map((run) => run.id));

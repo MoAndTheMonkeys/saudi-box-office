@@ -54,7 +54,7 @@ const countries = year.keys.map((code) => ({
   </dl>
   <aside aria-labelledby="by-country">
     <div class="top"><h2 id="by-country">{t(lang, "Share of cinema revenue, by country", "حصة الدول من إيرادات السينما")}</h2><a class="link note" href={href(lang, "trends/")}>{t(lang, "Trends", "الاتجاهات")}</a></div>
-    <Ring lang={lang} parts={countries}>{(lang === "en" || span > 2) && <b>{span}</b>}{t(lang, span === 1 ? "month" : "months", span > 10 ? "شهرًا" : span > 2 ? "أشهر" : span === 2 ? "شهران" : "شهر واحد")}</Ring>
+    <Ring lang={lang} parts={countries}>{lang === "ar" && span < 3 ? <b class="word">{span === 2 ? "شهران" : "شهر واحد"}</b> : <><b>{span}</b>{t(lang, span === 1 ? "month" : "months", span > 10 ? "شهرًا" : "أشهر")}</>}</Ring>
     <p class="note">{t(lang, `From ${count(held, "report", lang)}. Reports give a country only for the top 10.`, `من ${count(held, "report", lang)}. ولا تُذكر الدولة إلا لأفلام أعلى 10.`)}</p>
   </aside>
 </section>
@@ -67,6 +67,7 @@ const countries = year.keys.map((code) => ({
   .top { display: flex; justify-content: space-between; gap: 16px; margin-block-end: 10px }
   aside { padding-block-start: 14px; border-block-start: 1px solid var(--line) }
   aside b { font-size: 20px; color: var(--fg) }
+  aside .word { font-size: 15px }
   .hero { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 14px }
   h2, .years { grid-column: 1/-1 }
   .hero > :global(.dlt) { font-size: 18px }
