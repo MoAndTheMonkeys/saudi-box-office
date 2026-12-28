@@ -1,15 +1,18 @@
 ---
 // Compare films: is my film ahead of those films at the same week of their runs? The page is a
 // frame; client/compare/ draws in it from /data/bench.json.
+import Key from "../../components/Key.astro";
 import Base from "../../layouts/Base.astro";
 import "../../styles/compare.css";
-import { film, films, filmTitle, latest } from "../../lib/data";
+import { film, films, filmTitle, latest, reports } from "../../lib/data";
 import { count, LANGS, t, type Lang } from "../../lib/fmt";
 import { href } from "../../lib/ui";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const say = (en: string, ar: string) => t(lang, en, ar);
 const every = count(films.length, "film", lang);
+const since = reports[0].end_date.slice(0, 4);
+const how = [say("Pick a film", "اختر فيلمًا"), say("Add up to four rivals", "أضف حتى أربعة منافسين"), say("See who is ahead, week by week", "شاهد من يتقدّم أسبوعًا بأسبوع")];
 const switches = [
   { name: "measure", label: say("Measure", "المقياس"), choices: [["sar", say("Revenue", "الإيراد")], ["tix", say("Tickets", "التذاكر")]] },
   { name: "mode", label: say("Weeks", "الأسابيع"), choices: [["cum", say("Total so far", "حتى الآن")], ["wk", say("That week", "ذلك الأسبوع")]] },
@@ -21,7 +24,15 @@ const steps = [["-1", say("Earlier week", "أسبوع سابق"), "M9 2 4 7l5 5"
   description={say(`Set any of ${every} side by side at the same week of their runs at the Saudi box office: revenue, tickets, hold and share, week by week.`,
     `ضع أي فيلم من ${every} جنبًا إلى جنب في الأسبوع نفسه من عرضه في شباك التذاكر السعودي: الإيراد والتذاكر والصمود والحصة، أسبوعًا بأسبوع.`)}>
   <div class="compare" id="compare" data-src="/data/bench.json">
-    <h1 id="heading">{say("Compare films", "قارن الأفلام")}</h1>
+    <h1 id="heading">{say("Is it a hit? Put it against any other film", "هل نجح الفيلم؟ قارنه بأي فيلم آخر")}</h1>
+    <div id="intro">
+      <ol class="how">{how.map((step, i) => <li><b>{i + 1}</b>{step}</li>)}</ol>
+      <section id="example" hidden aria-label={say("An example", "مثال")}>
+        <div class="told"><small class="tag">{say("Example", "مثال")}</small><div class="pair"></div><p class="says"></p>
+          <button type="button" class="btn">{say("Open this comparison", "افتح هذه المقارنة")}</button></div>
+        <div class="drawn"><p class="note"><b>{say("Total revenue so far, SAR", "إجمالي الإيرادات حتى الآن، ريال")}</b> {say("W1 is a film's first week", "1 هو أول أسبوع للفيلم")}</p><div class="plot"></div></div>
+      </section>
+    </div>
     <noscript>
       <p class="note">{say("Comparing films needs JavaScript. Each film's page has its weekly figures.", "تحتاج المقارنة إلى JavaScript. تجد أرقام كل فيلم الأسبوعية في صفحته.")} <a href={href(lang, "films/")}>{say("All films", "كل الأفلام")}</a></p>
       <ol>{latest.entries.map((e) => <li><a class="link" href={href(lang, `film/${e.film_id}/`)}><bdi>{filmTitle(film(e.film_id), lang)}</bdi></a></li>)}</ol>
@@ -38,13 +49,19 @@ const steps = [["-1", say("Earlier week", "أسبوع سابق"), "M9 2 4 7l5 5"
             <span>{steps.map(([by, label, arrow]) => <button type="button" data-step={by} aria-label={label}><svg viewBox="0 0 14 14" aria-hidden="true"><path d={arrow} /></svg></button>)}<output id="week"></output></span></p>
         </div>
         <p id="sentence" aria-live="polite"></p>
+        <p class="note" id="measured"></p>
         <ol id="films"></ol>
-        <button type="button" id="add"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 7v12M7 13h12" /></svg>{say("Add a film", "أضف فيلمًا")}</button>
+        <button type="button" id="add"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 7v12M7 13h12" /></svg><span>{say("Add a film", "أضف فيلمًا")} <small>{say(`any of ${every}`, `أي فيلم من ${every}`)}</small></span></button>
         <p class="foot note"><span><b>SBO</b> {say("Saudi Film Commission weekly reports", "التقارير الأسبوعية لهيئة الأفلام")}</span><output id="shared"></output>
           <button type="button" class="btn" id="share"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 9V1.5M4 4l3-3 3 3M2 8v4.5h10V8" /></svg>{say("Share", "مشاركة")}</button></p>
       </section>
       <section>
         <div class="head"><h2><span id="pace"></span> <small id="unit"></small></h2><p class="note" id="basis"></p></div>
+        <Key items={[
+          { shape: "line", color: "var(--fg)", text: say("A film, in the colour of its bar", "فيلم، بلون شريطه") },
+          { shape: "dash", color: "var(--fg)", text: say("Week with no report or outside the top 10", "أسبوع بلا تقرير أو خارج أعلى 10") },
+          { shape: "at", color: "var(--mut)", text: say("The week compared: drag it to move", "الأسبوع المقارَن: اسحبه لتغييره") },
+        ]} />
         <div class="slide"><div id="chart"></div><input type="range" id="slider" min="1" aria-label={say("Week of run", "أسبوع العرض")} /></div>
       </section>
       <section>
@@ -61,9 +78,11 @@ const steps = [["-1", say("Earlier week", "أسبوع سابق"), "M9 2 4 7l5 5"
     </div>
 
     <div id="picker">
-      <label><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="m13 13 5 5" /></svg><input type="search" autocomplete="off" aria-label={say("Search a film", "ابحث عن فيلم")} placeholder={say("Search in English or Arabic", "ابحث بالعربية أو الإنجليزية")} /></label>
+      <h2>{say(`Find any of ${every} since ${since}`, `ابحث في ${every} منذ ${since}`)}</h2>
+      <label><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="m13 13 5 5" /></svg><input type="search" autocomplete="off" aria-label={say("Search a film", "ابحث عن فيلم")} placeholder={say("Type a title, in English or Arabic", "اكتب اسم الفيلم بالعربية أو الإنجليزية")} /></label>
       <p class="note" role="status"></p>
       <div data-found></div>
+      <p class="all"><a class="link" href={href(lang, "films/")}>{say(`Browse all ${every}`, `تصفّح كل الأفلام: ${every}`)}</a></p>
     </div>
     <dialog id="adding" aria-label={say("Add a film", "أضف فيلمًا")}><button type="button" data-close>{say("Close", "إغلاق")}</button></dialog>
   </div>

@@ -1,12 +1,13 @@
 // The one picker: a search that finds a film in either script and, before a word is typed, the films worth offering.
-// It stands in the page while no film is chosen, and in a dialog to add one.
+// It stands in the page while no film is chosen, with
+// films of every year as cards, and in a dialog to add one.
 import { count } from "../../lib/fmt.ts";
 import { esc } from "../../lib/markup.ts";
 import { fold } from "../../lib/search.ts";
 import { rowAt, showing, type Bench, type Run } from "./run.ts";
 import { amount, country, lang, name, plus, poster, say } from "./words.ts";
 
-const SHOWN = 30;
+const SHOWN = 30, OFFERED = 10;
 const byTotal = (a: Run, b: Run) => b.last.cum_revenue.value - a.last.cum_revenue.value;
 /** A run's size is its first full week, or the nearest thing to one it has. */
 const size = (run: Run) => (rowAt(run, 2) ?? rowAt(run, 1) ?? run.rows[0]).week_revenue.value;
@@ -17,16 +18,22 @@ export function picker(root: HTMLElement, bench: Bench, pick: (id: string) => vo
   const search = root.querySelector("input")!, found = root.querySelector<HTMLElement>("[data-found]")!, status = root.querySelector<HTMLElement>("[role=status]")!;
   const all = [...bench.runs.values()].map((run) => ({ run, key: fold(`${run.en ?? ""} ${run.ar ?? ""}`) }));
   const latest = all.map(({ run }) => run).filter((run) => showing(bench, run)).sort((a, b) => a.last.rank - b.last.rank);
+  const biggest = all.map(({ run }) => run).sort(byTotal);
   let chosen: Run[] = [];
 
   const list = (runs: Run[]) => `<ul>${runs.map((run) => `<li><button type="button" value="${esc(run.id)}"${chosen.includes(run) ? " disabled" : ""}>${poster(run)}<span>${name(run)}<small>${
-    run.country ? `${country(run.country)} · ` : ""}${run.rows[0].end.slice(0, 4)} · ${amount(run.last.cum_revenue, "cum_revenue")}${showing(bench, run) ? "" : plus}</small></span></button></li>`).join("")}</ul>`;
+    run.country ? `${country(run.country)}<i> · </i>` : ""}${run.rows[0].end.slice(0, 4)} · <span class="sum">${amount(run.last.cum_revenue, "cum_revenue")}${showing(bench, run) ? "" : plus}</span></small></span></button></li>`).join("")}</ul>`;
   function draw() {
     const words = fold(search.value), free = (runs: Run[]) => runs.filter((run) => !chosen.includes(run));
     if (!words) {
       status.textContent = "";
-      found.innerHTML = (chosen.length ? `<h2>${say("Similar size", "حجم مشابه")}</h2>${list(free(similar([...bench.runs.values()], chosen[0])).slice(0, 6))}` : "")
-        + `<h2>${say("Latest top 10", "أعلى 10 الأخيرة")}</h2>${list(free(latest))}`;
+      const offer = (heading: string, runs: Run[]) => `<h2>${heading}</h2>${list(free(runs).slice(0, OFFERED))}`;
+      if (!chosen.length) {
+        found.innerHTML = `<div class="cards">${offer(say("In the latest top 10", "في أعلى 10 الأخيرة"), latest)}${offer(say("Biggest films so far", "الأعلى إيرادًا حتى الآن"), biggest)}${
+          offer(say("Biggest Saudi films", "الأفلام السعودية الأعلى إيرادًا"), biggest.filter((run) => run.country === "SA"))}</div>`;
+        return;
+      }
+      found.innerHTML = `<h2>${say("Similar size", "حجم مشابه")}</h2>${list(free(similar([...bench.runs.values()], chosen[0])).slice(0, 6))}${offer(say("Latest top 10", "أعلى 10 الأخيرة"), latest)}`;
       return;
     }
     const runs = all.filter(({ key }) => key.includes(words)).map(({ run }) => run).sort(byTotal);
@@ -44,6 +51,8 @@ export function picker(root: HTMLElement, bench: Bench, pick: (id: string) => vo
     if (button) pick(button.value);
   });
   return {
+    /** The example a new reader sees: the week's first film against the biggest film there is beside it. */
+    example: [latest[0], biggest.find((run) => run !== latest[0])!],
     /** Starts again beside the films already chosen, the judged one first. */
     open(films: Run[]) {
       chosen = films;

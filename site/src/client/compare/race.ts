@@ -59,8 +59,8 @@ export function rows(bench: Bench, runs: Run[], week: number, of: Figure): strin
     const that = row && alone ? `<b>${amount(row[alone], alone)}${marks([[row, [alone]]])} ${say("that week", "ذلك الأسبوع")}</b> · ` : "";
     return `<li class="c${i}" data-film="${esc(run.id)}">${poster(run)}
       <div class="who"><a href="/${lang}/film/${esc(run.film)}/">${name(run)}</a>${i
-        ? `<button type="button" data-judge aria-label="${esc(`${say("Judge this film", "قيّم هذا الفيلم")}: ${title(run)}`)}">${say("Judge this film", "قيّم هذا الفيلم")}</button>`
-        : `<small>${say("Judged", "المُقيَّم")}</small>`}</div>
+        ? `<button type="button" data-judge aria-label="${esc(`${say("Make this the main film", "اجعله الفيلم الرئيسي")}: ${title(run)}`)}">${say("Make this the main film", "اجعله الفيلم الرئيسي")}</button>`
+        : `<small>${runs.length > 1 ? say("Main film", "الفيلم الرئيسي") : ""}</small>`}</div>
       <div class="bar">${row ? `<i style="--v:${length.toFixed(1)};--from:${from.toFixed(1)}"></i>` : ""}<span class="value">${row ? amount(row[of], of) + placed(row, of) : "–"}</span><span class="change">${
         i && row && judged ? delta(change(row[of], judged[of])) : ""}</span></div>
       <p>${that}${after(bench, run, week, of)}</p>

@@ -27,8 +27,8 @@ function* places(points: Point[], w: number): Generator<Box> {
   for (const [px, py] of [...points].reverse()) for (const dy of [-LINE - 7, 7, -LINE - 20]) for (const dx of [-w / 2, 8, -w - 8]) yield { x: px + dx, y: py + dy, w };
 }
 
-export function paceChart(runs: Run[], names: string[], week: number, of: Figure, width: number, lang: Lang, label: string, weekWord: string): string {
-  const height = width < 520 ? 240 : 340, floor = height - FOOT, weeks = span(runs), x = weekScale(width, runs, lang);
+export function paceChart(runs: Run[], names: string[], week: number, of: Figure, width: number, lang: Lang, label: string, weekWord: string, height = width < 520 ? 240 : 340): string {
+  const floor = height - FOOT, weeks = span(runs), x = weekScale(width, runs, lang);
   const top = niceTop(Math.max(...runs.flatMap((run) => run.rows.map((row) => row[of].value)))), y = linear([0, top], [floor, TOP]);
   const plot = new Plot(width, height, lang), start = x(1) - 8;
   for (const v of [0, top / 2, top]) {

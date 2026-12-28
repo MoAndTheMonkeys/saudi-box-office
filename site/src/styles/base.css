@@ -96,7 +96,7 @@
   button.dlt { position: relative; z-index: 2 } /* over the edge of the button beside it */
   .dlt.up { color: var(--accent) }
   .dlt.down { color: var(--down) }
-  .dlt i { font-style: normal; padding-block-end: 2px; border-block-end: 1.5px dotted }
+  .dlt i { display: inline-flex; align-items: baseline; gap: .3em; font-style: normal; padding-block-end: 2px; border-block-end: 1.5px dotted }
   .dlt small { font-size: var(--label) }
   .tri { flex: none; inline-size: .62em; block-size: .62em; fill: currentColor }
   .down .tri { transform: rotate(180deg) }

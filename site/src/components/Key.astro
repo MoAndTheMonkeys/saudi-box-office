@@ -1,7 +1,7 @@
 ---
 // What the shapes and colours of a chart stand for. `shape`: a bar, a line across a bar, a series, a series with weeks
-// missing, or the stub of a week with no figure. `color` is a CSS colour.
-interface Item { shape: "bar" | "tick" | "line" | "dash" | "stub"; color: string; text: string }
+// missing, the line of the week read, or the stub of a week with no figure. `color` is a CSS colour.
+interface Item { shape: "bar" | "tick" | "line" | "dash" | "at" | "stub"; color: string; text: string }
 interface Props { items: (Item | false)[] }
 const items = Astro.props.items.filter((item) => item !== false);
 ---
@@ -12,5 +12,6 @@ const items = Astro.props.items.filter((item) => item !== false);
   i { flex: none; inline-size: 16px; block-size: 3px; background: var(--k) }
   .bar { inline-size: 10px; block-size: 12px; border-radius: 2px }
   .dash { background: none; border-block-start: 2px dashed var(--k); block-size: 0 }
+  .at { inline-size: 0; block-size: 14px; margin-inline: 4px; background: none; border-inline-start: 2px dashed var(--k) }
   .stub { inline-size: 12px; block-size: 8px; background: none; border: 1.5px dashed var(--k); border-block-end: 0 }
 </style>

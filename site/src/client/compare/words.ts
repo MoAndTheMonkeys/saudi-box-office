@@ -28,7 +28,7 @@ export function marks(from: [Marked, string[]][]): string {
 }
 /** A film's figure at a week stands where the printed week counter puts it, so a doubt about the counter marks it too. */
 export const placed = (row: Row, of: Figure) => marks([[row, [of, "weeks_in_release", "row"]]]);
-export const delta = (c: Change | null) => (c ? deltaHtml(c, lang, box()) : "");
+export const delta = (c: Change | null) => (c ? deltaHtml(c, lang, box(), "", true) : "");
 
 /** Report weeks by their last day, each a link to its week page. A month and a year are written once, after the last
  *  day that shares them: "13 · 20 Jun 2026", or as a span "6 Jun – 25 Jul 2026". */
