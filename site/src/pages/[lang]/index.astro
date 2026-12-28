@@ -1,5 +1,4 @@
 ---
-import ComingStrip from "../../components/ComingStrip.astro";
 import WeekView from "../../components/WeekView.astro";
 import Base from "../../layouts/Base.astro";
 import { latest } from "../../lib/data";
@@ -11,5 +10,5 @@ const lang = Astro.params.lang as Lang;
   title={t(lang, "This week at the Saudi box office", "شباك التذاكر السعودي هذا الأسبوع")}
   description={t(lang, `${weekLabel(latest, lang)} (${weekRange(latest.end_date, lang)}): market revenue ${sar(latest.revenue.value!, lang, latest.revenue.precision)}, the top 10 films and every film's run.`,
     `${weekLabel(latest, lang)} (${weekRange(latest.end_date, lang)}): إيرادات السوق ${sar(latest.revenue.value!, lang, latest.revenue.precision)}، وأعلى 10 أفلام ومسيرة كل فيلم.`)}>
-  <WeekView lang={lang} report={latest}><ComingStrip lang={lang} /></WeekView>
+  <WeekView lang={lang} report={latest} />
 </Base>
