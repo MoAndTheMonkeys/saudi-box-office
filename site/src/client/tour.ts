@@ -15,9 +15,11 @@ const kept = () => { try { return Number(sessionStorage.getItem(KEY) ?? -1); } c
 const keep = (n: number) => { try { if (n < 0) sessionStorage.removeItem(KEY); else sessionStorage.setItem(KEY, String(n)); } catch { /* storage is off: the tour ends with the page */ } };
 const visible = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)].find((el) => el.getClientRects().length) ?? null;
 
-/** The step this page is at: on Films by the films ticked, elsewhere the one kept or, after the browser's own Back, the nearest before it. */
+/** The step this page is at. The page says more than the step kept, which Safari can lose when pages change fast: Films is at
+ *  its ticks, Compare with films at its answer. Elsewhere it is the step kept or, after the browser's own Back, the nearest before it. */
 function whereIs(n: number) {
-  if (here === "films/" && n >= picks) return picks + Math.min(2, document.querySelectorAll(".pick :checked").length);
+  if (here === "films/") return picks + Math.min(2, document.querySelectorAll(".pick :checked").length);
+  if (here === "compare/" && new URLSearchParams(location.search).has("vs")) return Math.max(n, picks + 3);
   while (n >= 0 && steps[n].dataset.page !== here) n--;
   return n;
 }
@@ -99,12 +101,8 @@ back.addEventListener("click", () => {
 tour.querySelector("[data-skip]")!.addEventListener("click", end);
 document.addEventListener("keydown", (event) => { if (event.key === "Escape" && step >= 0) end(); });
 
-// The reader presses the real control: a link carries the tour to its page, a tick moves it on where it stands.
-document.addEventListener("click", (event) => {
-  if (step < 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (target instanceof HTMLAnchorElement && target.contains(event.target as Node)) keep(step + 1);
-  else if (here === "films/" && !card.contains(event.target as Node)) setTimeout(follow);
-});
+// The reader presses the real control: a link opens the next step's page, a tick or a film taken off moves the tour where it stands.
+document.addEventListener("click", () => setTimeout(follow));
 document.addEventListener("change", () => setTimeout(follow));
 function follow() {
   if (step < 0 || here !== "films/") return;
@@ -117,10 +115,7 @@ new ResizeObserver(place).observe(document.body);
 addEventListener("pageshow", ({ persisted }) => { if (persisted) resume(); });
 
 const replay = document.querySelector<HTMLElement>("[data-replay]");
-if (replay) {
-  replay.hidden = false;
-  replay.onclick = () => { keep(0); location.href = root; };
-}
+if (replay) replay.onclick = () => { keep(0); location.href = root; };
 
 document.addEventListener("DOMContentLoaded", () => { // every other script of the page has run
   // Where a visit cannot be remembered no tour opens by itself, or every visit would open one.

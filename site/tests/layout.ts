@@ -66,14 +66,14 @@ function faults() {
 export const faultsOf = (page: Page) => page.evaluate(faults);
 
 /** The controls whose middle, 24 px wide, belongs in part to another control: a finger there would press the wrong one.
- *  Not a link inside a sentence, nor a slice of the split bar, whose film the table below links too. */
+ *  Not a link inside a sentence, nor a dot of the Saudi films chart, whose film the table below links too. */
 export const missed = (page: Page) =>
   page.evaluate(() => {
     const CONTROL = "a[href], button, summary, select, input, label",
       out: string[] = [],
       name = (el: Element) => `${el.tagName} ${el.className} "${el.getAttribute("aria-label") ?? el.textContent!.trim()}"`;
     for (const el of document.querySelectorAll(CONTROL)) {
-      if (!el.checkVisibility() || el.matches(":disabled, .skip, .open, input, .split a, small a, p a")) continue;
+      if (!el.checkVisibility() || el.matches(":disabled, .skip, .open, input, .field a, small a, p a")) continue;
       el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
       const { x, y, width, height } = el.getBoundingClientRect(),
         wide = width >= 24 ? 0 : 11,

@@ -84,7 +84,7 @@ const steps = [
   i { position: absolute; inset-block-end: 0; inset-inline: 4px; block-size: var(--v); background: var(--market) }
   .none { block-size: 7px; background: none; border: 1.5px dashed var(--mut); border-block-end: 0 }
   .before { inset-block-end: calc(var(--v) - 1px); inset-inline: 2px; block-size: 2px; background: var(--last) }
-  a:hover i:not(.before, .none) { background: color-mix(in oklab, var(--market), #fff 35%) }
+  a:hover i:not(.before, .none) { background: color-mix(in oklab, var(--market), var(--fg) 35%) }
   [aria-current] i:not(.before, .none) { background: var(--fg) }
   [aria-current] .none { border-color: var(--fg) }
   li small { position: absolute; inset-block-end: 0; inset-inline-start: 4px; font-size: 11px; line-height: 12px; white-space: nowrap }

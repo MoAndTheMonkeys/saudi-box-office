@@ -20,7 +20,7 @@ const switches = [
 const terms = [["same-week", say("Same week of run", "الأسبوع نفسه من العرض")], ["first-full-week", say("First full week", "أول أسبوع كامل")], ["hold", say("Hold", "الصمود")], ["plus", say("+ (at least)", "+ (على الأقل)")]];
 const steps = [["-1", say("Earlier week", "أسبوع سابق"), "M9 2 4 7l5 5"], ["1", say("Later week", "أسبوع لاحق"), "m5 2 5 5-5 5"]];
 ---
-<Base lang={lang} path="compare/" active="compare" title={say("Compare films", "قارن الأفلام")}
+<Base lang={lang} path="compare/" active="films" title={say("Compare films", "قارن الأفلام")}
   description={say(`Set any of ${every} side by side at the same week of their runs at the Saudi box office: revenue, tickets, hold and share, week by week.`,
     `ضع أي فيلم من ${every} جنبًا إلى جنب في الأسبوع نفسه من عرضه في شباك التذاكر السعودي: الإيراد والتذاكر والصمود والحصة، أسبوعًا بأسبوع.`)}>
   <div class="compare" id="compare" data-src="/data/bench.json">

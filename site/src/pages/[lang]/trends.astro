@@ -102,7 +102,7 @@ const monthName = (key: string) => `${month(+key.slice(5), lang, true)} ${key.sl
         ))}
         <li class="axis" aria-hidden="true"><span></span><ol>{now.months.map((key) => <li><small>{lang === "ar" ? +key.slice(5) : month(+key.slice(5), lang)[0]}</small></li>)}</ol></li>
       </ul>
-      <p class="note">{t(lang, `Columns: each month's share, on a scale of 0 to 100%; the highest month carries its figure. Country: the flag the report prints beside the film.`, `الأعمدة: حصة كل شهر على مقياس من 0 إلى 100%، والرقم على أعلى شهر. الدولة: العلم المطبوع في التقرير بجانب الفيلم.`)}</p>
+      <p class="note">{t(lang, `Columns: each month's share, on a scale of 0 to 100%; the highest month carries its figure. Country: the flag the report prints beside the film.`, `الأعمدة: حصة كل شهر على مقياس من 0 إلى ${pct(100, lang)}، والرقم على أعلى شهر. الدولة: العلم المطبوع في التقرير بجانب الفيلم.`)}</p>
     </section>
   </div>
 
@@ -133,7 +133,7 @@ const monthName = (key: string) => `${month(+key.slice(5), lang, true)} ${key.sl
   .line { position: absolute; inset-inline: 0; inset-block-start: calc((1 - var(--y)) * var(--h)); border-block-start: 1px solid var(--line); line-height: 1.3 }
   .lands > li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px; align-items: end; padding-block: 4px; border-block-start: 1px solid var(--line) }
   .land { font-size: 14px }
-  .land b { display: block; font-size: 22px; line-height: 1.15; color: var(--c) }
+  .land b { display: block; font-size: 22px; line-height: 1.15; color: color-mix(in oklab, var(--c), var(--fg) 30%) }
   .land small { display: block }
   .lands > li:nth-last-child(-n + 3) .land b { color: var(--fg) }
   .lands ol { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px }

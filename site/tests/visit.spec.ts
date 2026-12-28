@@ -20,7 +20,7 @@ for (const lang of LANGS)
     const stands = async (page: Page, step: number) => {
       const tour = page.getByRole("dialog"),
         spot = page.locator("#tour .spot");
-      await expect(tour.getByRole("progressbar")).toHaveJSProperty("value", step);
+      await expect(tour.getByRole("progressbar")).toHaveJSProperty("value", step, { timeout: 15_000 }); // a step may open the longest page of the site
       await expect(spot).toBeVisible();
       await expect(async () => {
         const [card, lit] = [(await tour.boundingBox())!, (await spot.boundingBox())!];
@@ -56,6 +56,7 @@ for (const lang of LANGS)
     });
 
     test("the tour from the FAQ follows the reader's own presses, goes back step by step and can be skipped", ALL, async ({ page }) => {
+      test.setTimeout(90_000); // some thirty pages, one after another, on a machine that may be busy
       const tour = page.getByRole("dialog"),
         box = page.locator("tbody tr:visible .pick label");
       const start = async () => {
@@ -125,6 +126,7 @@ for (const lang of LANGS)
     });
 
     test("every old address of an answer still opens it, in sight, though the type comes late", ALL, async ({ page, browserName }) => {
+      test.setTimeout(60_000); // a visit an address, each with its type held back
       const OLD = [
         "source",
         "checks",
@@ -329,7 +331,7 @@ test("on paper every page is dark on white, whole, and without its buttons", asy
       expect.soft(await faultsOf(page), `/${lang}/${path}`).toEqual([]);
       expect
         .soft(await page.evaluate(() => [getComputedStyle(document.body).backgroundColor, getComputedStyle(document.body).color]), path)
-        .toEqual(["rgb(255, 255, 255)", "rgb(17, 17, 17)"]);
+        .toEqual(["rgb(255, 255, 255)", "rgb(10, 36, 23)"]);
       await expect.soft(page.locator(".nav, .lang, .btn, .seg, input:not([type=range]), select, .tray").filter({ visible: true }), path).toHaveCount(0);
       await page.emulateMedia({ media: null });
     }

@@ -1,7 +1,7 @@
 // What the pages select from the reports: the market's weeks, and one week's place among them.
 import { COUNTRY_COLOR } from "./colors";
-import { byEnd, film, filmTitle, neighbour, reports, runOf, type Entry, type Report, type RunRow } from "./data";
-import { addDays, fig, share, sum, t, type Lang } from "./fmt";
+import { byEnd, neighbour, reports, runOf, type Entry, type Report, type RunRow } from "./data";
+import { addDays, fig, share, sum } from "./fmt";
 
 export type YearLine = { year: string; weeks: { end: string; report: Report | null }[] };
 /** The newest `n` years side by side, newest first: every week of the year of `end`, and the week each earlier year has in
@@ -82,13 +82,4 @@ export function runSeries(rows: RunRow[], by: "week_revenue" | "week_tickets" = 
   const found = new Map(rows.map((r) => [r.end, r.entry[by].value])), out: (number | null)[] = [];
   for (let end = rows[0].end; end <= upTo; end = addDays(end, 7)) out.push(found.get(end) ?? null);
   return out;
-}
-
-/** The week's market revenue cut into its films, for a Split: the top 10 in rank order, then every other film together. */
-export function filmParts(r: Report, lang: Lang) {
-  const market = fig(r.revenue), ten = sum(r.entries.map((e) => fig(e.week_revenue)));
-  return [
-    ...r.entries.map((e) => ({ short: "", name: filmTitle(film(e.film_id), lang), figure: fig(e.week_revenue), fill: e.country.value === "SA" ? COUNTRY_COLOR.SA : undefined })),
-    { short: "", name: t(lang, "Other films", "أفلام أخرى"), figure: { value: market.value - ten.value, precision: market.precision + ten.precision }, quiet: true },
-  ];
 }

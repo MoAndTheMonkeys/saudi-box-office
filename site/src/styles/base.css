@@ -2,13 +2,39 @@
 @layer base {
   :root {
     --sans: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
-    --bg: #0a0f15; --lift: #17212c; --line: #1f2b37;
-    --fg: #eef2f6; --mut: #b8c6d6; --grey: #71859b;
-    --accent: #3bd288; --down: #ff6b6b; --market: #9c88e6; --last: #f0cb46; --earlier: #41cdee; --red: #ff5d5d; --other: #465668; --amber: #f2b84b;
     /* the three sizes of figure, then labels */
     --hero: clamp(44px, 28px + 4vw, 64px); --lead: 22px; --fig: 15px; --label: 13px; --tiny: 12px;
     --gutter: 16px; --wide: 1200px;
+  }
+  /* ---- three colourways of one green, which the switch in the top bar turns (Base.astro). Each names the ground, the words,
+     the site's green with the market and its two earlier years, the warnings, four countries (a Saudi one is --accent) and
+     the four films beside the main one in Compare. tests/compare.test.ts holds their contrast and that they stay apart
+     without red-green sight. */
+  :root {
     color-scheme: dark;
+    --bg: #06120c; --lift: #0f2219; --line: #1d3a2b;
+    --fg: #eff7f2; --mut: #b3cabd; --grey: #6d8f7d; --other: #3d5a4b;
+    --accent: #3bd288; --on: #04140c; --market: #27a567; --last: #f0cb46; --earlier: #5cc4f5;
+    --down: #ff7b74; --red: #ff6a62; --amber: #f5b14a;
+    --us: #3f97f2; --eg: #ee7230; --in: #e06ab9; --jp: #e6cc2b;
+    --c1: #1ee2aa; --c2: #f3c629; --c3: #5aa9ff; --c4: #e76cb6;
+  }
+  :root[data-theme=medium] {
+    --bg: #0e3b29; --lift: #174b36; --line: #2c6a4f;
+    --fg: #f4fbf7; --mut: #c9e0d4; --grey: #8db8a3; --other: #5b8a74;
+    --accent: #6df0ae; --on: #06281a; --market: #31c07c; --last: #ffdb5d; --earlier: #8fd8ff;
+    --down: #ffaaa3; --red: #ff8f87; --amber: #ffc066;
+    --us: #7fbdff; --eg: #ff9a5e; --in: #f893c4; --jp: #f5d25e;
+    --c1: #63e7ae; --c2: #ffd837; --c3: #80bdff; --c4: #eb79a9;
+  }
+  :root[data-theme=bright] {
+    color-scheme: light;
+    --bg: #f7fcf9; --lift: #e4f2ea; --line: #c3dccf;
+    --fg: #0a2417; --mut: #3d5b4c; --grey: #64836f; --other: #93b0a1;
+    --accent: #087443; --on: #ffffff; --market: #18704c; --last: #b07c00; --earlier: #0b6fae;
+    --down: #bd2a22; --red: #cc2b22; --amber: #9a5b00;
+    --us: #1f6fd0; --eg: #bc7818; --in: #b2358a; --jp: #5e4501;
+    --c1: #0d6936; --c2: #b07c00; --c3: #1f6fd0; --c4: #b1348a;
   }
   @media (min-width: 640px) { :root { --gutter: 24px } }
   @media (max-width: 359px) { [dir=rtl] { --hero: 38px } } /* "102.4 مليون ريال" and its mark on the narrowest phone */
@@ -37,7 +63,9 @@
   button { padding: 0; border: 0; background: none; cursor: pointer }
   :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 4px }
   svg { direction: ltr; display: block }
-  ::selection { background: #2a4a6b }
+  ::selection { background: color-mix(in oklab, var(--accent), var(--bg) 60%) }
+  /* an English title in an Arabic line stays one block: it moves to the next line whole, and wraps in its own direction */
+  [dir=rtl] .whole:dir(ltr) { display: inline-block; max-inline-size: 100%; text-wrap: balance }
   [hidden] { display: none !important }
   .vh { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
   .note { color: var(--mut); font-size: var(--label) }
@@ -47,19 +75,28 @@
   /* ---- top bar and footer */
   .skip { position: absolute; inset-block-start: -99px }
   .skip:focus { inset-block-start: 8px; z-index: 2; padding: 8px 12px; background: var(--fg); color: var(--bg) }
-  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 28px; border-block-end: 1px solid var(--line) }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 10px; border-block-end: 1px solid var(--line) }
   .brand { display: flex; align-items: center; gap: 10px; color: var(--mut); block-size: 44px }
   .brand .logo { block-size: 20px; color: var(--fg) }
   .nav { order: 1; flex: 1 0 100%; display: flex; justify-content: space-between; gap: 12px; overflow-x: auto; scrollbar-width: none }
   .nav a { padding-block: 5px 8px; border-block-end: 2px solid transparent; color: var(--mut); font-size: 14px; white-space: nowrap }
   .nav a:hover { color: var(--fg) }
-  .nav a[aria-current] { color: var(--fg); font-weight: 600; border-color: var(--fg) }
+  .nav a[aria-current] { color: var(--fg); font-weight: 600; border-color: var(--accent) }
   .nav a:focus-visible { outline-offset: -2px }
+  .themes { display: flex; margin-inline-start: auto }
+  .themes label { position: relative; display: grid; place-items: center; inline-size: 28px; block-size: 32px; cursor: pointer }
+  .themes input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer }
+  .themes i { inline-size: 16px; block-size: 16px; border: 1.5px solid var(--grey); border-radius: 50%; background: var(--swatch) }
+  .themes :checked + i { outline: 2px solid var(--accent); outline-offset: 2px }
+  .themes :focus-visible + i { outline: 2px solid var(--fg); outline-offset: 4px }
+  @media (scripting: none) { .themes { display: none } }
+  @media (max-width: 359px) { .brand span { display: none } }
   .lang { padding-block: 8px; color: var(--mut); font-size: 14px }
   .lang:hover { color: var(--fg) }
   footer { padding-block: 16px 28px; border-block-start: 1px solid var(--line); color: var(--mut); font-size: var(--label) }
   @media (max-width: 639px) { .nav a[href$="/faq/"] { display: none } } /* the footer holds it */
   @media (min-width: 640px) {
+    .topbar { column-gap: 28px }
     .brand { block-size: 52px }
     .nav { order: 0; flex: 1 1 0; justify-content: flex-start; gap: clamp(14px, 2vw, 24px) }
     .nav a { padding-block: 15px 14px }
@@ -83,7 +120,7 @@
   .why {
     position-area: block-start; position-try-fallbacks: flip-block; inset: auto; margin: 7px;
     inline-size: max-content; max-inline-size: min(280px, 100vw - 24px); padding: 9px 12px;
-    background: var(--lift); color: var(--fg); border: 1px solid #354556; border-radius: 8px;
+    background: var(--lift); color: var(--fg); border: 1px solid var(--grey); border-radius: 8px;
     font: 400 var(--label)/1.45 var(--sans); text-align: start; white-space: normal;
   }
   .why > * { display: block }
@@ -138,7 +175,8 @@
   .seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer }
   .seg :has(:checked) { background: var(--lift); color: var(--fg); font-weight: 600 }
   .seg :has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 1px }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 600; text-decoration: none }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--on); font-size: 14px; font-weight: 600; text-decoration: none }
+  .btn:hover { background: color-mix(in oklab, var(--accent), var(--fg) 18%) }
 
   /* ---- charts (lib/charts.ts): a shape takes --c, which the class of its series sets */
   .chart { inline-size: 100%; block-size: auto; overflow: visible }
@@ -150,6 +188,7 @@
   .gap { stroke-dasharray: 2 5 }
   :is(.chart, .spark) :is(circle, rect) { fill: var(--c) }
   .now { --c: var(--market) }
+  .quiet { --c: var(--mut) }
   .earlier { --c: var(--earlier) }
   .last { --c: var(--last) }
   .sa { --c: var(--accent) }
@@ -157,9 +196,17 @@
   @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important } }
 
   @media print {
-    :root { --bg: #fff; --fg: #111; --mut: #555; --line: #c9d1d9; --lift: #eef1f4; --accent: #147a47; --down: #b3261e; --market: #6a45c9; --last: #8a6d00; --earlier: #0b7690; color-scheme: light }
+    :root:root {
+      color-scheme: light;
+      --bg: #ffffff; --lift: #e4f2ea; --line: #c3dccf;
+      --fg: #0a2417; --mut: #3d5b4c; --grey: #64836f; --other: #93b0a1;
+      --accent: #087443; --on: #ffffff; --market: #18704c; --last: #b07c00; --earlier: #0b6fae;
+      --down: #bd2a22; --red: #cc2b22; --amber: #9a5b00;
+      --us: #1f6fd0; --eg: #bc7818; --in: #b2358a; --jp: #5e4501;
+      --c1: #0d6936; --c2: #b07c00; --c3: #1f6fd0; --c4: #b1348a;
+    }
     * { print-color-adjust: exact }
-    .skip, .nav, .lang, .seg, .btn, .why { display: none !important }
+    .skip, .nav, .lang, .themes, .seg, .btn, .why { display: none !important }
     tr, .chart { break-inside: avoid }
     h2 { break-after: avoid }
   }

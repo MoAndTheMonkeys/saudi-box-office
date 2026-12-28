@@ -44,6 +44,8 @@ const dots = films.map((f) => {
   const key = opened(addDays(first.end, -7 * ((first.entry.weeks_in_release.value ?? 1) - 1)));
   return { id: f.id, name: filmTitle(f, lang), year: key.slice(0, 4), month: +key.slice(5), total: total.value, text: num(total.value, lang, total.precision) + (total.floor ? "+" : "") };
 }).sort((a, b) => b.total - a.total);
+/** How many higher films of the same month a dot would lie on: it stands that many steps aside. */
+const aside = (i: number) => dots.slice(0, i).filter((d) => d.month === dots[i].month && d.total - dots[i].total < top * 0.05).length;
 const LINES: Record<string, string> = Object.fromEntries([...new Set(dots.map((d) => d.year))].sort().reverse().map((y, i) => [y, `var(--${["market", "last", "earlier"][i] ?? "grey"})`]));
 const top = 2e7 * Math.ceil(dots[0].total / 2e7), GOOD = 1e7, good = dots.filter((d) => d.total >= GOOD), spread = new Set(good.map((d) => d.month)).size;
 const perMonth = Array.from({ length: 12 }, (_, i) => dots.filter((d) => d.month === i + 1).length);
@@ -60,7 +62,7 @@ const facts = [
 ---
 <section class="saudi" aria-labelledby="share">
   <h2 id="share" class="lead">{headline}</h2>
-  {lead && <p class="note">{t(lang, `One film, ${lead.name}, earned ${whole(lead.part)} of the Saudi revenue of ${year.year}.`, `فيلم واحد، ${lead.name}، حقق ${whole(lead.part)} من إيرادات الأفلام السعودية في ${year.year}.`)}</p>}
+  {lead && <p class="note">{t(lang, `One film, `, `فيلم واحد، `)}<bdi class="whole">{lead.name}</bdi>{t(lang, `, earned ${whole(lead.part)} of the Saudi revenue of ${year.year}.`, `، حقق ${whole(lead.part)} من إيرادات الأفلام السعودية في ${year.year}.`)}</p>}
   <Facts items={facts} />
   <div class="two">
     <div>
@@ -78,7 +80,7 @@ const facts = [
       <Key items={[...Object.keys(LINES)].reverse().map((y): { shape: "bar"; color: string; text: string } => ({ shape: "bar", color: LINES[y], text: t(lang, `Opened in ${y}`, `افتُتح في ${y}`) }))} />
       <div class="plot dots">
         {[top, top / 2, 0].map((line) => <small class="line" style={`--y:${line / top}`}>{line / 1e6}</small>)}
-        <div class="field">{dots.map((d, i) => { const x = (d.month - 0.5) / 12; return <><a href={href(lang, `film/${d.id}/`)} style={`--x:${x.toFixed(4)};--y:${(d.total / top).toFixed(4)};--c:${LINES[d.year]}`} title={`${d.name}: ${d.text}`} aria-label={`${d.name}, ${month(d.month, lang)} ${d.year}: ${d.text}`}></a>{i < 4 && <span class:list={["tag", { spare: i > 1 }]} aria-hidden="true" style={`--x:${x.toFixed(4)};--y:${(d.total / top).toFixed(4)}`}><b>{d.text}</b> <bdi>{d.name}</bdi></span>}</>; })}</div>
+        <div class="field">{dots.map((d, i) => { const x = (d.month - 0.5) / 12; return <><a href={href(lang, `film/${d.id}/`)} style={`--x:${x.toFixed(4)};--y:${(d.total / top).toFixed(4)};--c:${LINES[d.year]};--n:${aside(i)}`} title={`${d.name}: ${d.text}`} aria-label={`${d.name}, ${month(d.month, lang)} ${d.year}: ${d.text}`}></a>{i < 4 && <span class:list={["tag", { spare: i > 1 }]} aria-hidden="true" style={`--x:${x.toFixed(4)};--y:${(d.total / top).toFixed(4)}`}><b>{d.text}</b> <bdi>{d.name}</bdi></span>}</>; })}</div>
         <ul>{perMonth.map((n, i) => <li><small>{lang === "ar" ? i + 1 : month(i + 1, lang, true)}</small><b>{n}</b></li>)}</ul>
       </div>
       <p class="note">{t(lang, `A dot is a film: its total so far in SAR millions, over the month it opened. The number under a month is how many films opened in it. With ${range[0]} to ${range[1]} a month, no month can be called the best yet.`, `كل نقطة فيلم: إجماليه حتى الآن بملايين الريالات فوق شهر افتتاحه. والرقم تحت الشهر هو عدد الأفلام التي افتُتحت فيه. وبين ${range[0]} و${range[1]} أفلام في الشهر، لا يمكن بعد تسمية أفضل شهر.`)}</p>
@@ -106,7 +108,7 @@ const facts = [
   .plot ul li { padding-block-start: 3px; border-block-start: 2px solid var(--grey); text-align: center; font-size: 14px }
   .field { position: relative; block-size: var(--h) }
   .field .tag { inset-inline-start: calc(var(--x) * 100%); inset-block-start: calc((1 - var(--y)) * var(--h) - 25px) }
-  .field a { position: absolute; z-index: 1; inset-inline-start: calc(var(--x) * 100% - 12px); inset-block-start: calc((1 - var(--y)) * 100% - 12px); inline-size: 24px; block-size: 24px; border-radius: 50%; background: radial-gradient(var(--c) 5.5px, transparent 6.5px) }
+  .field a { position: absolute; z-index: 1; inset-inline-start: calc(var(--x) * 100% - 12px + var(--n) * 9px); inset-block-start: calc((1 - var(--y)) * 100% - 12px); inline-size: 24px; block-size: 24px; border-radius: 50%; background: radial-gradient(var(--c) 5.5px, transparent 6.5px) }
   .field a:hover { background: radial-gradient(var(--fg) 6.5px, transparent 7.5px) }
   .dots ul { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 }
   .dots ul li { border: 0 }

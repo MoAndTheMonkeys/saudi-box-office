@@ -24,7 +24,7 @@ const RUN = [38, 100, 65, 44, 30]; // a sample run, week by week
     <div><h2>{say("Learn it by doing it", "تعلّم بالتجربة")}</h2>
       <p>{say("A one-minute tour on the real pages. It shows each click, and you can go back or skip at any time.", "جولة في دقيقة على الصفحات نفسها، تريك كل ضغطة، ويمكنك الرجوع أو التخطي متى شئت.")}</p>
       <ol>{path.map((word, i) => <li><b>{i + 1}</b>{word}</li>)}</ol></div>
-    <button type="button" class="btn" hidden data-replay>{say("Take the tour", "ابدأ الجولة")}</button>
+    <button type="button" class="btn" data-replay>{say("Take the tour", "ابدأ الجولة")}</button>
   </div>
   <nav class="jump" aria-label={say("On this page", "في هذه الصفحة")}>{parts.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}</nav>
 
@@ -107,7 +107,7 @@ const RUN = [38, 100, 65, 44, 30]; // a sample run, week by week
       </Term>
       <Term id="hold" term={say("Hold", "الصمود")}>
         <Fragment slot="picture" set:html={bars(lang, RUN, { lit: 2, numbered: true, figure: pct(RUN[2], lang) })} />
-        {say("How much a film kept: week 3's revenue as a share of week 2's.", "إيراد الأسبوع الثالث نسبةً إلى الثاني: كم احتفظ الفيلم بجمهوره.")}
+        {say("Week 3's revenue as a share of week 2's. 65% means SAR 65 in week 3 for every SAR 100 in week 2. It measures money, not audience.", `إيراد الأسبوع الثالث نسبةً إلى الثاني. ${pct(65, lang)} تعني 65 ريالًا في الأسبوع الثالث مقابل كل 100 ريال في الثاني. وهو مقياس للإيراد لا للجمهور.`)}
       </Term>
       <Term id="top-pct" term={say(`Top ${pct("N", lang)}`, `أعلى ${pct("N", lang)}`)}>
         <Fragment slot="picture" set:html={bars(lang, [100, 72, 58, 48, 40, 34, 29, 25, 21, 18, 15, 13], { lit: 0 })} />
@@ -155,19 +155,20 @@ const RUN = [38, 100, 65, 44, 30]; // a sample run, week by week
   </section>
 </Base>
 <style>
-  .tour { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-block: 12px 14px; padding: 18px 20px; border: 1px solid var(--market); border-radius: 14px; background: color-mix(in oklab, var(--market), var(--bg) 82%) }
+  .tour { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-block: 12px 14px; padding: 18px 20px; border: 1px solid var(--accent); border-radius: 14px; background: color-mix(in oklab, var(--accent), var(--bg) 82%) }
   .tour h2 { font-size: var(--lead); margin-block-end: 4px }
   .tour ol { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-block-start: 10px; font-weight: 600 }
   .tour li { display: flex; align-items: center; gap: 7px }
-  .tour li b { display: grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--market); color: var(--bg); font-size: 13px }
+  .tour li b { display: grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--accent); color: var(--on); font-size: 13px }
   .tour .btn { min-block-size: 46px; padding-inline: 24px; font-size: 16px }
+  @media (scripting: none) { .tour .btn { display: none } }
   .jump { display: flex; flex-wrap: wrap; gap: 8px }
   .jump a { padding: 5px 12px; border: 1px solid var(--grey); border-radius: 99px; font-size: 14px }
   .jump a:hover { border-color: var(--fg); background: var(--lift) }
   section { margin-block-start: 26px; scroll-margin-block-start: 12px }
   h2 { margin-block-end: 10px; font-size: 19px }
   dl { display: grid; gap: 10px }
-  @media (min-width: 640px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px } }
+  @media (min-width: 640px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px } .two dl { grid-template-columns: minmax(0, 1fr) } }
   @media (min-width: 1000px) {
     dl { grid-template-columns: repeat(4, minmax(0, 1fr)) }
     .five dl { grid-template-columns: repeat(5, minmax(0, 1fr)) }

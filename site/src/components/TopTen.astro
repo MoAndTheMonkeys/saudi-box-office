@@ -29,7 +29,7 @@ const tables = [
 /** The run so far. A first week has no shape to show. */
 const line = (e: Entry, by: "week_revenue" | "week_tickets") => {
   const weeks = runSeries(runOf(e.run_id), by, end);
-  return weeks.length > 1 ? spark(weeks, lang, 150, 28, e.country.value === "SA" ? "sa" : "") : "";
+  return weeks.length > 1 ? spark(weeks, lang, 150, 28, e.country.value === "SA" ? "sa" : "quiet") : "";
 };
 const MOVED = { new: t(lang, "New", "جديد"), back: t(lang, "Back", "عاد"), up: t(lang, "up", "صعد"), down: t(lang, "down", "هبط") };
 ---
@@ -38,6 +38,7 @@ const MOVED = { new: t(lang, "New", "جديد"), back: t(lang, "Back", "عاد")
   <div class="seg" role="radiogroup" aria-label={t(lang, "Measure", "المقياس")}>
     {tables.map(({ by, name }, i) => <label><input type="radio" name="by" value={by} checked={i === 0} />{name}</label>)}
   </div>
+  <a class="link compare-link" href={href(lang, "compare/")}>{t(lang, "Compare films", "قارن الأفلام")}</a>
   {tables.map(({ by, other, total, name, heads }) => (
     <table data-by={by} aria-label={`${t(lang, "Top 10", "أعلى 10")}: ${name}`}>
       <thead><tr>
@@ -78,13 +79,14 @@ const MOVED = { new: t(lang, "New", "جديد"), back: t(lang, "Back", "عاد")
   ))}
   <div class="lines"><Key items={[
     { shape: "line", color: "var(--accent)", text: t(lang, "Saudi film", "فيلم سعودي") },
-    { shape: "line", color: "var(--market)", text: t(lang, "Other film", "فيلم آخر") },
+    { shape: "line", color: "var(--mut)", text: t(lang, "Other film", "فيلم آخر") },
     { shape: "dash", color: "var(--mut)", text: t(lang, "Week outside the top 10, or with no report", "أسبوع خارج أعلى 10 أو بلا تقرير") },
   ]} /><p class="note">{t(lang, "Each line runs from the film's first week to this one, on a scale of its own.", "يمتد كل خط من أسبوع الفيلم الأول إلى هذا الأسبوع، بمقياس خاص به.")}</p></div>
 </section>
 <style>
-  .top { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 16px; margin-block-start: 14px }
+  .top { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 0 16px; margin-block-start: 14px }
   .seg { justify-self: start }
+  .compare-link { justify-self: end; font-size: 14px }
   table { grid-column: 1/-1; min-inline-size: 0 }
   .top:has([value=week_tickets]:checked) [data-by=week_revenue], .top:has([value=week_revenue]:checked) [data-by=week_tickets] { display: none }
   .lines { grid-column: 1/-1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding-block-start: 10px; border-block-start: 1px solid var(--line) }
@@ -128,6 +130,7 @@ const MOVED = { new: t(lang, "New", "جديد"), back: t(lang, "Back", "عاد")
     /* the title and the switch stand in the empty corner of the table's own heading */
     h2 { grid-area: 1/1; z-index: 1 }
     .seg { grid-area: 1/2; z-index: 1 }
+    .compare-link { grid-area: 1/3; z-index: 1; justify-self: start }
     table { grid-row: 1/3; margin-block-start: 8px }
     tbody :is(th, td) { padding-block: 2px }
     tr { block-size: 50px }
@@ -142,5 +145,7 @@ const MOVED = { new: t(lang, "New", "جديد"), back: t(lang, "Back", "عاد")
   @media (min-width: 768px) and (max-width: 999px) {
     .run, .lines { display: none }
     .n { inline-size: 92px }
+    .compare-link { justify-self: end }
+    table { margin-block-start: 40px }
   }
 </style>

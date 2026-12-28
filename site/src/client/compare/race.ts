@@ -13,12 +13,13 @@ export function gapText({ value, precision }: Gap, of: Figure): string {
 }
 
 export function sentence(runs: Run[], week: number, of: Figure): string {
-  const v = verdict(runs, week, of), a = `<b>${name(runs[0])}</b>`;
+  const whole = (run: Run) => `<b><bdi class="whole">${esc(title(run))}</bdi></b>`;
+  const v = verdict(runs, week, of), a = whole(runs[0]);
   if (v.is === "absent") return say(`${a} has no figure in week ${week}.`, `لا رقم لـ${a} في الأسبوع ${week}.`);
   const when = of.startsWith("cum") ? say(`through week ${week}`, `حتى الأسبوع ${week}`) : say(`in week ${week}`, `في الأسبوع ${week}`);
   const unit = (figure: string) => `<b class="sum">${figure}${of.endsWith("tickets") ? say(" tickets", " تذكرة") : ""}</b>`;
   if (v.is === "alone") return `${a}: ${unit(amount(v.row[of], of))} ${when}`;
-  const b = `<b>${name(v.rival.run)}</b>`, why = marks([v.row, v.rival.row].map((row) => [row, [of, "weeks_in_release"]]));
+  const b = whole(v.rival.run), why = marks([v.row, v.rival.row].map((row) => [row, [of, "weeks_in_release"]]));
   if (!("gap" in v)) {
     const even = v.is === "level" ? say(`${a} and ${b} are level`, `${a} و${b} متعادلان`) : say(`${a} and ${b} are too close to call`, `${a} و${b} متقاربان، والتقريب لا يحسم أيّهما أعلى`);
     return `${even} ${when}${why}`;

@@ -18,13 +18,13 @@ const SOURCE_CODE = "https://github.com/MoAndTheMonkeys/saudi-box-office";
 const name = t(lang, "SBO Saudi Box Office", "SBO شباك التذاكر السعودي");
 const nav = [
   ["", "home", t(lang, "This week", "هذا الأسبوع")],
-  ["compare/", "compare", t(lang, "Compare", "قارن")],
   ["films/", "films", t(lang, "Films", "الأفلام")],
   ["saudi-films/", "saudi", t(lang, "Saudi films", "الأفلام السعودية")],
   ["coming/", "coming", t(lang, "Calendar", "المواعيد")],
   ["trends/", "trends", t(lang, "Trends", "الاتجاهات")],
   ["faq/", "faq", t(lang, "FAQ", "الأسئلة الشائعة")],
 ];
+const themes = [["dark", t(lang, "Dark", "داكن"), "#06120c"], ["medium", t(lang, "Medium", "متوسط"), "#1c6b4b"], ["bright", t(lang, "Bright", "فاتح"), "#f7fcf9"]];
 // the next report is awaited once the last week shown is ten days old
 const awaited = new Date(Date.parse(`${latest.end_date}T23:59:59+03:00`) + 10 * 864e5);
 ---
@@ -50,12 +50,16 @@ const awaited = new Date(Date.parse(`${latest.end_date}T23:59:59+03:00`) + 10 * 
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={lang === "ar" ? "ar_SA" : "en_GB"} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0a0f15" />
+    <meta name="theme-color" content="#06120c" />
     {(includesDrafts || noindex) && <meta name="robots" content={includesDrafts ? "noindex,nofollow" : "noindex"} />}
     <Icons />
     <script is:inline>
       // An image can fail before the page's own script runs. Without it the title card underneath shows.
       document.addEventListener("error", ({ target }) => { if (target instanceof HTMLImageElement && target.closest(".pbox")) target.remove(); }, true);
+    </script>
+    <script is:inline>
+      // The colourway a reader picked, before anything is painted.
+      try { const theme = localStorage.getItem("sbo-theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { /* storage is off: dark */ }
     </script>
     <script>import "../client/site";</script>
   </head>
@@ -66,6 +70,9 @@ const awaited = new Date(Date.parse(`${latest.end_date}T23:59:59+03:00`) + 10 * 
       <nav class="nav" aria-label={t(lang, "Sections", "الأقسام")}>
         {nav.map(([p, key, label]) => <a href={href(lang, p)} aria-current={key === active ? "page" : undefined}>{label}</a>)}
       </nav>
+      <div class="themes" role="radiogroup" aria-label={t(lang, "Colours", "الألوان")}>
+        {themes.map(([value, name, swatch]) => <label title={name}><input type="radio" name="theme" value={value} aria-label={name} checked={value === "dark"} /><i style={`--swatch:${swatch}`}></i></label>)}
+      </div>
       <a class="lang" href={href(other, path)} lang={other} hreflang={other} data-lang={other}>{other === "ar" ? "العربية" : "English"}</a>
     </header>
     <main id="main" tabindex="-1">

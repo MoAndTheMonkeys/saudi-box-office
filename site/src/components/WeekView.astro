@@ -6,7 +6,7 @@ import Marks from "./Marks.astro";
 import Ring from "./Ring.astro";
 import Skyline from "./Skyline.astro";
 import TopTen from "./TopTen.astro";
-import { countryColor, OTHER_COLOR } from "../lib/colors";
+import { countryColor } from "../lib/colors";
 import { at, headPaths, neighbour, weekStatus, type Report } from "../lib/data";
 import { countryName, fig, noReport, pct, t, weekLabel, weekRange, type Lang } from "../lib/fmt";
 import { arrow } from "../lib/markup";
@@ -22,7 +22,7 @@ const moved = before && whole(now) !== whole(before) && (now.lo > before.hi ? "u
 const market = fig(r.revenue);
 const year = shareData(end);
 const countries = year.keys.map((code) => ({
-  code, name: code === "XX" ? t(lang, "Other", "دول أخرى") : code === "NA" ? t(lang, "Outside top 10", "خارج أعلى 10") : countryName(code, lang), fill: code === "NA" ? "var(--other)" : countryColor(code),
+  code, name: code === "XX" ? t(lang, "Other", "دول أخرى") : code === "NA" ? t(lang, "Outside top 10", "خارج أعلى 10") : countryName(code, lang), fill: code === "NA" ? "var(--grey)" : countryColor(code),
   figure: { value: year.rows.reduce((a, row) => a + row[code], 0), precision: 0 },
 }));
 ---

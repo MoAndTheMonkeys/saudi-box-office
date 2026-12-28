@@ -1,6 +1,5 @@
 // The one picker: a search that finds a film in either script and, before a word is typed, the films worth offering.
-// It stands in the page while no film is chosen, with
-// films of every year as cards, and in a dialog to add one.
+// It stands in the page while no film is chosen, with films of every year as cards, and in a dialog to add one.
 import { count } from "../../lib/fmt.ts";
 import { esc } from "../../lib/markup.ts";
 import { fold } from "../../lib/search.ts";

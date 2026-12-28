@@ -29,6 +29,10 @@ export const reportOf = new Map(reports.map((r) => [r.end_date, r]));
 type Week = { end_date: string; month: string; ordinal: number; report: boolean; pending?: boolean };
 /** Every report week from the first report to the newest, and those of them with no report on the Commission's pages. */
 export const weeks = file<Week[]>("weeks.json").filter((w) => w.end_date <= latest.end_date);
+/** How many report weeks a month has: those listed under it and, in the newest month, one for each Wednesday to come. */
+export const slots = (key: string) =>
+  weeks.filter((w) => w.month === key).length +
+  (key === latest.month ? Array.from({ length: 5 }, (_, i) => addDays(latest.end_date, 4 + 7 * i)).filter((wednesday) => wednesday.startsWith(key)).length : 0);
 export const silent = weeks.filter((w) => !w.report && !w.pending).map((w) => w.end_date);
 const sources = file<Record<string, { urls: string[]; available: boolean | null; last_checked: string | null }>>("sources.json");
 export const lastChecked = Object.values(sources)
@@ -100,21 +104,23 @@ export function shape(run: Run) {
   };
 }
 
-/** The top 10's revenue by country over the 12 months that end with a week's month: Saudi films first, then each country
- *  with a colour of its own, then the rest ("XX"). */
-export function byCountry(end: string) {
-  const [year, last] = reportOf.get(end)!.month.split("-").map(Number);
+/** All cinema revenue by country over the 12 months that end with `month`: Saudi films first, then each country with a
+ *  colour of its own, then the rest of the top 10 ("XX") and the films outside it, whose country no report gives ("NA"). */
+export function byCountry(end: string, month = reportOf.get(end)!.month) {
+  const [year, last] = month.split("-").map(Number);
   const own = (code: string | null) => (code && code in COUNTRY_COLOR ? code : "XX");
   const months = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(year, last - 12 + i, 1)).toISOString().slice(0, 7)).map((key) => {
     const held = reports.filter((r) => r.month === key && r.end_date <= end),
-      entries = held.flatMap((r) => r.entries);
-    return { key, held, of: (code: string) => total(entries.filter((e) => own(e.country.value) === code).map((e) => e.week_revenue.value!)) };
+      entries = held.flatMap((r) => r.entries),
+      made = (some: Entry[]) => total(some.map((e) => e.week_revenue.value!)),
+      whole = total(held.map((r) => r.revenue.value!));
+    return { key, held, whole, of: (code: string) => (code === "NA" ? whole - made(entries) : made(entries.filter((e) => own(e.country.value) === code))) };
   });
   const all = (code: string) => total(months.map((m) => m.of(code)));
   const others = Object.keys(COUNTRY_COLOR)
     .filter((code) => code !== "SA" && all(code))
     .sort((a, b) => all(b) - all(a));
-  return { months, all, codes: ["SA", ...others, "XX"] };
+  return { months, all, codes: ["SA", ...others, "XX", "NA"], everything: total(months.map((m) => m.whole)) };
 }
 
 /** A run's weeks in the top 10 are a floor when a week it may have been there has no report. */
@@ -170,11 +176,18 @@ export const valuesMarked = (tone: "red" | "amber" | "grey") => {
   return all.filter((value) => marks([value], "en").some((mark) => mark.startsWith(tone))).sort(([a], [b]) => b.localeCompare(a));
 };
 
-/** A change as documents.ts reads it: its direction, what is seen of it and what a screen reader says of it. */
-export function moved(now: Fig | Bounds | Field<number>, before: Fig | Bounds | Field<number>, lang: Lang, label = "") {
+const WAY = {
+  time: { up: ["up", "ارتفاع"], down: ["down", "انخفاض"] },
+  films: { up: ["higher", "أعلى"], down: ["lower", "أقل"] },
+};
+/** A change as documents.ts reads it: its direction, what is seen of it and what a screen reader says of it. Between two
+ *  weeks a figure goes up or down; between two `films` it is higher or lower. */
+export function moved(now: Fig | Bounds | Field<number>, before: Fig | Bounds | Field<number>, lang: Lang, label = "", between: keyof typeof WAY = "time") {
   const plain = (f: Fig | Bounds | Field<number>) => ("chosen" in f ? fig(f) : f),
     c = change(plain(now), plain(before)),
-    why = changeWhy(c, lang);
-  const seen = why ? (c.kind === "up" || c.kind === "down" ? "" : "≈") : pct(c.pct!, lang);
-  return [c.kind, `${seen} ${label}`.trim(), why ? `${why.head} ${label}`.trim() : CHANGE_WORD[c.kind][lang === "ar" ? 1 : 0]].join(" | ");
+    why = changeWhy(c, lang),
+    side = lang === "ar" ? 1 : 0,
+    way = c.kind === "up" || c.kind === "down" ? WAY[between][c.kind][side] : "≈";
+  const head = between === "films" && way !== "≈" ? why?.head.replace(CHANGE_WORD[c.kind][side], way.replace(/^./, (a) => a.toUpperCase())) : why?.head;
+  return [c.kind, `${why ? way : pct(c.pct!, lang)} ${label}`.trim(), why ? `${head} ${label}`.trim() : CHANGE_WORD[c.kind][side]].join(" | ");
 }

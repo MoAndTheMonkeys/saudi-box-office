@@ -9,7 +9,7 @@ const none = "<td>–</td>";
 /** The report: a small bar chart for each number that tells the runs apart, its films in the order and colours of the race. */
 export function report(bench: Bench, runs: Run[]): string {
   return REPORT.map(({ key, unit, text }) => {
-    const cells = compare(key, runs, bench), top = Math.max(...cells.map((cell) => cell?.reading.value ?? 0)), leaders = runs.flatMap((run, i) => (cells[i]?.leads ? [i] : []));
+    const cells = compare(key, runs, bench), top = Math.max(...cells.map((cell) => cell?.reading.value ?? 0)), leaders = runs.flatMap((_, i) => (cells[i]?.leads ? [i] : []));
     const about = [key.of !== "share" && key.about && say(...key.about), say(...unit)].filter(Boolean).join(say(", ", "، "));
     const lead = runs.length < 2 ? "" : leaders.length > 1 ? say("Level at the top", "تعادل في الصدارة") : leaders.length ? `${say("Highest:", "الأعلى:")} <b class="c${leaders[0]}">${name(runs[leaders[0]])}</b>`
       : cells.filter(Boolean).length > 1 ? say("One is still showing", "أحدها ما زال يُعرض") : say("Nothing to compare", "لا رقم للمقارنة");
