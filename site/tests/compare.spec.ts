@@ -109,7 +109,7 @@ for (const lang of LANGS)
                   name: name(run),
                   to: `/${lang}/film/${run.film.id}/`,
                   value: field ? [amount(fig(field), of), ...marks(counted(row, of), lang)].join(" | ") : "–",
-                  change: i && row && mine ? moved(field!, mine.entry[of], lang) : null,
+                  change: i && row && mine ? moved(field!, mine.entry[of], lang, "", "films") : null,
                   note: note(run, week, of),
                   bar: field ? expect.closeTo(Math.max(1, (100 * field.value!) / top), 1) : null,
                 };
@@ -161,7 +161,7 @@ for (const lang of LANGS)
         scale / 10 ** (digits.split(".")[1]?.length ?? 0) >= gap.precision;
       return right ? says : text;
     }
-    /** What stands under a film: that week alone, and where its run went. */
+    /** What stands under a film: where its run went after that week. */
     function note(run: Run, week: number, of: Name) {
       const row = weekOfRun(run, week),
         { last } = run,
@@ -183,12 +183,7 @@ for (const lang of LANGS)
       }
       const doubts: string[] = [],
         parts: string[] = [],
-        alone = of === "cum_revenue" ? "week_revenue" : of === "cum_tickets" ? "week_tickets" : null,
         all = of.endsWith("revenue") ? "cum_revenue" : "cum_tickets";
-      if (alone) {
-        parts.push(`${amount(fig(row.entry[alone]), alone)} ${say("that week", "ذلك الأسبوع")}`);
-        doubts.push(...marks([at(row, alone)], lang));
-      }
       if (n(last) > week) {
         const figure = amount(fig(last.entry[all]), all) + (ended ? "+" : "");
         parts.push(say(`went on to ${figure} by week ${n(last)}`, `وصل إلى ${figure} حتى الأسبوع ${n(last)}`), on(last.end));
@@ -251,7 +246,7 @@ for (const lang of LANGS)
                   cell.text,
                   ...marks(cell.from, lang),
                   cell.text === best ? "◆" : "",
-                  i && cells[0] && !still ? moved(cell.size!, cells[0].size!, lang) : "",
+                  i && cells[0] && !still ? moved(cell.size!, cells[0].size!, lang, "", "films") : "",
                   // the reports it rests on, each a link
                   ...[...new Set(cell.reports ?? cell.from.map(([end]) => end))].sort().map((end) => `/${lang}/week/${end}/`),
                 ].join(" | ")
@@ -364,7 +359,7 @@ for (const lang of LANGS)
       const [a, b] = over_,
         search = page.locator("#picker input");
       await compare(page, lang, "");
-      await expect(page.locator("#picker li button")).toHaveCount(latest.entries.length); // before a word is typed, the latest top 10
+      await expect(page.locator("#picker li button")).toHaveCount(30); // before a word is typed: ten of the latest, ten of the biggest and ten Saudi films
       await search.fill(a.film.title_latin!.toUpperCase());
       await search.press("Enter");
       await expect(page).toHaveURL(`/${lang}/compare/${query([a])}&w=${n(a.last)}`);
@@ -406,7 +401,7 @@ for (const lang of LANGS)
 test("the judged film and the line-up change, and the keyboard is never lost", SAFARI, async ({ page }) => {
   const [a, b, c] = over_;
   await compare(page, "en", query([a, b, c]));
-  const judge = page.getByRole("button", { name: `Judge this film: ${title(c.film, "en")}`, exact: true });
+  const judge = page.getByRole("button", { name: `Make this the main film: ${title(c.film, "en")}`, exact: true });
   await judge.press("Enter");
   expect(await films(page)).toEqual([c.id, b.id, a.id]);
   await expect(page.locator("#films li").nth(2).locator("[data-judge]")).toBeFocused();
@@ -420,6 +415,14 @@ test("the judged film and the line-up change, and the keyboard is never lost", S
   await page.locator("[data-remove]").first().click();
   await expect(page.locator("#picker input")).toBeFocused();
   await expect(page).toHaveURL("/ar/compare/");
+});
+
+test("the picker marks a total in doubt", async ({ page }) => {
+  const run = runs.find((run) => marks([at(run.last, "cum_revenue")], "en").some((mark) => mark.startsWith("red")));
+  test.skip(!run, "no film's last total is in doubt");
+  await compare(page, "en", "");
+  await page.locator("#picker input").fill(title(run!.film, "en"));
+  await expect(page.locator(`#picker button[value="${run!.id}"]`).getByRole("img", { name: /add up|price|verified/ })).toBeVisible();
 });
 
 test("five films at most, and none twice", async ({ page }) => {

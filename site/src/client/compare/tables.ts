@@ -1,10 +1,22 @@
 // The figures under the race: the key numbers, and every week as the reports printed it.
-import { compare, rank, settled, SHAPE, SO_FAR } from "./keys.ts";
+import { compare, rank, REPORT, settled, SHAPE, SO_FAR } from "./keys.ts";
 import { rowAt, span, type Bench, type Figure, type Run } from "./run.ts";
 import { amount, dates, delta, lang, marks, name, placed, plus, say } from "./words.ts";
 
 const head = (runs: Run[]) => `<thead><tr><td></td>${runs.map((run, i) => `<th scope="col" class="c${i}">${name(run)}</th>`).join("")}</tr></thead>`;
 const none = "<td>–</td>";
+
+/** The report: a small bar chart for each number that tells the runs apart, its films in the order and colours of the race. */
+export function report(bench: Bench, runs: Run[]): string {
+  return REPORT.map(({ key, unit, text }) => {
+    const cells = compare(key, runs, bench), top = Math.max(...cells.map((cell) => cell?.reading.value ?? 0)), leaders = runs.flatMap((_, i) => (cells[i]?.leads ? [i] : []));
+    const about = [key.of !== "share" && key.about && say(...key.about), say(...unit)].filter(Boolean).join(say(", ", "، "));
+    const lead = runs.length < 2 ? "" : leaders.length > 1 ? say("Level at the top", "تعادل في الصدارة") : leaders.length ? `${say("Highest:", "الأعلى:")} <b class="c${leaders[0]}">${name(runs[leaders[0]])}</b>`
+      : cells.filter(Boolean).length > 1 ? say("Not all runs have ended", "لم ينتهِ عرض كل الأفلام") : say("Nothing to compare", "لا رقم للمقارنة");
+    return `<div class="kpi"><h2>${say(...key.name)}${about ? ` <small>${about}</small>` : ""}</h2>${lead && `<p>${lead}</p>`}<ul>${cells.map((cell, i) => `<li class="c${i}"><span class="vh">${name(runs[i])}: </span>${
+      cell ? `<i style="--v:${(cell.reading.value / top).toFixed(3)}"></i><b>${text(cell.reading, lang)}${cell.reading.floor ? plus : ""}</b>${marks(cell.reading.from)}` : "<b>–</b>"}</li>`).join("")}</ul></div>`;
+  }).join("");
+}
 
 export function keyNumbers(bench: Bench, runs: Run[]): string {
   const groups = [

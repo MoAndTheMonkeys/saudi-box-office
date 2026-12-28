@@ -28,15 +28,15 @@ export function marks(from: [Marked, string[]][]): string {
 }
 /** A film's figure at a week stands where the printed week counter puts it, so a doubt about the counter marks it too. */
 export const placed = (row: Row, of: Figure) => marks([[row, [of, "weeks_in_release", "row"]]]);
-export const delta = (c: Change | null) => (c ? deltaHtml(c, lang, box()) : "");
+export const delta = (c: Change | null) => (c ? deltaHtml(c, lang, box(), "", true) : "");
 
 /** Report weeks by their last day, each a link to its week page. A month and a year are written once, after the last
- *  day that shares them: "13 · 20 Jun 2026", or as a span "6 Jun – 25 Jul 2026". */
+ *  day that shares them, unless another month stands before: "13 · 20 Jun 2026", or as a span "6 Jun – 25 Jul 2026". */
 export function dates(ends: string[], span = false): string {
   const list = [...new Set(ends)].sort().filter((_, i, all) => !span || !i || i === all.length - 1);
   return list.map((end, i) => {
-    const next = list[i + 1] ?? "", sameYear = next.slice(0, 4) === end.slice(0, 4);
-    const text = next.slice(0, 7) === end.slice(0, 7) ? String(Number(end.slice(8))) : day(end, lang, !sameYear);
+    const next = list[i + 1] ?? "", month = end.slice(0, 7), alone = i > 0 && !list[i - 1].startsWith(month), sameYear = next.slice(0, 4) === end.slice(0, 4);
+    const text = next.startsWith(month) && !alone ? String(Number(end.slice(8))) : day(end, lang, !sameYear);
     return `<a href="/${lang}/week/${end}/" aria-label="${weekRange(end, lang)}"><bdi>${text}</bdi></a>`;
   }).join(span ? "\u00a0– " : "\u00a0· ");
 }

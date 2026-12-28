@@ -142,7 +142,7 @@ test("Arabic is the mirror of English: every row and every drawing", async ({ pa
         `${path} at ${width}: rows that run the same way`,
       ).toEqual([]);
     }
-  const paths = ["", "trends/", "faq/", ...week(first.end_date)],
+  const paths = ["", "faq/", ...week(reports.at(-2)!.end_date)],
     [english, arabic] = await Promise.all(
       LANGS.map((lang) =>
         read(

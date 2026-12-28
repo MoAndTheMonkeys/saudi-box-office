@@ -298,55 +298,77 @@ test("a new line-up is read at the latest week its films share, a new judged fil
   assert.deepEqual(remove({ ...view, films: ["a"] }, "a"), NEW);
 });
 
-test("the films' five colours stay apart without red-green sight (M26)", () => {
-  const css = fs.readFileSync(new URL("../src/styles/compare.css", import.meta.url), "utf8"),
-    base = fs.readFileSync(new URL("../src/styles/base.css", import.meta.url), "utf8");
-  const hex = (text: string, name: string) => new RegExp(`--${name}: (#[0-9a-f]{6})`).exec(text)![1];
-  const linear = (h: string) =>
-    [1, 3, 5].map((i) => {
-      const s = parseInt(h.slice(i, i + 2), 16) / 255;
-      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-    });
-  const films = [hex(base, "fg"), ...["c1", "c2", "c3", "c4"].map((c) => hex(css, c))].map(linear);
-  // the two common kinds of colour blindness (Machado 2009), told apart in OKLab
-  const SEE = {
-    protan: [
-      [0.152286, 1.052583, -0.204868],
-      [0.114503, 0.786281, 0.099216],
-      [-0.003882, -0.048116, 1.051998],
-    ],
-    deutan: [
-      [0.367322, 0.860646, -0.227968],
-      [0.280085, 0.672501, 0.047413],
-      [-0.01182, 0.04294, 0.968881],
-    ],
-  };
-  const lab = ([r, g, b]: number[]) => {
-    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b),
-      m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b),
-      s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-    return [
-      0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
-      1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
-      0.0259040371 * l + 0.7827717662 * m - 0.808575766 * s,
-    ];
-  };
-  for (const [kind, matrix] of Object.entries(SEE)) {
-    const seen = films.map((c) =>
-      lab(
-        matrix.map((row) =>
-          Math.min(
-            1,
-            Math.max(
-              0,
-              row.reduce((a, k, i) => a + k * c[i], 0),
+const COLOURS = fs.readFileSync(new URL("../src/styles/base.css", import.meta.url), "utf8");
+/** The colours of one colourway, by name. */
+const colourway = (start: string) => {
+  const block = COLOURS.slice(COLOURS.indexOf(start)).split("}")[0];
+  return Object.fromEntries([...block.matchAll(/--([a-z0-9]+): (#[0-9a-f]{6})/g)].map(([, name, hex]) => [name, hex]));
+};
+const WAYS = { dark: colourway(":root {\n    color-scheme: dark"), medium: colourway(":root[data-theme=medium]"), bright: colourway(":root[data-theme=bright]") };
+const linear = (h: string) =>
+  [1, 3, 5].map((i) => {
+    const s = parseInt(h.slice(i, i + 2), 16) / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+
+for (const [way, colours] of Object.entries(WAYS)) {
+  test(`${way}: words can be read, and marks seen, on both grounds`, () => {
+    const light = (name: string) => linear(colours[name]).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const contrast = (a: string, b: string) => {
+      const [low, high] = [light(a), light(b)].sort((x, y) => x - y);
+      return (high + 0.05) / (low + 0.05);
+    };
+    for (const ground of ["bg", "lift"]) {
+      for (const word of ["fg", "mut", "accent", "down"]) assert.ok(contrast(word, ground) >= 4.5, `${word} on ${ground}: ${contrast(word, ground)}`);
+      for (const mark of ["grey", "market", "last", "earlier", "red", "amber", "us", "eg", "in", "jp", "c1", "c2", "c3", "c4"])
+        assert.ok(contrast(mark, ground) >= 3, `${mark} on ${ground}: ${contrast(mark, ground)}`);
+    }
+    assert.ok(contrast("on", "accent") >= 4.5);
+  });
+
+  test(`${way}: the films' five colours, and the years' three, stay apart without red-green sight (M26)`, () => {
+    // the two common kinds of colour blindness (Machado 2009), told apart in OKLab
+    const SEE = {
+      protan: [
+        [0.152286, 1.052583, -0.204868],
+        [0.114503, 0.786281, 0.099216],
+        [-0.003882, -0.048116, 1.051998],
+      ],
+      deutan: [
+        [0.367322, 0.860646, -0.227968],
+        [0.280085, 0.672501, 0.047413],
+        [-0.01182, 0.04294, 0.968881],
+      ],
+    };
+    const lab = ([r, g, b]: number[]) => {
+      const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b),
+        m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b),
+        s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+      return [
+        0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+        1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+        0.0259040371 * l + 0.7827717662 * m - 0.808575766 * s,
+      ];
+    };
+    for (const [kind, matrix] of Object.entries(SEE)) {
+      for (const set of [["fg", "c1", "c2", "c3", "c4"], ["market", "last", "earlier"]]) {
+        const seen = set.map((name) => linear(colours[name])).map((c) =>
+        lab(
+          matrix.map((row) =>
+            Math.min(
+              1,
+              Math.max(
+                0,
+                row.reduce((a, k, i) => a + k * c[i], 0),
+              ),
             ),
           ),
         ),
-      ),
-    );
-    seen.forEach((a, i) =>
-      seen.slice(i + 1).forEach((b, j) => assert.ok(100 * Math.hypot(...a.map((v, k) => v - b[k])) > 11, `${kind}: colour ${i} against ${i + 1 + j}`)),
-    );
-  }
-});
+      );
+      seen.forEach((a, i) =>
+        seen.slice(i + 1).forEach((b, j) => assert.ok(100 * Math.hypot(...a.map((v, k) => v - b[k])) > 11, `${kind}: colour ${i} against ${i + 1 + j}`)),
+      );
+      }
+    }
+  });
+}

@@ -1,29 +1,35 @@
 ---
-// One entry of the FAQ: the word, its picture and its answer. `id` is the anchor the pages link the word to.
-interface Props { id: string; term: string }
-const { id, term } = Astro.props;
+// One card of the FAQ: a picture as the pages show it, the word, and its answer. `id` is the anchor the pages link the
+// word to, `old` an address readers may still hold for it. `to` leads to the page the card is about.
+interface Props { id: string; term: string; to?: { href: string; name: string }; old?: string }
+const { id, term, to, old } = Astro.props;
 ---
 <div id={id}>
-  <dt>{term}</dt>
+  <dt id={old}>{term}</dt>
   <dd class="picture"><slot name="picture" /></dd>
-  <dd class="answer"><slot /></dd>
+  <dd class="answer"><slot />{to && <p><a class="link" href={to.href}>{to.name}</a></p>}</dd>
 </div>
 <style>
-  div { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding-block: 12px; border-block-start: 1px solid var(--line) }
+  div { display: grid; grid-template: "picture term" auto "picture answer" 1fr / 104px minmax(0, 1fr); gap: 2px 14px; padding: 12px; border-radius: 12px; background: var(--lift) }
   /* a link's place is taken in the stand-in type, and Safari can miss the web font moving it, by up to 65 px in the longest
      case: this room keeps the entry on the screen */
   div { scroll-margin-block-start: 96px }
-  div:target { background: var(--lift); outline: 8px solid var(--lift); outline-offset: -1px } /* the entry a link led to */
-  dt { font-weight: 600 }
-  .picture { font-size: 14px; font-weight: 600; white-space: nowrap }
-  .picture :global(:is(svg.chart, .split)) { inline-size: 132px }
-  .picture :global(.chart) { display: block }
-  .answer { grid-column: 1/-1; max-inline-size: 72ch; color: var(--mut); text-wrap: pretty }
+  div:target { outline: 2px solid var(--accent) } /* the entry a link led to */
+  dt { scroll-margin-block-start: 220px; grid-area: term; font-size: 16px; font-weight: 600; line-height: 1.3 }
+  .picture { grid-area: picture; align-self: start; display: grid; place-items: center; min-block-size: 72px; padding: 8px; border-radius: 8px; background: var(--bg); font-size: 16px; font-weight: 600; text-align: center }
+  .picture :global(svg.chart) { display: block; inline-size: 100%; max-inline-size: 176px }
+  .picture :global(.ringed) { inline-size: 56px; rotate: -90deg }
+  .answer { grid-area: answer; color: var(--mut); text-wrap: pretty }
   .answer :global(:is(a, b)) { color: var(--fg) }
-  @media (min-width: 1000px) {
-    div { grid-template-columns: 132px 210px minmax(0, 1fr); gap: 24px }
-    .picture { grid-area: 1/1 }
-    dt, .answer { grid-row: 1; align-self: center }
-    .answer { grid-column: 3 }
+  .answer :global(bdi) { overflow-wrap: anywhere }
+  .answer p { margin-block-start: 4px }
+  @media (min-width: 640px) {
+    div { grid-template: "picture" 104px "term" auto "answer" 1fr / minmax(0, 1fr); gap: 0; padding: 14px }
+    .picture { align-self: stretch; margin-block-end: 10px; font-size: 20px; white-space: nowrap }
+    .picture :global(.ringed) { inline-size: 80px }
+    dt { margin-block-end: 3px }
+    /* words more than pictures: the small print keeps its picture at the side */
+    :global(.two) div { grid-template: "picture term" auto "picture answer" 1fr / 150px minmax(0, 1fr); gap: 0 16px }
+    :global(.two) .picture { align-self: start; margin: 0; font-size: 16px }
   }
 </style>

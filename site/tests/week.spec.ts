@@ -1,5 +1,5 @@
-// Home and every week page: the strip of weeks, the market, the split bar and the top 10.
-import { addDays, countryName, fig, lastCheck, month, pct, sar, share, sum, weekLabel, weekRange } from "../src/lib/fmt";
+// Home and every week page: the strip of weeks, the market, the ring of countries and the top 10.
+import { addDays, countryName, fig, lastCheck, month, pct, sar, sum, weekLabel, weekRange } from "../src/lib/fmt";
 import { read } from "./documents";
 import { eachOf } from "./layout";
 import { ALL, expect, open, PHONE, SAFARI, test, type Locator, type Page } from "./reader";
@@ -43,7 +43,7 @@ for (const lang of LANGS)
       before1 = say("before the first report", "قبل أول تقرير");
 
     test("the page of every report prints that report", async ({ page }) => {
-      const pages = await read(page, [`/${lang}/`, ...reports.map((r) => week(r.end_date))], (doc, { seen, marks, fig, change, href, style, each }) => ({
+      const pages = await read(page, [`/${lang}/`, ...reports.map((r) => week(r.end_date))], (doc, { seen, marks, fig, change, href, each }) => ({
         name: [seen(doc.querySelector("h1")), seen(doc.querySelector(".week .note"))],
         doubts: marks(doc.querySelector(".week")!),
         described: doc.querySelector("meta[name=description]")!.getAttribute("content"),
@@ -56,14 +56,8 @@ for (const lang of LANGS)
         ]),
         facts: each(doc, ".market dd", (dd) => [fig(dd.querySelector(".fig")), change(dd.querySelector(".dlt:not(.was)")) ?? seen(dd.querySelector(".was"))]),
         saudi: doc.querySelector(".was > span")?.className.split(" ")[0] ?? null,
-        cut: each(doc, ".market + .split > li", (li) => [
-          seen(li.querySelector("bdi")),
-          seen(li.querySelector(".words b")),
-          +style(li, "--v")!,
-          li.classList.contains("fill"),
-          href(li.querySelector("a")),
-        ]),
-        countries: each(doc, "section:last-of-type .split > li", (li) => [seen(li.querySelector("bdi")), seen(li.querySelector(".words b"))]),
+        countries: each(doc, ".ring li", (li) => [seen(li.querySelector("span")), seen(li.querySelector("b"))]),
+        ring: each(doc, ".ring circle", (arc) => [parseFloat(arc.getAttribute("stroke-dasharray")!), +arc.getAttribute("stroke-dashoffset")!]),
         tables: each(doc, "table[data-by]", (table) =>
           each(table, "tbody tr", (tr) => ({
             place: seen(tr.querySelector(".rank b")),
@@ -87,29 +81,16 @@ for (const lang of LANGS)
     /** A report as its page prints it. */
     function printed(r: (typeof reports)[number]) {
       const { end_date: end, entries } = r,
-        market = fig(r.revenue),
         last = reportOf.get(addDays(end, -7)),
         value = (name: string) => figure([end, name], lang, name === "revenue");
-      const top = sum(entries.map((e) => fig(e.week_revenue))),
-        rest = { value: market.value - top.value, precision: market.precision + top.precision };
-      const films = [
-        ...entries.map((e) => ({
-          name: title(runOf.get(e.run_id)!.film, lang),
-          part: fig(e.week_revenue),
-          saudi: e.country.value === "SA",
-          to: `/${lang}/film/${e.film_id}/`,
-        })),
-        { name: say("Other films", "أفلام أخرى"), part: rest, saudi: false, to: null },
-      ];
-      const saudiShare = (of: typeof r) => {
-        const add = (saudi: boolean) => sum(of.entries.filter((e) => (e.country.value === "SA") === saudi).map((e) => fig(e.week_revenue)));
-        return share(add(true), add(false));
-      };
+      // of the whole market, not of the ten films a report names
+      const saudiShare = (of: typeof r) => partOf(sum(of.entries.filter((e) => e.country.value === "SA").map((e) => fig(e.week_revenue))), fig(of.revenue));
       const now = saudiShare(r),
         was = last && saudiShare(last),
         points = (s: typeof now) => (s.pct === null ? "≈" : "") + pct(Math.round(s.value), lang);
-      const { codes, all } = byCountry(end),
-        everything = total(codes.map(all));
+      const { codes, all, everything } = byCountry(end),
+        held = codes.filter(all),
+        wide = (code: string) => (100 * all(code)) / everything;
       const row = (entry: (typeof entries)[number], place: number, by: "week_revenue" | "week_tickets") => {
         const self: Row = { end, report: r, entry },
           { film, rows } = runOf.get(entry.run_id)!,
@@ -146,7 +127,7 @@ for (const lang of LANGS)
       return {
         name: [weekLabel(r, lang), weekRange(end, lang)],
         doubts: marks(onItsName(end), lang),
-        described: expect.stringContaining(sar(market.value, lang, market.precision)),
+        described: expect.stringContaining(sar(r.revenue.value!, lang, r.revenue.precision)),
         revenue: value("revenue"),
         change: last
           ? moved(r.revenue, last.revenue, lang, say("vs last week", "عن الأسبوع الماضي"))
@@ -167,16 +148,12 @@ for (const lang of LANGS)
           ],
         ],
         saudi: !was || points(now) === points(was) ? null : now.lo > was.hi ? "up" : now.hi < was.lo ? "down" : null, // said only when the rounding allows it
-        cut: films
-          .filter(({ part }) => part.value > 0)
-          .map(({ name, part, saudi, to }) => {
-            const wide = (100 * part.value) / market.value,
-              { pct: whole } = partOf(part, market);
-            return [name, whole === null ? "" : pct(whole || "<1", lang), expect.closeTo(wide, 1), saudi, wide >= 8.5 ? to : null]; // a link has 24 px on the narrowest phone
-          }),
-        countries: codes
-          .filter(all)
-          .map((code) => [code === "XX" ? say("Other", "دول أخرى") : countryName(code, lang), pct(Math.round((100 * all(code)) / everything) || "<1", lang)]),
+        countries: held.map((code) => [
+          code === "XX" ? say("Other", "دول أخرى") : code === "NA" ? say("Outside top 10", "خارج أعلى 10") : countryName(code, lang),
+          pct(Math.round(wide(code)) || "<1", lang),
+        ]),
+        // each arc starts where the one before it ends, and leaves a hair between them
+        ring: held.map((code, i) => [expect.closeTo(Math.max(0.4, wide(code) - 0.8), 1), expect.closeTo(-total(held.slice(0, i).map(wide)), 1)]),
         tables: [table("week_revenue"), table("week_tickets")],
       };
     }
@@ -254,29 +231,19 @@ for (const lang of LANGS)
         });
     });
 
-    test("a phone's first screen holds the week, its market and films 1 to 3, whatever the week and their names", SAFARI, async ({ page, browserName }) => {
+    test("a phone's first screen holds the week, its market and the countries, whatever the week", SAFARI, async ({ page, browserName }) => {
       test.setTimeout(60_000);
       await page.setViewportSize({ width: 390, height: 664 }); // an iPhone 16 with Safari's bars
       await page.clock.setFixedTime(new Date(`${addDays(latest.end_date, 1)}T12:00:00+03:00`)); // no word yet that a report is awaited, which takes a line
       await open(page, `/${lang}/`);
       const over: string[] = [],
-        third = page.locator("table[data-by=week_revenue] tr[data-rank='3']");
+        ring = page.locator(".ring");
       await eachOf(
         page,
         reports.slice(browserName === "chromium" ? 0 : -10).map((r) => week(r.end_date)),
         async (path) => {
-          for (const names of ["its own names", "names that never end"]) {
-            if (names !== "its own names")
-              await page.locator("table[data-by=week_revenue] .name bdi").evaluateAll(
-                (all, name) =>
-                  all.forEach((el) => {
-                    el.textContent = name.repeat(4);
-                  }),
-                say("A very long title ", "حكاية طويلة جدًا "),
-              );
-            const bottom = await third.evaluate((row) => row.getBoundingClientRect().bottom);
-            if (bottom > 664) over.push(`${path} with ${names}: ${bottom - 664} px`);
-          }
+          const bottom = await ring.evaluate((row) => row.getBoundingClientRect().bottom);
+          if (bottom > 664) over.push(`${path}: ${bottom - 664} px`);
         },
       );
       expect(over).toEqual([]);

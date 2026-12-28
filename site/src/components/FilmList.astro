@@ -97,9 +97,10 @@ const filters = [
       <button type="button" data-turn aria-label={t(lang, "Descending order, reverse it", "ترتيب تنازلي، اعكسه")}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7" /></svg></button>
     </span>
   </form>
+  <p class="hint">{t(lang, "Tick 2 to 5 films to compare them week by week.", "حدّد من فيلمين إلى 5 أفلام لمقارنتها أسبوعًا بأسبوع.")} <a href={href(lang, "compare/")}>{t(lang, "See an example", "شاهد مثالًا")}</a></p>
   <table data-by="total">
     <thead><tr>
-      <td class="pick"></td>
+      <td class="pick">{t(lang, "Compare", "قارن")}</td>
       <th><button type="button" data-key="title">{t(lang, "Film", "الفيلم")}</button></th>
       {columns.map(([key, [name, hint]]) => <th class={`n ${key}`} aria-sort={key === "total" ? "descending" : undefined}><button type="button" data-key={key} title={hint}>{name}</button></th>)}
     </tr></thead>
@@ -124,7 +125,7 @@ const filters = [
   <p class="none" hidden>{t(lang, "No film matches.", "لا يوجد فيلم مطابق.")}</p>
   <button type="button" class="all" data-all hidden={rows.length <= 50}>{t(lang, "Show all", "عرض الكل")} (<span>{rows.length}</span>)</button>
   <div class="tray" role="region" aria-label={t(lang, "Films to compare", "أفلام المقارنة")} hidden>
-    <ul></ul><small>{t(lang, "Up to 5", "حتى 5 أفلام")}</small><a class="btn" href={href(lang, "compare/")}></a>
+    <ul></ul><small data-more={t(lang, "Tick another film", "حدّد فيلمًا آخر")}>{t(lang, "Up to 5", "حتى 5 أفلام")}</small><a class="btn" href={href(lang, "compare/")}></a>
   </div>
 </div>
 <script>import "../client/films";</script>
@@ -157,6 +158,7 @@ html:has(.films .tray:not([hidden])) { scroll-padding-block-end: 80px }
   input:disabled { opacity: .4; cursor: default }
 
   /* ---- the table */
+  .hint { margin-block: 10px 4px; font-size: 14px }
   table { --poster: 30px; font-size: 14px }
   .film { display: flex; align-items: center; gap: 12px; min-inline-size: 0 }
   .film > div { min-inline-size: 0 }
@@ -185,7 +187,7 @@ html:has(.films .tray:not([hidden])) { scroll-padding-block-end: 80px }
   .tray .btn { white-space: nowrap }
 
   /* a script orders and hides rows: without one the whole list stands, with no tool that does nothing */
-  @media (scripting: none) { .tools, .pick, .all { display: none !important } }
+  @media (scripting: none) { .tools, .hint, .pick, .all { display: none !important } }
   @media (scripting: enabled) { table:not([data-open]) tr:nth-child(n + 51 of :not([hidden])) { display: none } }
 
   @media (max-width: 767px) {
@@ -206,13 +208,14 @@ html:has(.films .tray:not([hidden])) { scroll-padding-block-end: 80px }
     .pick { align-self: stretch }
     .pick label { block-size: 100% }
     .name bdi { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden }
-    .tray small { display: none }
+    .tray:has(li + li) small { display: none }
   }
   /* no column is kept for a box that is not there */
   @media (max-width: 767px) and (scripting: none), print and (max-width: 767px) { tr { grid-template-columns: minmax(0, 1fr) auto } }
   @media (min-width: 768px) {
     .year { display: none }
-    .pick { inline-size: 32px }
+    .pick { inline-size: 56px }
+    thead .pick { font-size: var(--tiny); font-weight: 600 }
     .pick label { block-size: 48px }
     tbody :is(th, td) { padding-block: 2px }
     thead { position: sticky; inset-block-start: 0; z-index: 2; background: var(--bg) }

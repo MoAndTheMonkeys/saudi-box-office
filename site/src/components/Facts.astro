@@ -1,0 +1,14 @@
+---
+// The answer a page opens on: a few facts side by side, each a name, a value and what it rests on.
+interface Props { items: { name: string; value: string; note: string }[] }
+const { items } = Astro.props;
+---
+<dl class="facts">{items.map(({ name, value, note }) => <div><dt>{name}</dt><dd><b><bdi>{value}</bdi></b> <span>{note}</span></dd></div>)}</dl>
+<style>
+  .facts { display: grid; gap: 10px; margin-block-end: 14px }
+  div { padding: 10px 14px; border-radius: 10px; background: var(--lift) }
+  dt { font-size: 14px; font-weight: 600 }
+  dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 14px; color: var(--mut) }
+  b { font-size: 20px; color: var(--fg) }
+  @media (min-width: 768px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+</style>

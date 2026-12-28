@@ -1,29 +1,89 @@
 ---
-// The release calendar: every film the cinemas have dated, under the box office week it opens in, so that rivals stand together.
-import ComingFilm from "../../components/ComingFilm.astro";
+// The release calendar: which films open against each other, week by week, and what the market made in the same week a
+// year before. It is for whoever is choosing a date, so the weeks with no film stand in it too.
+import Country from "../../components/Country.astro";
+import Facts from "../../components/Facts.astro";
+import Figure from "../../components/Figure.astro";
+import Key from "../../components/Key.astro";
 import Base from "../../layouts/Base.astro";
-import { byWeek, checked, coming } from "../../lib/coming";
-import { count, day, LANGS, t, weekRange, type Lang } from "../../lib/fmt";
+import { begun, calendar, CHAINS, checked, coming, comingTitle, later, opens, orLater, season, type Chain, type Coming } from "../../lib/coming";
+import { at, byEnd, film, filmTitle, latest, type Report } from "../../lib/data";
+import { addDays, count, day, knownCountry, LANGS, t, weekRange, type Lang } from "../../lib/fmt";
+import { href } from "../../lib/ui";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
-const lang = Astro.params.lang as Lang, title = t(lang, "Coming soon", "قريبًا");
+const lang = Astro.params.lang as Lang, title = t(lang, "Release calendar", "تقويم الإصدارات");
+const films = (n: number) => count(n, "film", lang), comma = t(lang, ", ", "، ");
+const short = (end: string) => weekRange(end, lang).slice(0, -5);
+const before = (end: string) => addDays(end, -364), top = Math.max(1, ...calendar.map(({ end }) => byEnd.get(before(end))?.revenue.value ?? 0));
+const part = (r: Report) => ((r.revenue.value ?? 0) / top).toFixed(3);
+const dated = (Object.keys(CHAINS) as Chain[]).filter((chain) => coming.some((f) => f.dates[chain])).map((chain) => CHAINS[chain][lang === "ar" ? 1 : 0]).join(t(lang, " and ", " و"));
+
+const crowded = calendar.reduce((a, b) => (b.films.length > a.films.length ? b : a), calendar[0]), clear = calendar.find((w) => !w.films.length);
+const saudi = coming.find((f) => f.country === "SA"), beside = saudi && calendar.find((w) => w.films.includes(saudi));
+const facts = [
+  crowded?.films.length ? { name: t(lang, "Most crowded week", "أكثر الأسابيع ازدحامًا"), value: short(crowded.end), note: t(lang, `${films(crowded.films.length)} open`, `${films(crowded.films.length)}`) } : undefined,
+  clear && { name: t(lang, "First week with no date yet", "أول أسبوع بلا مواعيد بعد"), value: short(clear.end), note: season(clear.end, lang) ?? t(lang, "No film announced", "لم يُعلن أي فيلم") },
+  saudi && { name: t(lang, "Next Saudi film", "الفيلم السعودي القادم"), value: comingTitle(saudi, lang), note: `${day(opens(saudi), lang)}${beside && beside.end !== begun ? comma + (beside.films.length > 1 ? t(lang, `against ${beside.films.length === 2 ? "1 other" : `${beside.films.length - 1} others`}`, `أمام ${films(beside.films.length - 1)}`) : t(lang, "alone in its week", "وحده في أسبوعه")) : ""}` },
+].filter((x) => x !== undefined);
+const about = (f: Coming) => [f.runtime && t(lang, `${f.runtime} min`, `${f.runtime} دقيقة`), f.rating].filter(Boolean).join(" · ");
 ---
 <Base lang={lang} path="coming/" active="coming" title={title}
-  description={t(lang, `${count(coming.length, "film", lang)} on the way to Saudi cinemas, by opening week.`, `${count(coming.length, "film", lang)} في الطريق إلى السينما السعودية حسب أسبوع العرض.`)}>
+  description={t(lang, `Which films open against each other in Saudi cinemas, week by week: ${films(coming.length)} with a date.`, `أي الأفلام تتنافس في السينما السعودية أسبوعًا بأسبوع: ${films(coming.length)} لها موعد.`)}>
   <h1>{title}</h1>
-  <p class="note">{t(lang, `${count(coming.length, "film", lang)} with a date at Muvi or Empire, read on ${day(checked, lang)}. Cinemas can move a date.`, `${count(coming.length, "film", lang)} لها موعد في موفي أو إمباير، بتاريخ ${day(checked, lang)}. قد تغيّر السينما الموعد.`)}</p>
-  {byWeek.map(([end, films]) => <section>
-    <div><h2><bdi>{weekRange(end, lang)}</bdi></h2><p class="note">{count(films.length, "film", lang)}</p></div>
-    <ul>{films.map((film) => <ComingFilm film={film} lang={lang} chains />)}</ul>
-  </section>)}
+  {coming.length === 0 ? <p class="note">{t(lang, `No film has a date in the cinemas' lists${checked && `, read on ${day(checked, lang)}`}. They are read again every week.`, `لا فيلم له موعد في قوائم دور السينما${checked && ` بتاريخ ${day(checked, lang)}`}. وتُراجع القوائم كل أسبوع.`)}</p> : <>
+  <p class="note">{t(lang, `Which films open against each other. ${films(coming.length)} dated by ${dated}, read on ${day(checked, lang)}. Films shown only by other cinemas are missing, and dates can move.`, `أي الأفلام تُفتتح في الأسبوع نفسه. ${films(coming.length)} بمواعيد من ${dated}، بتاريخ ${day(checked, lang)}. لا يشمل ما تعرضه دور السينما الأخرى وحدها، وقد تتغيّر المواعيد.`)}</p>
+
+  <Facts items={facts} />
+
+  <p class="playing"><b>{t(lang, "Already playing", "يُعرض الآن")}</b> {latest.entries.slice(0, 3).map((e) => <span><a href={href(lang, `film/${e.film_id}/`)}><bdi>{filmTitle(film(e.film_id), lang)}</bdi></a> <Figure lang={lang} end={latest.end_date} path={at(e, "week_revenue")} money /></span>)}<small>{t(lang, `week to ${day(latest.end_date, lang)}`, `الأسبوع حتى ${day(latest.end_date, lang)}`)}</small></p>
+
+  <Key items={[
+    { shape: "bar", color: "var(--last)", text: t(lang, "Market revenue in the same week a year earlier, SAR", "إيرادات السوق في الأسبوع نفسه قبل عام، ريال") },
+    { shape: "stub", color: "var(--mut)", text: t(lang, "No date announced yet: films may still come", "لا موعد معلن بعد: قد تُضاف أفلام") },
+  ]} />
+  <ol class="weeks">
+    {calendar.map(({ end, films: open }) => { const was = byEnd.get(before(end)), time = season(end, lang); return (
+      <li class:list={{ busy: open.length > 0 && open.length === crowded.films.length }} data-ends={end}>
+        <div class="when"><h2><bdi>{short(end)}</bdi></h2><small>{open.length > 0 && (end === begun ? t(lang, `${films(open.length)} still to open`, `لم يُفتتح بعد: ${films(open.length)}`) : films(open.length))}{time && <b>{time}</b>}</small></div>
+        <ul class:list={{ none: !open.length }}>{open.map((f) => { const other = orLater(f), Tag = f.trailer ? "a" : "div"; return (
+          <li class:list={["film", { sa: f.country === "SA" }]} data-opens={opens(f)}><Tag href={f.trailer ?? undefined} rel={f.trailer ? "noopener" : undefined} data-trailer={f.trailer ? f.id : undefined}>
+            <span class="pbox">{f.poster && <img src={f.poster} alt="" width="342" height="513" loading="lazy" decoding="async" />}</span>
+            <span><b><bdi>{comingTitle(f, lang)}</bdi></b><small>{knownCountry(f.country) && <Country code={f.country} lang={lang} />}</small><small>{day(opens(f), lang)}{other && <> {t(lang, "or", "أو")} {day(other, lang)}</>}{about(f) && ` · ${about(f)}`}</small></span></Tag></li>
+        ); })}</ul>
+        <div class="was">{was ? <><i style={`--v:${part(was)}`}></i><Figure lang={lang} end={was.end_date} path="revenue" href={href(lang, `week/${was.end_date}/`)} /></> : <small>{t(lang, "No report", "لا تقرير")}</small>}</div>
+      </li>
+    ); })}
+  </ol>
+  {later.length > 0 && <p class="note">{t(lang, "Later: ", "لاحقًا: ")}{later.map((f, i) => <>{i > 0 && comma}<bdi>{comingTitle(f, lang)}</bdi> ({day(opens(f), lang, true)})</>)}</p>}
+  <p class="note">{t(lang, "A film links to its trailer. Films open on Thursday as a rule, and a box office week runs from Sunday to Saturday. Ramadan and Eid are the calculated dates of the Umm al-Qura calendar and can move by a day.", "يقود اسم الفيلم إلى إعلانه. تُفتتح الأفلام عادةً يوم الخميس، وأسبوع شباك التذاكر من الأحد إلى السبت. رمضان والعيد بحساب تقويم أم القرى، وقد يتغيّر الموعد يومًا.")}</p>
+  </>}
 </Base>
 <style>
-  section:not(:has(:global(.film:not([hidden])))) { display: none }
-  section { margin-block-start: 20px; padding-block-start: 16px; border-block-start: 1px solid var(--line) }
-  section > div { display: flex; align-items: baseline; gap: 4px 12px; margin-block-end: 12px }
-  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 20px 16px }
-  @media (min-width: 1000px) {
-    section { display: grid; grid-template-columns: 170px minmax(0, 1fr) }
-    section > div { display: block }
-    ul { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) }
+  h1 + .note { margin-block: 4px 16px; max-inline-size: 90ch }
+  .playing { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; margin-block-end: 14px; font-size: 14px }
+  .weeks { margin-block: 8px 16px }
+  .weeks > li { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 8px 16px; padding-block: 12px; border-block-start: 1px solid var(--line) }
+  .when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px }
+  .when h2 { font-size: 16px }
+  .when small { display: flex; gap: 8px; font-size: var(--label) }
+  .when small b { color: var(--earlier) }
+  .busy .when small { color: var(--fg); font-weight: 600 }
+  .weeks ul { grid-column: 1/-1; grid-row: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 8px }
+  .weeks ul.none { block-size: 14px; border: 1.5px dashed var(--grey); border-block-end: 0 }
+  .film > * { --poster: 32px; display: flex; align-items: center; gap: 10px; block-size: 100%; padding: 6px 8px; border-radius: 8px; background: var(--lift) }
+  .film > a:hover { outline: 1px solid var(--fg) }
+  .film span:last-child { min-inline-size: 0 }
+  .film .pbox { background: var(--line) }
+  .film b { display: block; font-size: 14px; line-height: 1.25; overflow-wrap: anywhere }
+  .film small { display: block; line-height: 1.4 }
+  .film.sa > * { box-shadow: inset 3px 0 var(--accent) }
+  .film.sa:dir(rtl) > * { box-shadow: inset -3px 0 var(--accent) }
+  .was { display: flex; align-items: center; gap: 8px; font-size: 14px; white-space: nowrap }
+  .was i { flex: none; block-size: 10px; border-radius: 2px; inline-size: calc(var(--v) * (100% - 58px)); background: var(--last) }
+  .was:dir(rtl) i { inline-size: calc(var(--v) * (100% - 88px)) }
+  @media (min-width: 768px) {
+    .weeks > li { grid-template-columns: 130px minmax(0, 1fr) 190px; align-items: center; padding-block: 8px }
+    .when { display: block }
+    .weeks ul { grid-column: 2; grid-row: 1; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) }
   }
 </style>

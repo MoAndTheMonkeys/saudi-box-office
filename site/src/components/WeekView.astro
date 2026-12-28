@@ -3,14 +3,14 @@
 import Delta from "./Delta.astro";
 import Figure from "./Figure.astro";
 import Marks from "./Marks.astro";
+import Ring from "./Ring.astro";
 import Skyline from "./Skyline.astro";
-import Split from "./Split.astro";
 import TopTen from "./TopTen.astro";
 import { countryColor } from "../lib/colors";
 import { at, headPaths, neighbour, weekStatus, type Report } from "../lib/data";
-import { countryName, fig, noReport, pct, t, weekLabel, weekRange, type Lang } from "../lib/fmt";
+import { count, countryName, fig, noReport, pct, t, weekLabel, weekRange, type Lang } from "../lib/fmt";
 import { arrow } from "../lib/markup";
-import { filmParts, sameWeek, saudiShare, shareData } from "../lib/market";
+import { sameWeek, saudiShare, shareData } from "../lib/market";
 import { href } from "../lib/ui";
 interface Props { lang: Lang; report: Report }
 const { lang, report: r } = Astro.props;
@@ -20,10 +20,10 @@ const saudi = r.entries.filter((e) => e.country.value === "SA"), now = saudiShar
 const whole = (s: typeof now) => (s.pct === null ? "≈" : "") + pct(Math.round(s.value), lang);
 const moved = before && whole(now) !== whole(before) && (now.lo > before.hi ? "up" : now.hi < before.lo ? "down" : null);
 const market = fig(r.revenue);
-const films = filmParts(r, lang).map((part, i) => { const e = r.entries[i]; return e ? { ...part, short: String(e.rank), href: href(lang, `film/${e.film_id}/`) } : part; });
 const year = shareData(end);
+const span = year.held.filter(Boolean).length, held = year.held.reduce((a, b) => a + b, 0); // months and reports the ring rests on
 const countries = year.keys.map((code) => ({
-  name: code === "XX" ? t(lang, "Other", "دول أخرى") : countryName(code, lang), fill: code === "XX" ? undefined : countryColor(code), quiet: code === "XX",
+  code, name: code === "XX" ? t(lang, "Other", "دول أخرى") : code === "NA" ? t(lang, "Outside top 10", "خارج أعلى 10") : countryName(code, lang), fill: code === "NA" ? "var(--grey)" : countryColor(code),
   figure: { value: year.rows.reduce((a, row) => a + row[code], 0), precision: 0 },
 }));
 ---
@@ -48,25 +48,26 @@ const countries = year.keys.map((code) => ({
       <dd><Figure lang={lang} end={end} path="tickets" />{last && <Delta lang={lang} now={fig(r.tickets)} before={fig(last.tickets)} />}</dd></div>
     <div><dt>{t(lang, "Films in cinemas", "الأفلام في السينما")}</dt>
       <dd><Figure lang={lang} end={end} path="films_screened" />{last && <Delta lang={lang} now={fig(r.films_screened)} before={fig(last.films_screened)} />}</dd></div>
-    <div><dt>{t(lang, "Saudi share, top 10", "حصة السعودية من أعلى 10")}</dt>
+    <div><dt>{t(lang, "Saudi films' share", "حصة الأفلام السعودية")}</dt>
       <dd><span class="fig sa"><bdi>{whole(now)}</bdi><Marks lang={lang} end={end} path={saudi.map((e) => at(e, "week_revenue"))} /></span>{before && <span class="dlt was">
         {moved && <span class={moved} set:html={arrow(moved === "up" ? t(lang, "Up", "ارتفاع") : t(lang, "Down", "انخفاض"))} />}{t(lang, "was", "كانت")} {whole(before)}</span>}</dd></div>
   </dl>
+  <aside aria-labelledby="by-country">
+    <div class="top"><h2 id="by-country">{t(lang, "Share of cinema revenue, by country", "حصة الدول من إيرادات السينما")}</h2><a class="link note" href={href(lang, "trends/")}>{t(lang, "Trends", "الاتجاهات")}</a></div>
+    <Ring lang={lang} parts={countries}>{lang === "ar" && span < 3 ? <b class="word">{span === 2 ? "شهران" : "شهر واحد"}</b> : <><b>{span}</b>{t(lang, span === 1 ? "month" : "months", span > 10 ? "شهرًا" : "أشهر")}</>}</Ring>
+    <p class="note">{t(lang, `From ${count(held, "report", lang)}. Reports give a country only for the top 10.`, `من ${count(held, "report", lang)}. ولا تُذكر الدولة إلا لأفلام أعلى 10.`)}</p>
+  </aside>
 </section>
 
-<Split lang={lang} label={t(lang, "Share of market revenue, by film", "حصة كل فيلم من إيرادات السوق")} parts={films} whole={market} />
 <TopTen lang={lang} report={r} />
-<slot />
-
-<section>
-  <div class="head"><h2>{t(lang, "Top 10 by country, 12 months", "أعلى 10 حسب الدولة، 12 شهرًا")}</h2><a class="link note" href={href(lang, "trends/")}>{t(lang, "Trends", "الاتجاهات")}</a></div>
-  <Split lang={lang} label={t(lang, "Share of top-10 revenue by country, 12 months", "حصة كل دولة من إيرادات أعلى 10، 12 شهرًا")} parts={countries} />
-</section>
 
 <style>
-  .market { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 40px; margin-block: 10px 12px }
-  h2, dt { font-size: var(--label); font-weight: 400; color: var(--mut); line-height: 1.3 }
-  .head h2 { font-size: 17px; font-weight: 600; color: var(--fg) }
+  .market { display: grid; gap: 16px 56px; margin-block: 10px 28px }
+  h2, dt { font-size: 14px; font-weight: 600; color: var(--fg); line-height: 1.3 }
+  .top { display: flex; justify-content: space-between; gap: 16px; margin-block-end: 10px }
+  aside { padding-block-start: 14px; border-block-start: 1px solid var(--line) }
+  aside b { font-size: 20px; color: var(--fg) }
+  aside .word { font-size: 15px }
   .hero { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 14px }
   h2, .years { grid-column: 1/-1 }
   .hero > :global(.dlt) { font-size: 18px }
@@ -74,7 +75,7 @@ const countries = year.keys.map((code) => ({
   .hero:dir(rtl) :global(.big) { letter-spacing: 0 }
   .years { display: flex; flex-wrap: wrap; gap: 0 14px; color: var(--mut); font-size: 14px }
   .years :global(.fig) { color: var(--fg); font-weight: 600 }
-  /* the year before is blue, as its tick on the skyline is */
+  /* the year before is gold, as its tick on the skyline is */
   .years li:first-child::before { content: ""; display: inline-block; inline-size: 14px; block-size: 2px; margin-inline-end: 6px; vertical-align: .3em; background: var(--last) }
   dl { display: flex; gap: 16px 40px }
   dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 14px }
@@ -84,13 +85,17 @@ const countries = year.keys.map((code) => ({
   .up { color: var(--accent) }
   .down { color: var(--down) }
   @media (max-width: 639px) {
-    dl { flex: 1 0 100%; justify-content: space-between; gap: 12px }
+    dl { justify-content: space-between; gap: 12px }
     dd { flex-direction: column; font-size: var(--label); line-height: 1.3 }
-    dt { font-size: var(--tiny) }
+    dt { font-size: var(--label) }
     /* the figure takes the line, so its change stands beside the heading */
     .hero h2 { grid-area: 1/1 }
     .hero > :global(:is(.dlt, small)) { grid-area: 1/2; font-size: 14px }
     .hero > :global(.big) { grid-area: 2/1/2/3 }
+  }
+  @media (min-width: 900px) {
+    .market { grid-template-columns: 1fr 340px; grid-template-rows: 1fr auto }
+    aside { grid-area: 1/2/3/3; padding-block: 0; padding-inline-start: 32px; border-block-start: 0; border-inline-start: 1px solid var(--line) }
   }
   @media (min-width: 360px) { dt { white-space: nowrap } }
 </style>

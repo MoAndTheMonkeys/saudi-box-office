@@ -1,8 +1,8 @@
-// The two lists of films: every film's measures, then what a reader does with them: search, choose, sort, tick, compare.
-import { count, countryName, day, fig, num, pct, rough, sar, sum } from "../src/lib/fmt";
+// The two lists of films: every film's measures, what the Saudi list opens on, then what a reader does with them: search, choose, sort, tick, compare.
+import { addDays, count, countryName, day, month, num, pct, rough } from "../src/lib/fmt";
 import { read } from "./documents";
 import { DESKTOP, expect, FIREFOX, open, PHONE, SAFARI, test, type Page } from "./reader";
-import { at, countryOf, highest, isFloor, LANGS, latest, marked, marks, newest, runs, shape, title, type Row, type Run } from "./truth";
+import { at, byCountry, countryOf, isFloor, LANGS, latest, marked, marks, newest, reports, runs, shape, slots, title, total, weeks, yearBefore, type Row, type Run } from "./truth";
 
 const shapes = new Map(runs.map((run) => [run, shape(run)]));
 const ranked = newest.toSorted((a, b) => shapes.get(b)!.total - shapes.get(a)!.total);
@@ -20,14 +20,8 @@ for (const lang of LANGS)
       films = `/${lang}/films/`;
 
     test("the lists give every film its measures, highest total first", async ({ page }) => {
-      const [all, saudi] = await read(page, [films, `/${lang}/saudi-films/`], (doc, { seen, marks, fig, href, style, each }) => ({
+      const [all, saudi] = await read(page, [films, `/${lang}/saudi-films/`], (doc, { seen, fig, href, each }) => ({
         said: seen(doc.querySelector("[data-count]")),
-        years: each(doc, "a[data-year]", (a) => [
-          ...each(a, "span b, small", seen),
-          ...marks(a.parentElement!),
-          a.getAttribute("data-year"),
-          +style(a.querySelector("i"), "--v")!,
-        ]),
         films: each(doc, "tbody tr", (tr) => ({
           name: fig(tr.querySelector(".name")),
           to: href(tr.querySelector(".open")),
@@ -37,25 +31,8 @@ for (const lang of LANGS)
           cells: each(tr, "td.n", fig),
         })),
       }));
-      expect(all).toEqual({ said: count(ranked.length, "film", lang), years: [], films: ranked.map(row) });
-      const years = Map.groupBy(saudis, yearOf),
-        made = (of: Run[]) => sum(of.map(({ last }) => fig(last.entry.cum_revenue))),
-        top = Math.max(...[...years.values()].map((of) => made(of).value));
-      expect(saudi).toEqual({
-        said: count(saudis.length, "film", lang),
-        films: saudis.map(row),
-        years: [...years]
-          .sort(([a], [b]) => b.localeCompare(a))
-          .map(([year, of]) => {
-            const { value, precision } = made(of),
-              least = of.some(({ last }) => last.end < latest.end_date) ? "+" : "",
-              rest = marks(
-                newest.filter((run) => of.includes(run)).map(({ last }) => at(last, "cum_revenue")),
-                lang,
-              );
-            return [sar(value, lang, precision) + least, count(of.length, "film", lang), ...rest, year, expect.closeTo(value / top, 2)];
-          }),
-      });
+      expect(all).toEqual({ said: count(ranked.length, "film", lang), films: ranked.map(row) });
+      expect(saudi).toEqual({ said: count(saudis.length, "film", lang), films: saudis.map(row) });
     });
     /** A film as its row prints it: its newest run. */
     function row(run: Run) {
@@ -244,15 +221,59 @@ for (const lang of LANGS)
       }
     });
 
-    test("a year of Saudi films is chosen on its bar, and put back there", async ({ page }) => {
-      await open(page, `/${lang}/saudi-films/`);
-      const year = yearOf(highest(saudis, (run) => saudis.filter((other) => yearOf(other) === yearOf(run)).length)),
-        bar = page.locator(`a[data-year="${year}"]`);
-      await bar.click();
-      expect(await shown(page)).toEqual(ids(saudis.filter((run) => yearOf(run) === year)));
-      await expect(bar).toHaveAttribute("aria-current", "true");
-      await bar.click();
-      expect(await shown(page)).toEqual(ids(saudis));
+    test("the Saudi page opens on their share of the market and on when each film opened", async ({ page }) => {
+      const [got] = await read(page, [`/${lang}/saudi-films/`], (doc, { seen, href, style, each }) => ({
+        says: seen(doc.querySelector(".saudi .lead")),
+        facts: each(doc, ".facts dd", seen),
+        months: each(doc, ".plot ol li", (li) => [li.getAttribute("title"), +style(li.querySelector("i"), "--v")!, li.querySelector("i")!.classList.contains("thin")]),
+        years: each(doc, ".plot:not(.dots) ul li", seen),
+        passed: seen(doc.querySelector(".two > div:last-child h3")),
+        dots: each(doc, ".field a", (a) => [href(a), a.getAttribute("aria-label"), +style(a, "--y")!]),
+        opened: each(doc, ".dots ul li b", seen),
+      }));
+      const own = (r: (typeof reports)[number]) => r.entries.filter(({ country }) => country.value === "SA");
+      const share = (of: typeof reports) =>
+        (100 * total(of.flatMap(own).map((e) => e.week_revenue.value!))) / total(of.map((r) => r.revenue.value!));
+      const whole = (value: number) => pct(value > 0 && value < 0.5 ? "<1" : Math.round(value), lang);
+      const keys = [...new Set(weeks.map((w) => w.month))].sort(),
+        held = (key: string) => reports.filter((r) => r.month.startsWith(key)),
+        shares = keys.map((key) => (held(key).length ? share(held(key)) : null)),
+        roof = 20 * Math.ceil(Math.max(...shares.map((v) => v ?? 0)) / 20);
+      const years = [...new Set(keys.map((key) => key.slice(0, 4)))],
+        monthsOf = (y: string) => keys.filter((key) => key.startsWith(y)).length;
+      const now = byCountry(latest.end_date),
+        then = byCountry(...yearBefore());
+      for (const { all, everything } of [now, then]) expect(got.says).toContain(whole((100 * all("SA")) / everything));
+      expect(got.years).toEqual(years.map((y) => (monthsOf(y) > 2 ? `${y} ${whole(share(held(y)))}` : y)));
+      expect(got.months).toEqual(
+        keys.map((key, i) => [
+          `${month(+key.slice(5), lang)} ${key.slice(0, 4)}: ${shares[i] === null ? say("no report", "لا تقرير") : whole(shares[i])}`,
+          expect.closeTo((shares[i] ?? 4) / roof, 3),
+          held(key).length * 2 < slots(key),
+        ]),
+      );
+      const with_ = reports.filter((r) => own(r).length).length;
+      expect(got.facts[1]).toBe(
+        `${say(`${with_} of ${reports.length}`, `${with_} من ${reports.length}`)} ${say(`number 1 in ${reports.filter((r) => r.entries[0].country.value === "SA").length}`, `في المركز الأول ${reports.filter((r) => r.entries[0].country.value === "SA").length} مرة`)}`,
+      );
+      // a film opened on the Thursday of its first week, counted back from the week its first report prints
+      const opened = saudis.map(({ rows }) => addDays(rows[0].end, 7 * (1 - rows[0].entry.weeks_in_release.value!) - 2).slice(0, 7));
+      const made = saudis.map((run) => shapes.get(run)!.total),
+        top = 2e7 * Math.ceil(made[0] / 2e7),
+        good = opened.filter((_, i) => made[i] >= 1e7);
+      expect(got.dots).toEqual(
+        saudis.map(({ film, last }, i) => {
+          const f = last.entry.cum_revenue,
+            text = num(f.value!, lang, f.precision) + (last.end < latest.end_date ? "+" : "");
+          return [
+            `/${lang}/film/${film.id}/`,
+            `${title(film, lang)}, ${month(+opened[i].slice(5), lang)} ${opened[i].slice(0, 4)}: ${text}`,
+            expect.closeTo(made[i] / top, 3),
+          ];
+        }),
+      );
+      expect(got.opened).toEqual(Array.from({ length: 12 }, (_, i) => String(opened.filter((key) => +key.slice(5) === i + 1).length)));
+      expect(got.passed).toMatch(new RegExp(`^${good.length} .*${saudis.length} .* ${new Set(good.map((key) => key.slice(5))).size} `));
     });
   });
 

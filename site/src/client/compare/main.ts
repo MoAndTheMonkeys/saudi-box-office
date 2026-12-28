@@ -1,11 +1,11 @@
 // Compare: the films and the week a reader chose, kept in the address, and the race, chart and tables drawn from them.
 import { rowAt, sharedWeek, span, unpack, type Bench, type Packed } from "./run.ts";
 import { add, figureOf, judge, listLink, MOST, readView, remove, writeView, type View } from "./view.ts";
-import { paceChart, weekScale } from "./pace.ts";
+import { lineNames, paceChart, weekScale } from "./pace.ts";
 import { picker } from "./picker.ts";
 import { rows, sentence } from "./race.ts";
-import { everyWeek, keyNumbers } from "./tables.ts";
-import { dates, lang, say, title } from "./words.ts";
+import { everyWeek, keyNumbers, report } from "./tables.ts";
+import { dates, lang, poster, say, title } from "./words.ts";
 import { act } from "../act.ts";
 
 const page = document.getElementById("compare")!;
@@ -28,7 +28,8 @@ function start(bench: Bench) {
   function drawChart() {
     if (!view.films.length) return;
     const label = `${runs().map(title).join(say(", ", "، "))}: ${get("pace").textContent}`;
-    chart.innerHTML = paceChart(runs(), runs().map(title), week, figureOf(view), chart.clientWidth, lang, label, say("Week", "الأسبوع"));
+    get("names").innerHTML = lineNames(runs().map(title), chart.clientWidth);
+    chart.innerHTML = paceChart(runs(), runs().map(title), week, figureOf(view), chart.clientWidth, lang, label, say("Week", "الأسبوع"), chart.clientWidth < 520 ? 200 : 230);
   }
   /** What changes with the week. */
   function drawWeek() {
@@ -48,18 +49,35 @@ function start(bench: Bench) {
     drawChart();
     save();
   }
+  /** What Compare does, shown on two films before a reader has chosen any. */
+  function drawExample() {
+    const example = get("example"), plot = example.querySelector<HTMLElement>(".plot")!, pair = pick.example, at = sharedWeek(pair);
+    example.hidden = false;
+    example.querySelector(".pair")!.innerHTML = pair.map(poster).join("");
+    example.querySelector(".says")!.innerHTML = sentence(pair, at, "cum_revenue");
+    example.querySelector(".names")!.innerHTML = lineNames(pair.map(title), plot.clientWidth);
+    plot.innerHTML = paceChart(pair, pair.map(title), at, "cum_revenue", plot.clientWidth, lang, pair.map(title).join(say(", ", "، ")), say("Week", "الأسبوع"), 190);
+  }
   function draw() {
     const chosen = view.films.length > 0;
     comparison.hidden = !chosen;
+    get("intro").hidden = chosen;
     get("heading").classList.toggle("vh", chosen); // the sentence stands in its place
     (chosen ? dialog : page).append(chooser);
     pick.open(runs());
-    if (!chosen) return save();
+    if (!chosen) {
+      drawExample();
+      return save();
+    }
     more.hidden = view.films.length === MOST;
     for (const input of comparison.querySelectorAll<HTMLInputElement>("[type=radio]")) input.checked = input.value === (input.name === "measure" ? (view.tickets ? "tix" : "sar") : view.weekly ? "wk" : "cum");
     get("pace").textContent = view.weekly ? say("Each week, by week of run", "كل أسبوع حسب أسبوع العرض") : say("Total so far, by week of run", "الإجمالي حتى الآن حسب أسبوع العرض");
+    const bar = view.tickets ? say("tickets", "التذاكر") : say("revenue in SAR", "الإيراد بالريال");
+    get("measured").textContent = view.weekly ? say(`Bar: ${bar} in the week compared`, `الشريط: ${bar} في الأسبوع المقارَن`) : say(`Bar: total ${bar} through the week compared`, `الشريط: إجمالي ${bar} حتى الأسبوع المقارَن`);
+    comparison.classList.toggle("alone", view.films.length === 1);
     get("unit").textContent = view.tickets ? say("Tickets", "التذاكر") : say("SAR", "ريال");
     get("leader").textContent = `◆ ${say(`highest of the ${view.films.length}`, `الأعلى بين ${view.films.length}`)}`;
+    get("kpis").innerHTML = report(bench, runs());
     get("keys").innerHTML = keyNumbers(bench, runs());
     drawWeek();
   }
@@ -78,6 +96,13 @@ function start(bench: Bench) {
     // the pressed button is gone: the keyboard goes to where the next film is added, or to the film just added
     (more.hidden ? films.querySelector<HTMLElement>("li:last-child a")! : more).focus({ preventScroll: true });
     if (view.films.length === 1) scrollTo({ top: 0, behavior: "instant" });
+  });
+  get("example").querySelector("button")!.addEventListener("click", () => {
+    view = { ...view, films: pick.example.map((run) => run.id), week: null };
+    act("compare", "example");
+    draw();
+    more.focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: "instant" });
   });
   more.addEventListener("click", () => {
     pick.open(runs());
@@ -121,7 +146,7 @@ function start(bench: Bench) {
   };
   chart.addEventListener("pointerdown", scrub);
   chart.addEventListener("pointermove", (event) => { if (event.buttons || event.pointerType === "mouse") scrub(event); });
-  new ResizeObserver(drawChart).observe(chart);
+  new ResizeObserver(() => (view.films.length ? drawChart() : drawExample())).observe(page);
 
   // the share sheet, else the clipboard, else the address itself to copy by hand
   share.addEventListener("click", () => {

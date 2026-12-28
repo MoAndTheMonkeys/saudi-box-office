@@ -22,6 +22,21 @@ document.addEventListener("click", (event) => {
   hovered = null;
 });
 
+// The colourway: kept for the next page, and put back on a page the browser shows again as it left it.
+const themes = [...document.querySelectorAll<HTMLInputElement>("[name=theme]")];
+function wear(theme: string) {
+  document.documentElement.dataset.theme = theme;
+  for (const choice of themes) choice.checked = choice.value === theme;
+  document.querySelector<HTMLMetaElement>("[name=theme-color]")!.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+}
+const worn = () => { try { return localStorage.getItem("sbo-theme") ?? "dark"; } catch { return "dark"; } };
+wear(worn());
+addEventListener("pageshow", ({ persisted }) => { if (persisted) wear(worn()); });
+for (const choice of themes) choice.addEventListener("change", () => {
+  wear(choice.value);
+  try { localStorage.setItem("sbo-theme", choice.value); } catch { /* storage is off: it holds for this page */ }
+});
+
 // The bare address takes a reader back to the language they picked.
 document.addEventListener("click", (event) => {
   const picked = (event.target as Element).closest<HTMLElement>("[data-lang]")?.dataset.lang;
@@ -44,6 +59,7 @@ document.addEventListener("change", ({ target }) => {
 // A film that has opened since the page was built is no longer coming. The dates are Riyadh's.
 const today = new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10);
 for (const film of document.querySelectorAll<HTMLElement>("[data-opens]")) film.hidden = film.dataset.opens! <= today;
+for (const week of document.querySelectorAll<HTMLElement>("[data-ends]")) week.hidden = week.dataset.ends! < today;
 
 // A page built weeks ago says that the next report is awaited, by the reader's own clock.
 const awaited = document.querySelector<HTMLElement>("[data-awaited]");

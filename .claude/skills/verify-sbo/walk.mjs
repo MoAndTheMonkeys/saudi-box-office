@@ -65,8 +65,13 @@ export default async function walk({ base, root, open, snap, absent, expect }) {
     await page.goto(base);
     await expect(tour).toBeVisible();
     await arrive(page, lang, `/${lang}/`, `${lang}-tour`);
-    for (let step = 0; step < 4; step++) await tour.locator("[data-next]").click();
+    for (let step = 1; step <= 8; step++) {
+      await expect(tour.locator("[data-at]")).toHaveText(String(step));
+      await tour.locator("[data-next]").click();
+    }
     await expect(tour).toBeHidden();
+    await expect(page.locator("#films li")).toHaveCount(2);
+    await page.goto(`${base}/${lang}/`);
     await snap(page, `${lang}-home`);
 
     // an older week by its bar, a film of its top 10, a comparison of it with a film from the picker
@@ -100,8 +105,10 @@ export default async function walk({ base, root, open, snap, absent, expect }) {
     await page.locator(`footer a[href="/${lang}/faq/"]`).click();
     await arrive(page, lang, `/${lang}/faq/`, `${lang}-faq`);
     await page.locator("[data-replay]").click();
+    await expect(tour).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(tour).toBeHidden();
+    await page.goto(`${base}/${lang}/faq/`);
     await page.locator("[data-lang]").click();
     await arrive(page, other, `/${other}/faq/`, `${lang}-to-${other}`);
     await page.goto(base);

@@ -1,0 +1,124 @@
+---
+// What the Saudi films page opens on: how much of the market they take, month by month, and where every film stands by
+// the month it opened in. There are too few of them for an average by month, so each is drawn as itself.
+import Facts from "./Facts.astro";
+import Key from "./Key.astro";
+import { MEASURES } from "../lib/bench";
+import { coming, comingTitle, opens } from "../lib/coming";
+import { film, filmRuns, filmTitle, latest, monthSlots, reports, weeks, type Film } from "../lib/data";
+import { addDays, count, day, month, num, pct, sar, t, type Lang } from "../lib/fmt";
+import { partOf, saudiShare, shareBefore, shareData } from "../lib/market";
+import { href } from "../lib/ui";
+interface Props { lang: Lang; films: Film[] }
+const { lang, films } = Astro.props;
+const own = (r: (typeof reports)[number]) => r.entries.filter((e) => e.country.value === "SA");
+const title = (id: string) => filmTitle(film(id), lang), whole = (value: number) => pct(value > 0 && value < 0.5 ? "<1" : Math.round(value), lang);
+/** The Saudi film that earned the most over some reports, and its part of what they all earned. */
+const biggest = (of: typeof reports) => {
+  const by = new Map<string, number>();
+  for (const e of of.flatMap(own)) by.set(e.film_id, (by.get(e.film_id) ?? 0) + e.week_revenue.value!);
+  const [first] = [...by].sort((a, b) => b[1] - a[1]);
+  return first && { name: title(first[0]), part: (100 * first[1]) / [...by.values()].reduce((a, b) => a + b, 0) };
+};
+
+/* ---- the share of the market */
+const [from, to] = [reports[0].month, latest.month].map((key) => +key.slice(0, 4) * 12 + +key.slice(5) - 1);
+const months = Array.from({ length: to - from + 1 }, (_, i) => {
+  const key = `${Math.floor((from + i) / 12)}-${String(((from + i) % 12) + 1).padStart(2, "0")}`, held = reports.filter((r) => r.month === key), slots = monthSlots(key);
+  return { key, held, slots, share: held.length ? saudiShare(...held).value : null, thin: held.length * 2 < slots };
+});
+const years = [...new Set(months.map((m) => m.key.slice(0, 4)))].map((year) => {
+  const of = months.filter((m) => m.key.startsWith(year)), held = of.flatMap((m) => m.held), sure = of.filter((m) => !m.thin);
+  // a best month needs others to be the best of
+  return { year, months: of, held, share: saudiShare(...held).value, best: sure.length > 2 ? sure.reduce((a, b) => (b.share! > a.share! ? b : a)) : null };
+});
+const roof = 20 * Math.ceil(Math.max(...months.map((m) => m.share ?? 0)) / 20);
+const window = shareData(latest.end_date), [now, before] = [window, shareBefore(latest.end_date)].map(({ rows }) => partOf(rows, ["SA"])), lead = biggest(reports.filter((r) => window.months.includes(r.month)));
+const headline = t(lang, `Saudi films in the top 10 took ${whole(now)} of cinema revenue in the last 12 months, against ${whole(before)} in the 12 before`,
+  `حصدت الأفلام السعودية ضمن أعلى 10 نسبة ${whole(now)} من إيرادات السينما في آخر 12 شهرًا، مقابل ${whole(before)} في الـ12 شهرًا السابقة`);
+
+/* ---- every film by the month it opened. No report gives the date: it is the Thursday, when films open, of the week counted
+   back from the week in release that the film's first report prints */
+const dots = films.map((f) => {
+  const run = filmRuns(f).at(-1)!, [first] = run.rows, { total } = MEASURES.get(run.id)!;
+  const key = addDays(first.end, -7 * ((first.entry.weeks_in_release.value ?? 1) - 1) - 2).slice(0, 7);
+  return { id: f.id, name: filmTitle(f, lang), year: key.slice(0, 4), month: +key.slice(5), total: total.value, text: num(total.value, lang, total.precision) + (total.floor ? "+" : "") };
+}).sort((a, b) => b.total - a.total);
+/** Dots of one month that would lie on each other stand side by side about its middle: how many steps this one is from it. */
+const aside = (i: number) => dots.reduce((sum, d, k) => sum + (k !== i && d.month === dots[i].month && Math.abs(d.total - dots[i].total) < top * 0.05 ? Math.sign(i - k) / 2 : 0), 0);
+const LINES: Record<string, string> = Object.fromEntries([...new Set(dots.map((d) => d.year))].sort().reverse().map((y, i) => [y, `var(--${["market", "last", "earlier"][i] ?? "grey"})`]));
+const top = 2e7 * Math.ceil(dots[0].total / 2e7), GOOD = 1e7, good = dots.filter((d) => d.total >= GOOD), spread = new Set(good.map((d) => d.month)).size;
+const perMonth = Array.from({ length: 12 }, (_, i) => dots.filter((d) => d.month === i + 1).length);
+const range = [Math.min(...perMonth), Math.max(...perMonth)];
+
+/* ---- now and next */
+const present = own(latest), next = coming.find((f) => f.country === "SA"), weeksWith = reports.filter((r) => own(r).length).length, first = reports.filter((r) => r.entries[0].country.value === "SA").length;
+const facts = [
+  { name: t(lang, "In the latest top 10", "في أعلى 10 الأخيرة"), value: present.length ? title(present[0].film_id) : t(lang, "No Saudi film", "لا فيلم سعودي"),
+    note: present.length ? `#${present[0].rank} · ${sar(present[0].week_revenue.value!, lang, 1e5)}${present.length > 1 ? t(lang, ` · and ${present.length - 1} more`, ` · و${present.length - 1} غيره`) : ""}` : t(lang, `week to ${day(latest.end_date, lang)}`, `الأسبوع حتى ${day(latest.end_date, lang)}`) },
+  { name: t(lang, "Weeks with a Saudi film in the top 10", "أسابيع فيها فيلم سعودي ضمن أعلى 10"), value: t(lang, `${weeksWith} of ${reports.length}`, `${weeksWith} من ${reports.length}`), note: t(lang, `number 1 in ${first}`, `في المركز الأول ${first} مرة`) },
+  ...(next ? [{ name: t(lang, "Next Saudi film", "الفيلم السعودي القادم"), value: comingTitle(next, lang), note: day(opens(next), lang) }] : []),
+];
+---
+<section class="saudi" aria-labelledby="share">
+  <h2 id="share" class="lead">{headline}</h2>
+  {lead && <p class="note">{t(lang, `One film, `, `فيلم واحد، `)}<bdi class="whole">{lead.name}</bdi>{t(lang, `, earned ${whole(lead.part)} of that.`, `، حقق ${whole(lead.part)} من ذلك.`)}</p>}
+  <Facts items={facts} />
+  <div class="two">
+    <div>
+      <h3>{t(lang, "Saudi films' share of all cinema revenue, by month", "حصة الأفلام السعودية من كل إيرادات السينما، حسب الشهر")}</h3>
+      <Key items={[{ shape: "bar", color: "var(--accent)", text: t(lang, "Share, %; each year's best month is marked", "الحصة، %؛ وأفضل شهر في كل سنة مذكور") }, { shape: "stub", color: "var(--mut)", text: t(lang, "Under half of the weeks reported, or none", "أقل من نصف الأسابيع له تقارير، أو لا تقرير") }]} />
+      <div class="plot" role="img" aria-label={years.map((y) => `${y.year}: ${whole(y.share)}`).join(t(lang, ", ", "، "))}>
+        {[roof, roof / 2, 0].map((line) => <small class="line" style={`--y:${line / roof}`}>{line}</small>)}
+        <ol style={`--n:${months.length}`}>{months.map((m) => <li title={`${month(+m.key.slice(5), lang)} ${m.key.slice(0, 4)}: ${m.share === null ? t(lang, "no report", "لا تقرير") : whole(m.share)}`}><i class:list={{ thin: m.thin }} style={`--v:${((m.share ?? 4) / roof).toFixed(4)}`}></i></li>)}</ol>
+        {years.map((y) => { if (!y.best?.share) return null; const x = (months.indexOf(y.best) + 0.5) / months.length; return <span class:list={["tag", { minor: y.best.share < Math.max(...years.map((other) => other.best?.share ?? 0)) }]} style={`--x:${x.toFixed(4)};--y:${(y.best.share / roof).toFixed(4)}`}><b>{whole(y.best.share)}</b> {month(+y.best.key.slice(5), lang, true)} <bdi>{biggest(y.best.held)?.name}</bdi></span>; })}
+        <ul style={`grid-template-columns:${years.map((y) => `minmax(0, ${y.months.length}fr)`).join(" ")}`}>{years.map((y) => <li class:list={{ young: y.months.length < 3 }}><b>{y.year}</b>{y.months.length > 2 && <> <small>{whole(y.share)}</small></>}</li>)}</ul>
+      </div>
+    </div>
+    <div>
+      <h3>{t(lang, `${good.length} of ${count(films.length, "film", lang)} passed SAR 10M, and they opened in ${spread} different months`, `${good.length} من ${count(films.length, "film", lang)} تجاوزت 10 ملايين ريال، وافتُتحت في ${spread} شهور مختلفة`)}</h3>
+      <Key items={[...Object.keys(LINES)].reverse().map((y): { shape: "bar"; color: string; text: string } => ({ shape: "bar", color: LINES[y], text: t(lang, `Opened in ${y}`, `افتُتح في ${y}`) }))} />
+      <div class="plot dots">
+        {[top, top / 2, 0].map((line) => <small class="line" style={`--y:${line / top}`}>{line / 1e6}</small>)}
+        <div class="field">{dots.map((d, i) => { const x = (d.month - 0.5) / 12; return <><a href={href(lang, `film/${d.id}/`)} style={`--x:${x.toFixed(4)};--y:${(d.total / top).toFixed(4)};--c:${LINES[d.year]};--n:${aside(i)}`} title={`${d.name}: ${d.text}`} aria-label={`${d.name}, ${month(d.month, lang)} ${d.year}: ${d.text}`}></a>{i < 4 && !dots.slice(0, i).some((o) => o.month === d.month && o.total - d.total < top * 0.2) && <span class:list={["tag", { spare: i > 1 }]} aria-hidden="true" style={`--x:${x.toFixed(4)};--y:${(d.total / top).toFixed(4)}`}><b>{d.text}</b> <bdi>{d.name}</bdi></span>}</>; })}</div>
+        <ul>{perMonth.map((n, i) => <li><small>{lang === "ar" ? i + 1 : month(i + 1, lang, true)}</small><b>{n}</b></li>)}</ul>
+      </div>
+      <p class="note">{t(lang, `A dot is a film: its total so far in SAR millions, over the month it opened. The number under a month is how many films opened in it. Months are estimates, because reports give no opening date: counted back from the week of release each film's first report prints. With ${range[0]} to ${range[1]} a month, no month can be called the best yet.`, `كل نقطة فيلم: إجماليه حتى الآن بملايين الريالات فوق شهر افتتاحه. والرقم تحت الشهر هو عدد الأفلام التي افتُتحت فيه. الشهور تقديرية، فالتقارير لا تذكر تاريخ الافتتاح: تُحسب رجوعًا من أسبوع العرض المطبوع في أول تقرير لكل فيلم. وبين ${range[0]} و${range[1]} أفلام في الشهر، لا يمكن بعد تسمية أفضل شهر.`)}</p>
+    </div>
+  </div>
+  <p class="note">{t(lang, `Based on ${reports.length} weekly reports, ${day(reports[0].end_date, lang, true)} to ${day(latest.end_date, lang, true)}; ${weeks.filter((w) => w.end_date >= reports[0].end_date).length - reports.length} weeks have none. Only Saudi films in a week's top 10 are counted, so the true share can be higher. Saudi: the flag the report prints.`, `استنادًا إلى ${reports.length} تقريرًا أسبوعيًا، من ${day(reports[0].end_date, lang, true)} إلى ${day(latest.end_date, lang, true)}؛ و${weeks.filter((w) => w.end_date >= reports[0].end_date).length - reports.length} أسبوعًا بلا تقرير. لا تُحسب إلا الأفلام السعودية ضمن أعلى 10، فقد تكون الحصة الحقيقية أعلى. سعودي: بحسب العلم المطبوع في التقرير.`)}</p>
+</section>
+<style>
+  .saudi { margin-block: 0 28px }
+  .lead { font-size: 22px; line-height: 1.25; text-wrap: balance }
+  .lead { margin-block-end: 12px }
+  .lead:has(+ .note) { margin-block-end: 0 }
+  .lead + .note { margin-block: 4px 12px }
+  .two { display: grid; gap: 28px 40px }
+  .two > div { min-inline-size: 0 }
+  h3 { margin-block-end: 6px; font-size: 16px; line-height: 1.3 }
+  .plot { --h: 190px; position: relative; margin-block: 34px 10px; padding-inline-start: 26px }
+  .plot ol { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; block-size: var(--h) }
+  .plot ol li { display: flex; align-items: flex-end }
+  .plot i { inline-size: 100%; block-size: calc(var(--v) * 100%); min-block-size: 1px; border-radius: 2px 2px 0 0; background: var(--accent) }
+  .plot i.thin { background: none; border: 1.5px dashed var(--mut); border-block-end: 0 }
+  .line { position: absolute; inset-inline: 0; inset-block-start: calc((1 - var(--y)) * var(--h)); border-block-start: 1px solid var(--line); line-height: 1.3 }
+  /* a name stands over its point and leans inwards, so none leaves the drawing */
+  .tag { z-index: 1; padding-inline: 2px; background: var(--bg); position: absolute; inset-inline-start: calc(26px + var(--x) * (100% - 26px)); inset-block-start: calc((1 - var(--y)) * var(--h) - 20px); translate: calc(var(--x) * -100%) 0; font-size: var(--tiny); line-height: 16px; white-space: nowrap; pointer-events: none }
+  .tag:dir(rtl) { translate: calc(var(--x) * 100%) 0 }
+  .plot ul { display: grid; gap: 2px; margin-block-start: 4px }
+  .plot ul li { white-space: nowrap; padding-block-start: 3px; border-block-start: 2px solid var(--grey); text-align: center; font-size: 14px }
+  .plot ul .young { display: flex; justify-content: flex-end } /* wider than its one or two bars, it leans inwards */
+  .field { position: relative; block-size: var(--h) }
+  .field .tag { inset-inline-start: calc(var(--x) * 100%); inset-block-start: calc((1 - var(--y)) * var(--h) - 25px) }
+  .field a { position: absolute; z-index: 1; inset-inline-start: calc(var(--x) * 100% - 12px + var(--n) * 14px); inset-block-start: calc((1 - var(--y)) * 100% - 12px); inline-size: 24px; block-size: 24px; border-radius: 50%; background: radial-gradient(var(--c) 5.5px, transparent 6.5px) }
+  .field a:not(:focus-visible) { clip-path: circle(8px) } /* two side by side each keep their own press */
+  .field a:hover { background: radial-gradient(var(--fg) 6.5px, transparent 7.5px) }
+  .dots ul { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 }
+  .dots ul li { border: 0 }
+  .dots ul small, .dots ul b { display: block; line-height: 1.35 }
+  /* a phone has room for the names of the highest alone */
+  @media (max-width: 639px) { .minor bdi, .spare { display: none } }
+  @media (max-width: 359px) { .plot:not(.dots) ul small { display: none } }
+  @media (min-width: 1000px) { .two { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr) } .plot { --h: 220px } }
+</style>

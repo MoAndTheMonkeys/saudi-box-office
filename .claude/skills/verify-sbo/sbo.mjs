@@ -19,12 +19,13 @@ const USAGE = `node .claude/skills/verify-sbo/sbo.mjs <command> [options]
   states                  every state of a page that data/ holds, with an address that shows it (no browser)
   stop                    stop the server that serve started
   --port 4341   for a browser: --engine chromium|webkit|firefox  --size 1280x900 | --device "iPhone 16"  --full (whole page)
+  --theme dark|medium|bright (the colourway a reader picked)
   --axe (its findings are errors)  --no-js  --name <file stem>  --out <folder> (default evidence/verify/<today>)`;
 const { values: opt, positionals: [command, ...rest] } = parseArgs({
   allowPositionals: true,
   options: {
     port: { type: "string", default: "4341" }, engine: { type: "string", default: "chromium" }, size: { type: "string", default: "1280x900" },
-    device: { type: "string" }, name: { type: "string" }, out: { type: "string" },
+    device: { type: "string" }, theme: { type: "string" }, name: { type: "string" }, out: { type: "string" },
     full: { type: "boolean" }, axe: { type: "boolean" }, "no-js": { type: "boolean" }, drafts: { type: "boolean" },
   },
 });
@@ -118,7 +119,7 @@ async function drive(steps) {
 
   /** A page in a browser of its own: a returning reader's, unless `options` (Playwright's) give another storageState. */
   async function open(options = {}) {
-    const seen = { cookies: [], origins: [{ origin: base, localStorage: [{ name: "sbo-tour", value: "seen" }] }] };
+    const seen = { cookies: [], origins: [{ origin: base, localStorage: [{ name: "sbo-tour", value: "seen" }, ...(opt.theme ? [{ name: "sbo-theme", value: opt.theme }] : [])] }] };
     const context = await browser.newContext({ ...view, colorScheme: "dark", storageState: seen, javaScriptEnabled: !opt["no-js"], ...options });
     contexts.push(context);
     context.setDefaultTimeout(30_000); // a shared box can be slow

@@ -35,6 +35,13 @@ export const SO_FAR: Key[] = [
   { of: "weeks", name: ["Weeks in the top 10", "أسابيع في أعلى 10"], text: whole, dates: "span",
     change: (now, before) => floorChange(now.value, !!now.floor, before.value, !!before.floor) },
 ];
+/** What the report at the top shows, a panel each. The rest stands in the full table: the best week is week 1 or 2 in 24
+ *  runs of 25, the best rank is #1 for most films anyone compares, and the totals stand beside the bars. */
+const short = (f: Fig | Bounds, lang: Lang) => num(f.value, lang, (f as Fig).precision);
+export const REPORT: { key: Key; unit: [en: string, ar: string]; text: Key["text"] }[] = [
+  { of: "opening", unit: ["SAR", "ريال"] as const, text: short }, { of: "w2", unit: ["SAR", "ريال"] as const, text: short }, { of: "hold", unit: ["", ""] as const, text: percent },
+  { of: "share", unit: ["", ""] as const, text: percent }, { of: "atp", unit: ["", ""] as const, text: whole }, { of: "weeks", unit: ["", ""] as const, text: whole },
+].map(({ of, unit, text }) => ({ key: [...SHAPE, ...SO_FAR].find((key) => key.of === of)!, unit: [...unit], text }));
 /** A "#3" keeps its sign on its left after an Arabic word. */
 export const rank = (n: number, lang: Lang) => (lang === "ar" ? `\u2066#${n}\u2069` : `#${n}`);
 

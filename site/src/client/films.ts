@@ -9,7 +9,7 @@ const lang = document.documentElement.lang as Lang;
 const root = document.querySelector<HTMLElement>("[data-films]")!;
 const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
 const form = find<HTMLFormElement>("form"), table = find<HTMLTableElement>("table"), body = table.tBodies[0];
-const tray = find(".tray"), more = find("[data-all]"), turn = find("[data-turn]"), clear = find("[type=reset]");
+const tray = find(".tray"), limit = tray.querySelector<HTMLElement>("small")!, upTo = limit.textContent, more = find("[data-all]"), turn = find("[data-turn]"), clear = find("[type=reset]");
 const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement & HTMLSelectElement | null;
 const search = field("find")!, sort = field("sort")!, now = field("now")!;
 const filters = ["year", "country", "rating"].map(field).filter((select) => select !== null);
@@ -48,7 +48,6 @@ function filter() {
   more.querySelector("span")!.textContent = String(shown);
   more.hidden = shown <= SHOWN || "open" in table.dataset;
   clear.hidden = !words && !now.checked && !chosen.length;
-  for (const link of root.querySelectorAll<HTMLElement>("a[data-year]")) link.ariaCurrent = String(link.dataset.year === field("year")!.value);
 }
 
 const CROSS = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="m1 1 8 8M9 1 1 9"/></svg>';
@@ -58,6 +57,7 @@ function choose() {
     box.disabled = !box.checked && picked.length === MOST;
   }
   tray.hidden = !picked.length;
+  limit.textContent = picked.length === 1 ? limit.dataset.more! : upTo;
   tray.querySelector("ul")!.replaceChildren(...picked.map((run) => {
     const item = document.createElement("li"), button = document.createElement("button"), name = document.createElement("bdi");
     name.textContent = byRun.get(run)!.name;
@@ -150,14 +150,6 @@ more.addEventListener("click", () => {
   table.dataset.open = "";
   more.hidden = true;
   next.querySelector("a")!.focus({ preventScroll: true });
-  save();
-});
-root.addEventListener("click", (event) => {
-  const year = (event.target as Element).closest<HTMLElement>("a[data-year]")?.dataset.year, select = field("year")!;
-  if (!year) return;
-  event.preventDefault();
-  select.value = select.value === year ? "" : year;
-  filter();
   save();
 });
 

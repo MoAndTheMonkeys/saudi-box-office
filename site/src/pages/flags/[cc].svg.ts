@@ -1,4 +1,4 @@
-// The flag of every country in the reports and among the films coming soon, as flag-icons draws it (MIT).
+// The flag of every country in the reports and among the films to come, as flag-icons draws it (MIT).
 import fs from "node:fs";
 import { coming } from "../../lib/coming";
 import { reports } from "../../lib/data";

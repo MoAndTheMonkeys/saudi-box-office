@@ -16,9 +16,12 @@ const ARROW = '<svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="
 /** An arrow for a screen to show and its word for a screen reader. */
 export const arrow = (word: string) => `${ARROW}<span class="vh">${esc(word)} </span>`;
 
-/** A change as an arrow and a percentage. One that shows no percentage, or no direction, opens why. */
-export function deltaHtml(c: Change, lang: Lang, id: string, label = "") {
-  const words = label && ` <small>${esc(label)}</small>`, moved = c.kind === "up" || c.kind === "down", why = changeWhy(c, lang);
-  if (!why) return `<span class="dlt ${c.kind}">${arrow(CHANGE_WORD[c.kind][lang === "ar" ? 1 : 0])}${pct(c.pct!, lang)}${words}</span>`;
-  return `<button type="button" class="dlt ${c.kind}" popovertarget="${id}" aria-label="${esc(`${why.head} ${label}`.trim())}"><i>${moved ? ARROW : "≈"}</i>${words}</button>${box(id, "grey", why.head, [why.text])}`;
+const MOVED = { up: ["up", "ارتفاع"], down: ["down", "انخفاض"] }, STANDS = { up: ["higher", "أعلى"], down: ["lower", "أقل"] };
+/** A change as an arrow and a percentage. One that shows no percentage, or no direction, says so in a word and opens why.
+ *  `between` two films it is higher or lower, not up or down. */
+export function deltaHtml(c: Change, lang: Lang, id: string, label = "", between = false) {
+  const side = lang === "ar" ? 1 : 0, words = label && ` <small>${esc(label)}</small>`, moved = c.kind === "up" || c.kind === "down" ? (between ? STANDS : MOVED)[c.kind][side] : "", why = changeWhy(c, lang);
+  const head = why && between && moved ? why.head.replace(CHANGE_WORD[c.kind][side], moved[0].toUpperCase() + moved.slice(1)) : why?.head ?? "";
+  if (!why) return `<span class="dlt ${c.kind}">${arrow(CHANGE_WORD[c.kind][side])}${pct(c.pct!, lang)}${words}</span>`;
+  return `<button type="button" class="dlt ${c.kind}" popovertarget="${id}" aria-label="${esc(`${head} ${label}`.trim())}"><i>${moved ? `${ARROW} ${moved}` : "≈"}</i>${words}</button>${box(id, "grey", head, [why.text])}`;
 }
