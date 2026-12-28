@@ -3,14 +3,50 @@
   "films": [
     {
       "arabic": false,
+      "country": null,
+      "dates": {
+        "vox": "2026-12-29"
+      },
+      "id": "bts-world-tour-arirang-in-jakarta-live-viewing",
+      "language": "english",
+      "poster": null,
+      "rating": "PG15",
+      "runtime": null,
+      "title_ar": null,
+      "title_latin": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
+      "tmdb": null,
+      "trailer": null
+    },
+    {
+      "arabic": false,
+      "country": "IN",
+      "dates": {
+        "empire": "2026-12-31",
+        "muvi": "2026-12-31",
+        "vox": "2026-12-31"
+      },
+      "id": "irandu-vaanam",
+      "language": "tamil",
+      "poster": null,
+      "rating": "PG12",
+      "runtime": 156,
+      "title_ar": "إيراندو ڤانام",
+      "title_latin": "Irandu Vaanam",
+      "tmdb": 1318314,
+      "trailer": "https://www.youtube.com/watch?v=SA0IwQ53azw"
+    },
+    {
+      "arabic": false,
       "country": "KR",
       "dates": {
-        "muvi": "2026-12-31"
+        "empire": "2026-12-31",
+        "muvi": "2026-12-31",
+        "vox": "2026-12-31"
       },
       "id": "paradise-lost",
       "language": "korean",
       "poster": "https://image.tmdb.org/t/p/w342/6DLBaO4pKBuEXeoHZCCpEVAqyKz.jpg",
-      "rating": null,
+      "rating": "R15",
       "runtime": 100,
       "title_ar": "بارادايس لوست",
       "title_latin": "Paradise Lost",
@@ -21,12 +57,14 @@
       "arabic": false,
       "country": "US",
       "dates": {
-        "muvi": "2026-12-31"
+        "empire": "2026-12-31",
+        "muvi": "2026-12-31",
+        "vox": "2026-12-31"
       },
       "id": "pendulum",
       "language": "english",
       "poster": "https://image.tmdb.org/t/p/w342/zspiaAnb9UPvmo3q1tPbqNSR0NI.jpg",
-      "rating": null,
+      "rating": "R18",
       "runtime": 109,
       "title_ar": "بندولوم",
       "title_latin": "Pendulum",
@@ -37,17 +75,125 @@
       "arabic": false,
       "country": "IN",
       "dates": {
-        "muvi": "2027-01-01"
+        "empire": "2027-01-01",
+        "muvi": "2027-01-01",
+        "vox": "2027-01-01"
       },
       "id": "asareeri",
       "language": "tamil",
       "poster": null,
-      "rating": null,
-      "runtime": 120,
+      "rating": "R18",
+      "runtime": 155,
       "title_ar": "أساريرى",
       "title_latin": "Asareeri",
       "tmdb": 1544033,
       "trailer": "https://www.youtube.com/watch?v=c55ZgaREpE8"
+    },
+    {
+      "arabic": false,
+      "country": "US",
+      "dates": {
+        "empire": "2027-01-01",
+        "vox": "2027-01-07"
+      },
+      "id": "artificial",
+      "language": "english",
+      "poster": "https://image.tmdb.org/t/p/w342/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg",
+      "rating": "R15",
+      "runtime": 133,
+      "title_ar": "أرتيفيشال",
+      "title_latin": "Artificial",
+      "tmdb": 1492198,
+      "trailer": null
+    },
+    {
+      "arabic": false,
+      "country": "ID",
+      "dates": {
+        "empire": "2027-01-07",
+        "muvi": "2027-01-07",
+        "vox": "2027-01-07"
+      },
+      "id": "fatima",
+      "language": "indonesian",
+      "poster": "https://image.tmdb.org/t/p/w342/4ZEK1EVjYlian7sSgvesxMl7uzW.jpg",
+      "rating": null,
+      "runtime": 120,
+      "title_ar": "فاطمة",
+      "title_latin": "Fatima",
+      "tmdb": 1770195,
+      "trailer": "https://www.youtube.com/watch?v=ol6bRK2KSqw"
+    },
+    {
+      "arabic": false,
+      "country": "DE",
+      "dates": {
+        "empire": "2027-01-07",
+        "muvi": "2027-01-07",
+        "vox": "2027-01-07"
+      },
+      "id": "frostbite",
+      "language": "english",
+      "poster": "https://image.tmdb.org/t/p/w342/uevDoRZNE6mcJnIPCj9xfDUaB8.jpg",
+      "rating": null,
+      "runtime": 82,
+      "title_ar": "فروست بايت",
+      "title_latin": "Frostbite",
+      "tmdb": 1481529,
+      "trailer": "https://www.youtube.com/watch?v=6TZ88QLQbt8"
+    },
+    {
+      "arabic": true,
+      "country": "EG",
+      "dates": {
+        "empire": "2027-01-07",
+        "muvi": "2027-01-07",
+        "vox": "2027-01-07"
+      },
+      "id": "mamsous",
+      "language": "egyptian",
+      "poster": "https://image.tmdb.org/t/p/w342/3kkH4YGqBTkGY8pg67zqGyjNY3A.jpg",
+      "rating": null,
+      "runtime": 105,
+      "title_ar": "ممسوس",
+      "title_latin": "Mamsous",
+      "tmdb": 1716938,
+      "trailer": "https://www.youtube.com/watch?v=_ushxeDT0qc"
+    },
+    {
+      "arabic": false,
+      "country": "US",
+      "dates": {
+        "empire": "2027-01-07",
+        "muvi": "2027-01-07",
+        "vox": "2027-01-07"
+      },
+      "id": "november-1963",
+      "language": "english",
+      "poster": "https://image.tmdb.org/t/p/w342/aJdGySccVwjH0F4QMbNziOnIukZ.jpg",
+      "rating": null,
+      "runtime": 120,
+      "title_ar": "نوفمبر 1963",
+      "title_latin": "November 1963",
+      "tmdb": 1287520,
+      "trailer": "https://www.youtube.com/watch?v=Ydk_mFlUEpI"
+    },
+    {
+      "arabic": true,
+      "country": "JO",
+      "dates": {
+        "empire": "2027-01-14",
+        "muvi": "2027-01-07"
+      },
+      "id": "boomah",
+      "language": "jordanian",
+      "poster": "https://image.tmdb.org/t/p/w342/6oHW15ECE8Oh8dmcMwygxR47UFG.jpg",
+      "rating": null,
+      "runtime": 120,
+      "title_ar": "بومة",
+      "title_latin": "Boomah",
+      "tmdb": 1312187,
+      "trailer": "https://www.youtube.com/watch?v=CTJdvIJngpA"
     },
     {
       "arabic": true,
@@ -66,89 +212,10 @@
       "trailer": "https://www.youtube.com/watch?v=LKNlmVvTOgk"
     },
     {
-      "arabic": true,
-      "country": "JO",
-      "dates": {
-        "muvi": "2027-01-07"
-      },
-      "id": "boomah",
-      "language": "jordanian",
-      "poster": "https://image.tmdb.org/t/p/w342/6oHW15ECE8Oh8dmcMwygxR47UFG.jpg",
-      "rating": null,
-      "runtime": 120,
-      "title_ar": "بومة",
-      "title_latin": "Boomah",
-      "tmdb": 1312187,
-      "trailer": "https://www.youtube.com/watch?v=CTJdvIJngpA"
-    },
-    {
-      "arabic": false,
-      "country": "ID",
-      "dates": {
-        "muvi": "2027-01-07"
-      },
-      "id": "fatima",
-      "language": "indonesian",
-      "poster": "https://image.tmdb.org/t/p/w342/4ZEK1EVjYlian7sSgvesxMl7uzW.jpg",
-      "rating": null,
-      "runtime": 120,
-      "title_ar": "فاطمة",
-      "title_latin": "Fatima",
-      "tmdb": 1770195,
-      "trailer": "https://www.youtube.com/watch?v=ol6bRK2KSqw"
-    },
-    {
-      "arabic": false,
-      "country": "DE",
-      "dates": {
-        "muvi": "2027-01-07"
-      },
-      "id": "frostbite",
-      "language": "english",
-      "poster": "https://image.tmdb.org/t/p/w342/uevDoRZNE6mcJnIPCj9xfDUaB8.jpg",
-      "rating": null,
-      "runtime": 82,
-      "title_ar": "فروست بايت",
-      "title_latin": "Frostbite",
-      "tmdb": 1481529,
-      "trailer": "https://www.youtube.com/watch?v=6TZ88QLQbt8"
-    },
-    {
-      "arabic": true,
-      "country": "EG",
-      "dates": {
-        "muvi": "2027-01-07"
-      },
-      "id": "mamsous",
-      "language": "egyptian",
-      "poster": "https://image.tmdb.org/t/p/w342/3kkH4YGqBTkGY8pg67zqGyjNY3A.jpg",
-      "rating": null,
-      "runtime": 105,
-      "title_ar": "ممسوس",
-      "title_latin": "Mamsous",
-      "tmdb": 1716938,
-      "trailer": "https://www.youtube.com/watch?v=_ushxeDT0qc"
-    },
-    {
-      "arabic": false,
-      "country": "US",
-      "dates": {
-        "muvi": "2027-01-07"
-      },
-      "id": "november-1963",
-      "language": "english",
-      "poster": "https://image.tmdb.org/t/p/w342/aJdGySccVwjH0F4QMbNziOnIukZ.jpg",
-      "rating": null,
-      "runtime": 120,
-      "title_ar": "نوفمبر 1963",
-      "title_latin": "November 1963",
-      "tmdb": 1287520,
-      "trailer": "https://www.youtube.com/watch?v=Ydk_mFlUEpI"
-    },
-    {
       "arabic": false,
       "country": "IN",
       "dates": {
+        "empire": "2027-01-08",
         "muvi": "2027-01-08"
       },
       "id": "golmaal-5",
@@ -163,9 +230,59 @@
     },
     {
       "arabic": false,
+      "country": "IN",
+      "dates": {
+        "empire": "2027-01-08"
+      },
+      "id": "happiloop",
+      "language": "malayalam",
+      "poster": null,
+      "rating": null,
+      "runtime": 135,
+      "title_ar": "هابي لوب",
+      "title_latin": "Happiloop",
+      "tmdb": 1691340,
+      "trailer": null
+    },
+    {
+      "arabic": false,
+      "country": "IN",
+      "dates": {
+        "empire": "2027-01-12"
+      },
+      "id": "january-12-vidudala",
+      "language": "telugu",
+      "poster": null,
+      "rating": null,
+      "runtime": 160,
+      "title_ar": "جانواري ١٢ فيدودالا",
+      "title_latin": "January 12 Vidudala",
+      "tmdb": 1632665,
+      "trailer": null
+    },
+    {
+      "arabic": false,
+      "country": null,
+      "dates": {
+        "empire": "2027-01-13"
+      },
+      "id": "kakka",
+      "language": "telugu",
+      "poster": null,
+      "rating": null,
+      "runtime": null,
+      "title_ar": "كاکا",
+      "title_latin": "Kakka",
+      "tmdb": null,
+      "trailer": "https://www.youtube.com/watch?v=qJQU9mZugZM"
+    },
+    {
+      "arabic": false,
       "country": "US",
       "dates": {
-        "muvi": "2027-01-14"
+        "empire": "2027-01-14",
+        "muvi": "2027-01-14",
+        "vox": "2027-01-14"
       },
       "id": "children-of-blood-and-bone",
       "language": "english",
@@ -181,7 +298,8 @@
       "arabic": false,
       "country": "US",
       "dates": {
-        "muvi": "2027-01-14"
+        "muvi": "2027-01-14",
+        "vox": "2027-01-14"
       },
       "id": "the-beekeeper-2",
       "language": "english",
@@ -197,7 +315,9 @@
       "arabic": false,
       "country": "US",
       "dates": {
-        "muvi": "2027-01-21"
+        "empire": "2027-01-21",
+        "muvi": "2027-01-21",
+        "vox": "2027-01-21"
       },
       "id": "love-on-tap",
       "language": "english",
@@ -211,25 +331,11 @@
     },
     {
       "arabic": false,
-      "country": "US",
-      "dates": {
-        "muvi": "2027-01-21"
-      },
-      "id": "river",
-      "language": "english",
-      "poster": "https://image.tmdb.org/t/p/w342/xe9V5utoUjyb92g5eBWbro1MSKd.jpg",
-      "rating": null,
-      "runtime": 92,
-      "title_ar": "ريفر",
-      "title_latin": "River",
-      "tmdb": 1520592,
-      "trailer": "https://www.youtube.com/watch?v=v36NNAAyM3M"
-    },
-    {
-      "arabic": false,
       "country": "UA",
       "dates": {
-        "muvi": "2027-01-21"
+        "empire": "2027-01-21",
+        "muvi": "2027-01-21",
+        "vox": "2027-01-21"
       },
       "id": "voice-message",
       "language": "english",
@@ -240,6 +346,23 @@
       "title_latin": "Voice Message",
       "tmdb": 1819452,
       "trailer": "https://www.youtube.com/watch?v=ol6bRK2KSqw"
+    },
+    {
+      "arabic": false,
+      "country": "US",
+      "dates": {
+        "muvi": "2027-01-21",
+        "vox": "2027-01-21"
+      },
+      "id": "river",
+      "language": "english",
+      "poster": "https://image.tmdb.org/t/p/w342/xe9V5utoUjyb92g5eBWbro1MSKd.jpg",
+      "rating": null,
+      "runtime": 92,
+      "title_ar": "ريفر",
+      "title_latin": "River",
+      "tmdb": 1520592,
+      "trailer": "https://www.youtube.com/watch?v=v36NNAAyM3M"
     },
     {
       "arabic": false,
@@ -261,7 +384,8 @@
       "arabic": false,
       "country": "US",
       "dates": {
-        "muvi": "2027-01-28"
+        "muvi": "2027-01-28",
+        "vox": "2027-01-28"
       },
       "id": "shed",
       "language": "english",
@@ -272,6 +396,23 @@
       "title_latin": "SHED",
       "tmdb": 1723803,
       "trailer": "https://www.youtube.com/watch?v=Rp-fYF8OTV4"
+    },
+    {
+      "arabic": false,
+      "country": "DE",
+      "dates": {
+        "empire": "2027-01-28",
+        "muvi": "2027-01-28"
+      },
+      "id": "visitation",
+      "language": "english",
+      "poster": "https://image.tmdb.org/t/p/w342/8Y26ELwCVDSuVWcxJLTEmNTGVt8.jpg",
+      "rating": null,
+      "runtime": 98,
+      "title_ar": "فيزيتيشن",
+      "title_latin": "Visitation",
+      "tmdb": 1477572,
+      "trailer": "https://www.youtube.com/watch?v=Bp0OfyBmh6g"
     },
     {
       "arabic": false,
@@ -291,25 +432,11 @@
     },
     {
       "arabic": false,
-      "country": "DE",
-      "dates": {
-        "muvi": "2027-01-28"
-      },
-      "id": "visitation",
-      "language": "english",
-      "poster": "https://image.tmdb.org/t/p/w342/8Y26ELwCVDSuVWcxJLTEmNTGVt8.jpg",
-      "rating": null,
-      "runtime": 98,
-      "title_ar": "فيزيتيشن",
-      "title_latin": "Visitation",
-      "tmdb": 1477572,
-      "trailer": "https://www.youtube.com/watch?v=Bp0OfyBmh6g"
-    },
-    {
-      "arabic": false,
       "country": "US",
       "dates": {
-        "muvi": "2027-02-04"
+        "empire": "2027-02-04",
+        "muvi": "2027-02-04",
+        "vox": "2027-02-04"
       },
       "id": "cocomelon-the-movie",
       "language": "english",
@@ -320,6 +447,22 @@
       "title_latin": "CoComelon: The Movie",
       "tmdb": 1480503,
       "trailer": "https://www.youtube.com/watch?v=yG7URUcTZPk"
+    },
+    {
+      "arabic": false,
+      "country": "US",
+      "dates": {
+        "empire": "2027-02-11"
+      },
+      "id": "narnia-the-magicians-nephew",
+      "language": null,
+      "poster": "https://image.tmdb.org/t/p/w342/DuNa7LRXtUKaokpMUYTQX77lE7.jpg",
+      "rating": null,
+      "runtime": null,
+      "title_ar": "نارنيا: ابن أخت الساحر",
+      "title_latin": "Narnia: The Magician's Nephew",
+      "tmdb": 1147572,
+      "trailer": "https://www.youtube.com/watch?v=a5GY2wkNhzQ"
     },
     {
       "arabic": false,
@@ -341,6 +484,7 @@
       "arabic": false,
       "country": "US",
       "dates": {
+        "empire": "2027-03-11",
         "muvi": "2027-03-11"
       },
       "id": "k-pop-the-debut",
@@ -357,6 +501,7 @@
       "arabic": false,
       "country": "US",
       "dates": {
+        "empire": "2027-03-18",
         "muvi": "2027-03-18"
       },
       "id": "sonic-the-hedgehog-4",

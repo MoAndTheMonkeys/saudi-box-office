@@ -20,7 +20,7 @@ Use `uv run python -m sbo watch` before a manual diagnosis. The service alone do
 | `committed on this box and not pushed` | Step 1 then test again before pushing. |
 | `open to everyone` | Step 1, report immediately if private access is required. |
 | `does not answer`, `instead of the sign-in wall`, `visitors do not get the pages`, `The deploy did not happen` | Step 1 and verify public content, redeploy the checked candidate on mismatch. |
-| `lists of films to come` | Step 1 as usual: reports do not wait for this. `journalctl --user -u sbo-cycle` has the reason beside `upcoming failed`; most often whatever fills the `cinemas` database of the settings has stopped reading Muvi or Empire. Name it in step 7. |
+| `lists of films to come` | Step 1 as usual: reports do not wait for this. `journalctl --user -u sbo-cycle` has the reason beside `upcoming failed`; most often whatever fills the `cinemas` database of the settings has stopped reading Muvi, VOX or Empire. Name it in step 7. |
 
 ## 1. Fetch
 

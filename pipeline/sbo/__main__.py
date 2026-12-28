@@ -51,7 +51,7 @@ STEPS: dict[str, tuple[str, str, dict[str, dict[str, Any]]]] = {
     ),
     "upcoming": (
         "upcoming.run",
-        "the films Muvi and Empire have dated, from the cinemas' own lists, with TMDB's posters",
+        "the films Muvi, VOX and Empire have dated, from the cinemas' own lists, with TMDB's posters",
         {},
     ),
     "audit-pack": (

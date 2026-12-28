@@ -52,7 +52,7 @@ The code is under the [GNU Affero General Public License, version 3](../LICENSE)
 
 - **The figures.** They are the Saudi Film Commission's, transcribed. SBO offers its transcription under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **English titles from [elCinema.com](https://elcinema.com)** (`title_sources` in `data/decisions.json` names each one): non-commercial use only, with full credit to elCinema.com.
-- **The films to come** (`data/upcoming.json`): their dates, running times and ratings are from the public listings of Muvi and Empire cinemas, and are theirs.
+- **The films to come** (`data/upcoming.json`): their dates, running times and ratings are from the public listings of Muvi, VOX and Empire cinemas, and are theirs.
 - **TMDB.** `data/` holds links to posters and film numbers from TMDB, under [TMDB's terms](https://www.themoviedb.org/api-terms-of-use). This project uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. The TMDB logo is TMDB's.
 - **The SBO name and logo**, and "Mo and the Monkeys". Please give a site of your own a name of its own.
 - **Film titles, posters and trailers**, which belong to their owners.
