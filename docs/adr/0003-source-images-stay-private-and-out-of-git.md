@@ -1,6 +1,6 @@
 # Source images stay in private storage, never in git
 
-The report images, crops and raw model reads live in a private Cloudflare R2 bucket, with only a hash manifest in the repo. Git would carry 340 MB and growing into every checkout, and a public repo or site would be republishing the Commission's images before we know that is allowed. The site links to the Commission's own copy, or shows the exact citation when that copy is gone.
+The report images, crops and raw model reads live in a private Cloudflare R2 bucket, with only a hash manifest in the repo. Git would carry 340 MB and growing into every checkout. The site links to the Commission's own copy, or shows the exact citation when that copy is gone.
 
 **Amended 7 Dec 2026.** Two things changed after this was written, and the rule above stays for everything else.
 
