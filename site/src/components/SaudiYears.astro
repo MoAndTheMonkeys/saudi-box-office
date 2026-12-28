@@ -17,7 +17,7 @@ const years = [...new Set(runs.map(({ rows }) => rows[0].end.slice(0, 4)))].sort
 const top = Math.max(...years.map((y) => y.value));
 ---
 <section aria-label={t(lang, "Totals by year", "الإجماليات حسب السنة")}>
-  <h2 class="note">{t(lang, "Total so far, by year of first report", "الإجمالي حتى الآن حسب سنة أول تقرير")}</h2>
+  <h2 class="note">{t(lang, "Total revenue so far in SAR, by year of first report", "إجمالي الإيرادات حتى الآن بالريال، حسب سنة أول تقرير")}</h2>
   <ul>
     {years.map((y) => (
       <li>
@@ -29,7 +29,7 @@ const top = Math.max(...years.map((y) => y.value));
 </section>
 <style>
   section { margin-block: 0 24px }
-  h2 { font-weight: 400; margin-block-end: 4px }
+  h2 { color: var(--fg); font-size: 15px; margin-block-end: 4px }
   li { --words: 164px; display: flex; align-items: center }
   a { flex: 1; display: flex; align-items: center; gap: 10px; min-block-size: 38px; border-radius: 4px; font-size: 14px }
   i { inline-size: calc((100% - var(--words)) * var(--v)); block-size: 14px; border-radius: 2px; background: var(--accent) }

@@ -3,8 +3,8 @@
   :root {
     --sans: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
     --bg: #0a0f15; --lift: #17212c; --line: #1f2b37;
-    --fg: #eef2f6; --mut: #93a2b1; --grey: #5b6e82;
-    --accent: #3bd288; --down: #ff6b6b; --last: #4a9bf0; --red: #ff5d5d; --amber: #f2b84b;
+    --fg: #eef2f6; --mut: #b8c6d6; --grey: #71859b;
+    --accent: #3bd288; --down: #ff6b6b; --market: #9c88e6; --last: #f0cb46; --earlier: #41cdee; --red: #ff5d5d; --other: #465668; --amber: #f2b84b;
     /* the three sizes of figure, then labels */
     --hero: clamp(44px, 28px + 4vw, 64px); --lead: 22px; --fig: 15px; --label: 13px; --tiny: 12px;
     --gutter: 16px; --wide: 1200px;
@@ -115,7 +115,7 @@
   :is(th, td) { padding-block: 8px; padding-inline: 16px 0; font-weight: 400; text-align: start }
   :is(th, td):first-child { padding-inline-start: 0 }
   :is(th, td).n { text-align: end; white-space: nowrap }
-  thead th { font-size: var(--tiny); color: var(--mut); padding-block: 0 8px; vertical-align: bottom }
+  thead th { font-size: var(--tiny); font-weight: 600; color: var(--fg); padding-block: 0 8px; vertical-align: bottom }
   [dir=rtl] thead th { font-size: var(--label) }
   tbody tr { border-block-start: 1px solid var(--line) }
   @media (hover: hover) { tbody tr:hover { background: var(--lift) } }
@@ -142,21 +142,22 @@
 
   /* ---- charts (lib/charts.ts): a shape takes --c, which the class of its series sets */
   .chart { inline-size: 100%; block-size: auto; overflow: visible }
-  .chart, .spark { --c: var(--grey) }
+  .chart, .spark { --c: var(--market) }
   .chart text { fill: var(--mut); font-size: 12px }
   .chart .lbl { fill: var(--fg); font-weight: 600 }
   .grid { stroke: var(--line) }
   .ln { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
   .gap { stroke-dasharray: 2 5 }
   :is(.chart, .spark) :is(circle, rect) { fill: var(--c) }
-  .now { --c: var(--fg) }
+  .now { --c: var(--market) }
+  .earlier { --c: var(--earlier) }
   .last { --c: var(--last) }
   .sa { --c: var(--accent) }
 
   @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important } }
 
   @media print {
-    :root { --bg: #fff; --fg: #111; --mut: #555; --line: #c9d1d9; --lift: #eef1f4; --accent: #147a47; --down: #b3261e; --last: #1d62ad; color-scheme: light }
+    :root { --bg: #fff; --fg: #111; --mut: #555; --line: #c9d1d9; --lift: #eef1f4; --accent: #147a47; --down: #b3261e; --market: #6a45c9; --last: #8a6d00; --earlier: #0b7690; color-scheme: light }
     * { print-color-adjust: exact }
     .skip, .nav, .lang, .seg, .btn, .why { display: none !important }
     tr, .chart { break-inside: avoid }

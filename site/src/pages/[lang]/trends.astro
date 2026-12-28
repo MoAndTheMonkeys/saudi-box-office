@@ -56,7 +56,7 @@ const measures = [{ by: "revenue", name: t(lang, "Revenue, SAR", "الإيراد
   </section>
 
   <section class="countries" aria-label={t(lang, "Top 10 by country, 12 months", "أعلى 10 حسب الدولة، 12 شهرًا")}>
-    <h2>{t(lang, "Top 10 by country, 12 months", "أعلى 10 حسب الدولة، 12 شهرًا")}</h2>
+    <h2>{t(lang, "Top 10 by country, 12 months", "أعلى 10 حسب الدولة، 12 شهرًا")} <small>{t(lang, "share of each month's top 10 revenue, %", "الحصة من إيرادات أعلى 10 في كل شهر، %")}</small></h2>
     <ul class="key">{parts(total).map(({ name, fill, figure }) => <li><i style={fill && `background:${fill}`}></i>{name} <b>{part(figure.value, total)}</b></li>)}</ul>
     <ol class="months">
       {share.months.map((key, i) => {
@@ -80,6 +80,7 @@ const measures = [{ by: "revenue", name: t(lang, "Revenue, SAR", "الإيراد
       <div class="seg" role="radiogroup" aria-label={t(lang, "Measure", "المقياس")}>
         {measures.map(({ by, name }, i) => <label><input type="radio" name="by" value={by} checked={i === 0} />{name}</label>)}
       </div></div>
+    <p class="note">{t(lang, "The longer the bar behind a figure, the bigger the month.", "كلما طال الشريط خلف الرقم كان الشهر أكبر.")}</p>
     {measures.map(({ by, name }) => {
       const top = Math.max(...months.flatMap((m) => m.cells.map((c) => sum(c.held.map((r) => fig(r[by]))).value)));
       return (
@@ -115,7 +116,7 @@ const measures = [{ by: "revenue", name: t(lang, "Revenue, SAR", "الإيراد
   .months li { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center }
   .months a:hover { text-decoration: underline; text-underline-offset: 3px }
   .key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px }
-  .key i { display: inline-block; inline-size: 10px; block-size: 10px; margin-inline-end: 6px; border-radius: 2px; background: var(--lift) }
+  .key i { display: inline-block; inline-size: 10px; block-size: 10px; margin-inline-end: 6px; border-radius: 2px; background: var(--other) }
   /* a month's bar is one line high: it holds its shares, and the key names the countries */
   .months :global(.split) { block-size: 26px }
   .months :global(.split .words) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -123,7 +124,7 @@ const measures = [{ by: "revenue", name: t(lang, "Revenue, SAR", "الإيراد
   .by :is(th, td) { padding-block: 3px }
   .by td { position: relative; z-index: 0; inline-size: 31% }
   /* the bar grows from the figure's edge, so the longest months reach furthest */
-  .by td::before { content: ""; position: absolute; z-index: -1; inset-block: 3px; inset-inline-end: 0; inline-size: calc(var(--v) * .95); border-radius: 2px; background: var(--lift) }
+  .by td::before { content: ""; position: absolute; z-index: -1; inset-block: 3px; inset-inline-end: 0; inline-size: calc(var(--v) * .95); border-radius: 2px; background: color-mix(in oklab, var(--market), var(--bg) 62%) }
   .by td div { display: flex; flex-direction: column; justify-content: center; min-block-size: 32px; padding-inline-end: 8px }
   .by thead .n { padding-inline-end: 8px }
   .by:has([value=revenue]:checked) [data-by=tickets], .by:has([value=tickets]:checked) [data-by=revenue] { display: none }

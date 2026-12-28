@@ -4,10 +4,11 @@
 // where it has not, the table reads down, one row a week. Weeks in a row that the film is missing from share one entry.
 import Delta from "./Delta.astro";
 import Figure from "./Figure.astro";
+import Key from "./Key.astro";
 import Marks from "./Marks.astro";
 import Source from "./Source.astro";
 import { at, byEnd, sourceLink, weekStatus, type RunRow } from "../lib/data";
-import { addDays, day, fig, noReport, t, weekRange, type Lang } from "../lib/fmt";
+import { addDays, day, fig, noReport, sar, t, weekRange, type Lang } from "../lib/fmt";
 import { href } from "../lib/ui";
 /** `run`: which of the film's runs this is, when it has more than one. */
 interface Props { lang: Lang; rows: RunRow[]; name: string; saudi: boolean; run?: number }
@@ -26,6 +27,7 @@ for (const end of ends) {
   else if (previous && !previous.row && previous.words === words) previous.ends.push(end);
   else weeks.push({ words, ends: [end] });
 }
+const best = fig(rows.find((r) => revenue(r) === top)!.entry.week_revenue), tallest = sar(best.value, lang, best.precision);
 const compared = weeks.some((w) => w.row && w.before);
 const year = (r?: RunRow) => r?.end.slice(0, 4);
 /** The days a stretch of weeks covers; a year is written once when both ends share it. */
@@ -37,7 +39,11 @@ const days = (stretch: string[]) => {
 const named = (r: RunRow) => r === first || r === last || (counter(r) % 5 === 0 && counter(r) - counter(first) > 1 && counter(last) - counter(r) > 1);
 ---
 <section class="run" style={`--n:${ends.length}`} aria-label={t(lang, "Week by week", "أسبوعًا بأسبوع") + (run ? t(lang, `, run ${run}`, `، العرض ${run}`) : "")}>
-  <h2>{t(lang, "Weekly revenue and rank", "الإيراد الأسبوعي والمركز")}</h2>
+  <div class="about"><h2>{t(lang, "Weekly revenue and rank", "الإيراد الأسبوعي والمركز")} <small>{t(lang, "SAR", "ريال")}</small></h2>
+    <Key items={[
+      { shape: "bar", color: saudi ? "var(--accent)" : "var(--market)", text: t(lang, `The week's revenue; the tallest is ${tallest}`, `إيراد الأسبوع، وأعلاه ${tallest}`) },
+      ends.some((end) => !byEnd.has(end)) && { shape: "stub", color: "var(--mut)", text: t(lang, "No report", "لا تقرير") },
+    ]} /><p class="note">{t(lang, "Number on a bar: rank that week", "الرقم فوق العمود: المركز في ذلك الأسبوع")}</p></div>
   <div class="week"><div class="all">
     <div class:list={["chart", { sa: saudi }]} role="img" aria-label={t(lang, `Weekly revenue and rank of ${name} by week of run`, `الإيراد الأسبوعي لفيلم ${name} ومركزه حسب أسبوع العرض`)}>
       {ends.map((end) => {
@@ -86,19 +92,20 @@ const named = (r: RunRow) => r === first || r === last || (counter(r) % 5 === 0 
   .week { container: week/inline-size; inline-size: calc(100% * var(--part)) }
   .all { --head: 0px; inline-size: calc(100% / var(--part)) }
 
-  .chart { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); block-size: 170px; padding-inline-start: var(--head); --c: var(--mut) }
+  .chart { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); block-size: 170px; padding-inline-start: var(--head); --c: var(--market) }
   .chart.sa { --c: var(--accent) }
   .col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-block-start: 20px; border-block-end: 1px solid var(--grey) }
   .col b { block-size: 20px; margin-block-start: -20px; font-size: 11px; line-height: 20px }
   .col i { block-size: var(--v); min-block-size: 2px; inline-size: calc(100% - 3px); max-inline-size: 88px; background: var(--c); border-radius: 2px 2px 0 0 }
-  .col .none { block-size: 10px; background: none; border: 1.5px dashed var(--grey); border-block-end: 0 }
+  .col .none { block-size: 10px; background: none; border: 1.5px dashed var(--mut); border-block-end: 0 }
   .col small { position: absolute; inset-block-start: 100%; line-height: 20px }
   table { margin-block-start: 32px }
   .open { display: inline-block; min-inline-size: 4.8em }
   .open + :global(.mark) { margin-inline-start: 9px } /* 24 px of its own for a finger */
 
   .rank { color: var(--mut) }
-  h2 { font-size: var(--label); font-weight: 400; color: var(--mut); margin-block-end: 4px }
+  .about { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; margin-block-end: 8px }
+  h2 { font-size: 15px }
   td.rev, .open { font-weight: 600 }
   .out td { color: var(--mut); font-size: var(--label) }
   .src :global(*) { color: var(--mut); font-size: var(--label) }

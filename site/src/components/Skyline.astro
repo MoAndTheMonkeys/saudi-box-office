@@ -1,8 +1,9 @@
 ---
-// The market, week by week, and the way to every week: one bar a report week as tall as its market revenue, a blue tick
+// The market, week by week, and the way to every week: one bar a report week as tall as its market revenue, a gold tick
 // for the same week a year earlier, a dashed stub where the Commission's pages hold no report. The slot names the week.
 // The weeks are listed newest first and laid out in reverse, so the strip opens at the newest with scripts off, and time
 // runs as the page reads. client/skyline.ts brings an older week into view and gives the arrow keys.
+import Key from "./Key.astro";
 import { byEnd, latest, reports, weeks } from "../lib/data";
 import { addDays, month, noReport, num, sar, t, weekLabel, weekRange, type Lang } from "../lib/fmt";
 import { marksOf } from "../lib/marks";
@@ -11,6 +12,8 @@ interface Props { lang: Lang; end: string }
 const { lang, end } = Astro.props;
 const top = Math.max(...reports.map((r) => r.revenue.value!));
 const height = (at: string) => { const r = byEnd.get(at); return r && ((100 * r.revenue.value!) / top).toFixed(1); };
+/** The scale's lines, in millions of riyals. */
+const scale = [40, 20].map((m) => ({ m, at: ((100 * m * 1e6) / top).toFixed(1) }));
 const comma = t(lang, ", ", "، ");
 /** What a bar shows, in words: its week and its revenue, with the words of the marks that figure carries. */
 const said = (at: string) => {
@@ -34,8 +37,18 @@ const steps = [
 ---
 <div class="skyline">
   <div class="week"><slot /></div>
+  <div class="about">
+    <h2>{t(lang, "Weekly market revenue", "إيرادات السوق الأسبوعية")} <small>{t(lang, "SAR millions", "مليون ريال")}</small></h2>
+    <Key items={[
+      { shape: "bar", color: "var(--market)", text: t(lang, "One week", "أسبوع") },
+      { shape: "bar", color: "var(--fg)", text: t(lang, "The week shown", "الأسبوع المعروض") },
+      { shape: "tick", color: "var(--last)", text: t(lang, "Same week, a year earlier", "الأسبوع نفسه قبل عام") },
+      weeks.some((w) => !byEnd.has(w.end_date)) && { shape: "stub", color: "var(--mut)", text: t(lang, "No report", "لا تقرير") },
+    ]} />
+  </div>
   <nav aria-label={t(lang, "Report weeks", "أسابيع التقارير")}>
     {steps.map(({ at, name, arrow }) => <a class="step" href={at ? href(lang, `week/${at}/`) : undefined} aria-label={at ? name : undefined} aria-hidden={at ? undefined : "true"}><svg viewBox="0 0 14 14" aria-hidden="true"><path d={arrow} /></svg></a>)}
+    <div class="scale" aria-hidden="true">{scale.map(({ m, at }) => <span style={`--v:${at}%`}>{m}</span>)}</div>
     <ol data-skyline>
       {bars.map((b) => (
         <li><a href={href(lang, `week/${b.end}/`)} data-end={b.end} aria-label={b.name} aria-current={b.open ? "page" : undefined} tabindex={b.open ? 0 : -1}>
@@ -51,7 +64,11 @@ const steps = [
   .skyline { display: grid; gap: 6px 24px; align-items: center }
   .week { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px }
   .week :global(h1) { font-size: 20px }
-  nav { display: flex; min-inline-size: 0 }
+  .about { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px }
+  .about h2 { font-size: 14px }
+  nav { position: relative; display: flex; min-inline-size: 0 }
+  .scale { --bar: 34px; position: relative; flex: none; inline-size: 24px; block-size: var(--bar); color: var(--mut); font-size: 11px; line-height: 12px }
+  .scale span { position: absolute; inset-inline: 0 4px; inset-block-end: calc(var(--v) - 6px); text-align: end }
   .step { flex: none; display: grid; align-items: center; inline-size: 24px; color: var(--mut) }
   .step:last-of-type { order: 1 }
   .step:not([href]) { display: none }
@@ -64,18 +81,20 @@ const steps = [
   li a { position: relative; display: block; inline-size: 24px; padding-block-end: 14px }
   li a:focus-visible { outline-offset: -2px }
   .bars { position: relative; display: block; block-size: var(--bar) }
-  i { position: absolute; inset-block-end: 0; inset-inline: 4px; block-size: var(--v); background: var(--grey) }
-  .none { block-size: 7px; background: none; border: 1.5px dashed var(--grey); border-block-end: 0 }
+  i { position: absolute; inset-block-end: 0; inset-inline: 4px; block-size: var(--v); background: var(--market) }
+  .none { block-size: 7px; background: none; border: 1.5px dashed var(--mut); border-block-end: 0 }
   .before { inset-block-end: calc(var(--v) - 1px); inset-inline: 2px; block-size: 2px; background: var(--last) }
-  a:hover i:not(.before, .none) { background: var(--mut) }
+  a:hover i:not(.before, .none) { background: color-mix(in oklab, var(--market), #fff 35%) }
   [aria-current] i:not(.before, .none) { background: var(--fg) }
   [aria-current] .none { border-color: var(--fg) }
-  small { position: absolute; inset-block-end: 0; inset-inline-start: 4px; font-size: 11px; line-height: 12px; white-space: nowrap }
+  li small { position: absolute; inset-block-end: 0; inset-inline-start: 4px; font-size: 11px; line-height: 12px; white-space: nowrap }
   [aria-current] small { color: var(--fg) }
   @media (min-width: 1000px) {
     .week { display: block }
     .week :global(h1) { display: inline; font-size: var(--lead) }
     .skyline { grid-template-columns: 256px minmax(0, 1fr) }
+    .week { grid-row: 1/3 }
+    .scale { --bar: 58px; margin-block-start: 16px }
     ol { --bar: 58px; padding-inline-end: 20px }
     li a { padding-block-start: 16px }
     /* the figure of the open week, or of the one under the pointer or the keyboard, stands on its bar */

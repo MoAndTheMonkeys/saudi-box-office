@@ -31,7 +31,7 @@ const shown = parts.filter((p) => p.figure.value > 0).map((p) => {
   li { position: relative; overflow: hidden; flex: var(--v) 0 0; min-inline-size: 1px; container-type: inline-size; background: color-mix(in oklab, #65788c, #1d2833 calc(var(--n) * 14%)); color: #fff }
   .fill { background: var(--fill); color: #0a0f15 }
   .short { display: none }
-  .quiet { background: var(--lift); color: var(--mut) }
+  .quiet { background: var(--other); color: var(--fg) }
   li > *, .words { display: grid; align-content: center }
   li > * { block-size: 100%; padding-inline: 8px; font-size: var(--tiny); line-height: 1.3 }
   bdi { justify-self: start; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }

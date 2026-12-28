@@ -44,9 +44,9 @@ const RUN = [38, 100, 65, 44, 30]; // a sample run, week by week
   <section id="g-week">
     <h2>{say("Week page", "صفحة الأسبوع")}</h2>
     <dl>
-      <Term id="blue-tick" term={say("Blue line on a bar", "الخط الأزرق على العمود")}>
+      <Term id="blue-tick" term={say("Gold line on a bar", "الخط الذهبي على العمود")}>
         <Fragment slot="picture" set:html={bars(lang, [52, 60, 48, 70, 88, 64], { lit: 5, before: [60, 50, 56, 58, 62, 40] })} />
-        {say("Each bar is a week's market revenue. The blue line is the same week a year before.", "كل عمود إيراد السوق في أسبوع، والخط الأزرق هو الأسبوع نفسه قبل عام.")}
+        {say("Each bar is a week's market revenue. The gold line is the same week a year before.", "كل عمود إيراد السوق في أسبوع، والخط الذهبي هو الأسبوع نفسه قبل عام.")}
       </Term>
       <Term id="split-bar" term={say("The bar of films", "شريط الأفلام")}>
         <Split slot="picture" lang={lang} label={say("Share of market revenue, by film", "حصة كل فيلم من إيرادات السوق")} parts={filmParts(latest, lang)} whole={fig(latest.revenue)} />

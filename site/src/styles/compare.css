@@ -1,6 +1,6 @@
 /* The Compare page. Each film keeps one colour, on its bar, its line and its column: the judged film is white. The four
    beside it stay apart from each other and from white without red-green sight (tests/compare.test.ts), and none is
-   Saudi green, the blue of "the year before" or the red of a doubt. */
+   Saudi green or the red of a doubt. The market and the years take three of them, on pages where no film has one. */
 .compare {
   --c1: #a583f7; --c2: #f0cb46; --c3: #41cdee; --c4: #d17d35;
   --poster: 40px; --room: 66px; /* what stands at the end of the longest bar */

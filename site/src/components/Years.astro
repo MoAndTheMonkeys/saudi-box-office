@@ -2,13 +2,14 @@
 // The market by week of the year, one line a year. Weeks of two years share a place as the week page pairs them, 364 days
 // apart. It is drawn twice, because a phone's drawing is taller and names fewer months.
 import Figure from "./Figure.astro";
+import Key from "./Key.astro";
 import { day, month, t, weekRange, type Lang } from "../lib/fmt";
 import type { YearLine } from "../lib/market";
 import { href } from "../lib/ui";
 import { yearChart } from "../lib/yearChart";
 interface Props { lang: Lang; years: YearLine[] }
 const { lang, years } = Astro.props;
-const lines = years.map(({ year, weeks }, i) => ({ year, weeks, cls: ["now", "last"][i] ?? "", values: weeks.map((w) => w.report?.revenue.value ?? null) })).reverse(); // the newest lies on top
+const lines = years.map(({ year, weeks }, i) => ({ year, weeks, cls: ["now", "last", "earlier"][i] ?? "", values: weeks.map((w) => w.report?.revenue.value ?? null) })).reverse(); // the newest lies on top
 const seasoned = lines.map((l, line) => ({ ...l, line })).filter((l) => l.weeks.filter((w) => w.report).length > 12); // the best week of a year just begun says nothing yet
 const shorter = (end: string) => day(end, lang), whole = (end: string) => weekRange(end, lang).slice(0, -5); // a week's name without its year
 const drawings = [
@@ -18,6 +19,11 @@ const drawings = [
 const label = t(lang, "Weekly market revenue by week of the year: ", "إيرادات السوق الأسبوعية حسب أسبوع السنة: ") + years.map((y) => y.year).join(t(lang, ", ", "، "));
 const inMonth = years[0].weeks.map((w) => Number(w.end.slice(5, 7)));
 ---
+<Key items={[
+  ...[...lines].reverse().map(({ year, cls }): { shape: "line"; color: string; text: string } => ({ shape: "line", color: `var(--${cls === "now" ? "market" : cls || "grey"})`, text: year })),
+  { shape: "dash", color: "var(--mut)", text: t(lang, "Weeks with no report", "أسابيع بلا تقرير") },
+]} />
+<p class="note">{t(lang, "A dot with a figure is the year's best week.", "النقطة ذات الرقم هي أفضل أسبوع في السنة.")}</p>
 {drawings.map(({ cls, size, named, width }) => {
   const names = [
     ...seasoned.map(({ values, line }) => ({ line, peak: true, at: values.indexOf(Math.max(...values.map((v) => v ?? 0))), width, height: 34 })),
@@ -54,7 +60,8 @@ const inMonth = years[0].weeks.map((w) => Number(w.end.slice(5, 7)));
   .name { text-align: center; font-weight: 600; color: var(--mut) }
   .phone .name { font-size: 14px }
   .name small { display: block; line-height: 16px }
-  .now { color: var(--fg) }
+  .now { color: var(--market) }
+  .earlier { color: var(--earlier) }
   .last { color: var(--last) }
   .beside { text-align: start }
   @media (max-width: 639px) { .wide, .phone .month:not(:nth-of-type(3n + 1)) { display: none } }
