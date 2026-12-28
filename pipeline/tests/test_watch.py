@@ -2,10 +2,13 @@
 of `sbo watch` as a line that names it, and rings the alarm (exit 1) only when it is a fault."""
 
 import datetime as dt
+import io
+import json
 from typing import Any
+from unittest.mock import Mock
 
 import pytest
-from sbo import spend, store, watch
+from sbo import delivery, spend, store, watch
 from world import spent_already
 
 NOW = dt.datetime(2026, 12, 14, 10, 0, tzinfo=dt.UTC)  # 13:00 in Riyadh, after the 09:10 run
@@ -32,6 +35,7 @@ def day(monkeypatch, box, capsys):
         quiet: str = OLD,
         site: dict | None = None,
         public: bool = False,
+        use_public_files: bool = False,
         git: dict | None = None,
         cycle: dict | None = None,
         expiries: tuple = (),
@@ -50,13 +54,34 @@ def day(monkeypatch, box, capsys):
         store.save(box / "ops" / "expiries.json", list(expiries[:1]))
         store.save(store.STORE / "expiries.json", list(expiries[1:]))
         store.save(box / "site" / "launch.json", dict(address="https://sbo.example", public=public))
-        monkeypatch.setattr(watch, "site_facts", lambda address: WALL if site is None else site)
+
+        if site is not None or not use_public_files:
+            monkeypatch.setattr(watch, "site_facts", lambda address, **kw: WALL if site is None else site)
         monkeypatch.setattr(watch, "git_facts", lambda now: git or {})
         capsys.readouterr()
         code = watch.run(NOW.isoformat())
         return code, capsys.readouterr().out.splitlines()
 
     return look
+
+
+def test_a_new_checkout_before_the_next_cycle_still_checks_the_last_verified_site(day, monkeypatch):
+    files = {f"/data/{name}": name.encode() for name in delivery.DOWNLOADS}
+    files["/data/sbo.json"] = json.dumps({"reports": [{"end_date": OLD}]}).encode()
+    hashes = {name: store.sha256(files[f"/data/{name}"]) for name in delivery.DOWNLOADS}
+    receipt = dict(release="published", commit="first", files=hashes)
+    files["/data/release.json"] = json.dumps(receipt).encode()
+    for page in ("en", "ar", "en/compare", "ar/compare"):
+        files[f"/{page}/"] = b'<meta name="sbo-release" content="published">'
+    opener = Mock()
+    opener.open.side_effect = lambda request, timeout: io.BytesIO(files[request.selector])
+    monkeypatch.setattr(watch.urllib.request, "build_opener", lambda handler: opener)
+    monkeypatch.setattr(delivery, "fingerprint", lambda: "new checkout")
+    cycle = dict(stage="idle", checked=ago(0.2), verified=receipt)
+    assert day(public=True, cycle=cycle, use_public_files=True)[0] == 0
+    files["/data/films.csv"] = b"stale"
+    code, lines = day(public=True, cycle=cycle, use_public_files=True)
+    assert code == 1 and "stale or incomplete films.csv" in lines[0]
 
 
 def test_a_healthy_day_is_all_good(day):

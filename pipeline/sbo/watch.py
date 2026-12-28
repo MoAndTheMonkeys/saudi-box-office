@@ -159,9 +159,9 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def site_facts(address: str, tries: int = 3) -> dict:
-    """What the live site answers: {status, reports, through} and its `proof`, or the `mismatch` with this box's
-    release. It reads the actual files back, so same-week corrections and all the pages count."""
+def site_facts(address: str, tries: int = 3, *, wanted: str | None = None) -> dict:
+    """What the live site answers: {status, reports, through} and its `proof`, or the `mismatch` with the requested
+    release (the checkout by default). It reads the actual files back, so same-week corrections and all the pages count."""
     opener = urllib.request.build_opener(_NoRedirect)
     headers = {"User-Agent": "sbo-watch", "Cache-Control": "no-cache"}
 
@@ -181,7 +181,7 @@ def site_facts(address: str, tries: int = 3) -> dict:
                 return raw if path == "/data/sbo.json" else get(path)
 
             try:
-                proof = delivery.verify(reread, delivery.fingerprint())
+                proof = delivery.verify(reread, wanted or delivery.fingerprint())
             except (urllib.error.HTTPError, ValueError, KeyError) as e:
                 if isinstance(e, urllib.error.HTTPError) and e.code != 404:
                     raise
@@ -221,7 +221,10 @@ def run(now: str | None = None) -> int:
 def judge(now: dt.datetime) -> int:
     to, man, reports = launch(), store.manifest(), list(store.reports().values())
     ends = [r["end_date"] for r in reports if r["state"] == "published"]
-    site, state = site_facts(to["address"]), store.load(store.STORE / "cycle.json", {})
+    state = store.load(store.STORE / "cycle.json", {})
+    # A pull can change the checkout before the publisher has even seen it.
+    wanted = None if state.get("pending") else state.get("verified", {}).get("release")
+    site = site_facts(to["address"], wanted=wanted)
     fetched, decided = store.data("fetch"), store.data("decisions").get("not_reports", {})
     unrecognised = {u: f for u, f in fetched.get("unrecognised", {}).items() if u not in decided}
     held = store.data("review", {"held": []})["held"]

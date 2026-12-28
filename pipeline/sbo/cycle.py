@@ -15,14 +15,15 @@ from contextlib import contextmanager
 
 from . import delivery, extractor, fetcher, reconciler, settings, store, watch
 from .layout import LAYOUTS
-from .report import not_ready
+from .report import fields_of, not_ready
 from .store import git
 
 REVIEW = (
     "SBO automatic review. Read docs/weekly-run.md. Review unrecognised listings per step 1 and do steps 2 through 5 in the production checkout. "
     "The service owns the lock, fetch, publication, tests, commit, push and deployment. Do none of those. "
     "Use only the approved project keys. Complete and settle the blind audit child here. "
-    "Report proposed weeks, flags and held sources, without claiming the release is live."
+    "Report proposed weeks, new flags and held sources, without claiming the release is live. "
+    "For an unchanged reissue with no new concerns, give only one line naming the week and what changed."
 )
 DELIVERED = (
     "SBO delivery verified. Read store/cycle.json, the latest data/review.json and published week. "
@@ -77,6 +78,20 @@ def waiting() -> bool:
         or any(map(extractor.unfinished, reconciler.reads_on_disk().values()))
         or any(r["state"] != "published" or not_ready(r) for r in reports)
     )
+
+
+def published_values() -> str:
+    """Keep notification decisions independent of the images, checks and other evidence behind each value."""
+    reports = store.reports()
+    values = {}
+    for end in reconciler.live(reports):
+        report = reports[end]
+        values[end] = {
+            "week": [report[k] for k in ("start", "month", "ordinal")],
+            "runs": [(e["rank"], e["film_id"], e["run_id"]) for e in report["entries"]],
+            "fields": {path: reconciler.value_of(row[key]) for path, row, key in fields_of(report)},
+        }
+    return store.sha256(store.dumps(values).encode())
 
 
 def ready(thread: str) -> None:
@@ -181,15 +196,23 @@ def release(state: dict, force: bool = False) -> None:
     if not deploy:
         return
     proof = delivery.stamp(store.ROOT / "site/dist", digest, commit)
-    stage(state, "deploying", candidate=commit)
+    stage(state, "deploying", candidate=commit, expected=None)
     cloud("pnpm", "exec", "wrangler", "deploy", folder="site")
-    stage(state, "verifying")
+    stage(state, "verifying", expected=proof)
     for pause in (0, 5, 15, 30, 60):  # the host can serve an old file beside new pages for a minute
         time.sleep(pause)
-        if watch.site_facts(watch.launch()["address"], tries=1).get("proof") == proof:
-            stage(state, "verified", verified=proof, verified_at=fetcher.now())
+        if confirm(state, watch.site_facts(watch.launch()["address"], tries=1)):
             return
     raise RuntimeError("Public release differs from the tested candidate")
+
+
+def confirm(state: dict, site: dict) -> bool:
+    """The exact receipt of the tested build can arrive after the first verification window."""
+    expected = state.get("expected")
+    if not expected or site.get("proof") != expected:
+        return False
+    stage(state, "verified", verified=expected, verified_at=fetcher.now(), expected=None)
+    return True
 
 
 def deploy_only() -> None:
@@ -207,9 +230,12 @@ def deploy_only() -> None:
 
 def broken_site(state: dict) -> bool:
     """Is the live site no longer the release its receipt proves? One that does not answer proves nothing."""
-    if not (proof := state.get("verified")):
+    proof = state.get("verified")
+    if not proof and not state.get("expected"):
         return False
     site = watch.site_facts(watch.launch()["address"])
+    if confirm(state, site):
+        return False
     status = site.get("status")
     if status not in {200, 404, 410} and state.get("pending"):
         raise RuntimeError("Cannot acknowledge an unverified release")
@@ -260,6 +286,8 @@ def run(thread: str) -> None:
         ):
             stage(state, "idle")
             return
+        if not state.get("pending"):
+            state["before_review"] = published_values()
         stage(state, "sync", pending=state.get("pending") or now)
         sync()
         if found or daily or state.get("fetch_failed"):
@@ -278,11 +306,11 @@ def run(thread: str) -> None:
         if exhausted or waiting() or state.get("fetch_failed"):
             stage(state, "held after three attempts" if exhausted else "waiting for evidence")
             return
-        if state.get("notify"):
+        if state.get("notify") and state.get("before_review") != published_values():
             stage(state, "notification")
             extra("visits", CLOUDFLARE)
             tell(thread, DELIVERED)
-        stage(state, "idle", pending=None, notify=False)
+        stage(state, "idle", pending=None, notify=False, before_review=None, expected=None)
 
 
 if __name__ == "__main__":

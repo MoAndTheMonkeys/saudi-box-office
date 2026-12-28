@@ -6,7 +6,7 @@ import subprocess
 
 import pytest
 from sbo import cycle, delivery, extractor, fetcher, reconciler, settings, store, watch
-from world import NEXT, WEEK, World, read
+from world import NEXT, WEEK, World, decided, figure, read
 
 NOW = "2026-09-14T12:37:00Z"
 
@@ -134,6 +134,45 @@ def test_a_new_week_resumes_after_an_interruption_without_a_second_review(outsid
     before = list(outside.calls)
     cycle.run("test")  # nothing new: the live release is proved again, and that is all
     assert outside.calls == [*before, "verifying"]
+
+
+@pytest.mark.parametrize("corrected", [False, True])
+def test_a_reissue_is_audited_but_only_changed_figures_repeat_the_summary(outside, corrected):
+    def reissue():
+        next(iter(outside.week.man.values()))["fetched_at"] = "2026-09-07T05:23:00Z"
+        outside.week.source(read(WEEK, revenue=31 if corrected else 30), day=14)
+        if corrected:
+            outside.week.decisions = decided("corrections", "revenue", new=figure(31), date="2026-09-14")
+        store.put("sources", outside.week.man)
+        outside.finds = False
+
+    outside.patch.setattr(outside, "fetch", reissue)
+    outside.stops = "testing"
+    with pytest.raises(RuntimeError, match="testing"):
+        cycle.run("test")
+    cycle.run("test")
+    report = store.reports()[WEEK]
+    assert report["revenue"]["value"] == (31 if corrected else 30) * 1_000_000
+    assert "000000000002" in report["audited"]
+    assert outside.calls.count("review") == outside.calls.count("deploying") == 1
+    assert outside.calls.count("notification") == outside.extras.count("visits") == int(corrected)
+    assert state()["stage"] == "idle"
+
+
+@pytest.mark.parametrize("other_receipt", [False, True])
+def test_a_late_deployment_needs_only_verification_if_the_exact_receipt_arrives(outside, other_receipt):
+    late = iter([dict(status=200, mismatch="stale or incomplete sbo.json")] * 5)
+    outside.patch.setattr(watch, "site_facts", lambda *a, **k: next(late, None) or outside.site(*a, **k))
+    with pytest.raises(RuntimeError, match="Public release differs"):
+        cycle.run("test")
+    assert "notification" not in outside.calls
+    if other_receipt:
+        path = "/data/release.json"
+        outside.live[path] = json.dumps(json.loads(outside.live[path]) | {"commit": "other"}).encode()
+    cycle.run("test")
+    assert outside.calls.count("testing") == outside.calls.count("deploying") == 1 + int(other_receipt)
+    assert outside.calls.count("review") == outside.calls.count("notification") == 1
+    assert state()["verified"]["commit"] == cycle.git("rev-parse", "HEAD")
 
 
 def test_a_new_week_goes_live_with_its_posters_and_the_maintainer_is_told_what_readers_did(outside):
