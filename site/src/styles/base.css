@@ -80,7 +80,7 @@
   .skip:focus { inset-block-start: 8px; z-index: 2; padding: 8px 12px; background: var(--fg); color: var(--bg) }
   .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 10px; border-block-end: 1px solid var(--line) }
   .brand { display: flex; align-items: center; gap: 10px; color: var(--mut); block-size: 44px }
-  .brand .logo { block-size: 20px; color: var(--fg) }
+  .brand .logo { block-size: 26px; color: var(--fg) }
   .nav { order: 1; flex: 1 0 100%; display: flex; justify-content: space-between; gap: 12px; overflow-x: auto; scrollbar-width: none }
   .nav a { padding-block: 5px 8px; border-block-end: 2px solid transparent; color: var(--mut); font-size: 14px; white-space: nowrap }
   .nav a:hover { color: var(--fg) }
