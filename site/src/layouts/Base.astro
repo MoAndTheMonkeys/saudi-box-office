@@ -65,7 +65,7 @@ const awaited = new Date(Date.parse(`${latest.end_date}T23:59:59+03:00`) + 10 * 
   </head>
   <body>
     <a class="skip" href="#main">{t(lang, "Skip to the figures", "انتقل إلى الأرقام")}</a>
-    <header class="topbar">
+    <header class:list={["topbar", { front: !path }]}>
       <a class="brand" href={href(lang)}><Logo /><span>{t(lang, "Saudi Box Office", "شباك التذاكر السعودي")}</span></a>
       <nav class="nav" aria-label={t(lang, "Sections", "الأقسام")}>
         {nav.map(([p, key, label]) => <a href={href(lang, p)} aria-current={key === active ? "page" : undefined}>{label}</a>)}
