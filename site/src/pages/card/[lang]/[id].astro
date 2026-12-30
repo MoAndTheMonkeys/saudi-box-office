@@ -25,7 +25,7 @@ const each = (words: (l: Lang) => string) => [...new Set(langs.map(words))];
 <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
   <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>card</title></head>
   <body>
-    <p class="top"><Logo />{each((l) => t(l, "Saudi Box Office", "شباك التذاكر السعودي")).map((words) => <bdi>{words}</bdi>)}</p>
+    <p class="top"><Logo still />{each((l) => t(l, "Saudi Box Office", "شباك التذاكر السعودي")).map((words) => <bdi>{words}</bdi>)}</p>
     {site
       ? <h1 class="words">{t(lang, "The Saudi box office, week by week", "شباك التذاكر السعودي، أسبوعًا بأسبوع")}</h1>
       : <h1><small>{!home && <bdi>{weekLabel(r, lang)}</bdi>}{each((l) => weekRange(r.end_date, l)).map((words) => <bdi>{words}</bdi>)}</small><bdi>{revenue(lang)}</bdi><small>{home && <bdi>{revenue("en")}</bdi>}{each((l) => t(l, "Market revenue", "إيرادات السوق")).map((words) => <bdi>{words}</bdi>)}</small></h1>}
@@ -39,7 +39,8 @@ const each = (words: (l: Lang) => string) => [...new Set(langs.map(words))];
   body { inline-size: 1200px; block-size: 630px; min-block-size: 0; padding: 52px 60px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; font-size: 30px }
   p, small { display: flex; align-items: center; gap: 20px; color: var(--mut); font-size: 30px }
   bdi { white-space: nowrap }
-  .top :global(.logo) { inline-size: 124px; color: var(--fg) }
+  .top { color: var(--fg); font-size: 40px; font-weight: 600 }
+  .top :global(.logo) { inline-size: 96px }
   h1 { font-size: 132px; line-height: 1.15 }
   h1:dir(rtl) { font-size: 112px; line-height: 1.3 }
   .words:is(:dir(ltr), :dir(rtl)) { font-size: 84px }
