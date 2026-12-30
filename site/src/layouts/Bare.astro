@@ -16,7 +16,7 @@ interface Props { title: string }
   </head>
   <body>
     <main>
-      <Logo />
+      <p class="name"><Logo /><span>شباك التذاكر السعودي<br /><bdi lang="en">Saudi Box Office</bdi></span></p>
       <section><slot name="ar" /></section>
       <section lang="en" dir="ltr"><slot name="en" /></section>
     </main>
@@ -25,7 +25,9 @@ interface Props { title: string }
 <style>
   body { grid-template: 1fr / minmax(0, 1fr) }
   main { align-self: center; justify-self: center; inline-size: min(100%, 34rem) }
-  main > :global(.logo) { inline-size: 96px }
+  .name { display: flex; align-items: center; gap: 20px; font-size: var(--lead); font-weight: 600 }
+  .name span { white-space: nowrap }
+  .name :global(.logo) { inline-size: clamp(64px, 24vw, 96px) }
   section { display: grid; justify-items: start; gap: 8px; margin-block-start: 28px }
   section + section { padding-block-start: 28px; border-block-start: 1px solid var(--line) }
   section :global(h2) { font-size: var(--lead) }

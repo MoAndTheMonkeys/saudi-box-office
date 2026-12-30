@@ -17,7 +17,6 @@
     color-scheme: dark;
     --bg: #06120c; --lift: #0f2219; --line: #1d3a2b;
     --fg: #eff7f2; --mut: #b3cabd; --grey: #6d8f7d; --other: #3d5a4b;
-    --eye: #ffd070; /* the eye in the logo */
     --accent: #3bd288; --on: #04140c; --market: #27a567; --last: #f0cb46; --earlier: #5cc4f5;
     --down: #ff7b74; --red: #ff6a62; --amber: #f5b14a;
     --us: #3f97f2; --eg: #ee7230; --in: #e06ab9; --jp: #e6cc2b;
@@ -35,7 +34,7 @@
     color-scheme: light;
     --bg: #f7fcf9; --lift: #e4f2ea; --line: #c3dccf;
     --fg: #0a2417; --mut: #3d5b4c; --grey: #64836f; --other: #93b0a1;
-    --eye: currentColor; --accent: #087443; --on: #ffffff; --market: #18704c; --last: #b07c00; --earlier: #0b6fae;
+    --accent: #087443; --on: #ffffff; --market: #18704c; --last: #b07c00; --earlier: #0b6fae;
     --down: #bd2a22; --red: #cc2b22; --amber: #9a5b00;
     --us: #1f6fd0; --eg: #bc7818; --in: #b2358a; --jp: #5e4501;
     --c1: #0d6936; --c2: #b07c00; --c3: #1f6fd0; --c4: #b1348a;
@@ -80,8 +79,8 @@
   .skip { position: absolute; inset-block-start: -99px }
   .skip:focus { inset-block-start: 8px; z-index: 2; padding: 8px 12px; background: var(--fg); color: var(--bg) }
   .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 10px; border-block-end: 1px solid var(--line) }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--mut); block-size: 44px }
-  .brand .logo { block-size: 20px; color: var(--fg) }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; block-size: 48px }
+  .logo { display: block; inline-size: 32px; block-size: auto; flex: none }
   .nav { order: 1; flex: 1 0 100%; display: flex; justify-content: space-between; gap: 12px; overflow-x: auto; scrollbar-width: none }
   .nav a { padding-block: 5px 8px; border-block-end: 2px solid transparent; color: var(--mut); font-size: 14px; white-space: nowrap }
   .nav a:hover { color: var(--fg) }
@@ -106,9 +105,10 @@
   }
   @media (min-width: 640px) {
     .topbar { column-gap: 28px }
-    .brand { block-size: 52px }
+    .brand { font-size: 18px; block-size: 60px }
+    .brand .logo { inline-size: 40px }
     .nav { order: 0; flex: 1 1 0; justify-content: flex-start; gap: clamp(14px, 2vw, 24px) }
-    .nav a { padding-block: 15px 14px }
+    .nav a { padding-block: 19px 18px }
   }
   @media (min-width: 1000px) { .nav a { font-size: 15px } }
 
@@ -209,7 +209,7 @@
       color-scheme: light;
       --bg: #ffffff; --lift: #e4f2ea; --line: #c3dccf;
       --fg: #0a2417; --mut: #3d5b4c; --grey: #64836f; --other: #93b0a1;
-      --eye: currentColor; --accent: #087443; --on: #ffffff; --market: #18704c; --last: #b07c00; --earlier: #0b6fae;
+      --accent: #087443; --on: #ffffff; --market: #18704c; --last: #b07c00; --earlier: #0b6fae;
       --down: #bd2a22; --red: #cc2b22; --amber: #9a5b00;
       --us: #1f6fd0; --eg: #bc7818; --in: #b2358a; --jp: #5e4501;
       --c1: #0d6936; --c2: #b07c00; --c3: #1f6fd0; --c4: #b1348a;
