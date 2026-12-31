@@ -111,6 +111,17 @@
     .nav a { padding-block: 19px 18px }
   }
   @media (min-width: 1000px) { .nav a { font-size: 15px } }
+  /* the first page opens like a front page: the logo and the name large, the sections on a line of their own */
+  .front .brand { gap: 14px; block-size: auto; padding-block: 6px 2px; font-size: 22px; line-height: 1.15 }
+  .front .brand .logo { inline-size: 72px }
+  @media (max-width: 639px) { .front ~ main { padding-block-start: 7px } } /* a phone's first screen still holds the countries */
+  .front .brand span { display: block; white-space: normal; text-wrap: balance }
+  @media (min-width: 640px) {
+    .front .brand { flex: 1 1 0; gap: 22px; padding-block: 20px 12px; font-size: 44px; letter-spacing: -.01em }
+    .front .brand .logo { inline-size: 96px }
+    .front .nav { order: 1; flex: 1 0 100% }
+    .front .nav a { padding-block: 9px 12px }
+  }
 
   /* ---- figures and their marks */
   .fig { white-space: nowrap }
