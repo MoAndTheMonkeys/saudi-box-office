@@ -529,7 +529,7 @@
   },
   {
     "end_date": "2025-03-08",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2025-03",
     "ordinal": 1,
     "pending": false,
@@ -538,7 +538,7 @@
   },
   {
     "end_date": "2025-03-15",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2025-03",
     "ordinal": 2,
     "pending": false,
@@ -547,7 +547,7 @@
   },
   {
     "end_date": "2025-03-22",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2025-03",
     "ordinal": 3,
     "pending": false,
@@ -556,7 +556,7 @@
   },
   {
     "end_date": "2025-03-29",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2025-03",
     "ordinal": 4,
     "pending": false,
@@ -913,7 +913,7 @@
   },
   {
     "end_date": "2025-10-25",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2025-10",
     "ordinal": 4,
     "pending": false,
@@ -922,7 +922,7 @@
   },
   {
     "end_date": "2025-11-01",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2025-10",
     "ordinal": 5,
     "pending": false,
@@ -931,7 +931,7 @@
   },
   {
     "end_date": "2025-11-08",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2025-11",
     "ordinal": 1,
     "pending": false,
@@ -940,7 +940,7 @@
   },
   {
     "end_date": "2025-11-15",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2025-11",
     "ordinal": 2,
     "pending": false,
@@ -949,7 +949,7 @@
   },
   {
     "end_date": "2025-11-22",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2025-11",
     "ordinal": 3,
     "pending": false,
@@ -1102,7 +1102,7 @@
   },
   {
     "end_date": "2026-02-21",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2026-02",
     "ordinal": 3,
     "pending": false,
@@ -1111,7 +1111,7 @@
   },
   {
     "end_date": "2026-02-28",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2026-02",
     "ordinal": 4,
     "pending": false,
@@ -1120,7 +1120,7 @@
   },
   {
     "end_date": "2026-03-07",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2026-03",
     "ordinal": 1,
     "pending": false,
@@ -1129,7 +1129,7 @@
   },
   {
     "end_date": "2026-03-14",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2026-03",
     "ordinal": 2,
     "pending": false,
@@ -1138,7 +1138,7 @@
   },
   {
     "end_date": "2026-03-21",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2026-03",
     "ordinal": 3,
     "pending": false,
@@ -1159,7 +1159,7 @@
   },
   {
     "end_date": "2026-04-04",
-    "last_checked": "2026-12-31",
+    "last_checked": "2027-01-01",
     "month": "2026-04",
     "ordinal": 1,
     "pending": false,
